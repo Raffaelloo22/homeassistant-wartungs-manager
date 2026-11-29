@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## 1.2.23
+
+- Aufgaben werden nach Fälligkeitsdatum, Kategorienreihenfolge und Gerätename sortiert; Aufgaben ohne Fälligkeit stehen am Schluss.
+- Die Filter «Jetzt» und «Bald» zeigen nur Aufgaben mit Fälligkeitsdatum. Der neue Filter «Ohne Fälligkeit» zeigt offene Aufgaben ohne Datum.
+
 ## 1.2.22
 
 - Wiederherstellungen funktionieren auch dann, wenn verknüpfte Home-Assistant-Geräte oder Sensoren nicht mehr registriert sind; vorhandene Verknüpfungen werden weiterhin geprüft.
