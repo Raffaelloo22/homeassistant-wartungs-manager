@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.21
+
+- Die Auswahl für «Heute erledigen» wird um Mitternacht in der Home-Assistant-Zeitzone zurückgesetzt und beim Laden nach einem Tageswechsel bereinigt.
+- Die gebuchte Ausführungszeit wurde aus Formularen und Datenmodell entfernt; gespeicherte Werte werden bereinigt.
+- Aufgabenanzahlen bleiben bei deutscher Sprache deutsch. Notizen in Gerätekacheln nutzen die volle Kachelbreite.
+
 ## 1.2.20
 
 - «Batterie ersetzen» füllt einen noch leeren Aufgabennamen mit «Batterie ersetzen» und setzt den Batterietyp des Geräts nur dann als Verbrauchsmaterial ein, wenn das Feld noch leer ist. Vorhandene Aufgaben- und Materialangaben bleiben unverändert.

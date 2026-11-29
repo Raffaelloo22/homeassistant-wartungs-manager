@@ -82,6 +82,14 @@ def validate_consumable_link(link, shape_error='Ungültige Verbrauchsmaterial-Ve
 def sanitize_directory(data):
     """Compatibility cleanup at the existing load, write and rollback boundaries."""
     data.get('settings', {}).pop('relationship_types', None)
+    for rule in data.get('rules', {}).values():
+        rule.pop('booked', None)
+    for log in data.get('logs', {}).values():
+        state = log.get('completion_state')
+        if isinstance(state, dict):
+            for version in ('before', 'after'):
+                if isinstance(state.get(version), dict):
+                    state[version].pop('booked', None)
     for device in data.get('devices', {}).values():
         device.pop('incoming_devices', None)
         if 'related_devices' in device:
@@ -336,21 +344,21 @@ def validate_rule(rule):
         if not isinstance(period,str) or len(period) != 7:
             raise ValueError('Erster Planmonat benötigt das Format JJJJ-MM.')
         parse_date(period+'-01')
-    for field in ('first_due', 'booked', 'last_completed'):
+    for field in ('first_due', 'last_completed'):
         parse_date(rule.get(field))
 
 
 def view(rule, today, now, sample=None):
     """Return the one shared status model used by UI and weekly digest."""
-    result = {'rule_id': rule['id'], 'due': None, 'booked': rule.get('booked'),
+    result = {'rule_id': rule['id'], 'due': None,
               'cycle': None, 'status': 'planning'}
     if rule.get('archived'):
         return dict(result, status='archived')
     kind = rule['kind']
     if kind == 'none':
-        return dict(result, booked=None, status='ok' if rule.get('last_completed') else 'no_due')
+        return dict(result, status='ok' if rule.get('last_completed') else 'no_due')
     if kind == 'date' and rule.get('completed_due_date') == rule.get('due_date'):
-        return dict(result, due=None, booked=None, status='ok')
+        return dict(result, due=None, status='ok')
     if kind == 'on_demand':
         return dict(result, status='on_demand')
     if kind == 'measurement':
@@ -407,7 +415,7 @@ def view(rule, today, now, sample=None):
     return result
 
 
-COMPLETION_FIELDS = ('last_completed', 'booked', 'rotation_step', 'completed_cycles',
+COMPLETION_FIELDS = ('last_completed', 'rotation_step', 'completed_cycles',
                      'completed_due_date', 'awaiting_since')
 COMPLETION_CONFIG_FIELDS = ('kind', 'months', 'days', 'first_due', 'first_due_period',
                             'due_date', 'steps', 'month', 'day', 'first_cycle', 'weekday',
@@ -466,7 +474,6 @@ def complete(data, rule_id, *, event_date, now, operation_id, expected_revision,
     previous = parse_date(rule.get('last_completed'))
     if previous is None or actual >= previous:
         rule['last_completed'] = actual.isoformat()
-        rule['booked'] = None
     log_id = str(uuid4())
     output['logs'][log_id] = {'id': log_id, 'device_id': rule['device_id'],
         'rule_id': rule_id, 'event_date': actual.isoformat(),
@@ -719,7 +726,7 @@ def replace_device(data, old_id, new_device, when, rule_ids=None):
         if rule['device_id'] != old_id or rule['kind'] == 'measurement':
             raise ValueError('Messwertregeln müssen dem neuen Sensor separat zugeordnet werden.')
         copied = {k:v for k,v in rule.items() if k not in (
-            'id','device_id','first_due','last_completed','booked','awaiting_since',
+            'id','device_id','first_due','last_completed','awaiting_since',
             'completed_cycles','first_cycle','source_ref','archived')}
         rid = str(uuid4())
         if copied['kind'] == 'season':

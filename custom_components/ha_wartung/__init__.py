@@ -31,7 +31,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.20'
+VERSION = '1.2.21'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -180,6 +180,10 @@ class Directory:
         self.data.setdefault('samples', {})
         cleaned = apply_ha_device_areas(engine.sanitize_directory(deepcopy(self.data)), self.registry(areas_only=True))
         remove_disabled_battery_shopping(cleaned)
+        today = dt_util.now().date().isoformat()
+        today_tasks = cleaned.get('today_tasks', {})
+        if today_tasks.get('rule_ids') and today_tasks.get('date') != today:
+            cleaned['today_tasks'] = {'date':today, 'rule_ids':[]}
         if cleaned != self.data:
             cleaned['revision'] += 1
             await self.store.async_save(cleaned)
@@ -232,7 +236,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks={'date':today, 'rule_ids':today_tasks.get('rule_ids', []) if today_tasks.get('date') == today else []},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='24.11.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='29.11.26')
         return result
 
     async def commit(self, new):
@@ -275,8 +279,7 @@ class Directory:
         snap = self.snapshot()
         rows = [v for v in snap['views'] if v['status'] in ('planning','overdue','due','soon','measurement_pending')]
         lines = [f"- **{v['device_name']} – {v['name']}**: {v['label']}"
-                 + (f" (fällig {v['due']})" if v['due'] else '')
-                 + (f"; Termin {v['booked']}" if v.get('booked') else '') for v in rows]
+                 + (f" (fällig {v['due']})" if v['due'] else '') for v in rows]
         shopping = [s['name'] for s in snap['shopping'].values() if not s.get('done')]
         if shopping:
             lines += ['', '**Nachkaufen:** ' + ', '.join(shopping)]
@@ -290,15 +293,27 @@ class Directory:
             return
         async with self.tick_lock:
             now = dt_util.now()
+            today = now.date().isoformat()
             settings = self.data.get('settings', {})
             period = engine.notification_due_period(settings, now)
-            if period and settings.get(period[0]) != period[1]:
+            send_digest = bool(period and settings.get(period[0]) != period[1])
+            today_tasks = self.data.get('today_tasks', {})
+            reset_today_tasks = bool(today_tasks.get('rule_ids') and today_tasks.get('date') != today)
+            if send_digest:
                 await self.digest()
+            if send_digest or reset_today_tasks:
                 async with self.lock:
                     new = deepcopy(self.data)
-                    new['settings'][period[0]] = period[1]
-                    new['revision'] += 1
-                    await self.commit(new)
+                    changed = False
+                    if reset_today_tasks and new.get('today_tasks', {}).get('date') != today and new.get('today_tasks', {}).get('rule_ids'):
+                        new['today_tasks'] = {'date':today, 'rule_ids':[]}
+                        changed = True
+                    if send_digest and new.get('settings', {}).get(period[0]) != period[1]:
+                        new['settings'][period[0]] = period[1]
+                        changed = True
+                    if changed:
+                        new['revision'] += 1
+                        await self.commit(new)
 
     def check_revision(self, payload):
         if payload.get('revision') != self.data['revision']:
@@ -644,8 +659,6 @@ class Directory:
                     for link in [value.get('consumable'), *value.get('consumables_by_step', {}).values()]:
                         if link:
                             material_info(new, dict(value, consumable=link, consumables_by_step={}))
-                    if value['kind'] == 'none':
-                        value['booked'] = None
                     if value['kind'] == 'season':
                         value.setdefault('first_cycle',now.year)
                     # Completion provenance is managed only by complete(), never by forms.
