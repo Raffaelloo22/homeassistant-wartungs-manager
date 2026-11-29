@@ -5,7 +5,7 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 function recurringFixture(ruleExtra={},viewExtra={}){
  const {p,body}=fixture();p.selected='d';p.taskPeriod='all';p.taskQuery='';p.data.shopping={};
  const rule={id:'nuki',device_id:'d',name:'Aufladen',kind:'interval',months:2,days:0,last_completed:'2026-11-22',...ruleExtra};
- const view={rule_id:'nuki',device_id:'d',device_name:p.data.devices.d.name,name:rule.name,status:'scheduled',due:'2027-01-22',booked:null,...viewExtra};
+ const view={rule_id:'nuki',device_id:'d',device_name:p.data.devices.d.name,name:rule.name,status:'scheduled',due:'2027-01-22',...viewExtra};
  p.data.rules.nuki=rule;p.data.views.push(view);
  p.data.logs.charge={id:'charge',device_id:'d',rule_id:'nuki',kind:'maintenance',event_date:'2026-11-22',recorded_at:'2026-11-22T18:28:00+01:00',note:'Von 40 % auf 80 % geladen'};
  return {p,body,rule,view};
@@ -40,8 +40,8 @@ async function run(){
   const {p,body,rule,view}=recurringFixture();delete rule.last_completed;p.body();
   assert.equal(p.completedForNow(view),false);assert(sections(body.innerHTML).open.includes('Aufladen'),'undoing the completion returns the rule to the open list');
   rule.last_completed='2026-11-22';
-  for(const booked of ['2026-11-22','2026-11-21']){view.booked=booked;assert.equal(p.completedForNow(view),false,'a due/past appointment stays open even when regular due date is later');}
-  view.booked='2026-12-01';assert.equal(p.completedForNow(view),true);assert(p.completedTask(view).includes('01.12.26'),'booked execution date takes priority over the calculated due date');
+  view.due='2026-11-22';assert.equal(p.completedForNow(view),false,'a due or overdue recurrence returns to the open list');
+  view.due='2027-01-22';assert.equal(p.completedForNow(view),true);assert(p.completedTask(view).includes('22.01.27'),'the next calculated due date remains visible');
  }
  {
   const {p,rule,view}=recurringFixture({kind:'season',month:11,day:22},{due:'2027-11-22'});
@@ -81,7 +81,7 @@ async function run(){
   p.modal=(title,html,submit)=>dialog={title,html,submit};p.change=async(action,payload)=>writes.push({action,payload:plain(payload)});p.close=()=>{};
   await p.act('rule','nuki');assert(dialog.html.includes('Aufladen'));assert.equal(writes.length,0);
   await p.act('cancel');assert.deepEqual(plain(p.data),before,'cancel leaves history and recurrence intact');
-  await p.act('rule','nuki');await dialog.submit(new Map([['kind','interval'],['name','Aufladen'],['months','3'],['days','0'],['first_due',''],['first_due_period',''],['booked',''],['review_note',''],['consumable_key','']]));
+  await p.act('rule','nuki');await dialog.submit(new Map([['kind','interval'],['name','Aufladen'],['months','3'],['days','0'],['first_due',''],['first_due_period',''],['review_note',''],['consumable_key','']]));
   assert.equal(writes[0].action,'save_rule');assert.equal(writes[0].payload.value.id,rule.id);assert.equal(writes[0].payload.value.months,3,'the recurrence remains fully editable');
  }
  console.log('PASS: Erledigte Wiederholungen separat mit Folgetermin, fällige Termine wieder offen, Undo/Buchung/Saison/Rotation korrekt und Historie unverändert.');

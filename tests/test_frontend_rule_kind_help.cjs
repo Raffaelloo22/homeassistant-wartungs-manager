@@ -10,7 +10,7 @@ function fixture(){
  p.ruleMaterialFields=()=>'';
  const button={attributes:{'aria-expanded':'false'},focused:0,setAttribute(name,value){this.attributes[name]=value;},focus(){this.focused++;}},help={hidden:true};
  const form={values:{name:'Noch nicht gespeicherte Aufgabe',kind:'interval',months:'3',days:'2',first_due:'01.06.27',sensor_registry_id:'sensor-id',consumable_key:'material:filter'},querySelectorAll:()=>[]};
- const kind={value:'interval'},bookedLabel={hidden:false},booked={closest:()=>bookedLabel},submit={disabled:false},errors={textContent:''};
+ const kind={value:'interval'},submit={disabled:false},errors={textContent:''};
  const groups=['none','date','interval','season','measurement','rotation','on_demand'].map(value=>({dataset:{kind:value},hidden:false}));
  let markup='',writes=0,saves=0,flushes=0,received;
  const dialog={
@@ -19,7 +19,7 @@ function fixture(){
   querySelector(selector){return ({form,'[type=submit]':submit,'.errors':errors,
    '[data-rule-kind-help-toggle]':markup.includes('data-rule-kind-help-toggle')?button:null,
    '[data-rule-kind-help]':markup.includes('data-rule-kind-help role=')?help:null,
-   '[name=kind]':markup.includes('name="kind"')?kind:null,'[name=booked]':booked})[selector]||null;},
+   '[name=kind]':markup.includes('name="kind"')?kind:null})[selector]||null;},
   querySelectorAll:selector=>selector==='[data-kind]'?groups:[]
  };
  p.shadowRoot={querySelector:selector=>selector==='dialog'?dialog:null};p.scheduleBackgroundFlush=()=>flushes++;
@@ -36,7 +36,7 @@ function fixture(){
   assert(html.includes('<label for="rule-kind-select">Fälligkeitsregel</label><button'),'the help button is next to a real select label, outside that label');
   const select=html.match(/<select id="rule-kind-select" name="kind">([\s\S]*?)<\/select>/)[1];
   assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]),['none','date','interval','season','measurement','rotation','on_demand']);
-  assert(select.includes('<option value="date" selected>Termin</option>'),'new tasks still default to Termin');
+  assert(select.includes('<option value="none" selected>Ohne</option>'),'new tasks default to Ohne');
   assert(f.p.ruleKindField('measurement').includes('<option value="measurement" selected>Messwert</option>'),'editing retains the chosen due rule');
   const button=html.match(/<button[^>]*data-rule-kind-help-toggle[^>]*>/)[0];
   for(const attribute of ['type="button"','aria-label="Hilfe zu den Fälligkeitsregeln"','aria-expanded="false"','aria-controls="rule-kind-help"'])assert(button.includes(attribute));

@@ -66,7 +66,7 @@ async function run(){
   p.modal=(title,html,submit)=>dialog={title,html,submit};p.change=async(action,payload)=>writes.push({action,payload:plain(payload)});p.close=()=>closed++;
   await p.act('rule','dated');assert.equal(dialog.title,'Wartungsaufgabe');assert(dialog.html.includes('Firmware Update'));assert(dialog.html.includes('name="due_date"'));assert.equal(writes.length,0,'opening completed rule does not save it');
   await p.act('cancel');assert.equal(closed,1);assert.equal(writes.length,0);assert.deepEqual(plain(p.data),before,'cancel keeps rule and history unchanged');
-  await p.act('rule','dated');await dialog.submit(new Map([['kind','date'],['name','Firmware Update'],['due_date','2026-12-15'],['booked',''],['review_note','Nächster Termin'],['consumable_key','']]));
+  await p.act('rule','dated');await dialog.submit(new Map([['kind','date'],['name','Firmware Update'],['due_date','2026-12-15'],['review_note','Nächster Termin'],['consumable_key','']]));
   assert.equal(writes.length,1);assert.equal(writes[0].action,'save_rule');assert.equal(writes[0].payload.value.id,'dated');assert.equal(writes[0].payload.value.device_id,'d');assert.equal(writes[0].payload.value.due_date,'2026-12-15');
  }
  {
@@ -87,7 +87,7 @@ async function run(){
   const {p}=completedFixture();let dialog;
   p.modal=(title,html)=>dialog={title,html};
   await p.act('newrule','d');let kind=dialog.html.match(/<select\b[^>]*\bname="kind"[^>]*>[\s\S]*?<\/select>/)[0];
-  assert(/<option value="date" selected>Termin<\/option>/.test(kind),'new tasks default to Termin');
+  assert(/<option value="none" selected>Ohne<\/option>/.test(kind),'new tasks default to Ohne');
   await p.act('rule','recurring');kind=dialog.html.match(/<select\b[^>]*\bname="kind"[^>]*>[\s\S]*?<\/select>/)[0];
   assert(/<option value="interval" selected>/.test(kind),'editing an existing recurrence preserves its kind');
  }

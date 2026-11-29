@@ -12,7 +12,7 @@ class DirectoryTestCase(unittest.IsolatedAsyncioTestCase):
   def check(p):
    if p['revision']!=o.data['revision']:raise ValueError('stale')
   o.check_revision=check
-  async def commit(data):engine.validate_data(data);o.data=data
+  async def commit(data):engine.sanitize_directory(data);engine.validate_data(data);o.data=data
   o.commit=commit;return o
 
 # Register all execution dependencies here; test discovery order must not matter.

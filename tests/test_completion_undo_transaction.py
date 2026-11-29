@@ -18,7 +18,7 @@ class CompletionUndoTransaction(TaskMaterialFixture, DirectoryTestCase):
         self.assertEqual(obj.data['settings']['battery_inventory']['AA'], 13)
         self.assertTrue(obj.data['shopping']['battery-stock:AA']['done'])
         self.assertEqual(obj.data['rules']['r']['last_completed'], '2025-12-31')
-        self.assertEqual(obj.data['rules']['r']['booked'], '2026-11-24')
+        self.assertNotIn('booked', obj.data['rules']['r'])
         unchanged = deepcopy(obj.data)
         retry = await self.undo(obj, result['id'], revision=0)
         self.assertTrue(retry['already_undone'])

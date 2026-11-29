@@ -25,13 +25,13 @@ class CompletionUndo(unittest.TestCase):
                                operation_id=op, expected_revision=data['revision'],
                                note='Wartung', cycle=cycle)
 
-    def test_restores_imported_baseline_and_booked_date_and_preserves_other_edits(self):
-        original = self.data(last_completed='2025-12-31', booked='2026-11-24')
+    def test_restores_imported_baseline_and_preserves_other_edits(self):
+        original = engine.sanitize_directory(self.data(last_completed='2025-12-31', booked='2026-11-24'))
         before = deepcopy(original)
         done, identity = self.complete(original)
         self.assertEqual(original, before)
         self.assertEqual(done['rules']['r']['last_completed'], '2026-11-22')
-        self.assertIsNone(done['rules']['r']['booked'])
+        self.assertNotIn('booked', done['rules']['r'])
         done['devices']['d']['notes'] = 'Neue Notiz'
         done['rules']['r']['name'] = 'Umbenannte Wartung'
         done['settings']['other_setting'] = True
@@ -39,7 +39,7 @@ class CompletionUndo(unittest.TestCase):
         undone = engine.undo_completion(done, identity, self.now)
         self.assertEqual(done, completed)
         self.assertEqual(undone['rules']['r']['last_completed'], '2025-12-31')
-        self.assertEqual(undone['rules']['r']['booked'], '2026-11-24')
+        self.assertNotIn('booked', undone['rules']['r'])
         self.assertEqual(undone['rules']['r']['name'], 'Umbenannte Wartung')
         self.assertEqual(undone['devices']['d']['notes'], 'Neue Notiz')
         self.assertTrue(undone['settings']['other_setting'])
@@ -96,7 +96,6 @@ class CompletionUndo(unittest.TestCase):
         for mutate in [
             lambda data, identity: data['logs'][identity].update(edited_at=self.now.isoformat()),
             lambda data, identity: data['rules']['r'].update(months=3),
-            lambda data, identity: data['rules']['r'].update(booked='2026-12-01'),
             lambda data, identity: data['rules']['r'].update(deleted_at=self.now.isoformat()),
             lambda data, identity: data['devices']['d'].update(archived=True),
             lambda data, identity: data['devices']['d'].update(deleted_at=self.now.isoformat()),
