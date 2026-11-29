@@ -1117,8 +1117,11 @@ async def ws_request(hass, connection, msg):
     try:
         result = await directory.execute(msg['action'],msg['payload'])
         connection.send_result(msg['id'],result)
-    except (ValueError, KeyError, TypeError) as exc:
+    except ValueError as exc:
         connection.send_error(msg['id'],'invalid_request',str(exc))
+    except (KeyError, TypeError) as exc:
+        _LOGGER.warning('Ungültige WebSocket-Anfrage: %s', exc)
+        connection.send_error(msg['id'],'invalid_request','Ungültige Anfrage. Bitte Ansicht aktualisieren.')
     except Exception:
         _LOGGER.exception('Wartungsverzeichnis: Änderung fehlgeschlagen')
         connection.send_error(msg['id'],'save_failed','Änderung konnte nicht gespeichert werden. Bitte aktualisieren.')
