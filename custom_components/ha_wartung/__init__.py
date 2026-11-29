@@ -879,7 +879,7 @@ class Directory:
                     raise ValueError('Notizen müssen Text mit höchstens 20000 Zeichen sein.')
                 ids = validate_material_device_ids(new, value.get('device_ids', materials.get(identity, {}).get('device_ids', [])))
                 shop_url = engine.normalize_shop_url(value.get('shop_url', materials.get(identity, {}).get('shop_url', '')))
-                materials[identity] = {k:value[k] for k in ('id','name','unit','quantity','threshold')}
+                materials[identity] = {k:value.get(k) for k in ('id','name','unit','quantity','threshold')}
                 materials[identity]['device_ids'] = ids
                 materials[identity]['notes'] = notes
                 if shop_url:
