@@ -47,6 +47,13 @@ The new screenshots show a configured installation. Additional images labelled a
 </details>
 
 <details>
+<summary>Coffee machine record with tasks and service history</summary>
+
+![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
+
+</details>
+
+<details>
 <summary>Battery and consumable inventory</summary>
 
 ![Stock, purchase thresholds, notes and inventory actions](docs/images/consumables-desktop.jpg)
@@ -64,13 +71,6 @@ The new screenshots show a configured installation. Additional images labelled a
 <summary>Settings for battery warnings, notifications and regional options</summary>
 
 ![Settings for battery warnings, Home Assistant notifications, currency and language](docs/images/settings-desktop.jpg)
-
-</details>
-
-<details>
-<summary>Coffee machine record with tasks and service history</summary>
-
-![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
 
 </details>
 

@@ -48,6 +48,13 @@ Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich al
 </details>
 
 <details>
+<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+
+![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
+
+</details>
+
+<details>
 <summary>Verbrauchsmaterial mit Batterien, eigenen Artikeln, Beständen und Nachkaufgrenzen</summary>
 
 ![Batterien und weiteres Verbrauchsmaterial mit Beständen, Notizen und Aktionen](docs/images/consumables-desktop.jpg)
@@ -71,9 +78,9 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 </details>
 
 <details>
-<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+<summary>Verbrauchsmaterial auf dem Smartphone – Beispiel mit Demodaten</summary>
 
-![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
+<img src="docs/images/consumables-mobile.jpg" alt="Smartphone-Ansicht mit antippbaren Bestandszahlen, Notizen und kompakten Aktionen" width="320">
 
 </details>
 
