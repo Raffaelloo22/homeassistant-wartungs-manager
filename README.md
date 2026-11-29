@@ -62,13 +62,6 @@ Vor dem Speichern sind Datum, Materialmenge und resultierender Bestand sichtbar.
 
 </details>
 
-<details>
-<summary>Verbrauchsmaterial auf dem Smartphone – Beispiel mit Demodaten</summary>
-
-<img src="docs/images/consumables-mobile.jpg" alt="Smartphone-Ansicht mit antippbaren Bestandszahlen, Notizen und kompakten Aktionen" width="320">
-
-</details>
-
 ## Funktionen im Detail
 
 ### Geräte und Home Assistant
