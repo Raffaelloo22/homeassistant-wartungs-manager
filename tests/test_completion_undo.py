@@ -92,6 +92,14 @@ class CompletionUndo(unittest.TestCase):
         reopened = engine.undo_completion(reopened, first, self.now)
         self.assertNotIn('last_completed', reopened['rules']['r'])
 
+    def test_completion_cost_rejects_booleans_and_numeric_strings(self):
+        for cost in (True, '5'):
+            with self.subTest(cost=cost), self.assertRaises(ValueError):
+                engine.complete(
+                    self.data(), 'r', event_date='2026-11-22', now=self.now,
+                    operation_id='invalid-cost', expected_revision=0, cost=cost
+                )
+
     def test_rejects_edited_log_changed_configuration_or_completion_state(self):
         for mutate in [
             lambda data, identity: data['logs'][identity].update(edited_at=self.now.isoformat()),

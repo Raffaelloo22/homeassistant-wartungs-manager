@@ -441,7 +441,7 @@ def complete(data, rule_id, *, event_date, now, operation_id, expected_revision,
     actual = parse_date(event_date)
     if actual is None or actual > now.date():
         raise ValueError('Erledigungsdatum muss heute oder in der Vergangenheit liegen.')
-    if cost is not None and (not isfinite(float(cost)) or float(cost) < 0):
+    if cost is not None and (type(cost) not in (int, float) or not isfinite(cost) or cost < 0):
         raise ValueError('Kosten müssen eine nicht negative Zahl sein.')
     output = deepcopy(data)
     rule = output['rules'][rule_id]
