@@ -357,8 +357,6 @@ class Directory:
             send_digest = bool(period and settings.get(period[0]) != period[1])
             today_tasks = self.data.get('today_tasks', {})
             reset_today_tasks = bool(today_tasks.get('rule_ids') and today_tasks.get('date') != today)
-            if send_digest:
-                await self.digest()
             if send_digest or reset_today_tasks:
                 async with self.lock:
                     new = deepcopy(self.data)
@@ -371,7 +369,16 @@ class Directory:
                         changed = True
                     if changed:
                         new['revision'] += 1
-                        await self.commit(new)
+                        try:
+                            await self.commit(new)
+                        except Exception:
+                            _LOGGER.exception('Änderungen der Wochenmeldung konnten nicht gespeichert werden.')
+                            if send_digest:
+                                self.data.setdefault('settings', {})[period[0]] = period[1]
+                            if reset_today_tasks:
+                                self.data['today_tasks'] = {'date':today, 'rule_ids':[]}
+            if send_digest:
+                await self.digest()
 
     def check_revision(self, payload):
         if payload.get('revision') != self.data['revision']:
