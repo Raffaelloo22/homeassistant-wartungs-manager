@@ -125,6 +125,38 @@ def apply_ha_device_areas(data, registry):
     return data
 
 
+def available_today_task_ids(data):
+    """Return task and battery IDs that can still be selected for today."""
+    available = {
+        identity for identity, rule in data.get('rules', {}).items()
+        if not rule.get('deleted_at') and rule.get('device_id') in data.get('devices', {})
+    }
+    available.update(
+        'battery:' + identity for identity, device in data.get('devices', {}).items()
+        if not device.get('deleted_at') and not device.get('in_storage')
+        and not device.get('archived') and not device.get('archived_at')
+        and (device.get('battery_type') or device.get('battery_entity_id'))
+        and device.get('battery_alert_enabled') is not False
+    )
+    return available
+
+
+def sanitize_today_task_selection(data, today):
+    """Drop stale task references after restores or task/device removals."""
+    selection = data.get('today_tasks', {})
+    if selection.get('date') != today:
+        cleaned = {'date':today, 'rule_ids':[]}
+    else:
+        available = available_today_task_ids(data)
+        cleaned = {'date':today, 'rule_ids':list(dict.fromkeys(
+            identity for identity in selection.get('rule_ids', []) if identity in available
+        ))}
+    if cleaned != selection:
+        data['today_tasks'] = cleaned
+        return True
+    return False
+
+
 def delete_consumable(data, identity, now):
     settings = data.setdefault('settings', {})
     material = settings.get('consumables', {}).get(identity)
@@ -181,9 +213,7 @@ class Directory:
         cleaned = apply_ha_device_areas(engine.sanitize_directory(deepcopy(self.data)), self.registry(areas_only=True))
         remove_disabled_battery_shopping(cleaned)
         today = dt_util.now().date().isoformat()
-        today_tasks = cleaned.get('today_tasks', {})
-        if today_tasks.get('rule_ids') and today_tasks.get('date') != today:
-            cleaned['today_tasks'] = {'date':today, 'rule_ids':[]}
+        sanitize_today_task_selection(cleaned, today)
         if cleaned != self.data:
             cleaned['revision'] += 1
             await self.store.async_save(cleaned)
@@ -422,8 +452,7 @@ class Directory:
                     raise ValueError('Ungültige Auswahl für Heute erledigen.')
                 if p.get('date') != now.date().isoformat():
                     raise ValueError('Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.')
-                allowed = {identity for identity, rule in new['rules'].items() if not rule.get('deleted_at')}
-                allowed.update('battery:' + identity for identity, device in new['devices'].items() if not device.get('deleted_at') and not device.get('in_storage') and not device.get('archived') and not device.get('archived_at') and (device.get('battery_type') or device.get('battery_entity_id')) and device.get('battery_alert_enabled') is not False)
+                allowed = available_today_task_ids(new)
                 if any(identity not in allowed for identity in rule_ids):
                     raise ValueError('Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.')
                 new['today_tasks'] = {'date':now.date().isoformat(), 'rule_ids':list(dict.fromkeys(rule_ids))}
@@ -969,9 +998,11 @@ class Directory:
                     settings.pop(key, None)
                 new = engine.blank()
                 new.update(settings=settings, questions=[], samples={})
+                new['today_tasks'] = {'date':now.date().isoformat(), 'rule_ids':[]}
             elif action == 'restore':
                 new = engine.validate_data(deepcopy(p['value']))
                 remove_disabled_battery_shopping(new)
+                sanitize_today_task_selection(new, now.date().isoformat())
                 new['revision'] = self.data['revision'] + 1
             elif action == 'bulk':
                 for selected in p['devices']:
