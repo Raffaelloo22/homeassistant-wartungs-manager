@@ -2,7 +2,17 @@
 
 <img src="custom_components/ha_wartung/brand/icon.png" alt="Wartungs-Manager-Symbol" width="64" height="64">
 
-Wartungsplanung und Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – automatisierte, zeit- oder sensorabhängige Aufgaben und ein Wartungslog.
+Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
+
+Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:
+
+- Welche Knopfzelle braucht der Fenstersensor in der Küche?
+- Habe ich die Batterie im Autoschlüssel nicht erst vor fünf Monaten gewechselt?
+- Wann ist die nächste Entkalkung der Kaffeemaschine fällig?
+- Habe ich beim Geschirrspüler zuletzt entkalkt oder die Intensivreinigung durchgeführt?
+- Was steht im Garten an, wenn der Winter kommt?
+
+Der Wartungs-Manager bündelt Geräteakten, Wartungsaufgaben und Verbrauchsmaterial an einem Ort. Er berechnet Fälligkeiten, zeigt erfasste Batterietypen und dokumentiert bestätigte Erledigungen – von Batteriewechseln bis zu saisonalen Gartenarbeiten.
 
 Einmal Regeln und Zuordnungen festlegen: Der Wartungs-Manager berechnet Fälligkeiten, zeigt Batteriewarnungen an und erstellt Nachkaufaufträge bei niedrigen Beständen. Bestätigte Erledigungen schreiben die Historie und die nächste Wartung fort; verknüpftes Verbrauchsmaterial wird nach deiner Bestätigung vom Bestand abgezogen.
 
@@ -24,16 +34,16 @@ Die tatsächliche Erledigung, verbrauchte Mengen und Einkäufe werden von dir be
 
 ## Screenshots
 
-Die ersten vier Screenshots zeigen eine eingerichtete Installation. Die zusätzlich als Demobilder gekennzeichneten Aufnahmen stammen aus einer separaten Testinstanz mit erfundenen Daten. Eine neue Installation startet ohne Geräte oder Beispielaufgaben.
+Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich als Demobilder gekennzeichneten Aufnahmen stammen aus einer separaten Testinstanz mit erfundenen Daten. Eine neue Installation startet ohne Geräte oder Beispielaufgaben.
 
 **Aufgaben:** Fällige Arbeiten, Batterieanzahl und -typ sowie Nachkaufbedarf in einer Ansicht.
 
 ![Aufgaben mit Wartungsterminen, Batterieangaben und Nachkäufen](docs/images/tasks-desktop.jpg)
 
 <details>
-<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+<summary>Geräteübersicht mit Kategorien, Bereichen und Anpassungsfilter</summary>
 
-![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
+![Geräteübersicht mit Suche, Filtern und gruppierten Gerätekacheln](docs/images/devices-desktop.jpg)
 
 </details>
 
@@ -54,11 +64,16 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 </details>
 
 <details>
-<summary>Erledigung mit Bestandsvorschau – Beispiel mit Demodaten</summary>
+<summary>Einstellungen für Batteriewarnung, Meldungen und regionale Optionen</summary>
 
-Vor dem Speichern sind Datum, Materialmenge und resultierender Bestand sichtbar. Der Abzug kann abgewählt werden. Ein negativer Bestand kennzeichnet eine fehlende Menge.
+![Einstellungen für Batteriewarnung, Home-Assistant-Meldung, Währung und Sprache](docs/images/settings-desktop.jpg)
 
-<img src="docs/images/completion-dialog.jpg" alt="Erledigungsdialog mit Datum und bestätigbarem Materialabzug" width="640">
+</details>
+
+<details>
+<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+
+![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
 
 </details>
 

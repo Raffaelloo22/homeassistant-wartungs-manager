@@ -4,6 +4,16 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
+As your smart home grows, practical questions keep coming up:
+
+- Which coin cell does the kitchen window sensor need?
+- Didn't I just replace the car key battery five months ago?
+- When is the coffee machine due for descaling?
+- Did I descale the dishwasher last time, or run its intensive-cleaning cycle?
+- What needs doing in the garden when winter arrives?
+
+Wartungs-Manager keeps device records, maintenance tasks and consumable stock together. It calculates due dates, shows recorded battery types and documents confirmed work—from battery changes to seasonal garden maintenance.
+
 Configure rules and links once: Wartungs-Manager calculates due dates, displays battery warnings and creates purchase reminders when stock runs low. Confirmed completions record history, advance recurring work and optionally deduct linked materials.
 
 [Deutsche Anleitung](README.md) · [Report a problem](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/issues)
@@ -25,14 +35,14 @@ Completions, consumption and purchases need your confirmation. Purchase reminder
 
 ## Screenshots
 
-The first four screenshots show a configured installation. Additional images labelled as fictional examples use an isolated test installation. New installations start empty.
+The new screenshots show a configured installation. Additional images labelled as fictional examples use an isolated test installation. New installations start empty.
 
 ![Tasks with due dates, battery quantities and purchase reminders](docs/images/tasks-desktop.jpg)
 
 <details>
-<summary>Coffee machine record with tasks and service history</summary>
+<summary>Device overview with categories, areas and change filter</summary>
 
-![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
+![Device overview with search, filters and grouped device cards](docs/images/devices-desktop.jpg)
 
 </details>
 
@@ -51,9 +61,16 @@ The first four screenshots show a configured installation. Additional images lab
 </details>
 
 <details>
-<summary>Completion dialog — fictional example</summary>
+<summary>Settings for battery warnings, notifications and regional options</summary>
 
-<img src="docs/images/completion-dialog.jpg" alt="Completion dialog with date, material quantity and stock preview" width="640">
+![Settings for battery warnings, Home Assistant notifications, currency and language](docs/images/settings-desktop.jpg)
+
+</details>
+
+<details>
+<summary>Coffee machine record with tasks and service history</summary>
+
+![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
 
 </details>
 
