@@ -233,12 +233,18 @@ class Directory:
         if state and state.attributes.get('restored') is not True:
             report = getattr(state, 'last_reported', None) or getattr(state, 'last_updated', None)
             if report and report.tzinfo:
-                # This is an HA state report, not proof of a new physical measurement.
-                live = {'value':state.state, 'reported_at':report.isoformat(),
-                        'source':'home_assistant'}
-                manual_report = dt_util.parse_datetime(manual.get('reported_at', '')) if manual else None
-                if not manual_report or not manual_report.tzinfo or report > manual_report:
-                    return live
+                from math import isfinite
+                try:
+                    value = float(state.state)
+                except (TypeError, ValueError):
+                    value = None
+                if value is not None and isfinite(value):
+                    # This is an HA state report, not proof of a new physical measurement.
+                    live = {'value':value, 'reported_at':report.isoformat(),
+                            'source':'home_assistant'}
+                    manual_report = dt_util.parse_datetime(manual.get('reported_at', '')) if manual else None
+                    if not manual_report or not manual_report.tzinfo or report > manual_report:
+                        return live
         return manual
 
     def snapshot(self):
