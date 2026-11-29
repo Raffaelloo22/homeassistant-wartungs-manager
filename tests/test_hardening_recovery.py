@@ -37,14 +37,23 @@ class StoreRecovery(DirectoryTestCase):
             config=SimpleNamespace(path=lambda *_parts: '/nonexistent'),
             async_add_executor_job=executor
         )
-        ns['_LOGGER'] = SimpleNamespace(error=lambda *args: None)
-        ns['DOMAIN'] = 'ha_wartung'
-        ns['persistent_notification'] = SimpleNamespace(
-            async_create=lambda *args, **kwargs: notifications.append((args, kwargs))
-        )
-        ns['purge_device_image_files'] = lambda _path: None
-
-        await ns['load'](directory)
+        missing = object()
+        keys = ('_LOGGER', 'DOMAIN', 'persistent_notification', 'purge_device_image_files')
+        previous = {key:ns.get(key, missing) for key in keys}
+        try:
+            ns['_LOGGER'] = SimpleNamespace(error=lambda *args: None)
+            ns['DOMAIN'] = 'ha_wartung'
+            ns['persistent_notification'] = SimpleNamespace(
+                async_create=lambda *args, **kwargs: notifications.append((args, kwargs))
+            )
+            ns['purge_device_image_files'] = lambda _path: None
+            await ns['load'](directory)
+        finally:
+            for key, value in previous.items():
+                if value is missing:
+                    ns.pop(key, None)
+                else:
+                    ns[key] = value
 
         self.assertEqual(directory.data['devices']['backup-device']['name'], 'Gerät aus Sicherung')
         self.assertTrue(saved_primary)
@@ -82,15 +91,25 @@ class StoreRecovery(DirectoryTestCase):
         class NotReady(Exception):
             pass
 
-        ns.update(
-            _LOGGER=SimpleNamespace(error=lambda *args: None), DOMAIN='ha_wartung',
-            ConfigEntryNotReady=NotReady,
-            persistent_notification=SimpleNamespace(async_create=lambda *args, **kwargs: None),
-            purge_device_image_files=lambda _path: None
-        )
-
-        with self.assertRaises(NotReady):
-            await ns['load'](directory)
+        missing = object()
+        keys = ('_LOGGER', 'DOMAIN', 'ConfigEntryNotReady', 'persistent_notification',
+                'purge_device_image_files')
+        previous = {key:ns.get(key, missing) for key in keys}
+        try:
+            ns.update(
+                _LOGGER=SimpleNamespace(error=lambda *args: None), DOMAIN='ha_wartung',
+                ConfigEntryNotReady=NotReady,
+                persistent_notification=SimpleNamespace(async_create=lambda *args, **kwargs: None),
+                purge_device_image_files=lambda _path: None
+            )
+            with self.assertRaises(NotReady):
+                await ns['load'](directory)
+        finally:
+            for key, value in previous.items():
+                if value is missing:
+                    ns.pop(key, None)
+                else:
+                    ns[key] = value
 
         self.assertEqual(saves, [])
         self.assertEqual(directory.store.value, invalid)

@@ -262,7 +262,7 @@ class Directory:
                     value = None
                 if value is not None and isfinite(value):
                     # This is an HA state report, not proof of a new physical measurement.
-                    live = {'value':value, 'reported_at':report.isoformat(),
+                    live = {'value':state.state, 'reported_at':report.isoformat(),
                             'source':'home_assistant'}
                     manual_report = dt_util.parse_datetime(manual.get('reported_at', '')) if manual else None
                     if not manual_report or not manual_report.tzinfo or report > manual_report:
@@ -660,6 +660,10 @@ class Directory:
                 result.update(id=value['id'], name=value['name'])
             elif action in ('save_device','save_rule','add_log','save_shopping'):
                 collection = {'save_device':'devices','save_rule':'rules','add_log':'logs','save_shopping':'shopping'}[action]
+                requested_value = p['value']
+                if (collection == 'shopping' and requested_value.get('battery_inventory_auto')
+                    and requested_value.get('battery_type') in new.get('settings', {}).get('battery_no_restock', [])):
+                    raise ValueError('Für diesen Batterietyp ist Nachkaufen deaktiviert.')
                 value = dict(p['value'])
                 protected_fields = {
                     'devices':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
