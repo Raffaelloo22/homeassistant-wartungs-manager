@@ -349,13 +349,14 @@ class Directory:
         if payload.get('revision') != self.data['revision']:
             raise ValueError('Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.')
 
-    def validate_registry_links(self, data):
+    def validate_registry_links(self, data, *, allow_missing=False):
         devices = dr.async_get(self.hass)
         entities = er.async_get(self.hass)
         for d in data['devices'].values():
             if d.get('deleted_at'):
                 continue
             if (d.get('ha_device_id') and devices.async_get(d['ha_device_id']) is None
+                and not allow_missing
                 and self.data['devices'].get(d['id'],{}).get('ha_device_id') != d['ha_device_id']):
                 raise ValueError('Das ausgewählte HA-Gerät existiert nicht.')
         for rule in data['rules'].values():
@@ -367,6 +368,8 @@ class Directory:
                 continue
             e = entities.async_get(rule['sensor_registry_id'])
             if e is None:
+                if allow_missing:
+                    continue
                 previous = self.data['rules'].get(rule['id'],{})
                 if previous.get('sensor_registry_id') == rule['sensor_registry_id']:
                     continue  # Preserve history and allow edits after registry loss.
@@ -1037,7 +1040,7 @@ class Directory:
                         new['shopping'][identity] = dict(new['shopping'].get(identity, {}), id=identity, name=material['name'] + ' nachkaufen', consumable_id=material['id'], done=False)
                     elif identity in new['shopping']:
                         new['shopping'][identity]['done'] = True
-            self.validate_registry_links(new)
+            self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)
             await self.commit(new)
