@@ -1,6 +1,7 @@
 """Notification cadence keeps local periods, partial settings and legacy weekly data safe."""
 import ast
 import asyncio
+import logging
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -31,7 +32,8 @@ class NotificationSchedule(DirectoryTestCase):
         obj.digest = digest
         clock = SimpleNamespace(value=now)
         namespace = {'engine': engine, 'deepcopy': deepcopy,
-                     'dt_util': SimpleNamespace(now=lambda: clock.value)}
+                     'dt_util': SimpleNamespace(now=lambda: clock.value),
+                     '_LOGGER': logging.getLogger(__name__)}
         exec(compile(TICK_MODULE, 'notification_tick', 'exec'), namespace)
         return obj, sent, clock, namespace['tick']
 
@@ -146,6 +148,24 @@ class NotificationSchedule(DirectoryTestCase):
             obj.data['settings']['notification_frequency'] = frequency
             await tick(obj, None)
         self.assertEqual(sent, [True], 'switching modes must not forget a period already delivered in that mode')
+
+    async def test_failed_marker_commit_does_not_resend_digest_each_tick(self):
+        obj, sent, _, tick = self.directory(
+            {'enabled': True, 'notification_frequency': 'daily', 'time': '09:00'}, local(2026, 11, 23, 12)
+        )
+        attempts = []
+
+        async def failed_commit(_data):
+            attempts.append(True)
+            raise OSError('simulated storage failure')
+
+        obj.commit = failed_commit
+        await tick(obj, None)
+        await tick(obj, None)
+
+        self.assertEqual(sent and len(sent), 1)
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(obj.data['settings']['last_notification_day'], '2026-11-23')
 
     async def test_partial_settings_write_only_requested_schedule_fields(self):
         obj = self.obj()

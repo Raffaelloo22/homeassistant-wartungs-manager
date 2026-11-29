@@ -18,7 +18,7 @@ class Transactions(unittest.IsolatedAsyncioTestCase):
   obj=SimpleNamespace(data={**engine.blank(),'settings':{'battery_inventory':{'AAA':stock}},'devices':{'d':{'id':'d','name':'Sensor','battery_type':'AAA','battery_quantity':2}}},lock=asyncio.Lock())
   def revision(p):
    if p['revision']!=obj.data['revision']:raise ValueError('stale')
-  obj.check_revision=revision;obj.validate_registry_links=lambda data:None
+  obj.check_revision=revision;obj.validate_registry_links=lambda data, **kwargs:None
   async def commit(new):engine.validate_data(new);obj.data=new
   obj.commit=commit
   return obj

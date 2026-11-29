@@ -14,6 +14,7 @@ import probatio as vol
 from homeassistant.components import frontend, panel_custom, persistent_notification, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import callback
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 from homeassistant.helpers import config_validation as cv
 from .onboarding import capture_preview, apply_capture
@@ -31,7 +32,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.21'
+VERSION = '1.2.22'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -125,6 +126,38 @@ def apply_ha_device_areas(data, registry):
     return data
 
 
+def available_today_task_ids(data):
+    """Return task and battery IDs that can still be selected for today."""
+    available = {
+        identity for identity, rule in data.get('rules', {}).items()
+        if not rule.get('deleted_at') and rule.get('device_id') in data.get('devices', {})
+    }
+    available.update(
+        'battery:' + identity for identity, device in data.get('devices', {}).items()
+        if not device.get('deleted_at') and not device.get('in_storage')
+        and not device.get('archived') and not device.get('archived_at')
+        and (device.get('battery_type') or device.get('battery_entity_id'))
+        and device.get('battery_alert_enabled') is not False
+    )
+    return available
+
+
+def sanitize_today_task_selection(data, today):
+    """Drop stale task references after restores or task/device removals."""
+    selection = data.get('today_tasks', {})
+    if selection.get('date') != today:
+        cleaned = {'date':today, 'rule_ids':[]}
+    else:
+        available = available_today_task_ids(data)
+        cleaned = {'date':today, 'rule_ids':list(dict.fromkeys(
+            identity for identity in selection.get('rule_ids', []) if identity in available
+        ))}
+    if cleaned != selection:
+        data['today_tasks'] = cleaned
+        return True
+    return False
+
+
 def delete_consumable(data, identity, now):
     settings = data.setdefault('settings', {})
     material = settings.get('consumables', {}).get(identity)
@@ -174,16 +207,35 @@ class Directory:
     async def load(self):
         saved = await self.store.async_load()
         if saved is not None:
-            self.data = engine.validate_data(saved)
+            try:
+                self.data = engine.validate_data(saved)
+            except ValueError as primary_error:
+                _LOGGER.error('Gespeicherte Wartungsdaten sind ungültig: %s', primary_error)
+                rollback = await self.rollback.async_load()
+                if rollback is None:
+                    raise ConfigEntryNotReady(
+                        'Wartungsdaten sind ungültig und es ist keine Sicherung vorhanden.'
+                    ) from primary_error
+                try:
+                    self.data = engine.validate_data(rollback)
+                except ValueError as rollback_error:
+                    _LOGGER.error('Wartungsdaten und Sicherung sind ungültig: %s', rollback_error)
+                    raise ConfigEntryNotReady(
+                        'Wartungsdaten und Sicherung sind ungültig. Dateien wurden nicht überschrieben.'
+                    ) from rollback_error
+                await self.store.async_save(deepcopy(self.data))
+                persistent_notification.async_create(
+                    self.hass,
+                    'Daten aus Sicherung wiederhergestellt. Bitte prüfe Geräte und Aufgaben.',
+                    title='Wartungs-Manager', notification_id=DOMAIN + '_recovery'
+                )
         self.data.setdefault('settings', {'enabled':False, 'weekday':0, 'time':'09:00'})
         self.data.setdefault('questions', [])
         self.data.setdefault('samples', {})
         cleaned = apply_ha_device_areas(engine.sanitize_directory(deepcopy(self.data)), self.registry(areas_only=True))
         remove_disabled_battery_shopping(cleaned)
         today = dt_util.now().date().isoformat()
-        today_tasks = cleaned.get('today_tasks', {})
-        if today_tasks.get('rule_ids') and today_tasks.get('date') != today:
-            cleaned['today_tasks'] = {'date':today, 'rule_ids':[]}
+        sanitize_today_task_selection(cleaned, today)
         if cleaned != self.data:
             cleaned['revision'] += 1
             await self.store.async_save(cleaned)
@@ -203,12 +255,18 @@ class Directory:
         if state and state.attributes.get('restored') is not True:
             report = getattr(state, 'last_reported', None) or getattr(state, 'last_updated', None)
             if report and report.tzinfo:
-                # This is an HA state report, not proof of a new physical measurement.
-                live = {'value':state.state, 'reported_at':report.isoformat(),
-                        'source':'home_assistant'}
-                manual_report = dt_util.parse_datetime(manual.get('reported_at', '')) if manual else None
-                if not manual_report or not manual_report.tzinfo or report > manual_report:
-                    return live
+                from math import isfinite
+                try:
+                    value = float(state.state)
+                except (TypeError, ValueError):
+                    value = None
+                if value is not None and isfinite(value):
+                    # This is an HA state report, not proof of a new physical measurement.
+                    live = {'value':state.state, 'reported_at':report.isoformat(),
+                            'source':'home_assistant'}
+                    manual_report = dt_util.parse_datetime(manual.get('reported_at', '')) if manual else None
+                    if not manual_report or not manual_report.tzinfo or report > manual_report:
+                        return live
         return manual
 
     def snapshot(self):
@@ -299,8 +357,6 @@ class Directory:
             send_digest = bool(period and settings.get(period[0]) != period[1])
             today_tasks = self.data.get('today_tasks', {})
             reset_today_tasks = bool(today_tasks.get('rule_ids') and today_tasks.get('date') != today)
-            if send_digest:
-                await self.digest()
             if send_digest or reset_today_tasks:
                 async with self.lock:
                     new = deepcopy(self.data)
@@ -313,19 +369,29 @@ class Directory:
                         changed = True
                     if changed:
                         new['revision'] += 1
-                        await self.commit(new)
+                        try:
+                            await self.commit(new)
+                        except Exception:
+                            _LOGGER.exception('Änderungen der Wochenmeldung konnten nicht gespeichert werden.')
+                            if send_digest:
+                                self.data.setdefault('settings', {})[period[0]] = period[1]
+                            if reset_today_tasks:
+                                self.data['today_tasks'] = {'date':today, 'rule_ids':[]}
+            if send_digest:
+                await self.digest()
 
     def check_revision(self, payload):
         if payload.get('revision') != self.data['revision']:
             raise ValueError('Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.')
 
-    def validate_registry_links(self, data):
+    def validate_registry_links(self, data, *, allow_missing=False):
         devices = dr.async_get(self.hass)
         entities = er.async_get(self.hass)
         for d in data['devices'].values():
             if d.get('deleted_at'):
                 continue
             if (d.get('ha_device_id') and devices.async_get(d['ha_device_id']) is None
+                and not allow_missing
                 and self.data['devices'].get(d['id'],{}).get('ha_device_id') != d['ha_device_id']):
                 raise ValueError('Das ausgewählte HA-Gerät existiert nicht.')
         for rule in data['rules'].values():
@@ -337,6 +403,8 @@ class Directory:
                 continue
             e = entities.async_get(rule['sensor_registry_id'])
             if e is None:
+                if allow_missing:
+                    continue
                 previous = self.data['rules'].get(rule['id'],{})
                 if previous.get('sensor_registry_id') == rule['sensor_registry_id']:
                     continue  # Preserve history and allow edits after registry loss.
@@ -422,8 +490,7 @@ class Directory:
                     raise ValueError('Ungültige Auswahl für Heute erledigen.')
                 if p.get('date') != now.date().isoformat():
                     raise ValueError('Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.')
-                allowed = {identity for identity, rule in new['rules'].items() if not rule.get('deleted_at')}
-                allowed.update('battery:' + identity for identity, device in new['devices'].items() if not device.get('deleted_at') and not device.get('in_storage') and not device.get('archived') and not device.get('archived_at') and (device.get('battery_type') or device.get('battery_entity_id')) and device.get('battery_alert_enabled') is not False)
+                allowed = available_today_task_ids(new)
                 if any(identity not in allowed for identity in rule_ids):
                     raise ValueError('Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.')
                 new['today_tasks'] = {'date':now.date().isoformat(), 'rule_ids':list(dict.fromkeys(rule_ids))}
@@ -593,10 +660,35 @@ class Directory:
                 result.update(id=value['id'], name=value['name'])
             elif action in ('save_device','save_rule','add_log','save_shopping'):
                 collection = {'save_device':'devices','save_rule':'rules','add_log':'logs','save_shopping':'shopping'}[action]
+                requested_value = p['value']
+                if (collection == 'shopping' and requested_value.get('battery_inventory_auto')
+                    and requested_value.get('battery_type') in new.get('settings', {}).get('battery_no_restock', [])):
+                    raise ValueError('Für diesen Batterietyp ist Nachkaufen deaktiviert.')
                 value = dict(p['value'])
-                if collection == 'devices':
-                    for field in ('created_at', 'device_updated_at'):
-                        value.pop(field, None)
+                protected_fields = {
+                    'devices':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                               'device_updated_at', 'in_storage', 'archived', 'archived_at',
+                               'battery_stock_movement', 'material_stock_movement',
+                               'completion_state', 'completion_sample', 'undone_at'),
+                    'rules':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                             'device_updated_at', 'battery_stock_movement',
+                             'material_stock_movement', 'completion_state',
+                             'completion_sample', 'undone_at', 'last_completed',
+                             'completed_cycles', 'awaiting_since', 'rotation_step',
+                             'completed_due_date'),
+                    'logs':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                            'device_updated_at', 'battery_stock_movement',
+                            'material_stock_movement', 'completion_state',
+                            'completion_sample', 'undone_at', 'recorded_at',
+                            'operation_id', 'edits', 'edited_at', 'scheduled_due_date'),
+                    'shopping':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                                'device_updated_at', 'battery_stock_movement',
+                                'material_stock_movement', 'completion_state',
+                                'completion_sample', 'undone_at', 'battery_inventory_auto',
+                                'log_id')
+                }
+                for field in protected_fields[collection]:
+                    value.pop(field, None)
                 identity = value.get('id') or str(uuid4())
                 existing = new[collection].get(identity,{})
                 value = {**existing, **value, 'id':identity}
@@ -812,7 +904,7 @@ class Directory:
                     raise ValueError('Notizen müssen Text mit höchstens 20000 Zeichen sein.')
                 ids = validate_material_device_ids(new, value.get('device_ids', materials.get(identity, {}).get('device_ids', [])))
                 shop_url = engine.normalize_shop_url(value.get('shop_url', materials.get(identity, {}).get('shop_url', '')))
-                materials[identity] = {k:value[k] for k in ('id','name','unit','quantity','threshold')}
+                materials[identity] = {k:value.get(k) for k in ('id','name','unit','quantity','threshold')}
                 materials[identity]['device_ids'] = ids
                 materials[identity]['notes'] = notes
                 if shop_url:
@@ -969,9 +1061,11 @@ class Directory:
                     settings.pop(key, None)
                 new = engine.blank()
                 new.update(settings=settings, questions=[], samples={})
+                new['today_tasks'] = {'date':now.date().isoformat(), 'rule_ids':[]}
             elif action == 'restore':
                 new = engine.validate_data(deepcopy(p['value']))
                 remove_disabled_battery_shopping(new)
+                sanitize_today_task_selection(new, now.date().isoformat())
                 new['revision'] = self.data['revision'] + 1
             elif action == 'bulk':
                 for selected in p['devices']:
@@ -1006,7 +1100,7 @@ class Directory:
                         new['shopping'][identity] = dict(new['shopping'].get(identity, {}), id=identity, name=material['name'] + ' nachkaufen', consumable_id=material['id'], done=False)
                     elif identity in new['shopping']:
                         new['shopping'][identity]['done'] = True
-            self.validate_registry_links(new)
+            self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)
             await self.commit(new)
@@ -1027,8 +1121,11 @@ async def ws_request(hass, connection, msg):
     try:
         result = await directory.execute(msg['action'],msg['payload'])
         connection.send_result(msg['id'],result)
-    except (ValueError, KeyError, TypeError) as exc:
+    except ValueError as exc:
         connection.send_error(msg['id'],'invalid_request',str(exc))
+    except (KeyError, TypeError) as exc:
+        _LOGGER.warning('Ungültige WebSocket-Anfrage: %s', exc)
+        connection.send_error(msg['id'],'invalid_request','Ungültige Anfrage. Bitte Ansicht aktualisieren.')
     except Exception:
         _LOGGER.exception('Wartungsverzeichnis: Änderung fehlgeschlagen')
         connection.send_error(msg['id'],'save_failed','Änderung konnte nicht gespeichert werden. Bitte aktualisieren.')

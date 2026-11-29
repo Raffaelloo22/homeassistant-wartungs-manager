@@ -441,7 +441,7 @@ def complete(data, rule_id, *, event_date, now, operation_id, expected_revision,
     actual = parse_date(event_date)
     if actual is None or actual > now.date():
         raise ValueError('Erledigungsdatum muss heute oder in der Vergangenheit liegen.')
-    if cost is not None and (not isfinite(float(cost)) or float(cost) < 0):
+    if cost is not None and (type(cost) not in (int, float) or not isfinite(cost) or cost < 0):
         raise ValueError('Kosten müssen eine nicht negative Zahl sein.')
     output = deepcopy(data)
     rule = output['rules'][rule_id]
@@ -869,8 +869,26 @@ def delete_log(data, identity, now):
         raise ValueError('Historieneintrag wurde nicht gefunden.')
     if output['devices'][event['device_id']].get('deleted_at'):
         raise ValueError('Gerät ist im Papierkorb. Zuerst wiederherstellen.')
-    event['deleted_at'] = now.isoformat()
     rule = output['rules'].get(event.get('rule_id'))
+    if rule:
+        completion_state = event.get('completion_state', {})
+        before = completion_state.get('before', {})
+        after = completion_state.get('after', {})
+        if ('awaiting_since' in after
+            and rule.get('awaiting_since') == after['awaiting_since']):
+            if 'awaiting_since' in before:
+                rule['awaiting_since'] = deepcopy(before['awaiting_since'])
+            else:
+                rule.pop('awaiting_since', None)
+        sample = event.get('completion_sample')
+        if isinstance(sample, dict) and isinstance(sample.get('after'), dict):
+            samples = output.setdefault('samples', {})
+            if samples.get(rule['id']) == sample['after']:
+                if sample.get('before') is None:
+                    samples.pop(rule['id'], None)
+                elif isinstance(sample.get('before'), dict):
+                    samples[rule['id']] = deepcopy(sample['before'])
+    event['deleted_at'] = now.isoformat()
     if rule:
         remaining = [l for l in output['logs'].values()
                      if l.get('rule_id') == rule['id'] and not l.get('deleted_at')

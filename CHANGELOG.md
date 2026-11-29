@@ -1,5 +1,14 @@
 # Änderungsverlauf
 
+## 1.2.22
+
+- Wiederherstellungen funktionieren auch dann, wenn verknüpfte Home-Assistant-Geräte oder Sensoren nicht mehr registriert sind; vorhandene Verknüpfungen werden weiterhin geprüft.
+- Ungültige aktuelle Sensorwerte verdrängen keine gültige manuelle Messung. Beim Entfernen eines Erledigungseintrags werden dessen Messwertänderungen sicher zurückgenommen.
+- Ein ungültiger Datenspeicher kann aus einer gültigen Rückfallkopie wiederhergestellt werden. Importierte Rückfallkopien werden vor dem Ersetzen geprüft.
+- Wochenmeldungen speichern den Versandmarker vor dem Versand, damit Fehler keine doppelten Meldungen erzeugen.
+- Verbrauchsmaterial ohne Mengenangabe kann gespeichert werden. Generische Speichervorgänge können keine internen Status- und Zeitstempel überschreiben.
+- Ungültige Kostenwerte bei der Erledigung werden abgewiesen; technische Details ungültiger WebSocket-Anfragen werden nicht mehr an die Oberfläche weitergegeben.
+
 ## 1.2.21
 
 - Die Auswahl für «Heute erledigen» wird um Mitternacht in der Home-Assistant-Zeitzone zurückgesetzt und beim Laden nach einem Tageswechsel bereinigt.

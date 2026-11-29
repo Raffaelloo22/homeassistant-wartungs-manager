@@ -97,7 +97,7 @@ class SimpleMeasurement(unittest.TestCase):
         self.assertEqual(view(read_sample(state('80', reported=NOW-timedelta(seconds=1)), manual))['status'], 'due')
         older = dict(manual, reported_at=(NOW-timedelta(seconds=1)).isoformat())
         self.assertEqual(view(read_sample(state('80'), older))['status'], 'ok')
-        self.assertEqual(view(read_sample(state('unavailable'), older))['status'], 'measurement_pending')
+        self.assertEqual(view(read_sample(state('unavailable'), older))['status'], 'due')
         self.assertEqual(view(read_sample(None, manual))['status'], 'due')
         self.assertEqual(view(read_sample(None, manual), awaiting_since=NOW.isoformat())['status'], 'measurement_pending')
         self.assertEqual(view(read_sample(None, manual), awaiting_since=(NOW-timedelta(seconds=1)).isoformat())['status'], 'due')
