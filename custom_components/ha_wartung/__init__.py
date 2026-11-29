@@ -14,6 +14,7 @@ import probatio as vol
 from homeassistant.components import frontend, panel_custom, persistent_notification, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import callback
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 from homeassistant.helpers import config_validation as cv
 from .onboarding import capture_preview, apply_capture
@@ -206,7 +207,28 @@ class Directory:
     async def load(self):
         saved = await self.store.async_load()
         if saved is not None:
-            self.data = engine.validate_data(saved)
+            try:
+                self.data = engine.validate_data(saved)
+            except ValueError as primary_error:
+                _LOGGER.error('Gespeicherte Wartungsdaten sind ungültig: %s', primary_error)
+                rollback = await self.rollback.async_load()
+                if rollback is None:
+                    raise ConfigEntryNotReady(
+                        'Wartungsdaten sind ungültig und es ist keine Sicherung vorhanden.'
+                    ) from primary_error
+                try:
+                    self.data = engine.validate_data(rollback)
+                except ValueError as rollback_error:
+                    _LOGGER.error('Wartungsdaten und Sicherung sind ungültig: %s', rollback_error)
+                    raise ConfigEntryNotReady(
+                        'Wartungsdaten und Sicherung sind ungültig. Dateien wurden nicht überschrieben.'
+                    ) from rollback_error
+                await self.store.async_save(deepcopy(self.data))
+                persistent_notification.async_create(
+                    self.hass,
+                    'Daten aus Sicherung wiederhergestellt. Bitte prüfe Geräte und Aufgaben.',
+                    title='Wartungs-Manager', notification_id=DOMAIN + '_recovery'
+                )
         self.data.setdefault('settings', {'enabled':False, 'weekday':0, 'time':'09:00'})
         self.data.setdefault('questions', [])
         self.data.setdefault('samples', {})
