@@ -661,9 +661,30 @@ class Directory:
             elif action in ('save_device','save_rule','add_log','save_shopping'):
                 collection = {'save_device':'devices','save_rule':'rules','add_log':'logs','save_shopping':'shopping'}[action]
                 value = dict(p['value'])
-                if collection == 'devices':
-                    for field in ('created_at', 'device_updated_at'):
-                        value.pop(field, None)
+                protected_fields = {
+                    'devices':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                               'device_updated_at', 'in_storage', 'archived', 'archived_at',
+                               'battery_stock_movement', 'material_stock_movement',
+                               'completion_state', 'completion_sample', 'undone_at'),
+                    'rules':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                             'device_updated_at', 'battery_stock_movement',
+                             'material_stock_movement', 'completion_state',
+                             'completion_sample', 'undone_at', 'last_completed',
+                             'completed_cycles', 'awaiting_since', 'rotation_step',
+                             'completed_due_date'),
+                    'logs':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                            'device_updated_at', 'battery_stock_movement',
+                            'material_stock_movement', 'completion_state',
+                            'completion_sample', 'undone_at', 'recorded_at',
+                            'operation_id', 'edits', 'edited_at', 'scheduled_due_date'),
+                    'shopping':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
+                                'device_updated_at', 'battery_stock_movement',
+                                'material_stock_movement', 'completion_state',
+                                'completion_sample', 'undone_at', 'battery_inventory_auto',
+                                'log_id')
+                }
+                for field in protected_fields[collection]:
+                    value.pop(field, None)
                 identity = value.get('id') or str(uuid4())
                 existing = new[collection].get(identity,{})
                 value = {**existing, **value, 'id':identity}
