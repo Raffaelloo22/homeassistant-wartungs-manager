@@ -47,6 +47,13 @@ The new screenshots show a configured installation. Additional images labelled a
 </details>
 
 <details>
+<summary>Coffee machine record with tasks and service history</summary>
+
+![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
+
+</details>
+
+<details>
 <summary>Battery and consumable inventory</summary>
 
 ![Stock, purchase thresholds, notes and inventory actions](docs/images/consumables-desktop.jpg)
@@ -64,13 +71,6 @@ The new screenshots show a configured installation. Additional images labelled a
 <summary>Settings for battery warnings, notifications and regional options</summary>
 
 ![Settings for battery warnings, Home Assistant notifications, currency and language](docs/images/settings-desktop.jpg)
-
-</details>
-
-<details>
-<summary>Coffee machine record with tasks and service history</summary>
-
-![Coffee machine record with linked consumables, tasks and maintenance history](docs/images/device-coffee-desktop.jpg)
 
 </details>
 
@@ -99,9 +99,9 @@ The new screenshots show a configured installation. Additional images labelled a
 - Undo a recent completion for 30 seconds, including its associated stock deduction. History corrections update linked maintenance state; removing a recorded consumption returns its quantity to current stock.
 - Export and import the directory as JSON. An optional daily, weekly or monthly summary appears as a Home Assistant persistent notification.
 
-The **Log** view combines text search with an immediate year filter based on the event date or period. General settings, battery warning controls and the notification schedule settings are available directly in the first settings card. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
+The **Log** view combines text search with an immediate year filter based on the event date or period. Settings are split into three cards: **Battery warning**, **Home Assistant notification**, and **Regional settings** for currency and language. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
 
-The dashboard has **Aufgaben** (tasks), **Geräte** (devices), **Verbrauchsmaterial** (consumables), **Log** and **Einstellungen** (settings). On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
+The dashboard has **Tasks**, **Devices**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
 
 ## Requirements
 
@@ -109,7 +109,7 @@ The dashboard has **Aufgaben** (tasks), **Geräte** (devices), **Verbrauchsmater
 - A Home Assistant administrator account. The dashboard and its API are administrator-only.
 - No cloud account, external subscription or vendor integration is required. Devices without a Home Assistant counterpart can be entered manually.
 
-The setup flow is available in English and German. This first public release uses German dashboard text, `dd.mm.yy` dates and decimal points. The currency for costs is configurable; existing installations retain CHF, while a fresh setup uses the Home Assistant currency when available. The integration name remains Wartungs-Manager in both languages.
+Dates use the `dd.mm.yy` format and decimal points. The currency for costs is configurable; existing installations retain CHF, while a fresh setup uses the Home Assistant currency when available. The integration name remains Wartungs-Manager in all three languages.
 
 ## Installation
 
@@ -138,15 +138,15 @@ Only one Wartungs-Manager directory is configured per Home Assistant instance. I
 
 1. Open **Geräte** and add a device, or use **Sammelerfassung von Home Assistant Geräten** to preview selected device types before importing them.
 2. Assign a category and, for replaceable batteries, enter the battery type and quantity. Areas come from the linked Home Assistant device.
-3. Open a device and choose **Neue Aufgabe**. A new task defaults to **Termin**, a one-off date. Use an interval, season or rotation for work that repeats.
+3. Open a device and choose **Neue Aufgabe**. A new task defaults to **Ohne Fälligkeit** (no due date); set a date, interval, season or rotation when needed.
 4. Add batteries and materials in **Verbrauchsmaterial**, then link them to the relevant tasks and devices.
 5. Record completions in **Aufgaben**. The completion dialog asks before reducing linked stock. A completion can be undone for 30 seconds; history remains editable later.
 
-For task periods, **Jetzt** means due or requiring attention. **Bald** covers tomorrow through the next 14 days, inclusive. **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
+The task view puts **Heute erledigen** at the top. Click a card under **Zu erledigen** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. Below it are **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** and purchase reminders. The **Jetzt** filter means due or requiring attention; **Bald** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
 
 ## Battery warnings and sensor tasks
 
-Battery warnings use `input_number.batterien_schwellwert` by default. The dashboard never creates this helper automatically. If it is missing, a button in the battery settings lets you explicitly create it with an initial value of 20%. Existing helpers and their values are preserved. In the general settings, you can select an existing `input_number` helper instead. The slider in **Einstellungen → Batteriewarnung** writes to the selected helper. You can also configure the currency used for costs in the general settings.
+Battery warnings use `input_number.batterien_schwellwert` by default. The dashboard never creates this helper automatically. If it is missing, a button in the battery settings lets you explicitly create it with an initial value of 20%. Existing helpers and their values are preserved. In the battery warning settings, you can select an existing `input_number` helper instead. The slider writes to the selected helper. Currency and language are configured together in **Regional settings**.
 
 A valid battery percentage triggers a warning only when it is **strictly below** the threshold. An unknown, unavailable or invalid battery level does not trigger a percentage warning. If the helper is absent or unavailable, the dashboard identifies the fallback threshold of 20%. Archived, stored and trashed devices are excluded, as are devices whose battery warning is disabled.
 

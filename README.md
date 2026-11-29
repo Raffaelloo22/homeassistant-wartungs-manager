@@ -48,6 +48,13 @@ Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich al
 </details>
 
 <details>
+<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+
+![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
+
+</details>
+
+<details>
 <summary>Verbrauchsmaterial mit Batterien, eigenen Artikeln, Beständen und Nachkaufgrenzen</summary>
 
 ![Batterien und weiteres Verbrauchsmaterial mit Beständen, Notizen und Aktionen](docs/images/consumables-desktop.jpg)
@@ -71,9 +78,9 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 </details>
 
 <details>
-<summary>Geräteakte der Kaffeemaschine mit Aufgaben und Historie</summary>
+<summary>Verbrauchsmaterial auf dem Smartphone – Beispiel mit Demodaten</summary>
 
-![Kaffeemaschinen-Geräteakte mit Verbrauchsmaterial, Aufgaben und Wartungshistorie](docs/images/device-coffee-desktop.jpg)
+<img src="docs/images/consumables-mobile.jpg" alt="Smartphone-Ansicht mit antippbaren Bestandszahlen, Notizen und kompakten Aktionen" width="320">
 
 </details>
 
@@ -88,7 +95,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 - Nach Kategorie, HA-Bereich und Text filtern. Die Suche findet Namen auch ohne Akzente oder Umlaute.
 - Zwischen **Aktiv**, **Lager**, **Archiv** und **Papierkorb** wechseln. Lager und Archiv behalten ihre Akten und Historie, ohne Aufgaben in der aktiven Liste anzuzeigen. Geräte aus dem Papierkorb lassen sich wiederherstellen oder endgültig entfernen.
 - Auf Gerätekacheln Aufgabenanzahl, zugehöriges Verbrauchsmaterial und Batteriestand sehen. Gemessene Batteriewerte unter dem eingestellten Schwellenwert erscheinen rot; Schwellenwert und Helfer bleiben in den Einstellungen zugänglich.
-- Mit **Änderungen: Alle | Heute | Gestern | letzte Woche | letzten Monat** nach neu erfassten oder geänderten Gerätedaten filtern, gemeinsam mit Suche, Kategorie und Bereich. Erfassungsdatum und letzter Änderungszeitpunkt werden unabhängig geprüft: Gestern erfasst und heute bearbeitet erscheint unter beiden Tagesfiltern. Woche und Monat umfassen die vergangenen 7 bzw. 30 Tage einschliesslich heute; Tagesgrenzen folgen der Home-Assistant-Zeitzone. Aufgaben, Historie und Live-Messwerte zählen nicht als Geräteänderung. Für ältere Geräte wird kein Änderungsdatum erfunden: Sie bleiben unter **Alle** sichtbar und erhalten beim nächsten tatsächlichen Bearbeiten einen Zeitstempel.
+- Mit **Anpassungen von: Alle | Heute | Gestern | letzter Woche | letztem Monat** nach neu erfassten oder geänderten Gerätedaten filtern, gemeinsam mit Suche, Kategorie und Bereich. Erfassungsdatum und letzter Änderungszeitpunkt werden unabhängig geprüft: Gestern erfasst und heute bearbeitet erscheint unter beiden Tagesfiltern. Woche und Monat umfassen die vergangenen 7 bzw. 30 Tage einschliesslich heute; Tagesgrenzen folgen der Home-Assistant-Zeitzone. Aufgaben, Historie und Live-Messwerte zählen nicht als Geräteänderung. Für ältere Geräte wird kein Änderungsdatum erfunden: Sie bleiben unter **Alle** sichtbar und erhalten beim nächsten tatsächlichen Bearbeiten einen Zeitstempel.
 - **Duplizieren** vor **Entfernen** in der Geräteakte öffnet einen bearbeitbaren Entwurf mit den Stammdaten. Die aktive Kopie erhält einen eindeutigen Namen und eine neue ID, ohne Seriennummer, HA-/Sensorzuordnung, Geräteverknüpfungen, Aufgaben oder Historie des Originals. Verbrauchsmaterialbestände werden dabei nicht verändert.
 
 ### Wartung nach Datum, Zyklus oder Sensor
@@ -103,9 +110,8 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 | **Nach Geräteanzeige** | Bei Bedarf gemäss Anzeige am Gerät erledigen. Aus mehreren Erledigungen wird ein unverbindlicher typischer Abstand ermittelt. |
 | **Ohne Fälligkeit** | Eine Arbeit ohne festen Termin vorhalten und bei Bedarf dokumentieren. |
 
-- Aufgaben sind nach **Jetzt erledigen**, **Termin vereinbart**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** und **Nachkaufen** geordnet, soweit sie zur aktuellen Auswahl passen.
+- **Heute erledigen** steht oben. Klicke eine Kachel unter **Zu erledigen**, um die Aufgabe für heute auszuwählen; ein erneuter Klick entfernt sie wieder. Die Auswahl gilt für alle Nutzer und wird um Mitternacht zurückgesetzt. Darunter stehen **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** und **Nachkaufen**.
 - **Jetzt** ist die Standardauswahl. **Bald** umfasst morgen bis einschliesslich in 14 Tagen, **Alle** zeigt alle offenen Aufgaben. Die Suche berücksichtigt Gerät und Aufgabentext.
-- Ein gebuchter Ausführungstermin lässt sich zusätzlich zur eigentlichen Fälligkeit erfassen.
 - Das Info-Symbol neben **Fälligkeitsregel** öffnet Erklärungen und Beispiele zu allen sieben Regelarten direkt im Formular; die bisherigen Eingaben bleiben erhalten.
 - Sensor und Verbrauchsmaterial über Suchfelder auswählen; bei Rotationen kann jeder Arbeitsschritt ein anderes Material verwenden.
 - Wiederkehrende, aktuell erledigte Aufgaben bleiben in der Geräteakte mit ihrem nächsten Termin zugänglich.
@@ -136,7 +142,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 
 - Kategorien und Ereignisarten hinzufügen, umbenennen, entfernen und per Drag-and-drop sortieren; die jeweilige Anzahl zugehöriger Einträge sehen.
 - Batterieschwelle per Schieberegler direkt mit einem Home-Assistant-Helfer synchronisieren. Fehlt der Standardhelfer, kannst du ihn mit der Schaltfläche in den Batterieeinstellungen ausdrücklich anlegen; alternativ kann ein vorhandener Helfer gewählt werden.
-- Währung, Helferauswahl, Batterieschwelle und Meldungen direkt in der ersten Kachel **Allgemeine Einstellungen** verwalten. Geänderte Felder speichern beim Verlassen automatisch; bei Fehlern bleiben die Eingaben erhalten. Meldungen täglich, wöchentlich oder monatlich mit passender Uhrzeit und Wochentag bzw. Monatstag planen; bei kurzen Monaten gilt für fehlende Monatstage der letzte Tag. Eine Testmeldung lässt sich weiterhin auslösen.
+- Die drei Einstellungskacheln trennen **Batteriewarnung**, **Meldung innerhalb Home Assistant** und **Regionale Einstellungen** für Währung und Sprache. Geänderte Felder speichern beim Verlassen automatisch; bei Fehlern bleiben die Eingaben erhalten. Meldungen täglich, wöchentlich oder monatlich mit passender Uhrzeit und Wochentag bzw. Monatstag planen; bei kurzen Monaten gilt für fehlende Monatstage der letzte Tag. Eine Testmeldung lässt sich weiterhin auslösen.
 - **Datenprüfung** aufrufen: fehlende HA-Geräte und Sensoren, unvollständige Batterieangaben, ungültige Materialzuordnungen, verwaiste Verknüpfungen und mögliche Dubletten mit Links zu den betroffenen Akten prüfen. Die Prüfung verändert keine Daten.
 - Verzeichnis inklusive Einstellungen als JSON exportieren und nach ausdrücklicher Bestätigung wiederherstellen. **Daten zurücksetzen** entfernt Gerätedaten, Aufgaben und Vorräte; Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.
 
@@ -148,7 +154,7 @@ Auf Desktop und Smartphone bleiben dieselben Funktionen verfügbar. Auf dem Smar
 - Ein Administratorenkonto in Home Assistant. Oberfläche und Schnittstelle sind nur für Administratoren zugänglich.
 - Keine Cloud-Anmeldung und kein Abonnement. Auch Geräte ohne Home-Assistant-Zuordnung können erfasst werden.
 
-Die Einrichtung ist auf Deutsch und Englisch verfügbar. Die Oberfläche dieser ersten öffentlichen Version ist deutsch. Datumsformat: `dd.mm.yy`; Dezimalzeichen: Punkt. Die Währung für Kosten ist einstellbar. Vorhandene Installationen behalten CHF; eine neue Einrichtung verwendet die Home-Assistant-Währung, sofern vorhanden.
+Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardmässig folgt die Sprache Home Assistant oder dem System; in den regionalen Einstellungen lässt sie sich festlegen. Datumsformat: `dd.mm.yy`; Dezimalzeichen: Punkt. Die Währung für Kosten ist einstellbar. Vorhandene Installationen behalten CHF; eine neue Einrichtung verwendet die Home-Assistant-Währung, sofern vorhanden.
 
 ## Installation
 
@@ -177,7 +183,7 @@ Pro Home-Assistant-Instanz gibt es ein Wartungsverzeichnis. Es startet leer; der
 
 1. Unter **Geräte** ein neues Gerät anlegen oder **Sammelerfassung von Home Assistant Geräten** wählen. Gerätetypen und Vorschau vor der Übernahme prüfen.
 2. Kategorie festlegen und bei Wechselbatterien Typ und Anzahl eintragen. Der Bereich stammt aus der Home-Assistant-Gerätezuordnung.
-3. In der Geräteakte **Neue Aufgabe** wählen. Neue Aufgaben starten mit **Termin**. Wiederkehrende Arbeiten über Intervall, Saison oder Rotation planen.
+3. In der Geräteakte **Neue Aufgabe** wählen. Neue Aufgaben starten mit **Ohne Fälligkeit**; bei Bedarf einen Termin, ein Intervall, eine Saison oder eine Rotation einstellen.
 4. Unter **Verbrauchsmaterial** Bestände erfassen und Material mit Aufgaben und Geräten verknüpfen.
 5. Unter **Aufgaben** Erledigungen erfassen. Der Dialog fragt einen Bestandsabzug ab. Für 30 Sekunden steht **Rückgängig** bereit; Historieneinträge lassen sich auch danach bearbeiten.
 
