@@ -27,6 +27,9 @@ class NotificationSchedule(DirectoryTestCase):
         obj.data['settings'].update(settings)
         obj.tick_lock = asyncio.Lock()
         sent = []
+        async def process_measurement_targets(_now):
+            return None
+        obj.process_measurement_targets = process_measurement_targets
         async def digest():
             sent.append(deepcopy(obj.data['settings']))
         obj.digest = digest
@@ -139,10 +142,11 @@ class NotificationSchedule(DirectoryTestCase):
         obj.digest = held_digest
         first = asyncio.create_task(tick(obj, None))
         await entered.wait()
-        await tick(obj, None)
+        second = asyncio.create_task(tick(obj, None))
+        await asyncio.sleep(0)
         self.assertEqual(sent, [True])
         release.set()
-        await first
+        await asyncio.gather(first, second)
         obj.data['settings'].update(last_week='2026-48', last_notification_month='2026-11', weekday=0, monthday=23)
         for frequency in ('weekly', 'monthly', 'daily'):
             obj.data['settings']['notification_frequency'] = frequency

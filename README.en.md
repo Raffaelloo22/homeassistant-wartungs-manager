@@ -132,11 +132,11 @@ Marketplace is built into Home Assistant starting with 2026.11 and uses the same
 3. Restart Home Assistant.
 4. Add **Wartungs-Manager** under **Settings → Devices & services**.
 
-Only one Wartungs-Manager directory is configured per Home Assistant instance. It starts empty: the release contains no household records, imported devices or example tasks.
+Only one Wartungs-Manager directory is configured per Home Assistant instance. It starts empty: the release contains no household records, imported devices or example tasks. A guided introduction covers importing Home Assistant devices, adding a device, creating a maintenance task, and then using the task view.
 
 ## First steps
 
-1. Open **Geräte** and add a device, or use **Sammelerfassung von Home Assistant Geräten** to preview selected device types before importing them.
+1. Open **Geräte** and add a device, or use **Import von Home Assistant** to preview selected device types before importing them.
 2. Assign a category and, for replaceable batteries, enter the battery type and quantity. Areas come from the linked Home Assistant device.
 3. Open a device and choose **Neue Aufgabe**. A new task defaults to **Ohne Fälligkeit** (no due date); set a date, interval, season or rotation when needed.
 4. Add batteries and materials in **Verbrauchsmaterial**, then link them to the relevant tasks and devices.
@@ -152,7 +152,7 @@ A valid battery percentage triggers a warning only when it is **strictly below**
 
 These percentage warnings are calculated in the dashboard. They are not separate persisted maintenance rules and are currently **not included in the background summary**. Recording a battery change does not change the physical sensor's reported percentage.
 
-A **Messwert** task uses a selected Home Assistant sensor and a numerical threshold. The form shows the current sensor value and unit. Unknown, unavailable, restored or non-numerical values remain pending. After completion, a newer Home Assistant report is required before the task can become due again. A Home Assistant state report is not proof of a new physical measurement.
+A **Messwert** task has a sensor, due threshold and target value. The form shows the current sensor value and unit. Unknown, unavailable, restored or non-numerical values remain pending. Once a reading makes the task due, a later new Home Assistant report at or above the target completes it automatically and records the completion in history. Linked stock is not deducted automatically.
 
 ## Data, backups and updates
 

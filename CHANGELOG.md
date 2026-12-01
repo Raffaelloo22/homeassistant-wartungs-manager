@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.24
+
+- Gerätesammelerfassung in «Import von Home Assistant» umbenannt.
+- Messwert-Aufgaben erhalten einen Zielwert und können nach Eintritt der Fälligkeit durch einen späteren neuen Home-Assistant-Sensorbericht am Zielwert automatisch abgeschlossen werden. Die Erledigung wird in der Historie dokumentiert.
+- Geführte Einführung für neue Nutzer ergänzt: Home-Assistant-Geräte importieren, Gerät erfassen, Wartungsaufgabe erstellen und anschliessend die Aufgabenansicht kennenlernen. Die Einführung startet bei einem leeren Verzeichnis und kann in den Einstellungen erneut geöffnet werden.
+
 ## 1.2.23
 
 - Aufgaben werden nach Fälligkeitsdatum, Kategorienreihenfolge und Gerätename sortiert; Aufgaben ohne Fälligkeit stehen am Schluss.

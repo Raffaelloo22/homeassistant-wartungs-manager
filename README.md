@@ -27,14 +27,14 @@ Einmal Regeln und Zuordnungen festlegen: Der Wartungs-Manager berechnet Fälligk
 | **Batteriewechsel anzeigen** | Ein gültiger Batteriestand unterschreitet den gemeinsamen Home-Assistant-Schwellenwert | In der geöffneten Aufgabenansicht erscheint eine Batterieaufgabe mit Anzahl und Typ, sofern diese erfasst sind. Batteriestand und Warnschwelle sind nachvollziehbar sichtbar. |
 | **Materialverbrauch buchen** | Du erledigst eine verknüpfte Aufgabe und bestätigst den Bestandsabzug | Die vorgesehene Menge wird abgezogen und mit Material und Menge in der Historie dokumentiert. Der Dialog zeigt vorab den Bestand vorher und nachher. Bei Batterien stammt die Menge aus der Geräteakte. |
 | **Nachkaufaufträge erstellen** | Nach einer Bestandsänderung liegt ein Artikel auf oder unter seiner individuellen Nachkaufgrenze | Unter **Aufgaben → Nachkaufen** erscheint der passende Artikel. Nach einem eingetragenen Einkauf steigt sein Bestand; reicht er wieder über die Grenze, ist der automatische Nachkauf erledigt. |
-| **Geräteinformationen übernehmen** | Du bestätigst eine Sammelerfassung ausgewählter HA-Gerätetypen | Bezeichnung, Hersteller, Modell und HA-Verknüpfung werden übernommen; der Gerätetyp bestimmt eine passende Kategorie. Bestehende Zuordnungen und mögliche Dubletten werden erkannt. Bereiche folgen der HA-Gerätezuordnung. |
+| **Geräteinformationen übernehmen** | Du bestätigst den Import ausgewählter HA-Gerätetypen | Bezeichnung, Hersteller, Modell und HA-Verknüpfung werden übernommen; der Gerätetyp bestimmt eine passende Kategorie. Bestehende Zuordnungen und mögliche Dubletten werden erkannt. Bereiche folgen der HA-Gerätezuordnung. |
 | **Meldung zusammenstellen** | Der tägliche, wöchentliche oder monatliche Termin ist erreicht | Eine optionale Home-Assistant-Mitteilung fasst offene Wartungen und Nachkäufe zusammen. Dafür muss das Dashboard nicht geöffnet sein. |
 
 Die tatsächliche Erledigung, verbrauchte Mengen und Einkäufe werden von dir bestätigt. Ein Nachkaufauftrag ist eine Einkaufserinnerung; er bestellt keine Ware. Prozentbasierte Batteriewarnungen werden im geöffneten Dashboard berechnet. Gespeicherte Wartungsregeln und Bestandsbuchungen verarbeitet die Integration in Home Assistant.
 
 ## Screenshots
 
-Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich als Demobilder gekennzeichneten Aufnahmen stammen aus einer separaten Testinstanz mit erfundenen Daten. Eine neue Installation startet ohne Geräte oder Beispielaufgaben.
+Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich als Demobilder gekennzeichneten Aufnahmen stammen aus einer separaten Testinstanz mit erfundenen Daten. Eine neue Installation startet ohne Geräte oder Beispielaufgaben. Eine geführte Einführung zeigt den Import, die Geräteerfassung, das Erstellen einer Wartungsaufgabe und danach die Aufgabenansicht.
 
 **Aufgaben:** Fällige Arbeiten, Batterieanzahl und -typ sowie Nachkaufbedarf in einer Ansicht.
 
@@ -181,7 +181,7 @@ Pro Home-Assistant-Instanz gibt es ein Wartungsverzeichnis. Es startet leer; der
 
 ## Erste Schritte
 
-1. Unter **Geräte** ein neues Gerät anlegen oder **Sammelerfassung von Home Assistant Geräten** wählen. Gerätetypen und Vorschau vor der Übernahme prüfen.
+1. Unter **Geräte** ein neues Gerät anlegen oder **Import von Home Assistant** wählen. Gerätetypen und Vorschau vor der Übernahme prüfen.
 2. Kategorie festlegen und bei Wechselbatterien Typ und Anzahl eintragen. Der Bereich stammt aus der Home-Assistant-Gerätezuordnung.
 3. In der Geräteakte **Neue Aufgabe** wählen. Neue Aufgaben starten mit **Ohne Fälligkeit**; bei Bedarf einen Termin, ein Intervall, eine Saison oder eine Rotation einstellen.
 4. Unter **Verbrauchsmaterial** Bestände erfassen und Material mit Aufgaben und Geräten verknüpfen.
@@ -197,7 +197,7 @@ Eine Warnung erscheint bei gültigem Batteriestand strikt unter der Schwelle. Un
 
 Prozentwarnungen werden in der Oberfläche berechnet. Sie sind keine separat gespeicherten Wartungsregeln und derzeit **nicht Teil der Hintergrundmeldung**. Ein erfasster Batteriewechsel verändert den vom Gerät gemeldeten Prozentwert nicht.
 
-Für **Messwert** genügen Sensor und Schwelle. Das Formular zeigt den aktuellen Wert samt Einheit. Unbekannte, nicht verfügbare, wiederhergestellte oder nicht numerische Werte bleiben ausstehend. Nach einer Erledigung wird eine neuere HA-Meldung abgewartet. Diese bestätigt keinen neuen physischen Messvorgang.
+Für **Messwert** werden Sensor, Fälligkeitsschwelle und Zielwert erfasst. Das Formular zeigt den aktuellen Wert samt Einheit. Unbekannte, nicht verfügbare, wiederhergestellte oder nicht numerische Werte bleiben ausstehend. Sobald ein Messwert die Aufgabe fällig macht, schliesst ein späterer neuer Home-Assistant-Bericht am oder über dem Zielwert sie automatisch ab. Der Abschluss erscheint in der Historie; ein verknüpfter Materialbestand wird dabei nicht automatisch abgebucht.
 
 ## Daten, Sicherung und Updates
 

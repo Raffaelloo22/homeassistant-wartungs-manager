@@ -49,7 +49,7 @@ function fixture(selectedId='',haDeviceId='ha-room'){
  for(const field of ['max_age_hours','timestamp_attribute','freshness_verified'])assert(!html.includes('name="'+field+'"'),field+' has no technical form control');
  assert(!html.includes('verifizierten Messzeitpunkt'));assert(!html.includes('Herkunft dieses Messzeitpunkts geprüft'));assert(!html.includes('Messwert maximal gültig'));
  const values=new Map([['kind','measurement'],['name','Messwert prüfen'],['sensor_registry_id','humidity'],['threshold','18.5'],['max_age_hours','0'],['timestamp_attribute','last_seen'],['freshness_verified','on']]);
- const saved=f.p.readRule(values);assert.deepEqual(plain(saved),{consumables_by_step:{},consumable:null,name:'Messwert prüfen',kind:'measurement',review_note:'',sensor_registry_id:'humidity',threshold:18.5},'only sensor and finite threshold are submitted as measurement-specific fields');assert(Number.isFinite(saved.threshold));
+ const saved=f.p.readRule(values);assert.deepEqual(plain(saved),{consumables_by_step:{},consumable:null,name:'Messwert prüfen',kind:'measurement',review_note:'',sensor_registry_id:'humidity',threshold:18.5,target_value:null},'only sensor and finite threshold are submitted as measurement-specific fields');assert(Number.isFinite(saved.threshold));
  for(const field of ['max_age_hours','timestamp_attribute','freshness_verified']){assert(!Object.hasOwn(saved,field),'legacy technical values are not copied into the payload');values.delete(field);}
  assert.deepEqual(plain(f.p.readRule(values)),plain(saved),'omitting removed fields does not accidentally submit a zero freshness limit');assert.deepEqual(plain(f.p.data),before,'rendering/editing a legacy rule leaves original saved data untouched');
 }

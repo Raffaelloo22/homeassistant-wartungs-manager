@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 from copy import deepcopy
 from datetime import timedelta
+from math import isfinite
 import json
 import logging
 import re
@@ -32,7 +33,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.23'
+VERSION = '1.2.24'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -294,7 +295,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks={'date':today, 'rule_ids':today_tasks.get('rule_ids', []) if today_tasks.get('date') == today else []},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='29.11.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='01.12.26')
         return result
 
     async def commit(self, new):
@@ -351,6 +352,7 @@ class Directory:
             return
         async with self.tick_lock:
             now = dt_util.now()
+            await self.process_measurement_targets(now)
             today = now.date().isoformat()
             settings = self.data.get('settings', {})
             period = engine.notification_due_period(settings, now)
@@ -379,6 +381,54 @@ class Directory:
                                 self.data['today_tasks'] = {'date':today, 'rule_ids':[]}
             if send_digest:
                 await self.digest()
+
+    async def process_measurement_targets(self, now):
+        """Arm due measurement tasks and complete them on a later HA report at target."""
+        async with self.lock:
+            new = deepcopy(self.data)
+            base_revision = new['revision']
+            changed = False
+            for rule in new['rules'].values():
+                if (rule.get('deleted_at') or rule.get('archived')
+                    or rule.get('kind') != 'measurement' or 'target_value' not in rule):
+                    continue
+                device = new['devices'].get(rule.get('device_id'), {})
+                if device.get('deleted_at') or device.get('archived') or device.get('archived_at') or device.get('in_storage'):
+                    continue
+                sample = self.sample(rule)
+                if not sample or sample.get('source') != 'home_assistant':
+                    continue
+                try:
+                    reported = dt_util.parse_datetime(sample.get('reported_at', ''))
+                    value = float(sample['value'])
+                    target = float(rule['target_value'])
+                    armed = dt_util.parse_datetime(rule.get('measurement_armed_at', '')) if rule.get('measurement_armed_at') else None
+                    if (reported is None or reported.tzinfo is None
+                        or not isfinite(value) or not isfinite(target) or reported > now):
+                        continue
+                except (KeyError, TypeError, ValueError):
+                    continue
+                status = engine.view(rule, now.date(), now, sample).get('status')
+                if armed is not None and armed.tzinfo is None:
+                    armed = None
+                if rule.get('measurement_armed_at') and armed is None:
+                    rule.pop('measurement_armed_at', None)
+                if status == 'due' and armed is None:
+                    rule['measurement_armed_at'] = reported.isoformat()
+                    changed = True
+                    continue
+                if armed is not None and reported > armed and value >= target:
+                    operation_id = f"measurement-target:{rule['id']}:{reported.isoformat()}"
+                    new, _log_id = engine.complete(
+                        new, rule['id'], event_date=now.date().isoformat(), now=now,
+                        operation_id=operation_id, expected_revision=new['revision'],
+                        note=f"Automatisch erledigt: Zielwert {target:g} erreicht (Messwert {value:g}).")
+                    changed = True
+            if changed:
+                # Multiple automatic completions in the same tick are one durable
+                # directory update and should produce one revision for subscribers.
+                new['revision'] = base_revision + 1
+                await self.commit(new)
 
     def check_revision(self, payload):
         if payload.get('revision') != self.data['revision']:
@@ -759,6 +809,12 @@ class Directory:
                             value[k] = existing[k]
                         else:
                             value.pop(k,None)
+                    same_measurement_target = all(existing.get(key) == value.get(key) for key in
+                        ('kind','sensor_registry_id','threshold','target_value'))
+                    if same_measurement_target and 'measurement_armed_at' in existing:
+                        value['measurement_armed_at'] = existing['measurement_armed_at']
+                    else:
+                        value.pop('measurement_armed_at', None)
                     if value['kind'] == 'season' and existing.get('kind') != 'season':
                         cycles = set(existing.get('completed_cycles', []))
                         for log in new['logs'].values():

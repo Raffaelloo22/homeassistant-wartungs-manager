@@ -336,9 +336,14 @@ def validate_rule(rule):
         if type(rule.get('rotation_step',0)) is not int or rule.get('rotation_step',0) < 0:
             raise ValueError('Ungültiger Rotationsstand.')
     if kind == 'measurement':
-        threshold = float(rule['threshold'])
-        if not isfinite(threshold) or not rule.get('sensor_registry_id'):
-            raise ValueError('Sensorzuordnung und gültiger Schwellenwert erforderlich.')
+        try:
+            threshold = float(rule['threshold'])
+            target = float(rule.get('target_value', threshold))
+        except (KeyError, TypeError, ValueError, OverflowError) as err:
+            raise ValueError('Sensor, gültiger Schwellenwert und Zielwert erforderlich.') from err
+        if (not isfinite(threshold) or not isfinite(target)
+            or target < threshold or not rule.get('sensor_registry_id')):
+            raise ValueError('Sensor, gültiger Schwellenwert und Zielwert oberhalb der Fälligkeitsschwelle erforderlich.')
     period = rule.get('first_due_period')
     if period is not None:
         if not isinstance(period,str) or len(period) != 7:
@@ -416,10 +421,10 @@ def view(rule, today, now, sample=None):
 
 
 COMPLETION_FIELDS = ('last_completed', 'rotation_step', 'completed_cycles',
-                     'completed_due_date', 'awaiting_since')
+                     'completed_due_date', 'awaiting_since', 'measurement_armed_at')
 COMPLETION_CONFIG_FIELDS = ('kind', 'months', 'days', 'first_due', 'first_due_period',
                             'due_date', 'steps', 'month', 'day', 'first_cycle', 'weekday',
-                            'sensor_registry_id', 'threshold', 'max_age_hours',
+                            'sensor_registry_id', 'threshold', 'target_value', 'max_age_hours',
                             'timestamp_attribute', 'freshness_verified')
 
 
@@ -471,6 +476,7 @@ def complete(data, rule_id, *, event_date, now, operation_id, expected_revision,
         rule['completed_due_date'] = rule['due_date']
     if rule['kind'] == 'measurement':
         rule['awaiting_since'] = now.isoformat()
+        rule.pop('measurement_armed_at', None)
     previous = parse_date(rule.get('last_completed'))
     if previous is None or actual >= previous:
         rule['last_completed'] = actual.isoformat()
