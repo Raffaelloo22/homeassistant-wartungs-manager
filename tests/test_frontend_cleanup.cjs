@@ -12,7 +12,11 @@ async function run(){
  const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/frontend_cleanup_device_html.json'),'utf8'));
  {
   const {p,body}=fixture();p.body();assert.equal(body.innerHTML,expected.list,'device list HTML must remain identical');
-  let lists=0;const list=p.deviceList;p.deviceList=function(...args){lists++;return list.apply(this,args);};p.selected='d';p.body();assert.equal(body.innerHTML,expected.detail,'device detail HTML must remain identical');assert.equal(lists,0,'detail rendering must not build and discard the list');
+  let lists=0;const list=p.deviceList;p.deviceList=function(...args){lists++;return list.apply(this,args);};p.selected='d';p.body();
+  assert(body.innerHTML.includes('class="device-summary" data-tour-target="device-summary"'),'the walkthrough can highlight the device record');
+  assert(body.innerHTML.includes('data-action="newrule" data-id="d" data-tour-target="device-task-create"'),'the walkthrough can highlight task creation');
+  const detailWithoutTourTargets=body.innerHTML.replace(/ data-tour-target="(?:device-summary|device-task-create)"/g,'').replace('data-id="d">Neue Aufgabe','data-id="d" >Neue Aufgabe');
+  assert.equal(detailWithoutTourTargets,expected.detail,'device detail otherwise matches its snapshot');assert.equal(lists,0,'detail rendering must not build and discard the list');
  }
  {
   const {p}=fixture();let metadata=0,counts=0;const meta=p.deviceMetadata,count=p.deviceTaskCount;

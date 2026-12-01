@@ -15,7 +15,7 @@ function fixture(){
  let markup='',writes=0,saves=0,flushes=0,received;
  const dialog={
   get innerHTML(){return markup;},set innerHTML(value){markup=value;writes++;},
-  opens:0,closes:0,showModal(){this.opens++;},close(){this.closes++;},
+  opens:0,closes:0,classList:{remove(){}},showModal(){this.opens++;},close(){this.closes++;},
   querySelector(selector){return ({form,'[type=submit]':submit,'.errors':errors,
    '[data-rule-kind-help-toggle]':markup.includes('data-rule-kind-help-toggle')?button:null,
    '[data-rule-kind-help]':markup.includes('data-rule-kind-help role=')?help:null,

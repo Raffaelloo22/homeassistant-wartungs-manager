@@ -33,7 +33,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.24'
+VERSION = '1.2.25'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -1199,9 +1199,11 @@ async def async_setup_entry(hass, entry):
     directory = Directory(hass)
     await directory.load()
     hass.data[DOMAIN]['directory'] = directory
+    panel_path = Path(__file__).parent/'frontend'/'panel.js'
+    panel_revision = panel_path.stat().st_mtime_ns
     await panel_custom.async_register_panel(hass,frontend_url_path='wartung',
         webcomponent_name='ha-wartung-panel',sidebar_title='Wartung',
-        sidebar_icon='mdi:tools',module_url=f'/ha_wartung/panel.js?v={VERSION}',require_admin=True)
+        sidebar_icon='mdi:tools',module_url=f'/ha_wartung/panel.js?v={VERSION}&t={panel_revision}',require_admin=True)
     entry.async_on_unload(async_track_time_interval(hass,directory.tick,timedelta(minutes=1)))
     return True
 

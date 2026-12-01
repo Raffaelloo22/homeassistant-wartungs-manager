@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.25
+
+- Die Einführung zeigt nach dem Import das Gerätedossier, öffnet dort eine Wartungsaufgabe und führt anschliessend durch Verbrauchsmaterial, Log und Einstellungen zurück zur Geräteübersicht.
+- Die Sensorauswahl für Messwert-Aufgaben ist ein gerätebezogenes Pulldown. Der aktuelle Sensorwert wird im Formular angezeigt und hervorgehoben.
+- Änderungen am Frontend werden nach einem Home-Assistant-Neustart durch eine dateibasierte Modulversion zuverlässig neu geladen.
+
 ## 1.2.24
 
 - Gerätesammelerfassung in «Import von Home Assistant» umbenannt.
