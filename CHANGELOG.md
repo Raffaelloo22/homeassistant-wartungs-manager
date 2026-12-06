@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## 1.2.26
+
+- Datumsfelder akzeptieren gültige Zahlenangaben wie `3.12.26` ohne führende Nullen. Zweistellige und vierstellige Jahreszahlen werden unterstützt; unmögliche Kalenderdaten bleiben ungültig.
+
+
 ## 1.2.25
 
 - Die Einführung zeigt nach dem Import das Gerätedossier, öffnet dort eine Wartungsaufgabe und führt anschliessend durch Verbrauchsmaterial, Log und Einstellungen zurück zur Geräteübersicht.
