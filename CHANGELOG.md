@@ -1,5 +1,13 @@
 # Änderungsverlauf
 
+## 1.2.29
+
+- «Heute erledigen» zeigt den Tagesfortschritt als Ring. Farbige Zeitangaben machen überfällige und bevorstehende Aufgaben leichter erkennbar.
+- Geräte- und Aufgabenkarten übernehmen passende Symbole aus Home Assistant. Bei fehlenden oder mehrdeutigen Symbolen bleibt die bisherige Zuordnung erhalten.
+- In der Geräteakte lassen sich kleine Gerätefotos hinterlegen. Gerätekarten zeigen den Batteriestand grafisch.
+- Verbrauchsmaterial erhält Bestandsbalken. Das Log gruppiert Ereignisse nach Monaten und kann Käufe einblenden.
+- In den Einstellungen führen acht Kennzahlen direkt zu den zugehörigen Einträgen. Ein Diagramm zeigt die erledigten Aufgaben pro Monat.
+
 ## 1.2.28
 
 - In der Geräteakte stehen «Bearbeiten» und «Entfernen» bei erledigten Aufgaben untereinander. Lange Titel, Termine und der nächste Schritt einer Wartungsrotation haben mehr Platz.

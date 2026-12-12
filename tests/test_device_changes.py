@@ -24,6 +24,20 @@ class DeviceChangeFixture:
 
 
 class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase):
+    async def test_thumbnail_survives_export_and_can_be_removed(self):
+        obj = self.tracked()
+        photo = 'data:image/jpeg;base64,/9j/2Q=='
+        await self.call(obj, 'save_device', value={'id': 'd', 'photo_thumbnail': photo})
+        saved = engine.validate_data(engine.sanitize_directory(deepcopy(obj.data)))
+        self.assertEqual(saved['devices']['d']['photo_thumbnail'], photo)
+        self.assertEqual(saved['devices']['d']['device_updated_at'], NOW.isoformat())
+        for invalid in ['https://example.org/photo.jpg', photo + 'a' * 40000, 123]:
+            saved['devices']['d']['photo_thumbnail'] = invalid
+            with self.assertRaises(ValueError):
+                engine.validate_data(saved)
+        await self.call(obj, 'save_device', value={'id': 'd', 'photo_thumbnail': None})
+        self.assertIsNone(obj.data['devices']['d'].get('photo_thumbnail'))
+
     async def test_new_device_gets_both_timestamps_and_legacy_devices_are_not_backfilled(self):
         obj = self.obj()
         await self.call(obj, 'save_device', value={'id': 'new', 'name': 'Neues Gerät'})

@@ -45,6 +45,9 @@ const UI_TRANSLATIONS={
     "Daten wurden geändert. Bitte Ansicht aktualisieren.": "The data has changed. Refresh the view.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Verlasse das Feld erneut, um es nochmals zu speichern.": "The data has changed. Your entries are still here. Leave the field again to save.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.": "The data has changed. Your entries are still here. Check them and save again.",
+    "Keine Auswahl": "No tasks selected", "Alles erledigt": "All done", "Eine Aufgabe übrig": "One task left", "Aufgaben übrig": "tasks left", "Tagesauswahl erklären": "About today’s tasks", "Gerätefoto (optional)": "Device photo (optional)", "Foto entfernen": "Remove photo", "Foto konnte nicht geladen werden.": "Could not load photo.", "Erledigte Aufgaben pro Monat": "Tasks completed per month", "Monat unbekannt": "Unknown month", "Bestand im Verhältnis zur Nachkaufgrenze": "Stock relative to reorder level",
+    "Käufe anzeigen":"Show purchases", "Käufe ausblenden":"Hide purchases", "Batteriewarnungen": "Battery warnings", "Anschaffungswert": "Purchase value", "Wartungskosten": "Maintenance costs", "Keine passenden Einträge.": "No matching entries.", "Erfasste Käufe aktiver Geräte": "Recorded purchases of active devices", "Wartungen mit Kosten": "Maintenance entries with costs", "Details schliessen": "Close details",
+    "Aktive Geräte": "Active devices", "Jetzt fällige Aufgaben": "Tasks due now", "Nächste 14 Tage": "Next 14 days", "Offene Nachkäufe": "Open purchases",
     "Erledigt heute": "Completed", "Ausreichend": "Sufficient", "Knapp": "Low", "Aufgebraucht": "Out of stock", "Wartungsverzeichnis ist nicht geladen.": "Maintenance directory is not loaded.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Invalid request. Refresh the view.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Could not save the change. Refresh the view.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Data changed. Refresh the view.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "The day has changed. Refresh today’s tasks.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "The selection contains a task that is no longer available.", "Ungültiger Tagesfortschritt.": "Invalid daily progress.", "Nächster Termin": "Next due",
     'Wartungs-Manager':'Maintenance Manager','Aufgaben':'Tasks','Geräte':'Devices','Verbrauchsmaterial':'Consumables','Log':'Log','Einstellungen':'Settings','Zu erledigen':'To do','Heute erledigen':'Do today','Für heute erledigen':'Mark for today','Heute-Aufgaben auswählen':'Select tasks for today','Noch keine Aufgaben für heute ausgewählt. Wähle unten Aufgaben aus.':'No tasks selected for today. Select tasks below.','Bald fällig':'Due soon','Geplant':'Planned','Nach Geräteanzeige':'When prompted by device','Nachkaufen':'To buy','Aufgabe hinzufügen':'Add task','Erste Schritte':'Getting started','Einführung':'Introduction','Weiter':'Next','Zurück':'Back','Einführung beenden':'Finish introduction','Einführung schliessen':'Close introduction','Import von Home Assistant':'Import from Home Assistant','Home-Assistant-Geräte importieren':'Import Home Assistant devices','Gerät erfassen':'Add a device','Wartungsaufgabe erfassen':'Create a maintenance task','Aufgaben verwalten':'Manage tasks','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'This short guide covers importing devices, adding a device, and creating a maintenance task.','Wähle Gerätetypen für den Import und prüfe danach die Vorschau. Bereits erfasste Geräte werden erkannt und nicht doppelt angelegt.':'Choose device types to import, then review the preview. Devices already recorded are detected and not added twice.','Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Not every device is available in Home Assistant or relevant to the app. Add missing devices here manually.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choose a device and create a task with a suitable due rule. Measurement tasks can complete automatically from new sensor reports.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Here you can see due, upcoming, and planned tasks. Mark tasks for today and record their completion when finished.','Zielwert für Erledigung (≥)':'Completion target (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'A new Home Assistant sensor report at or above the target completes the task automatically.','Nachkauf hinzufügen':'Add purchase request','Gerät oder Aufgabe suchen':'Search device or task','Jetzt':'Now','Bald':'Soon','Alle':'All','Heute':'Today','Gestern':'Yesterday','letzte Woche':'Last week','letzten Monat':'Last month','Anpassungen von':'Changes since','Alle Kategorien':'All categories','Alle Bereiche':'All areas','Kategorie filtern':'Filter category','Bereich':'Area','Jahr filtern':'Filter year','Darstellung':'View','Kacheln':'Cards','Liste':'List','PDF':'PDF','Gerätezuordnung:':'Device assignment:','mit':'with','ohne':'without','Batterien':'Batteries','Weitere Verbrauchsmaterialien':'Other consumables','Batterietyp hinzufügen':'Add battery type','Weiteres Verbrauchsmaterial hinzufügen':'Add consumable','Benötigt für':'Needed by','Geräte anzeigen':'Show devices','Kein aktives Gerät zugeordnet':'No active device assigned','Batterie':'Battery','Stück':'pieces','Bestand ändern':'Change stock','Bearbeiten':'Edit','Entfernen':'Remove','Eingekauft':'Purchased','Speichern':'Save','Abbrechen':'Cancel','Zurück zur Geräteübersicht':'Back to device list','Daten bearbeiten':'Edit details','Neue Aufgabe':'New task','Aufgabe nachtragen':'Record task','Batteriewechsel erfassen':'Record battery change','Duplizieren':'Duplicate','Manuelle Geräteakte':'Manual device record','Kategorie:':'Category:','Kaufdatum:':'Purchase date:','Historie':'History','Erledigte Aufgaben':'Completed tasks','Keine offenen Aufgaben.':'No open tasks.','Noch keine Einträge.':'No entries yet.','Gerätebestand':'Device status','Aktiv':'Active','Lager':'Storage','Archiv':'Archive','Papierkorb':'Trash','Neues Gerät':'New device','Sammelerfassung von Home Assistant Geräten':'Bulk add Home Assistant devices','Aufgaben':'Tasks','Erledigt':'Complete','Planen':'Plan','Prüfen':'Check','Erfassen':'Record','Überfällig seit':'Overdue since','Fällig':'Due','Status':'Status','Nach Geräteanzeige':'When prompted by device','Keine passenden Aufgaben.':'No matching tasks.','Keine offenen Einkäufe.':'No open purchases.','Keine Aufgaben für diese Auswahl.':'No tasks for this selection.','Vorrat:':'Stock:','Noch kein Verbrauchsmaterial erfasst.':'No consumables added yet.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'No matching items. Adjust the search or assignment filter.','Gerät suchen':'Search device','Gerätename, Bereich oder Modell':'Device name, area, or model','Gerätenamen oder Bereich eingeben.':'Enter a device name or area.','Keine weiteren passenden Geräte gefunden.':'No more matching devices.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Select a category name to view its devices.','Kategorien bearbeiten':'Edit categories','Umbenennen':'Rename','Kategorie hinzufügen':'Add category','Allgemeine Einstellungen':'General settings','Batteriewarnung':'Battery warning','Meldung innerhalb Home Assistant':'Home Assistant notification','Meldung in Home Assistant anzeigen':'Show notification in Home Assistant','Häufigkeit':'Frequency','Täglich':'Daily','Wöchentlich':'Weekly','Monatlich':'Monthly','Lokale Uhrzeit':'Local time','Zeitzone:':'Time zone:','Währung':'Currency','Währung (z. B. CHF, EUR, USD)':'Currency (e.g. CHF, EUR, USD)','Daten exportieren und importieren':'Export and import data','Daten exportieren':'Export data','Daten importieren':'Import data','Daten zurücksetzen':'Reset data','Version':'Version','Erledigung gespeichert.':'Completion saved.','Rückgängig':'Undo','Meldung schliessen':'Dismiss message','Aufgabe':'Task','Termin':'Date','Ohne':'None','Ohne Fälligkeit':'No due date','Fälligkeitsregel':'Due rule','Monate (0 = offen)':'Months (0 = open)','Zusätzliche Tage':'Additional days','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Hinweis / offene Frage':'Note / open question','Verbrauchsmaterial':'Consumables','Notizen':'Notes','Gerätename':'Device name','Hersteller':'Manufacturer','Modell':'Model','Seriennummer':'Serial number','Batterietyp':'Battery type','Anzahl Batterien im Gerät':'Number of batteries in device','Kaufdatum':'Purchase date','Status':'Status','Ereignisart':'Event type','Datum':'Date','Zeitraum':'Period','Menge':'Quantity','Notiz':'Note','Shop-Link':'Shop link','Geräte verknüpfen':'Link devices','Verknüpfte Geräte':'Linked devices','Gerät suchen':'Search devices','Gerät oder Material suchen':'Search device or material','Keine passenden Einträge.':'No matching entries.','Noch keine erledigten Aufträge erfasst.':'No completed tasks recorded yet.','Daten prüfen':'Check data','Prüfung starten':'Run check','Datenprüfung':'Data check','Keine Auffälligkeiten gefunden.':'No issues found.','Keine Wartungsaufgabe':'No maintenance task','Gerät':'Device','Alle Jahre':'All years','Unbekannt':'Unknown','Suchbegriff löschen':'Clear search','Gefilterte Lagerliste als PDF herunterladen':'Download filtered stock list as PDF'
 ,'Gerätedossier ansehen':'View device record','Fehlt ein Gerät im Home-Assistant-Import, kannst du es über «Neues Gerät» manuell anlegen. Stammdaten, Kategorie, Batterietyp und Notizen lassen sich im Formular ergänzen.':'If a device is missing from the Home Assistant import, add it manually with “New device.” The form lets you enter its details, category, battery type, and notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'This device record shows its details, tasks, and history. Next, return to the task overview.','Aufgabenübersicht':'Task overview','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'This overview lists due, upcoming, and planned tasks. In the next step, open a task to view its details.','Aufgabe öffnen':'Open a task','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'A sample task is open. Its details are read-only here; select “Next” to return to the guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Tasks for your devices appear here. If there are no tasks yet, you can add one from a device record.'  },
@@ -52,6 +55,9 @@ const UI_TRANSLATIONS={
     "Daten wurden geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Verlasse das Feld erneut, um es nochmals zu speichern.": "Les données ont changé. Vos saisies sont conservées. Quittez à nouveau le champ pour enregistrer.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.": "Les données ont changé. Vos saisies sont conservées. Vérifiez-les et enregistrez à nouveau.",
+    "Keine Auswahl": "Aucune tâche sélectionnée", "Alles erledigt": "Tout est terminé", "Eine Aufgabe übrig": "Une tâche restante", "Aufgaben übrig": "tâches restantes", "Tagesauswahl erklären": "Aide sur la sélection du jour", "Gerätefoto (optional)": "Photo de l’appareil (facultatif)", "Foto entfernen": "Retirer la photo", "Foto konnte nicht geladen werden.": "Impossible de charger la photo.", "Erledigte Aufgaben pro Monat": "Tâches terminées par mois", "Monat unbekannt": "Mois inconnu", "Bestand im Verhältnis zur Nachkaufgrenze": "Stock par rapport au seuil de réapprovisionnement",
+    "Käufe anzeigen":"Afficher les achats", "Käufe ausblenden":"Masquer les achats", "Batteriewarnungen": "Alertes de batterie", "Anschaffungswert": "Valeur d’achat", "Wartungskosten": "Frais d’entretien", "Keine passenden Einträge.": "Aucune entrée correspondante.", "Erfasste Käufe aktiver Geräte": "Achats enregistrés des appareils actifs", "Wartungen mit Kosten": "Entretiens avec frais", "Details schliessen": "Fermer les détails",
+    "Aktive Geräte": "Appareils actifs", "Jetzt fällige Aufgaben": "Tâches à échéance", "Nächste 14 Tage": "14 prochains jours", "Offene Nachkäufe": "Achats en attente",
     "Erledigt heute": "Terminé", "Ausreichend": "Suffisant", "Knapp": "Stock faible", "Aufgebraucht": "Épuisé", "Wartungsverzeichnis ist nicht geladen.": "Le répertoire de maintenance n’est pas chargé.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Requête incorrecte. Actualisez la vue.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Enregistrement impossible. Actualisez la vue.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "Le jour a changé. Actualisez la sélection du jour.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "La sélection contient une tâche qui n’est plus disponible.", "Ungültiger Tagesfortschritt.": "Progression du jour non valide.", "Nächster Termin": "Prochaine échéance",
     'Wartungs-Manager':'Gestionnaire de maintenance','Aufgaben':'Tâches','Geräte':'Appareils','Verbrauchsmaterial':'Consommables','Log':'Journal','Einstellungen':'Paramètres','Zu erledigen':'À faire','Bald fällig':'À venir','Geplant':'Prévu','Nach Geräteanzeige':'À la demande de l’appareil','Nachkaufen':'À acheter','Aufgabe hinzufügen':'Ajouter une tâche','Erste Schritte':'Premiers pas','Einführung':'Guide de démarrage','Weiter':'Suivant','Zurück':'Retour','Einführung beenden':'Terminer le guide','Einführung schliessen':'Fermer le guide','Import von Home Assistant':'Importer depuis Home Assistant','Home-Assistant-Geräte importieren':'Importer des appareils Home Assistant','Gerät erfassen':'Ajouter un appareil','Wartungsaufgabe erfassen':'Créer une tâche d’entretien','Aufgaben verwalten':'Gérer les tâches','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'Ce guide présente l’importation, l’ajout d’un appareil et la création d’une tâche d’entretien.','Wähle Gerätetypen für den Import und prüfe danach die Vorschau. Bereits erfasste Geräte werden erkannt und nicht doppelt angelegt.':'Choisissez les types d’appareils à importer, puis vérifiez l’aperçu. Les appareils déjà enregistrés sont détectés et ne sont pas ajoutés en double.','Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Tous les appareils ne sont pas disponibles dans Home Assistant ou utiles dans l’application. Ajoutez manuellement les appareils manquants ici.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choisissez un appareil et créez une tâche avec une règle adaptée. Les tâches basées sur une mesure peuvent se terminer automatiquement à partir de nouveaux relevés du capteur.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Vous trouverez ici les tâches échues, à venir et planifiées. Vous pouvez sélectionner les tâches du jour et enregistrer leur réalisation ensuite.','Zielwert für Erledigung (≥)':'Valeur cible de fin (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'Un nouveau relevé Home Assistant atteignant la valeur cible termine automatiquement la tâche.','Nachkauf hinzufügen':'Ajouter une demande d’achat','Gerät oder Aufgabe suchen':'Rechercher un appareil ou une tâche','Jetzt':'Maintenant','Bald':'Bientôt','Alle':'Tout','Heute':'Aujourd’hui','Gestern':'Hier','letzte Woche':'La semaine dernière','letzten Monat':'Le mois dernier','Anpassungen von':'Modifications depuis','Alle Kategorien':'Toutes les catégories','Alle Bereiche':'Toutes les zones','Kategorie filtern':'Filtrer par catégorie','Bereich':'Zone','Jahr filtern':'Filtrer par année','Darstellung':'Affichage','Kacheln':'Cartes','Liste':'Liste','PDF':'PDF','Gerätezuordnung:':'Appareils associés :','mit':'avec','ohne':'sans','Batterien':'Piles','Weitere Verbrauchsmaterialien':'Autres consommables','Batterietyp hinzufügen':'Ajouter un type de pile','Weiteres Verbrauchsmaterial hinzufügen':'Ajouter un consommable','Benötigt für':'Nécessaire pour','Geräte anzeigen':'Afficher les appareils','Kein aktives Gerät zugeordnet':'Aucun appareil actif associé','Batterie':'Pile','Stück':'pièces','Bestand ändern':'Modifier le stock','Bearbeiten':'Modifier','Entfernen':'Retirer','Eingekauft':'Acheté','Speichern':'Enregistrer','Abbrechen':'Annuler','Zurück zur Geräteübersicht':'Retour à la liste des appareils','Daten bearbeiten':'Modifier les détails','Neue Aufgabe':'Nouvelle tâche','Aufgabe nachtragen':'Ajouter une tâche passée','Batteriewechsel erfassen':'Enregistrer le remplacement des piles','Duplizieren':'Dupliquer','Manuelle Geräteakte':'Fiche d’appareil manuelle','Kategorie:':'Catégorie :','Kaufdatum:':'Date d’achat :','Historie':'Historique','Erledigte Aufgaben':'Tâches terminées','Keine offenen Aufgaben.':'Aucune tâche en cours.','Noch keine Einträge.':'Aucune entrée pour le moment.','Gerätebestand':'État des appareils','Aktiv':'Actif','Lager':'Stockage','Archiv':'Archives','Papierkorb':'Corbeille','Neues Gerät':'Nouvel appareil','Sammelerfassung von Home Assistant Geräten':'Ajout groupé d’appareils Home Assistant','Import von Home Assistant':'Importer depuis Home Assistant','Erledigt':'Terminé','Planen':'Planifier','Prüfen':'Vérifier','Erfassen':'Enregistrer','Überfällig seit':'En retard depuis','Fällig':'Échéance','Status':'État','Keine passenden Aufgaben.':'Aucune tâche correspondante.','Keine offenen Einkäufe.':'Aucun achat en attente.','Keine Aufgaben für diese Auswahl.':'Aucune tâche pour cette sélection.','Vorrat:':'Stock :','Noch kein Verbrauchsmaterial erfasst.':'Aucun consommable enregistré.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'Aucun article correspondant. Modifiez la recherche ou le filtre d’association.','Gerät suchen':'Rechercher un appareil','Gerätename, Bereich oder Modell':'Nom, zone ou modèle de l’appareil','Gerätenamen oder Bereich eingeben.':'Saisissez un nom d’appareil ou une zone.','Keine weiteren passenden Geräte gefunden.':'Aucun autre appareil correspondant.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Sélectionnez une catégorie pour afficher ses appareils.','Kategorien bearbeiten':'Modifier les catégories','Umbenennen':'Renommer','Kategorie hinzufügen':'Ajouter une catégorie','Allgemeine Einstellungen':'Paramètres généraux','Batteriewarnung':'Alerte de pile','Meldung innerhalb Home Assistant':'Notification Home Assistant','Meldung in Home Assistant anzeigen':'Afficher une notification dans Home Assistant','Häufigkeit':'Fréquence','Täglich':'Chaque jour','Wöchentlich':'Chaque semaine','Monatlich':'Chaque mois','Lokale Uhrzeit':'Heure locale','Zeitzone:':'Fuseau horaire :','Währung':'Devise','Währung (z. B. CHF, EUR, USD)':'Devise (p. ex. CHF, EUR, USD)','Daten exportieren und importieren':'Exporter et importer les données','Daten exportieren':'Exporter les données','Daten importieren':'Importer les données','Daten zurücksetzen':'Réinitialiser les données','Version':'Version','Erledigung gespeichert.':'Tâche terminée.','Rückgängig':'Annuler','Meldung schliessen':'Fermer le message','Aufgabe':'Tâche','Termin':'Date','Ohne':'Aucune','Ohne Fälligkeit':'Sans échéance','Fälligkeitsregel':'Règle d’échéance','Monate (0 = offen)':'Mois (0 = ouvert)','Zusätzliche Tage':'Jours supplémentaires','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Hinweis / offene Frage':'Note / question ouverte','Notizen':'Notes','Gerätename':'Nom de l’appareil','Hersteller':'Fabricant','Modell':'Modèle','Seriennummer':'Numéro de série','Batterietyp':'Type de pile','Anzahl Batterien im Gerät':'Nombre de piles dans l’appareil','Kaufdatum':'Date d’achat','Ereignisart':'Type d’événement','Datum':'Date','Zeitraum':'Période','Menge':'Quantité','Notiz':'Note','Shop-Link':'Lien vers la boutique','Verknüpfte Geräte':'Appareils associés','Keine passenden Einträge.':'Aucune entrée correspondante.','Noch keine erledigten Aufträge erfasst.':'Aucune tâche terminée enregistrée.','Daten prüfen':'Vérifier les données','Prüfung starten':'Lancer la vérification','Datenprüfung':'Contrôle des données','Keine Auffälligkeiten gefunden.':'Aucune anomalie détectée.','Keine Wartungsaufgabe':'Aucune tâche de maintenance','Gerät':'Appareil','Alle Jahre':'Toutes les années','Unbekannt':'Inconnu','Suchbegriff löschen':'Effacer la recherche','Gefilterte Lagerliste als PDF herunterladen':'Télécharger la liste filtrée au format PDF','Gerätedossier ansehen':'Consulter la fiche de l’appareil','Fehlt ein Gerät im Home-Assistant-Import, kannst du es über «Neues Gerät» manuell anlegen. Stammdaten, Kategorie, Batterietyp und Notizen lassen sich im Formular ergänzen.':'Si un appareil manque dans l’import Home Assistant, ajoutez-le manuellement avec « Nouvel appareil ». Le formulaire permet de saisir ses informations, sa catégorie, son type de pile et des notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'Cette fiche présente les informations, les tâches et l’historique de l’appareil. À l’étape suivante, retournez à la liste des tâches.','Aufgabenübersicht':'Liste des tâches','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'Cette liste présente les tâches à faire, à venir et planifiées. À l’étape suivante, ouvrez une tâche pour consulter ses détails.','Aufgabe öffnen':'Ouvrir une tâche','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'Un exemple de tâche est ouvert. Ses informations sont affichées en lecture seule ; sélectionnez « Suivant » pour revenir au guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Les tâches de vos appareils apparaissent ici. Si aucune tâche n’existe encore, vous pouvez en ajouter une depuis la fiche d’un appareil.'
   }
@@ -224,7 +230,19 @@ class WartungPanel extends HTMLElement {
     }
     this.syncLogYearFilter();
   }
-  logEntries(){return Object.values(this.data.logs||{}).filter(log=>!log.deleted_at&&this.data.devices[log.device_id]&&!['purchase','note'].includes(log.kind));}
+  logMonth(entry){
+    const key=historySortKey(entry);
+    if(key<0)return this.tr('Datum unbekannt');
+    const year=Math.floor(key/10000),month=Math.floor(key/100)%100;
+    if(!month||month>12||!/^\d{4}-\d{2}|^\d{1,2}\.\d{1,2}\./.test(entry.event_date||entry.event_period||''))return String(year);
+    return new Date(year,month-1,1).toLocaleDateString(this.localeTag(),{month:'long',year:'numeric'});
+  }
+  eventSymbol(entry){
+    const icons={purchase:['shopping','violet'],repair:['repair','today'],maintenance:['tasks','planned'],installation:['devices','accent']};
+    const [icon,tone]=entry.battery_stock_movement?['cell','done']:Object.hasOwn(icons,entry.kind)?icons[entry.kind]:['log','accent'];
+    return `<span class="event-symbol" data-tone="${tone}">${this.panelIcon(icon)}</span>`;
+  }
+  logEntries(){return Object.values(this.data.logs||{}).filter(log=>!log.deleted_at&&this.data.devices[log.device_id]&&log.kind!=='note'&&(this.includePurchases||log.kind!=='purchase'));}
   logEventYear(log){const key=historySortKey(log);return key<0?'unknown':String(Math.floor(key/10000));}
   logYearOptions(){
     const years=[...new Set(this.logEntries().map(log=>this.logEventYear(log)))];
@@ -295,15 +313,32 @@ class WartungPanel extends HTMLElement {
     if(item.kind!=='battery')return this.usageDeviceLinks(item.devices.map(device=>device.id),{inventory:true,key:item.id});
     return '<details class="small inventory-usage" data-preserve-key="battery-usage:'+E(item.id)+'"><summary><span class="inventory-usage-desktop">Geräte anzeigen</span><span class="inventory-usage-mobile">'+E(this.inventoryBatteryUsageText(item.devices,item.id))+'</span></summary><div class="usage-device-tags">'+(item.devices.map(device=>this.button('record',this.batteryUsageDeviceLabel(device,item.id),device.id)).join('')||'Kein aktives Gerät zugeordnet')+'</div></details>';
   }
-  stockBadge(item){
+  stockState(item){
     if(item.quantity==null||item.threshold==null||
        (item.kind==='battery'&&this.data.settings?.battery_no_restock?.includes(item.id)))return '';
     const [tone,label]=item.quantity<=0?['late','Aufgebraucht']:item.quantity<=item.threshold?['today','Knapp']:['done','Ausreichend'];
+    return {tone,label};
+  }
+  stockBadge(item){
+    const status=this.stockState(item);if(!status)return '';
+    const {tone,label}=status;
     return '<span class="stock-badge" data-tone="'+tone+'">'+E(this.tr(label))+'</span>';
+  }
+  stockSymbol(item){
+    const rechargeable=this.data.settings?.battery_rechargeable_types?.includes(item.id);
+    const icon=item.kind!=='battery'?'batteries':rechargeable?'recharge':/^(CR|BR|LR|SR|AG)\s*\d/i.test(item.id)?'coin':'cell';
+    return `<span class="stock-symbol" aria-hidden="true">${this.panelIcon(icon)}</span>`;
+  }
+  stockBar(item){
+    const status=this.stockState(item);
+    if(!status)return '';
+    const level=Math.min(100,Math.max(0,item.threshold>0?50*item.quantity/item.threshold:item.quantity>0?100:0));
+    const title=this.tr('Bestand im Verhältnis zur Nachkaufgrenze')+' · '+item.quantity+' / '+item.threshold;
+    return `<span class="stock-bar" data-tone="${status.tone}" style="--level:${level}%;--marker:${item.threshold>0?50:0}%" title="${E(title)}" aria-hidden="true"></span>`;
   }
   inventoryCard(item){
     const battery=item.kind==='battery',meta=battery?E(this.inventoryBatteryUsageText(item.devices,item.id)):E(item.unit)+' · Nachkaufen ab '+E(item.threshold);
-    return '<div class="row inventory-item"><div class="info"><strong>'+E(item.name)+this.stockBadge(item)+'</strong><div class="meta'+(battery?' inventory-device-count':'')+'">'+meta+'</div>'+this.inventoryUsage(item)+this.inventoryNotes(item.notes)+'</div>'+this.inventoryControls(item.kind,item.id,item.quantity,battery?item.id:item.name,item.unit,{shopUrl:item.shop_url})+'</div>';
+    return '<div class="row inventory-item"><div class="info"><strong>'+this.stockSymbol(item)+E(item.name)+this.stockBadge(item)+this.stockBar(item)+'</strong><div class="meta'+(battery?' inventory-device-count':'')+'">'+meta+'</div>'+this.inventoryUsage(item)+this.inventoryNotes(item.notes)+'</div>'+this.inventoryControls(item.kind,item.id,item.quantity,battery?item.id:item.name,item.unit,{shopUrl:item.shop_url})+'</div>';
   }
   inventoryListRow(item){
     const devices=item.devices.map(device=>device.name).join(', ')||'—';
@@ -352,15 +387,33 @@ class WartungPanel extends HTMLElement {
     const edit=this.button(battery?'editbatterytype':'material','Bearbeiten',id);
     return '<div class="inventory-controls">'+stock+'<div class="actions inventory-actions" role="group" aria-label="'+E('Aktionen für '+name)+'">'+this.shopLink(options.shopUrl,name)+(battery&&this.data.settings?.battery_no_restock?.includes(id)?'':this.button('requestpurchase','Nachkaufen',kind+':'+id,'class="inventory-purchase"'))+'<span class="inventory-desktop-actions">'+edit+'</span><details class="task-menu inventory-menu"><summary aria-label="'+E('Weitere Aktionen für '+name)+'" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">'+edit+'</div></details></div></div>';
   }
-  tabButton(id,label){
+  panelIcon(id){
     const paths={
+      coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="M9 12h6m-3-3v6"/>',
+      cell:'<rect x="6" y="4" width="12" height="18" rx="2"/><path d="M10 2h4m-5 8h6m-3-3v6m-3 5h6"/>',
+      recharge:'<rect x="2" y="5" width="17" height="14" rx="3"/><path d="M22 10v4M12 8l-4 5h5l-3 3"/>',
+      repair:'<path d="M21 6a6 6 0 0 1-8 7l-8 8-3-3 8-8a6 6 0 0 1 7-8l-4 4 4 4Z"/>',
+      weather:'<path d="M6 20a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7ZM4 4l1 1M10 2v2M2 9h2M6 9a4 4 0 0 1 7-2"/>',
+      coffee:'<path d="M3 9h14v6q0 5-5 5H8q-5 0-5-5ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2"/>',
+      window:'<path d="M4 3h16v18H4ZM12 3v18M4 12h16"/>',
+      air:'<path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M5 16h8a3 3 0 1 1-3 3"/>',
+      washer:'<path d="M4 2h16v20H4ZM4 7h16M7 4.5h1"/><circle cx="12" cy="14.5" r="4.5"/>',
+      warnings:'<rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 10v4"/>',
+      completed:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+      purchases:'<path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8M8 12h5"/>',
+      costs:'<path d="M4 7V5a2 2 0 0 1 2-2h12v4M4 7h16v13H6a2 2 0 0 1-2-2ZM20 11h-5v5h5"/>',
+      schedule:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+      shopping:'<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>',
       tasks:'<path d="m3 6 2 2 4-4m-6 12 2 2 4-4M12 6h9M12 16h9"/>',
       devices:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5"/>',
       batteries:'<path d="m3 7 9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4m-9 4v10M7.5 5l9 4"/>',
       log:'<path d="M3 11a9 9 0 1 1 2.7 7M3 4v7h7m2-4v5l3 2"/>',
       settings:'<path d="m9.5 3-.5 2.2-1.5.9-2.2-.6-2 3.5L5 10.6v2.8L3.3 15l2 3.5 2.2-.6 1.5.9.5 2.2h5l.5-2.2 1.5-.9 2.2.6 2-3.5-1.7-1.6v-2.8L20.7 9l-2-3.5-2.2.6-1.5-.9-.5-2.2Z"/><circle cx="12" cy="12" r="3.2"/>'
     };
-    return `<button data-action="tab" data-id="${E(id)}" data-tour-target="tab-${E(id)}" aria-label="${E(label)}" title="${E(label)}" aria-current="${this.tab===id?'page':'false'}"><svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[id]||''}</svg><span>${id==='batteries'?'Verbrauchs&shy;material':id==='settings'?'Einstel&shy;lungen':E(label)}</span></button>`;
+    return `<svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[id]||''}</svg>`;
+  }
+  tabButton(id,label){
+    return `<button data-action="tab" data-id="${E(id)}" data-tour-target="tab-${E(id)}" aria-label="${E(label)}" title="${E(label)}" aria-current="${this.tab===id?'page':'false'}">${this.panelIcon(id)}<span>${id==='batteries'?'Verbrauchs&shy;material':id==='settings'?'Einstel&shy;lungen':E(label)}</span></button>`;
   }
   archived(d){return !!(d.archived||d.archived_at);}
   draw(){
@@ -537,19 +590,63 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .task-grid>.task-tile,.task-grid>.row,.device-grid>.row,.log-list>.row,.settings-card,.history-row{
   border:1px solid var(--edge);border-radius:13px;box-shadow:0 1px 3px #00000009;backdrop-filter:none
 }
-.today-task-section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;
-  background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:16px;padding:16px}
+.today-task-section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;
+  background:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 74%),var(--tint);
+  border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:16px;padding:15px}
 .today-task-section h2,.today-task-section p{margin:0}
-.today-task-section p,.today-task-section .task-grid{grid-column:1/-1;min-width:0}
-.today-task-section .task-tile.today-task-selected{border-inline-start:4px solid var(--accent);background:var(--tile-surface)}
-.daily-progress{display:flex;gap:12px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
-.daily-progress b{margin-inline-start:6px}
-.daily-progress progress{width:128px;height:9px;accent-color:var(--accent)}
+.today-task-section:has(.daily-progress) h2{padding-inline-start:64px}
+.today-task-section .task-grid{grid-column:1/-1;min-width:0;margin-top:10px}
+.today-task-section .task-tile.today-task-selected{background:var(--tile-surface);border:1px solid var(--edge);box-shadow:none}
+.today-task-selected .task-controls .task-primary{background:var(--accent);color:var(--canvas)}
+.daily-progress{position:relative;padding-inline-start:64px;font-size:13px;grid-column:1;line-height:20px}
+.day-ring{position:absolute;bottom:0;left:0;width:51px;height:51px;border-radius:50%;padding:4px;background:conic-gradient(var(--accent) var(--progress),var(--edge) 0)}
+.day-ring b{display:grid;place-items:center;background:var(--tile-surface);height:100%;border-radius:50%;font-variant-numeric:tabular-nums}
+.daily-progress progress{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.day-help{grid-column:2;grid-row:1/3}
+.day-help summary{list-style:none;text-align:center;cursor:pointer;color:var(--accent);font-size:21px;min-width:42px;line-height:42px}
+.day-help summary::-webkit-details-marker{display:none}
+.day-help[open]{display:contents}
+.day-help[open] summary{grid-column:2;grid-row:1/3}
+.day-help p{grid-column:1/-1;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){
+  #completion-undo:not([hidden]){animation:completion-in .28s ease-out}
+  @keyframes completion-in{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0 0}}
+}
 [data-tone=late]{--tone:var(--danger)}
 [data-tone=today]{--tone:color-mix(in srgb,#fe8515 48%,var(--ink))}
-[data-tone=soon]{--tone:color-mix(in srgb,#e8ba09 45%,var(--ink))}
+[data-tone=soon]{--tone:color-mix(in srgb,#4198ff 56%,var(--ink))}
 [data-tone=planned]{--tone:color-mix(in srgb,#4198ff 52%,var(--ink))}
 [data-tone=done]{--tone:color-mix(in srgb,#1daa64 52%,var(--ink))}
+.settings-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tile-gap);margin:0}
+.settings-metrics>[data-tone=accent]{--tone:var(--accent)}
+.settings-metrics>[data-tone=violet]{--tone:color-mix(in srgb,#9862ef 65%,var(--ink))}
+.settings-metrics>button{
+  display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:space-between;position:relative;text-align:left;white-space:normal;color:var(--ink);min-width:0;
+  padding:16px 18px;gap:6px;border:1px solid var(--edge);border-radius:13px;
+  background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--tone) 8%,transparent)),var(--tile-surface)
+}
+.metric-label{font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.metric-value{margin:0 42px 0 0;font-size:30px;font-weight:650;line-height:36px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.settings-metrics svg{position:absolute;top:16px;right:16px;width:36px;height:36px;padding:8px;border-radius:11px;color:var(--tone);background:color-mix(in srgb,currentColor 12%,transparent)}
+.settings-metrics>button:is(:hover,:focus-visible,[aria-expanded=true]){border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+.metric-value.money{margin:0;padding-top:0;font-size:clamp(18px,2cqi,25px);line-height:1.3}
+.metric-value.money small{display:block;color:var(--muted);font-size:12px;line-height:18px}
+.settings-metrics>button:has(.money) svg{top:9px;width:28px;height:28px;padding:5px}
+.metric-heading,.metric-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.metric-heading{margin-bottom:12px}
+.metric-heading h2{margin:0}
+.metric-row{padding:9px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.metric-row>div:first-child{flex:1;min-width:120px}
+.metric-row>div:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.metric-row strong{display:block}
+#metric-detail{scroll-margin-top:12px}
+@container(max-width:780px){
+  .settings-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .settings-metrics>button{padding:12px}
+  .settings-metrics svg{top:12px;right:12px;width:32px;height:32px;padding:7px}
+  .metric-value{font-size:25px;line-height:32px;margin-right:34px}
+  .metric-label{font-size:13px}
+}
 .task-tile .task-deadline[data-tone],.stock-badge{
   color:var(--tone,var(--muted));background:color-mix(in srgb,currentColor 9%,transparent);
   padding:4px 8px;border-radius:8px;line-height:1.3;font-size:12px;
@@ -564,9 +661,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .timeline .history-row::after{inset-inline-start:-17px;top:19px;width:8px;height:8px;border-radius:50%}
 @container(max-width:1150px){.task-tile .task-deadline[data-tone]{justify-self:start}}
 @container(max-width:700px){
-  .today-task-section{grid-template-columns:minmax(0,1fr);padding:12px}
-  .daily-progress{justify-content:space-between}
-  .daily-progress progress{width:38%}
+  .today-task-section{padding:12px}
   .main button:not(.device-name),dialog button,.task-menu>summary,.history-row .history-actions button{min-height:44px}
   .task-menu>summary{min-width:44px}
   .inventory-item>.info>strong{flex-wrap:wrap}
@@ -593,6 +688,70 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 @container (max-width:345px){
   .record-task-list>.completed-task{grid-template-columns:minmax(0,1fr);grid-template-areas:'content' 'deadline' 'controls'}
   .completed-task .task-controls{margin-top:6px}
+}
+.device-symbol,.category-title{--symbol-color:color-mix(in srgb,hsl(var(--hue) 85% 61%) 64%,var(--ink))}
+.device-symbol{display:inline-grid;place-items:center;background:color-mix(in srgb,var(--symbol-color) 13%,transparent);color:var(--symbol-color);width:36px;height:36px;border-radius:11px;margin:0;grid-area:icon}
+.device-symbol svg{width:21px;height:21px}
+:is(.task-grid,.record-task-list)>.task-tile:has(>.device-symbol){
+  grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'icon content controls' 'icon deadline controls';gap:4px 12px;padding:13px}
+.task-tile:has(>.device-symbol) .task-content{align-self:end}
+.task-action-text{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.task-tile .task-deadline[data-tone]{align-self:start;justify-self:start;flex-direction:row;text-align:left;flex-wrap:wrap;align-items:baseline;gap:4px;font-size:12px;padding:0;background:none;min-width:0}
+.task-deadline[data-tone]::before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%;align-self:center}
+@container(max-width:700px){
+ .main:has(.task-section) .toolbar{flex-wrap:nowrap;gap:9px;margin-bottom:16px}
+ .main:has(.task-section) .toolbar .searchbox{min-width:0}
+ .main:has(.task-section) .toolbar select:not([hidden]){width:95px;flex:none}
+}
+.task-grid,.record-task-list{container-type:inline-size}
+@container(max-width:460px){
+ .task-tile:has(>.device-symbol) .task-controls{flex-direction:column;gap:0}
+ .task-tile:has(>.device-symbol) .device-symbol{width:32px;height:32px}
+ .task-tile:has(>.device-symbol) .task-primary{max-width:104px;white-space:normal;overflow-wrap:anywhere}
+ :is(.task-grid,.record-task-list)>.task-tile:has(>.device-symbol){gap:4px 8px;padding:10px}
+}
+@container(max-width:305px){
+ :is(.task-grid,.record-task-list)>.task-tile:has(>.device-symbol){grid-template-columns:auto minmax(0,1fr);grid-template-areas:'icon content' 'icon deadline' 'controls controls'}
+ .task-tile:has(>.device-symbol) .task-controls{flex-direction:row;justify-content:end}
+}
+.category-title{display:flex;align-items:center;gap:8px}
+.category-title:before{content:'';width:4px;height:17px;background:var(--symbol-color);border-radius:4px}
+.device-grid .row[data-overdue]{border-left:3px solid var(--danger)}
+.device-card-content{position:relative;padding-inline-start:47px}
+.device-card-title .device-symbol{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.battery-meter,.stock-bar{position:relative;display:inline-block;background:var(--edge);border-radius:6px}
+.battery-meter{width:25px;height:11px;margin:0 7px 0 4px;vertical-align:middle;border:1px solid var(--muted);border-radius:3px}
+.battery-meter:after{content:'';position:absolute;right:-4px;top:2px;width:2px;height:5px;background:var(--muted)}
+.battery-meter:before,.stock-bar:before{content:'';display:block;height:100%;border-radius:inherit;background:var(--tone);width:var(--level)}
+.record-photo{display:block;object-fit:contain;border-radius:12px;background:var(--wash)}
+.photo-field{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.photo-field label{min-width:0;max-width:100%}
+.stock-symbol,.event-symbol{display:inline-grid;place-items:center;vertical-align:middle;border-radius:10px;background:color-mix(in srgb,currentColor 12%,var(--tile-surface));color:var(--tone,var(--accent));width:32px;height:32px;flex:none}
+.stock-symbol{margin-right:7px;color:color-mix(in srgb,#9862ef 61%,var(--ink))}
+.inventory-item>.info>strong{display:flex;align-items:center;flex-wrap:wrap;row-gap:5px}
+.stock-bar{height:5px;flex:0 0 100%;margin:4px 0}
+.stock-bar:after{content:'';position:absolute;left:var(--marker);top:-2px;height:9px;width:2px;background:var(--muted)}
+.inventory-item:has([data-tone=late]){border-left:3px solid var(--danger)}
+.inventory-item:has([data-tone=today]){border-left:3px solid var(--warning-color,#ee9c41)}
+.event-symbol[data-tone=violet]{--tone:color-mix(in srgb,#9862ef 65%,var(--ink))}
+.log-list>.log-entry{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:start;position:relative;margin-left:44px}
+.log-list>.log-entry:has(+.log-entry):before{content:'';position:absolute;left:-29px;top:30px;height:calc(100% + var(--tile-gap) + 2px);width:2px;background:var(--edge)}
+.event-symbol{position:absolute;left:-44px;top:12px}
+.log-cost{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.year-chart ol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0}
+.year-chart li{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;font-size:12px;color:var(--muted)}
+.year-chart b{font-weight:550;color:var(--ink)}
+.year-chart li span{background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));width:min(75%,36px);border-radius:5px 5px 1px 1px}
+@container(max-width:700px){
+  .log-list>.log-entry{grid-template-columns:minmax(0,1fr) auto;padding:11px;gap:5px 8px}
+  .log-entry .info{grid-row:2;grid-column:1/-1}
+  .log-entry .log-date{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+  .log-entry .log-cost{grid-column:2;grid-row:1;font-size:12px}
+  .device-card-heading{gap:5px}
+  .device-card-content{padding-inline-start:39px}
+  .device-card-title .device-symbol{width:32px;height:32px;top:0;transform:none}
+  .inventory-item>.info>strong{padding-bottom:5px}
+  .year-chart ol{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}
 }
 </style><header><div class="header-title"><button class="sidebar-toggle" ${this.needsSidebarToggle()?'':'hidden'} data-action="sidebarmenu" type="button" aria-label="Home-Assistant-Navigation öffnen" title="Home-Assistant-Navigation öffnen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="header-brand"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true" focusable="false" viewBox="0 0 256 256">
  <rect x="12" y="12" width="232" height="232" rx="56" fill="#147d8b"/>
@@ -640,8 +799,9 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
     if(!plan||plan.date!==this.data.today)return '';
     const done=Object.keys(plan.completed||{}).length,total=done+this.todayTaskIds().size;
     if(!total)return '';
-    const label=this.tr('Erledigt heute');
-    return `<div class="daily-progress"><span>${E(label)} <b>${done} / ${total}</b></span><progress value="${done}" max="${total}" aria-label="${E(label)}"></progress></div>`;
+    const remaining=total-done;
+    const text=remaining>1?remaining+' '+this.tr('Aufgaben übrig'):this.tr(remaining?'Eine Aufgabe übrig':'Alles erledigt');
+    return `<div class="daily-progress"><span class="day-ring" style="--progress:${100*done/total}%" aria-hidden="true"><b>${done}/${total}</b></span><span>${E(text)}</span><progress value="${done}" max="${total}" aria-label="${E(this.tr('Erledigt heute'))}"></progress></div>`;
   }
   todayTaskId(v){return v.rule_id||'battery:'+v.device_id;}
   todayTaskIds(){return new Set(this.data?.today_tasks?.date===this.data?.today?this.data.today_tasks.rule_ids||[]:[]);}
@@ -660,6 +820,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
   }
   deviceMaterialText(device){const names=this.deviceMaterials(device).map(material=>material.name);return names.length?'Verbrauchsmaterial: '+names.join(', '):'';}
   shoppingNotes(item){return [...new Set([item.notes,item.battery_type?this.data.settings?.battery_notes?.[item.battery_type]:this.data.settings?.consumables?.[item.consumable_id]?.notes].filter(note=>typeof note==='string'&&note.trim()))].join('\n\n');}
+  shoppingRow(x){return `<div class="row"><div class="info"><strong>${E(x.name)}</strong>${x.battery_type?`<div class="meta">Vorrat: ${E(x.quantity_remaining??0)} Stück</div>`:''}${this.shoppingNotes(x)?`<p class="small sub shopping-notes" style="white-space:pre-wrap;overflow-wrap:anywhere">${E(this.shoppingNotes(x))}</p>`:''}</div>${x.requested_quantity?`<span class="small sub">${E(x.requested_quantity)} ${E(x.requested_unit||'Stück')}</span>`:''}<div class="task-controls shopping-controls">${this.shopLink(this.shoppingShopUrl(x),x.name)}${this.button('bought','Eingekauft',x.id)}<details class="task-menu"><summary aria-label="${E('Weitere Aktionen für '+x.name)}" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">${this.button('editshopping','Bearbeiten',x.id)}${this.button('deleteshopping','Entfernen',x.id)}</div></details></div></div>`;}
   shoppingMatches(item){
     const devices=Object.values(this.data.devices).filter(device=>!device.deleted_at&&(item.battery_type&&device.battery_type===item.battery_type||item.consumable_id&&this.deviceMaterials(device).some(material=>material.id===item.consumable_id)||(this.data.settings?.battery_device_links?.[item.battery_type]||[]).includes(device.id)));
     return this.searchWordsMatch(this.taskQuery,[item.name,item.battery_type,...devices.map(device=>device.name)]);
@@ -685,6 +846,22 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
     return {text:`${state.value} % · ${this.batteryThresholdLabel(threshold)}`,title:threshold.valid?`Warnschwelle aus ${threshold.entity}. Die Warnung gilt strikt unter diesem Wert.`:`${threshold.entity} ist nicht verfügbar oder ungültig; Ersatzschwelle 20 %.`};
   }
   updateBatteryWarnings(){
+    if(this.tab==='settings'&&this.data){
+      const tile=this.shadowRoot.querySelector('.settings-metrics [data-id="warnings"]');
+      if(tile){
+        const warnings=this.lowBatteryDevices(this.data);
+        const number=tile.querySelector('.metric-value');
+        if(number.textContent!==String(warnings.length)){
+          number.textContent=String(warnings.length);
+          tile.dataset.tone=warnings.length?'late':'done';
+        }
+        if(this.openMetric==='warnings'){
+          const detail=this.shadowRoot.querySelector('#metric-detail');
+          const html=this.metricDetail('warnings',this.tr('Batteriewarnungen'),warnings);
+          if(detail&&detail.innerHTML!==html&&!detail.querySelector(":focus"))detail.innerHTML=html;
+        }
+      }
+    }
     for(const el of this.shadowRoot.querySelectorAll?.('[data-battery-warning-device]')||[]){
       const warning=this.batteryWarning({device_id:el.dataset.batteryWarningDevice,rule_id:el.dataset.batteryWarningRule,name:el.dataset.batteryWarningName,automatic_battery:el.dataset.batteryWarningAutomatic==='true'});
       const text=this.tr(warning?.text||''),title=this.tr(warning?.title||'');
@@ -707,13 +884,27 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
     const rule=this.data.rules[v.rule_id],date=dateText(rule.last_completed)||'Datum unbekannt',next=dateText(v.due),name=rule.kind==='rotation'?rule.name:v.name;
     return `<article class="task-tile completed-task" aria-label="${E(name+' – erledigt')}"><div class="task-content"><div class="task-title">${E(name)}</div><div class="small sub">Nächster Termin: ${E(next)}${rule.kind==='rotation'?'<br>Nächste Aufgabe: '+E(v.name):''}</div></div><div class="task-deadline"><span>Erledigt</span><strong>${E(date)}</strong></div><div class="task-controls">${this.button('rule','Bearbeiten',v.rule_id)}${this.button('deleterule','Entfernen',v.rule_id)}</div></article>`;
   }
+  relativeDue(date){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';
+    const days=(Date.parse(date)-Date.parse(this.data.today))/86400000;
+    if(!Number.isInteger(days))return '';
+    if(!days)return this.tr('Heute');
+    if(days<0){
+      const n=-days;
+      return {de:n+(n===1?' Tag':' Tage')+' überfällig',en:n+(n===1?' day':' days')+' overdue',fr:n+(n===1?' jour':' jours')+' de retard'}[this.language()];
+    }
+    if(days>UI_UPCOMING_DAYS)return dateText(date);
+    const relative=new Intl.RelativeTimeFormat(this.localeTag(),{numeric:'auto'}).format(days,'day');
+    return relative.charAt(0).toUpperCase()+relative.slice(1)+' · '+dateText(date);
+  }
   task(v,todayToggle=false,todaySelected=false){
     const r=this.data.rules[v.rule_id]||{},warning=this.batteryWarning(v);
     const observed=v.status==='on_demand'?(v.observed_interval_days!=null?'Beobachteter Abstand: '+v.observed_interval_days+' Tage. Orientierung: '+dateText(v.estimated_due)+'. Maßgeblich bleibt die Geräteanzeige.':'Intervall noch nicht ableitbar: '+(v.observations||0)+' dokumentierte Erledigungen.') : '';
     const note=[r.review_note,observed,v.automatic_battery?`Die Aufgabe bleibt sichtbar, bis Home Assistant mindestens ${this.batteryThreshold().value} % meldet. ${this.batteryThreshold().valid?'Schwellenwert aus '+this.batteryThreshold().entity+'.':'Schwellenwert-Helfer nicht verfügbar; Ersatzwert 20 %.'} Ein erfasster Wechsel bucht die verwendete Menge aus dem Verbrauchsmaterial ab.`:null].filter(Boolean).join('\n');
     const date=v.due;
+    const relative=!v.automatic_battery&&this.relativeDue(date);
     const late=v.status==='overdue';
-    const tone=late?'late':v.status==='due'||date===this.data.today?'today':
+    const tone=late||(relative&&date<this.data.today)?'late':v.status==='due'||date===this.data.today?'today':
       !date?'none':this.taskGroup(v)==='soon'?'soon':'planned';
     const caption=v.automatic_battery?'Batterie':date?(late?'Überfällig seit':'Fällig'):'Status';
     const dateValue=v.automatic_battery?v.battery_value+' %':date?dateText(date):S[v.status];
@@ -723,7 +914,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
     const more=v.automatic_battery?this.button('device','Bearbeiten',v.device_id)+this.button('deletebattery','Entfernen',v.device_id):this.button('rule','Bearbeiten',v.rule_id)+this.button('completion','Nachtragen',v.rule_id)+this.button('deleterule','Entfernen',v.rule_id);
     const noteText=datesInText(note);
     const todayAttrs=todayToggle?` data-today-task-toggle="${E(this.todayTaskId(v))}" tabindex="0" role="group"`:'';
-    return `<article class="task-tile${todaySelected?' today-task-selected':''}"${todayAttrs} aria-label="${E((todayToggle?this.tr('Heute-Aufgaben auswählen')+': ':'')+v.device_name+' – '+v.name)}"><div class="task-content"><div class="task-title">${this.button('record',v.device_name,v.device_id,'class="device-name"')}<span aria-hidden="true"> · </span><span>${E(v.name)}${this.taskBatteryDetail(v)?' · '+E(this.taskBatteryDetail(v)):''}</span></div><div class="small sub battery-warning" data-battery-warning-device="${E(v.device_id)}" data-battery-warning-rule="${E(v.rule_id)}" data-battery-warning-name="${E(v.name)}" data-battery-warning-automatic="${!!v.automatic_battery}" title="${E(warning?.title||'')}" ${warning?'':'hidden'}>${E(warning?.text||'')}</div>${note?`<details class="task-card-note"><summary title="${E(noteText)}">${E(noteText)}</summary><p>${E(noteText)}</p></details>`:''}</div><div data-tone="${tone}" class="task-deadline${late?' is-overdue':''}"><span>${E(caption)}</span><strong ${v.automatic_battery?`data-battery-task-value="${E(v.device_id)}"`:''}>${E(dateValue)}</strong></div><div class="task-controls">${primary}<details class="task-menu"><summary aria-label="${E('Weitere Aktionen für '+v.device_name+' – '+v.name)}" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">${more}</div></details></div></article>`;
+    return `<article class="task-tile${todaySelected?' today-task-selected':''}"${todayAttrs} aria-label="${E((todayToggle?this.tr('Heute-Aufgaben auswählen')+': ':'')+v.device_name+' – '+v.name)}">${this.deviceSymbol(this.data.devices[v.device_id]||{name:v.device_name})}<div class="task-content"><div class="task-title">${this.button('record',v.device_name,v.device_id,'class="device-name"')}<span class="task-action-text">${E(v.name)}${this.taskBatteryDetail(v)?' · '+E(this.taskBatteryDetail(v)):''}</span></div><div class="small sub battery-warning" data-battery-warning-device="${E(v.device_id)}" data-battery-warning-rule="${E(v.rule_id)}" data-battery-warning-name="${E(v.name)}" data-battery-warning-automatic="${!!v.automatic_battery}" title="${E(warning?.title||'')}" ${warning?'':'hidden'}>${E(warning?.text||'')}</div>${note?`<details class="task-card-note"><summary title="${E(noteText)}">${E(noteText)}</summary><p>${E(noteText)}</p></details>`:''}</div><div data-tone="${tone}" class="task-deadline${late?' is-overdue':''}" title="${E(dateValue)}">${relative?'':'<span>'+E(caption)+'</span>'}<strong ${v.automatic_battery?`data-battery-task-value="${E(v.device_id)}"`:''}>${E(relative||dateValue)}</strong></div><div class="task-controls">${primary}<details class="task-menu"><summary aria-label="${E('Weitere Aktionen für '+v.device_name+' – '+v.name)}" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">${more}</div></details></div></article>`;
   }
   logRecordedTime(log){const value=log.recorded_at,date=typeof value==='string'&&value.trim()?new Date(value):null;if(!date||!Number.isFinite(date.getTime()))return '<span class="log-time">Uhrzeit unbekannt</span>';const timezone=this.data.timezone||'Europe/Zurich',locale=({de:'de-CH',en:'en-GB',fr:'fr-CH'})[this.language()],time=date.toLocaleTimeString(locale,{timeZone:timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),full=date.toLocaleString(locale,{timeZone:timezone,day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});return `<time class="log-time" datetime="${E(date.toISOString())}" title="${E('Erfasst am '+full)}">${E(time)}</time>`;}
   history(l){
@@ -742,22 +933,26 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
       const soon=rows.filter(v=>this.taskGroup(v)==='soon').sort((a,b)=>this.taskSort(a,b));
       const planned=rows.filter(v=>this.taskGroup(v)==='planned').sort((a,b)=>this.taskSort(a,b));
       const onDemand=rows.filter(v=>this.taskGroup(v)==='on_demand').sort((a,b)=>this.taskSort(a,b));
-      html=`<section class="task-section today-task-section"><h2>Heute erledigen<span class="tag count-tag">${today.length}</span></h2>${this.dailyProgress()}<p class="small sub">Klicke auf die Kachel einer Aufgabe unter «Zu erledigen», um sie für heute auszuwählen. Wenn Du sie hier anklickst, wird sie wieder entfernt. Die Auswahl wird um Mitternacht zurückgesetzt.</p>${today.length?`<div class="task-grid">${today.map(v=>this.task(v,true,true)).join('')}</div>`:''}</section>`;
+      html=`<section class="task-section today-task-section"><h2>Heute erledigen</h2>${this.dailyProgress()}<details class="day-help" data-preserve-key="day-help"><summary aria-label="${E(this.tr('Tagesauswahl erklären'))}">ⓘ</summary><p class="small sub">Klicke auf die Kachel einer Aufgabe unter «Zu erledigen», um sie für heute auszuwählen. Wenn Du sie hier anklickst, wird sie wieder entfernt. Die Auswahl wird um Mitternacht zurückgesetzt.</p></details>${today.length?`<div class="task-grid">${today.map(v=>this.task(v,true,true)).join('')}</div>`:''}</section>`;
       for(const [label,items] of [['Zu erledigen',now],['Bald fällig',soon],['Geplant',planned],['Nach Geräteanzeige',onDemand]]){
         if(!items.length&&!(label==='Zu erledigen'&&this.taskPeriod!=='soon'))continue;
         html+=`<section class="task-section" ${label==='Zu erledigen'?'data-tour-target="tasks-list"':''}><h2>${label}<span class="tag count-tag">${items.length}</span></h2>${items.length?'<div class="task-grid">'+items.map(v=>this.task(v,label==='Zu erledigen',false)).join('')+'</div>':'<p class="task-empty">Keine passenden Aufgaben.</p>'}${label==='Zu erledigen'?this.button('addtask','Aufgabe hinzufügen','','data-tour-target="task-create"'):''}</section>`;
       }
       if(this.taskPeriod==='soon')html+=this.button('addtask','Aufgabe hinzufügen');
       const shopping=Object.values(d.shopping).filter(x=>!x.done&&this.taskPeriod!=='soon'&&this.shoppingMatches(x));
-      if(shopping.length||(!this.taskQuery&&this.taskPeriod!=='soon'))html+=`<section class="task-section"><h2>Nachkaufen<span class="tag count-tag">${shopping.length}</span></h2><div class="task-grid">${shopping.map(x=>`<div class="row"><div class="info"><strong>${E(x.name)}</strong>${x.battery_type?`<div class="meta">Vorrat: ${E(x.quantity_remaining??0)} Stück</div>`:''}${this.shoppingNotes(x)?`<p class="small sub shopping-notes" style="white-space:pre-wrap;overflow-wrap:anywhere">${E(this.shoppingNotes(x))}</p>`:''}</div>${x.requested_quantity?`<span class="small sub">${E(x.requested_quantity)} ${E(x.requested_unit||'Stück')}</span>`:''}<div class="task-controls shopping-controls">${this.shopLink(this.shoppingShopUrl(x),x.name)}${this.button('bought','Eingekauft',x.id)}<details class="task-menu"><summary aria-label="${E('Weitere Aktionen für '+x.name)}" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">${this.button('editshopping','Bearbeiten',x.id)}${this.button('deleteshopping','Entfernen',x.id)}</div></details></div></div>`).join('')}</div>${shopping.length?'':'<p class="task-empty">Keine offenen Einkäufe.</p>'}${this.button('shopping','Nachkauf hinzufügen')}</section>`;
+      if(shopping.length||(!this.taskQuery&&this.taskPeriod!=='soon'))html+=`<section class="task-section"><h2>Nachkaufen<span class="tag count-tag">${shopping.length}</span></h2><div class="task-grid">${shopping.map(x=>this.shoppingRow(x)).join('')}</div>${shopping.length?'':'<p class="task-empty">Keine offenen Einkäufe.</p>'}${this.button('shopping','Nachkauf hinzufügen')}</section>`;
       if(!rows.length&&!shopping.length&&!today.length)html+='<p class="task-empty">Keine Aufgaben für diese Auswahl.</p>';
     }
-    if(this.tab==='devices'){if(this.selected&&d.devices[this.selected]){const a=d.devices[this.selected];const allViews=[...d.views,...this.batteryTasks()].filter(v=>v.device_id===a.id),views=allViews.filter(v=>!this.completedOneOff(v)&&!this.completedForNow(v)),completed=allViews.filter(v=>this.completedForNow(v));const logs=Object.values(d.logs).filter(l=>l.device_id===a.id).sort(compareHistory);html=`${this.button('back','Zurück zur Geräteübersicht')}<h2>${E(a.name)}${this.archived(a)?' (archiviert)':''}</h2><div class="device-summary" data-tour-target="device-summary"><span>Kategorie: ${E(this.category(a))}</span><span>${[a.area,a.manufacturer,a.model].filter(Boolean).map(E).join(' / ')}</span><span>Kaufdatum: ${E(dateText(a.purchase_date||a.purchase_period||'unbekannt'))}${a.serial?' / Seriennummer: '+E(a.serial):''}</span>${a.battery_type?`<span>Batterie: ${E(a.battery_quantity||1)} × ${E(a.battery_type)}</span>`:''}${this.deviceMaterialText(a)?`<span>${E(this.deviceMaterialText(a))}</span>`:''}${this.batteryBadge(a)}</div><div class="actions">${this.button('device','Daten bearbeiten',a.id)}${!this.archived(a)?this.button('newrule','Neue Aufgabe',a.id,'data-tour-target="device-task-create"')+this.button('log','Aufgabe nachtragen',a.id)+(a.battery_type&&!/fest.*verbaut/i.test(a.battery_type)?this.button('batterylog','Batteriewechsel erfassen',a.id):''):''}${a.predecessor_id?this.button('record','Vorgänger',a.predecessor_id):''}${a.successor_id?this.button('record','Nachfolger',a.successor_id):''}${this.button('duplicatedevice','Duplizieren',a.id)}${this.button('delete','Entfernen',a.id)}</div>${a.ha_device_id?`<p><a class="tag ha-device-link" href="/config/devices/device/${E(a.ha_device_id)}" target="_blank" rel="noopener">${E(this.haDeviceName(a))} (HA)</a></p>`:'<p class="sub">Manuelle Geräteakte</p>'}${this.deviceNotes(a)}${this.relatedDevices(a)}<div class="split record-layout"><section><h2>Aufgaben</h2><div class="record-task-list">${views.map(v=>this.task(v)).join('')||'<p>Keine offenen Aufgaben.</p>'}</div>${completed.length?`<details class="completed-tasks" data-preserve-key="completed-tasks:${E(a.id)}"><summary>Erledigte Aufgaben <span class="tag count-tag">${completed.length}</span></summary><div class="record-task-list">${completed.map(v=>this.completedTask(v)).join('')}</div></details>`:''}</section><section class="timeline"><h2>Historie</h2>${logs.map(l=>this.history(l)).join('')||'<p>Noch keine Einträge.</p>'}</section></div>`;}else{html=`<div class="actions">${this.button('device','Neues Gerät','','data-tour-target="device-create"')}${this.button('initialcapture','Import von Home Assistant','','data-tour-target="device-import"')}</div><div class="index-switch" role="group" aria-label="Gerätebestand">${this.button('devicemode','Aktiv','active',`aria-pressed="${this.deviceMode==='active'}"`)}${this.button('devicemode','Lager','storage',`aria-pressed="${this.deviceMode==='storage'}"`)}${this.button('devicemode','Archiv','archive',`aria-pressed="${this.deviceMode==='archive'}"`)}${this.button('devicemode','Papierkorb','trash',`aria-pressed="${this.deviceMode==='trash'}"`)}</div>${['storage','archive','trash'].includes(this.deviceMode)?`<p class="small sub device-mode-hint">${E(this.deviceModeHint(this.deviceMode))}</p>`:''}<div>${this.deviceMode==='trash'?this.trashView(d):this.deviceList(this.deviceMode==='archive')}</div>`;}}
+    if(this.tab==='devices'){if(this.selected&&d.devices[this.selected]){const a=d.devices[this.selected];const allViews=[...d.views,...this.batteryTasks()].filter(v=>v.device_id===a.id),views=allViews.filter(v=>!this.completedOneOff(v)&&!this.completedForNow(v)),completed=allViews.filter(v=>this.completedForNow(v));const logs=Object.values(d.logs).filter(l=>l.device_id===a.id).sort(compareHistory);html=`${this.button('back','Zurück zur Geräteübersicht')}<h2>${E(a.name)}${this.archived(a)?' (archiviert)':''}</h2><div class="device-summary" data-tour-target="device-summary">${this.devicePhoto(a)}<span>Kategorie: ${E(this.category(a))}</span><span>${[a.area,a.manufacturer,a.model].filter(Boolean).map(E).join(' / ')}</span><span>Kaufdatum: ${E(dateText(a.purchase_date||a.purchase_period||'unbekannt'))}${a.serial?' / Seriennummer: '+E(a.serial):''}</span>${a.battery_type?`<span>Batterie: ${E(a.battery_quantity||1)} × ${E(a.battery_type)}</span>`:''}${this.deviceMaterialText(a)?`<span>${E(this.deviceMaterialText(a))}</span>`:''}${this.batteryBadge(a)}</div><div class="actions">${this.button('device','Daten bearbeiten',a.id)}${!this.archived(a)?this.button('newrule','Neue Aufgabe',a.id,'data-tour-target="device-task-create"')+this.button('log','Aufgabe nachtragen',a.id)+(a.battery_type&&!/fest.*verbaut/i.test(a.battery_type)?this.button('batterylog','Batteriewechsel erfassen',a.id):''):''}${a.predecessor_id?this.button('record','Vorgänger',a.predecessor_id):''}${a.successor_id?this.button('record','Nachfolger',a.successor_id):''}${this.button('duplicatedevice','Duplizieren',a.id)}${this.button('delete','Entfernen',a.id)}</div>${a.ha_device_id?`<p><a class="tag ha-device-link" href="/config/devices/device/${E(a.ha_device_id)}" target="_blank" rel="noopener">${E(this.haDeviceName(a))} (HA)</a></p>`:'<p class="sub">Manuelle Geräteakte</p>'}${this.deviceNotes(a)}${this.relatedDevices(a)}<div class="split record-layout"><section><h2>Aufgaben</h2><div class="record-task-list">${views.map(v=>this.task(v)).join('')||'<p>Keine offenen Aufgaben.</p>'}</div>${completed.length?`<details class="completed-tasks" data-preserve-key="completed-tasks:${E(a.id)}"><summary>Erledigte Aufgaben <span class="tag count-tag">${completed.length}</span></summary><div class="record-task-list">${completed.map(v=>this.completedTask(v)).join('')}</div></details>`:''}</section><section class="timeline"><h2>Historie</h2>${logs.map(l=>this.history(l)).join('')||'<p>Noch keine Einträge.</p>'}</section></div>`;}else{html=`<div class="actions">${this.button('device','Neues Gerät','','data-tour-target="device-create"')}${this.button('initialcapture','Import von Home Assistant','','data-tour-target="device-import"')}</div><div class="index-switch" role="group" aria-label="Gerätebestand">${this.button('devicemode','Aktiv','active',`aria-pressed="${this.deviceMode==='active'}"`)}${this.button('devicemode','Lager','storage',`aria-pressed="${this.deviceMode==='storage'}"`)}${this.button('devicemode','Archiv','archive',`aria-pressed="${this.deviceMode==='archive'}"`)}${this.button('devicemode','Papierkorb','trash',`aria-pressed="${this.deviceMode==='trash'}"`)}</div>${['storage','archive','trash'].includes(this.deviceMode)?`<p class="small sub device-mode-hint">${E(this.deviceModeHint(this.deviceMode))}</p>`:''}<div>${this.deviceMode==='trash'?this.trashView(d):this.deviceList(this.deviceMode==='archive')}</div>`;}}
     if(this.tab==='batteries')html=this.inventoryView();
     if(this.tab==='settings')html=this.settingsView(d);
     if(this.tab==='log'){
       const logs=this.logEntries().filter(l=>!this.logYearFilter||this.logEventYear(l)===this.logYearFilter).filter(l=>{const device=d.devices[l.device_id],title=d.rules[l.rule_id]?.name||'';const text=searchText([device.name,device.area,title,l.note,l.kind,l.battery_stock_movement?'Batterien gewechselt':'',l.battery_stock_movement?.type,l.event_date,l.event_period,dateText(l.event_date||l.event_period)].filter(Boolean).join(' '));return searchText(this.logQuery).split(' ').every(word=>text.includes(word));}).sort(compareHistory);
-      html=`<div class="log-list">${logs.map(l=>{const device=d.devices[l.device_id],title=l.battery_stock_movement?'Batterien gewechselt':d.rules[l.rule_id]?.name||this.eventTypeLabel(l.kind);return `<div class="row log-entry"><div class="log-date"><span>${E(dateText(l.event_date||l.event_period||'unbekannt'))}</span>${this.logRecordedTime(l)}</div><div class="info">${this.button('record',device.name,device.id,'class="device-name"')} · <strong>${E(title)}</strong>${l.note?`<div class="small sub">${E(datesInText(l.note))}</div>`:''}${l.material_stock_movement?`<div class="small sub">Verbrauch: ${E(l.material_stock_movement.quantity)} ${E(l.material_stock_movement.unit)} ${E(l.material_stock_movement.name)}</div>`:''}${l.battery_stock_movement?`<div class="small sub">${E(l.battery_stock_movement.quantity)} × ${E(l.battery_stock_movement.type)}</div>`:''}</div></div>`;}).join('')||(this.logQuery?'<p>Keine passenden Einträge.</p>':'<p>Noch keine erledigten Aufträge erfasst.</p>')}</div>`;
+      let month='';
+      html=this.button('logpurchases',this.includePurchases?'Käufe ausblenden':'Käufe anzeigen','',`aria-pressed="${!!this.includePurchases}"`)+`<div class="log-list">${logs.map(l=>{
+        const current=this.logMonth(l),heading=current===month?'':`<h3>${E(current)}</h3>`;
+        month=current;
+        const device=d.devices[l.device_id],title=l.battery_stock_movement?'Batterien gewechselt':d.rules[l.rule_id]?.name||this.eventTypeLabel(l.kind);return `${heading}<div class="row log-entry">${this.eventSymbol(l)}<div class="log-date"><span>${E(dateText(l.event_date||l.event_period||'unbekannt'))}</span>${this.logRecordedTime(l)}</div><div class="info">${this.button('record',device.name,device.id,'class="device-name"')} · <strong>${E(title)}</strong>${l.note?`<div class="small sub">${E(datesInText(l.note))}</div>`:''}${l.material_stock_movement?`<div class="small sub">Verbrauch: ${E(l.material_stock_movement.quantity)} ${E(l.material_stock_movement.unit)} ${E(l.material_stock_movement.name)}</div>`:''}${l.battery_stock_movement?`<div class="small sub">${E(l.battery_stock_movement.quantity)} × ${E(l.battery_stock_movement.type)}</div>`:''}</div>${l.cost!=null?`<strong class="log-cost">${E(this.currency())} ${E(this.metricMoney([l]))}</strong>`:''}</div>`;}).join('')||(this.logQuery?'<p>Keine passenden Einträge.</p>':'<p>Noch keine erledigten Aufträge erfasst.</p>')}</div>`;
     }
     if(this.tab==='settings')html='<section class="settings-sheet">'+html+'</section>';
     this.batteryTaskKey=JSON.stringify(this.batteryTasks().map(v=>v.device_id));
@@ -927,7 +1122,93 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
   startWalkthrough(){this.tourStep=0;this.tab='devices';this.selected=null;this.deviceMode='active';this.categoryFilter='';this.area='';this.query='';this.taskPeriod='now';this.taskQuery='';this.persistActiveTab();this.draw();}
   finishWalkthrough(){if(this.dialogOpen)this.close();this.tourStep=null;try{localStorage.setItem(this.walkthroughStorageKey(),'done');}catch{}this.draw();}
   renderWalkthrough(){this.shadowRoot.querySelectorAll('.walkthrough-target').forEach(element=>element.classList.remove('walkthrough-target'));if(!Number.isInteger(this.tourStep))return;const steps=this.walkthroughSteps(),step=steps[this.tourStep];if(!step)return;const target=this.shadowRoot.querySelector(`[data-tour-target="${step.target}"]`);target?.classList.add('walkthrough-target');target?.scrollIntoView({block:'center',behavior:'smooth'});const card=document.createElement('section');card.className='walkthrough-card';card.setAttribute('role','region');card.setAttribute('aria-live','polite');card.setAttribute('aria-label',this.tr('Einführung'));card.innerHTML=`<div class="walkthrough-progress">${this.tourStep+1} / ${steps.length}</div><h2>${E(this.tr(step.title))}</h2><p>${E(this.tr(step.text))}</p><div class="actions">${this.tourStep?`<button type="button" data-action="tour-prev">${E(this.tr('Zurück'))}</button>`:''}${this.tourStep<steps.length-1?`<button type="button" data-action="tour-close">${E(this.tr('Einführung schliessen'))}</button>`:''}<button type="button" class="primary" data-action="tour-next">${E(this.tr(this.tourStep===steps.length-1?'Einführung beenden':'Weiter'))}</button></div>`;if(step.openRule){const dialog=this.shadowRoot.querySelector('dialog');if(dialog?.open){dialog.classList.add('walkthrough-task-preview');dialog.querySelectorAll('input,select,textarea').forEach(field=>field.disabled=true);const submit=dialog.querySelector('button[type=submit]');if(submit)submit.hidden=true;dialog.querySelector('form')?.append(card);return;}}this.shadowRoot.append(card);}
-  settingsView(d){return `<section class="settings-card"><h2>Erste Schritte</h2><p>Die Einführung führt vom Home-Assistant-Import über das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.</p><div class="actions settings-actions">${this.button('startwalkthrough','Einführung starten')}</div></section>${this.generalSettingsCard(d)}<details class="settings-card settings-categories"><summary>Kategorien bearbeiten <span class="tag count-tag">${this.categories().length}</span></summary>${this.categoryEditor().replace('<h2>Kategorien</h2>','')}</details>${this.eventTypesSettings()}${this.dataCheckSettings()}<section class="settings-card"><h2>Daten exportieren und importieren</h2><p>Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.</p><div class="actions settings-actions">${this.button('export','Daten exportieren')}${this.button('restore','Daten importieren')}</div></section><section class="settings-card"><h2>Daten zurücksetzen</h2><p>Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</p><div class="actions settings-actions">${this.button('resetalldata','Daten zurücksetzen')}</div></section><p class="small sub settings-version">Version ${E(d.version)} · ${E(d.version_date||'')}</p>`;}
+  lowBatteryDevices(d){
+    return Object.values(d.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device)
+      &&device.battery_alert_enabled!==false&&this.batteryState(device).low);
+  }
+  metricRows(d){
+    const devices=Object.values(d.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device));
+    const ids=new Set(devices.map(device=>device.id));
+    const rows={devices,due:[],soon:[],shopping:Object.values(d.shopping||{}).filter(item=>!item.done),
+      warnings:this.lowBatteryDevices(d),completed:[],purchases:[],costs:[]};
+    for(const view of d.views||[]){
+      if(!ids.has(view.device_id)||!view.due||['ok','archived'].includes(view.status)||this.completedOneOff(view))continue;
+      const group=this.taskGroup(view);
+      if(group==='now')rows.due.push(view);
+      if(group==='soon')rows.soon.push(view);
+    }
+    const year=d.today.slice(0,4);
+    for(const log of Object.values(d.logs||{})){
+      const device=d.devices[log.device_id];
+      if(log.deleted_at||!device||device.deleted_at)continue;
+      const priced=log.cost!=null&&log.cost!==''&&Number.isFinite(Number(log.cost));
+      if(priced&&log.kind==='purchase'&&ids.has(log.device_id))rows.purchases.push(log);
+      if(this.logEventYear(log)!==year)continue;
+      if(log.rule_id||log.battery_stock_movement)rows.completed.push(log);
+      if(priced&&log.kind==='maintenance')rows.costs.push(log);
+    }
+    return rows;
+  }
+  metricMoney(entries){
+    const cents=entries.reduce((sum,entry)=>sum+Math.round(Number(entry.cost)*100),0);
+    return (cents/100).toLocaleString(this.localeTag(),{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  yearlyChart(logs,year){
+    const months=Array(12).fill(0);
+    for(const log of logs){
+      const month=Math.floor(historySortKey(log)/100)%100;
+      if(month&&month<=12&&this.logMonth(log)!==year)months[month-1]++;
+    }
+    const unknown=logs.length-months.reduce((a,b)=>a+b,0),peak=Math.max(1,...months);
+    const columns=months.map((count,index)=>{
+      const month=new Date(Number(year),index,1).toLocaleDateString(this.localeTag(),{month:'short'}).replace('.','');
+      return `<li><b>${count}</b><span style="height:${count/peak*66}px"></span>${E(month)}</li>`;
+    }).join('');
+    return `<section class="settings-card year-chart"><h2>${E(this.tr('Erledigte Aufgaben pro Monat'))} · ${E(year)}</h2><ol>${columns}</ol>${unknown?`<span class="small sub">${E(this.tr('Monat unbekannt'))} · ${unknown}</span>`:''}</section>`;
+  }
+  settingsMetrics(d){
+    const rows=this.metricRows(d),year=d.today.slice(0,4);
+    const metrics=[
+      ['devices','Aktive Geräte','accent','devices'],
+      ['due','Jetzt fällige Aufgaben',rows.due.length?'today':'done','tasks'],
+      ['soon','Nächste 14 Tage','planned','schedule'],
+      ['shopping','Offene Nachkäufe','violet'],
+      ['warnings','Batteriewarnungen',rows.warnings.length?'late':'done'],
+      ['completed','Erledigte Aufgaben','done'],
+      ['purchases','Anschaffungswert','planned'],
+      ['costs','Wartungskosten','accent']
+    ];
+    let detail='';
+    const tiles=metrics.map(([id,label,tone,icon=id])=>{
+      const entries=rows[id],money=id==='purchases'||id==='costs',expanded=this.openMetric===id;
+      const title=this.tr(label)+(['completed','costs'].includes(id)?' '+year:'');
+      const value=money?this.metricMoney(entries):entries.length;
+      if(expanded)detail=this.metricDetail(id,title,entries);
+      return `<button type="button" data-action="metric" data-id="${id}" data-tone="${tone}" aria-expanded="${expanded}" aria-controls="metric-detail">
+        <span class="metric-label">${E(title)}</span>${this.panelIcon(icon)}
+        <strong class="metric-value${money?' money':''}">${money?'<small>'+E(this.currency())+'</small> ':''}${E(value)}</strong></button>`;
+    }).join('');
+    return `<div class="settings-metrics">${tiles}</div><section id="metric-detail" class="settings-card" ${detail?'':'hidden'}>${detail}</section>${this.yearlyChart(rows.completed,year)}`;
+  }
+  metricDetail(id,title,entries){
+    const heading=id==='purchases'?'Erfasste Käufe aktiver Geräte':id==='costs'?'Wartungen mit Kosten':title;
+    const head=`<div class="metric-heading"><h2>${E(this.tr(heading))} <span class="tag count-tag">${entries.length}</span></h2>${this.button('metric','Details schliessen',id)}</div>`;
+    if(!entries.length)return head+'<p>'+E(this.tr('Keine passenden Einträge.'))+'</p>';
+    if(id==='due'||id==='soon')return head+'<div class="task-grid">'+entries.sort((a,b)=>this.taskSort(a,b)).map(v=>this.task(v)).join('')+'</div>';
+    if(id==='shopping')return head+'<div class="task-grid">'+entries.map(x=>this.shoppingRow(x)).join('')+'</div>';
+    const devices=id==='devices'||id==='warnings';
+    entries.sort(devices?(a,b)=>a.name.localeCompare(b.name,this.localeTag()):compareHistory);
+    return head+entries.map(entry=>{
+      const device=devices?entry:this.data.devices[entry.device_id];
+      const name=this.button('record',device.name,device.id,'class="device-name"');
+      const info=devices?device.area:entry.note||this.data.rules[entry.rule_id]?.name||this.eventTypeLabel(entry.kind);
+      const date=devices?'':dateText(entry.event_date||entry.event_period)||this.tr('Datum unbekannt');
+      const amount=id==='warnings'?this.batteryState(device).value+' %':
+        id==='purchases'||id==='costs'?this.currency()+' '+this.metricMoney([entry]):'';
+      return `<div class="metric-row"><div>${name}${info?'<div class="small sub">'+E(info)+'</div>':''}</div><div>${E(date)}<strong>${E(amount)}</strong></div></div>`;
+    }).join('');
+  }
+  settingsView(d){return `${this.settingsMetrics(d)}<section class="settings-card"><h2>Erste Schritte</h2><p>Die Einführung führt vom Home-Assistant-Import über das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.</p><div class="actions settings-actions">${this.button('startwalkthrough','Einführung starten')}</div></section>${this.generalSettingsCard(d)}<details class="settings-card settings-categories"><summary>Kategorien bearbeiten <span class="tag count-tag">${this.categories().length}</span></summary>${this.categoryEditor().replace('<h2>Kategorien</h2>','')}</details>${this.eventTypesSettings()}${this.dataCheckSettings()}<section class="settings-card"><h2>Daten exportieren und importieren</h2><p>Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.</p><div class="actions settings-actions">${this.button('export','Daten exportieren')}${this.button('restore','Daten importieren')}</div></section><section class="settings-card"><h2>Daten zurücksetzen</h2><p>Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</p><div class="actions settings-actions">${this.button('resetalldata','Daten zurücksetzen')}</div></section><p class="small sub settings-version">Version ${E(d.version)} · ${E(d.version_date||'')}</p>`;}
   async readDirectoryFile(file){
     if(!file||typeof file.text!=='function'||!file.size)throw Error('Bitte eine Exportdatei auswählen.');
     if(file.size>5000000)throw Error('Die Datei darf höchstens 5 MB gross sein.');
@@ -1170,16 +1451,54 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
   inlineStatus(d){
     if(!d.battery_type&&!d.battery_entity_id)return '';
     const state=this.batteryState(d);
-    return '| '+(state.value===null?E(state.text):'Batterie: <span'+(state.low?' class="due"':'')+'>'+E(state.value)+' %</span>');
+    const meter=state.value===null?'':`<span class="battery-meter" style="--level:${state.value}%" data-tone="${state.low?'late':'done'}" aria-hidden="true"></span>`;
+    return '| '+meter+(state.value===null?E(state.text):'Batterie: <span'+(state.low?' class="due"':'')+'>'+E(state.value)+' %</span>');
   }
   deviceMetadata(d){return [d.ha_device_id?(d.area||'Bereich unbekannt'):null,d.battery_type?'Batterie: '+(d.battery_quantity||1)+' × '+d.battery_type:null,this.deviceMaterialText(d)].filter(Boolean).map(E).join(' / ');}
+  categoryHue(category){
+    let hash=0;
+    for(const c of category||'')hash=(hash*31+c.charCodeAt(0))%360;
+    return 155+hash%145;
+  }
+  linkedDeviceIcon(id){
+    if(!id)return '';
+    const hass=this._hass,device=hass?.devices?.[id];
+    const valid=icon=>typeof icon==='string'&&/^[a-z0-9_-]+:[a-z0-9_-]+$/i.test(icon);
+    if(valid(device?.icon))return device.icon;
+    const entities=hass?.entities;
+    if(!entities)return '';
+    // Index once per HA registry snapshot, then read current icons only for this device.
+    if(this.iconRegistry!==entities){
+      this.iconRegistry=entities;
+      this.iconEntities=new Map();
+      for(const [key,entry] of Object.entries(entities)){
+        if(!entry?.device_id||entry.entity_category||entry.disabled_by||entry.hidden_by)continue;
+        const entityId=entry.entity_id||key;
+        if(!this.iconEntities.has(entry.device_id))this.iconEntities.set(entry.device_id,[]);
+        this.iconEntities.get(entry.device_id).push(entityId);
+      }
+    }
+    const icons=new Set();
+    for(const entityId of this.iconEntities.get(id)||[]){
+      const entry=entities[entityId],attrs=hass.states?.[entityId]?.attributes;
+      if(['battery','battery_charging'].includes(attrs?.device_class||entry?.device_class))continue;
+      const icon=[entry?.icon,attrs?.icon,entry?.original_icon].find(valid);
+      if(icon)icons.add(icon);
+    }
+    return icons.size===1?[...icons][0]:'';
+  }
   deviceSymbol(device){
-    const name=device.name+' '+this.category(device);
-    const icon=[[/kaffee/i,'coffee-maker-outline'],[/fenster|window/i,'window-closed-variant'],
+    const category=this.category(device),name=device.name+' '+category;
+    const icon=[[/wetterstation|weather station|station météo/i,'weather'],[/kaffee|coffee|café/i,'coffee'],[/fenster|window|fenêtre/i,'window'],
+      [/luftreiniger|air purifier/i,'air'],[/waschmaschine|washing machine/i,'washer'],
       [/tür|door/i,'door-closed'],[/licht|lampe|light/i,'lightbulb-outline'],[/garten|garden/i,'leaf'],
       [/auto|fahrzeug/i,'car-outline'],[/kamera|camera/i,'cctv'],[/sicherheit|security/i,'shield-outline'],
       [/haushalt/i,'home-outline']].find(([pattern])=>pattern.test(name))?.[1]||'devices';
-    return `<ha-icon class="device-symbol" aria-hidden="true" icon="mdi:${icon}"></ha-icon>`;
+    const linked=this.linkedDeviceIcon(device.ha_device_id);
+    const symbol=linked?`<ha-icon icon="${E(linked)}"></ha-icon>`:
+      ['weather','coffee','window','air','washer','devices'].includes(icon)?this.panelIcon(icon):`<ha-icon icon="mdi:${icon}"></ha-icon>`;
+    const hue={coffee:169,window:258,air:208,washer:208}[icon]??this.categoryHue(category);
+    return `<span class="device-symbol" aria-hidden="true" style="--hue:${hue}">${symbol}</span>`;
   }
   deviceList(archived){
     const taskCounts=this.deviceTaskCounts(),nextDates=new Map();
@@ -1189,16 +1508,47 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
       if(!previous||previous>view.due)nextDates.set(view.device_id,view.due);
     }
     const rows=Object.values(this.data.devices).filter(d=>!d.deleted_at&&this.archived(d)===archived&&(archived||!!d.in_storage===(this.deviceMode==='storage'))&&this.matches(d)).sort((a,b)=>a.name.localeCompare(b.name));
-    return this.displayedCategories().map(category=>{const devices=rows.filter(d=>this.category(d)===category);return devices.length?`<section class="device-category"><h3>${E(category)} <span class="tag count-tag">${devices.length}</span></h3><div class="device-grid">${devices.map(d=>{const metadata=[this.deviceMetadata(d),!archived&&!d.in_storage&&nextDates.has(d.id)?E(this.tr('Nächster Termin'))+' · '+E(dateText(nextDates.get(d.id))):''].filter(Boolean).join(' · '),taskCount=this.deviceTaskCount(d,taskCounts);return `<div class="row"><div class="device-card-content"><div class="device-card-heading"><div class="device-card-title">${this.deviceSymbol(d)}${this.button('record',d.name,d.id,'class="device-name"')}${d.manufacturer?` <span class="device-manufacturer">| ${E(d.manufacturer)}</span>`:''} <span class="device-inline-status" data-inline-status-device="${E(d.id)}">${this.inlineStatus(d)}</span></div><span class="tag count-tag device-task-count" data-task-count-device="${E(d.id)}" ${taskCount?'':'hidden'}>${E(taskCount)}</span></div>${metadata?`<div class="meta">${metadata}</div>`:''}</div></div>`;}).join('')}</div></section>`:'';}).join('')||'<p>Keine Geräte.</p>';
+    return this.displayedCategories().map(category=>{const devices=rows.filter(d=>this.category(d)===category);return devices.length?`<section class="device-category"><h3 class="category-title" style="--hue:${this.categoryHue(category)}">${E(category)} <span class="tag count-tag">${devices.length}</span></h3><div class="device-grid">${devices.map(d=>{const metadata=[this.deviceMetadata(d),!archived&&!d.in_storage&&nextDates.has(d.id)?E(this.tr('Nächster Termin'))+' · '+E(dateText(nextDates.get(d.id))):''].filter(Boolean).join(' · '),taskCount=this.deviceTaskCount(d,taskCounts);return `<div class="row" ${nextDates.get(d.id)<this.data.today?'data-overdue="true"':''}><div class="device-card-content"><div class="device-card-heading"><div class="device-card-title">${this.deviceSymbol(d)}${this.button('record',d.name,d.id,'class="device-name"')}${d.manufacturer?` <span class="device-manufacturer">| ${E(d.manufacturer)}</span>`:''} <span class="device-inline-status" data-inline-status-device="${E(d.id)}">${this.inlineStatus(d)}</span></div><span class="tag count-tag device-task-count" data-task-count-device="${E(d.id)}" ${taskCount?'':'hidden'}>${E(taskCount)}</span></div>${metadata?`<div class="meta">${metadata}</div>`:''}</div></div>`;}).join('')}</div></section>`:'';}).join('')||'<p>Keine Geräte.</p>';
   }
   field(name,label,value='',type='text',options=null){if(type==='date'||type==='month')return `<label>${E(label)}<span class="date-input"><input name="${E(name)}" type="text" data-date-format="${type}" value="${E(dateText(value))}" placeholder="${type==='date'?'d.m.yy':'mm.yy'}" inputmode="numeric" autocomplete="off"><span class="date-calendar">▦<input type="${type}" value="${E(value||'')}" data-date-picker="${E(name)}" aria-label="${E(label+' im Kalender wählen')}"></span></span></label>`;return `<label>${E(label)}${options?`<select name="${E(name)}">${options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${E(v)}" ${String(v)===String(value??'')?'selected':''}>${E(l)}</option>`;}).join('')}</select>`:type==='textarea'?`<textarea name="${E(name)}">\n${E(value)}</textarea>`:`<input name="${E(name)}" type="${type}" value="${E(value)}" ${type==='number'?'step="any" min="0"':''}>`}</label>`;}
+  devicePhoto(d){
+    return this.validPhoto(d.photo_thumbnail)?`<img class="record-photo" width="96" height="96" alt="" src="${d.photo_thumbnail}">`:'';
+  }
+  validPhoto(src){
+    return typeof src==='string'&&src.length<=40000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(src);
+  }
+  photoField(device){
+    return `<div class="photo-field">${this.devicePhoto(device)}<label>Gerätefoto (optional)<input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></label>
+      ${device.photo_thumbnail?'<label class="check"><input type="checkbox" name="remove_photo">Foto entfernen</label>':''}</div>`;
+  }
+  async readPhoto(form){
+    const file=form.get('photo_file');
+    if(!file?.size)return form.get('remove_photo')?{photo_thumbnail:null}:{};
+    let bitmap;
+    try{
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error();
+      bitmap=await createImageBitmap(file);
+      const canvas=document.createElement('canvas'),scale=Math.min(1,240/Math.max(bitmap.width,bitmap.height));
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      for(const quality of [.82,.65,.45,.25]){
+        const src=canvas.toDataURL('image/jpeg',quality);
+        if(this.validPhoto(src))return {photo_thumbnail:src};
+      }
+      throw Error();
+    }catch{throw Error(this.tr('Foto konnte nicht geladen werden.'));}
+    finally{bitmap?.close();}
+  }
   deviceNotes(d){const notes=typeof d.notes==='string'?d.notes:'',url=this.safeShopUrl(d.info_url);return notes.trim()||url?'<section class="device-notes" aria-label="Geräteinformationen">'+(notes.trim()?'<h3>Notizen</h3><p>'+E(notes)+'</p>':'')+(url?'<p><a href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Info-Seite öffnen</a></p>':'')+'</section>':'';}
   deviceBatteryOptions(current=''){
     const types=this.batteryInventory().map(row=>row.type);
     if(current&&!types.includes(current))types.push(current);
     return [['','Keine Batterie'],...types.sort((a,b)=>a.localeCompare(b,'de',{numeric:true})).map(type=>[type,type])];
   }
-  deviceFields(d={},copy=false){return `<div class="fields">${this.field('name','Gerätename',d.name)}${this.field('manufacturer','Hersteller',d.manufacturer)}${this.field('model','Modell',d.model)}${this.field('purchase_date','Kaufdatum',d.purchase_date,'date')}${copy?'':this.field('serial','Seriennummer',d.serial)}${this.field('category','Kategorie',this.category(d),'text',this.displayedCategories().map(category=>[category,category]))}${copy?'':`${this.field('device_status','Status',this.archived(d)?'archive':d.in_storage?'storage':'active','text',[['active','Aktiv'],['storage','Lager'],['archive','Archiv'],...(d.id?[['trash','Papierkorb']]:[])])}<p class="small sub device-status-hint" data-device-status-hint aria-live="polite" ${this.archived(d)||d.in_storage?'':'hidden'}>${E(this.deviceStatusHint(this.archived(d)?'archive':d.in_storage?'storage':'active'))}</p><input type="hidden" name="previous_archived_at" value="${E(d.archived_at||'')}">`}${this.field('battery_type','Batterietyp',d.battery_type,'text',this.deviceBatteryOptions(d.battery_type))}${this.field('battery_quantity','Anzahl Batterien im Gerät',d.battery_quantity??(d.battery_type?Number(d.battery_type.match(/^(\d+)\s*[×x]/)?.[1]||1):''),'number')}<label class="check" ${d.battery_type?.trim()?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${d.battery_type?.trim()&&d.battery_alert_enabled!==false?'checked':''} ${d.battery_type?.trim()?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label></div>${copy?'':this.haDeviceAssignmentFields(d)}${this.field('notes','Notizen',d.notes??'','textarea').replace('<textarea name="notes"','<textarea class="tall-textarea" name="notes"')}${copy?'':this.field('info_url','Info-Seite (optional)',d.info_url??'','url')}${copy?'':this.relatedDeviceEditor(d).replace('<p class="small sub">Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.</p>','')}`;}
+  deviceFields(d={},copy=false){return `<div class="fields">${this.field('name','Gerätename',d.name)}${this.field('manufacturer','Hersteller',d.manufacturer)}${this.field('model','Modell',d.model)}${this.field('purchase_date','Kaufdatum',d.purchase_date,'date')}${copy?'':this.field('serial','Seriennummer',d.serial)}${this.field('category','Kategorie',this.category(d),'text',this.displayedCategories().map(category=>[category,category]))}${copy?'':`${this.field('device_status','Status',this.archived(d)?'archive':d.in_storage?'storage':'active','text',[['active','Aktiv'],['storage','Lager'],['archive','Archiv'],...(d.id?[['trash','Papierkorb']]:[])])}<p class="small sub device-status-hint" data-device-status-hint aria-live="polite" ${this.archived(d)||d.in_storage?'':'hidden'}>${E(this.deviceStatusHint(this.archived(d)?'archive':d.in_storage?'storage':'active'))}</p><input type="hidden" name="previous_archived_at" value="${E(d.archived_at||'')}">`}${this.field('battery_type','Batterietyp',d.battery_type,'text',this.deviceBatteryOptions(d.battery_type))}${this.field('battery_quantity','Anzahl Batterien im Gerät',d.battery_quantity??(d.battery_type?Number(d.battery_type.match(/^(\d+)\s*[×x]/)?.[1]||1):''),'number')}<label class="check" ${d.battery_type?.trim()?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${d.battery_type?.trim()&&d.battery_alert_enabled!==false?'checked':''} ${d.battery_type?.trim()?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label></div>${copy?'':this.haDeviceAssignmentFields(d)}${this.field('notes','Notizen',d.notes??'','textarea').replace('<textarea name="notes"','<textarea class="tall-textarea" name="notes"')}${copy?'':this.field('info_url','Info-Seite (optional)',d.info_url??'','url')}${copy?'':this.photoField(d)}${copy?'':this.relatedDeviceEditor(d).replace('<p class="small sub">Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.</p>','')}`;}
   taskMaterial(r){
     const link=this.ruleMaterialLink(r);if(!link)return null;
     if(link.kind==='battery'){const row=this.batteryInventory().find(row=>row.type===link.id);return {name:link.id,unit:'Stück',quantity:Number(this.data.devices[r.device_id]?.battery_quantity||1),stock:row?.quantity,available:!!row};}
@@ -1347,7 +1697,21 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
     }
     if(action==='initialcapture'){await this.initialCapture();return;}
     if(action==='sidebarmenu'){this.dispatchEvent(new CustomEvent('hass-toggle-menu',{bubbles:true,composed:true}));return;}
-    if(action==='tab'){this.tab=id;this.persistActiveTab();this.selected=null;this.draw();return;}
+    if(action==='logpurchases'){
+      this.includePurchases=!this.includePurchases;
+      this.syncLogYearFilter();this.body();return;
+    }
+    if(action==='metric'){
+      if(!['devices','due','soon','shopping','warnings','completed','purchases','costs'].includes(id))return;
+      this.openMetric=this.openMetric===id?null:id;
+      this.body();
+      const target=this.openMetric?this.shadowRoot.querySelector('#metric-detail'):this.shadowRoot.querySelector('.settings-metrics button[data-id="'+id+'"]');
+      if(this.openMetric)target?.setAttribute('tabindex','-1');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:this.openMetric?'start':'nearest'});
+      return;
+    }
+    if(action==='tab'){this.openMetric=null;this.tab=id;this.persistActiveTab();this.selected=null;this.draw();return;}
     if(action==='showcategory'){this.tab='devices';this.persistActiveTab();this.selected=null;this.categoryFilter=this.resolveCategory(id);this.query='';this.area='';this.deviceChangePeriod='all';this.deviceMode='active';this.draw();return;}
     if(action==='inventorypdf'){await this.downloadInventoryPdf();return;}
     if(action==='inventorylayout'){this.inventoryLayout=id==='list'?'list':'cards';this.body();return;}
@@ -1366,7 +1730,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
         const result=await this.change('duplicate_device',{id,value,operation_id});if(!result)return;this.deviceMode='active';this.selected=result.id;this.body();
       },'Duplikat anlegen');return;
     }
-    if(action==='device'){const d=data.devices[id]||{};this.modal(id?'Gerät bearbeiten':'Gerät anlegen',this.deviceFields(d),async f=>{const value=this.readDevice(f);await this.change('save_device',{value:{...value,...(id?{id}:{})}});this.deviceMode=value.device_status;if(value.device_status==='trash')this.selected=null;this.body();});return;}
+    if(action==='device'){const d=data.devices[id]||{};this.modal(id?'Gerät bearbeiten':'Gerät anlegen',this.deviceFields(d),async f=>{const value={...this.readDevice(f),...await this.readPhoto(f)};await this.change('save_device',{value:{...value,...(id?{id}:{})}});this.deviceMode=value.device_status;if(value.device_status==='trash')this.selected=null;this.body();});return;}
     if(action==='addtask'){
       const devices=Object.values(data.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device)).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}));
       if(!devices.length)throw Error('Bitte zuerst ein Gerät anlegen.');

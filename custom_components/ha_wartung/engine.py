@@ -104,7 +104,7 @@ DEVICE_CHANGE_ACTIONS = frozenset({
 })
 DEVICE_MASTER_FIELDS = (
     'name', 'manufacturer', 'model', 'category', 'serial', 'purchase_date', 'purchase_period',
-    'notes', 'ha_device_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
+    'notes', 'photo_thumbnail', 'ha_device_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
 )
 
 
@@ -691,6 +691,12 @@ def validate_data(data):
     for identity, device in data['devices'].items():
         if not isinstance(device, dict) or device.get('id') != identity or not str(device.get('name', '')).strip():
             raise ValueError('Gerätename und ID sind erforderlich.')
+        photo = device.get('photo_thumbnail')
+        if photo is not None and (
+            not isinstance(photo, str) or len(photo) > 40000
+            or not re.fullmatch(r'data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}', photo)
+        ):
+            raise ValueError('Foto konnte nicht geladen werden.')
         if 'info_url' in device:
             normalize_shop_url(device['info_url'])
         for field in ('purchase_date', 'archived_at'):
