@@ -113,17 +113,15 @@ Dates use the `dd.mm.yy` format and decimal points. The currency for costs is co
 
 ## Installation
 
-### Marketplace or HACS
+### Marketplace
 
 [Open this repository in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Raffaelloo22&repository=homeassistant-wartungs-manager&category=integration).
 
-Before the repository is included in the shared catalog, add `https://github.com/Raffaelloo22/homeassistant-wartungs-manager` as a custom repository of type **Integration** in Marketplace or HACS. Download a release and follow the restart prompt if Home Assistant shows one.
+Search for **Wartungs-Manager** in Marketplace. Download the integration and restart Home Assistant when prompted.
 
 Then open **Settings → Devices & services → Add integration**, search for **Wartungs-Manager**, and complete setup. Open **Wartung** in the sidebar.
 
 [Start the integration setup](https://my.home-assistant.io/redirect/config_flow_start/?domain=ha_wartung).
-
-Marketplace is built into Home Assistant starting with 2026.11 and uses the same repository catalog as HACS. Catalog inclusion is a separate review; a working installation link does not mean this repository has been accepted into the catalog.
 
 ### Manual installation
 
@@ -142,7 +140,7 @@ Only one Wartungs-Manager directory is configured per Home Assistant instance. I
 4. Add batteries and materials in **Verbrauchsmaterial**, then link them to the relevant tasks and devices.
 5. Record completions in **Aufgaben**. The completion dialog asks before reducing linked stock. A completion can be undone for 30 seconds; history remains editable later.
 
-The task view puts **Heute erledigen** at the top. Click a card under **Zu erledigen** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. Below it are **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** and purchase reminders. The **Jetzt** filter means due or requiring attention; **Bald** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
+The task view puts **Heute erledigen** at the top. Click a card under **Zu erledigen** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. The progress bar counts completed tasks from the shared daily selection, independently of search filters. Undoing a completion on the same day puts the task back in the selection. Below it are **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** and purchase reminders. The **Jetzt** filter means due or requiring attention; **Bald** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
 
 ## Battery warnings and sensor tasks
 
@@ -154,19 +152,31 @@ These percentage warnings are calculated in the dashboard. They are not separate
 
 A **Messwert** task has a sensor, due threshold and target value. The form shows the current sensor value and unit. Unknown, unavailable, restored or non-numerical values remain pending. Once a reading makes the task due, a later new Home Assistant report at or above the target completes it automatically and records the completion in history. Linked stock is not deducted automatically.
 
+## Updates and diagnostics
+
+Setup requires confirmation only. Choose your language, currency, battery threshold and notification schedule in the dashboard settings.
+
+The open dashboard checks for changes about once a minute. Even with the dashboard closed, Home Assistant checks sensor targets, scheduled notifications and today's selection every minute. The device integration determines how often Home Assistant receives readings.
+
+For a weekly reminder, use the built-in notification schedule. For a custom automation, a `persistent_notification.create` action with the message `[Open Maintenance Manager](/wartung)` links administrators to the dashboard.
+
+Download diagnostics from the integration entry menu under **Settings → Devices & services**. The integration reports its load status and, when loaded, counts of devices, rules, history entries and shopping requests. Check system information added by Home Assistant before sharing.
+
+If the directory is invalid and there is no usable fallback, check **Settings → System → Repairs**. Back up the current installation before restoring a known good Home Assistant backup containing maintenance data. The issue clears after a successful load.
+
 ## Data, backups and updates
 
 Device records, tasks, history, stock and settings are stored locally through Home Assistant's storage API, outside the integration's code directory. A full Home Assistant backup that includes the configuration directory includes these files. There is no telemetry or automatic upload of maintenance records.
 
 **Einstellungen → Daten exportieren und importieren** provides a separate JSON export. Exports can contain device names, serial numbers, notes and purchase information; treat them as private. Import replaces the existing directory and requires explicit confirmation. It is not a merge.
 
-Update through Marketplace or HACS, then follow Home Assistant's restart prompt. Keep a current Home Assistant backup before updating. The integration domain and storage name remain `ha_wartung`, preserving existing directories when this package replaces an earlier installation of the same integration. Do not install two repositories providing this domain at the same time.
+Update through Marketplace, then follow Home Assistant's restart prompt. Keep a current Home Assistant backup before updating. The integration domain and storage name remain `ha_wartung`, preserving existing directories when this package replaces an earlier installation of the same integration. Do not install two repositories providing this domain at the same time.
 
 **Daten zurücksetzen** permanently clears device, task, history, purchasing and consumable data. It retains category and event-type names and order, and general settings. It does not remove Home Assistant devices, entities, automations or the threshold helper.
 
 ## Removing the integration
 
-Remove **Wartungs-Manager** under **Settings → Devices & services**, then remove its code through Marketplace or HACS and restart when prompted. This removes the sidebar panel; it does not erase saved maintenance data or the battery threshold helper. Re-adding the integration can load the retained directory.
+Remove **Wartungs-Manager** under **Settings → Devices & services**, then remove its code through Marketplace and restart when prompted. This removes the sidebar panel; it does not erase saved maintenance data or the battery threshold helper. Re-adding the integration can load the retained directory.
 
 If you want to erase the maintenance directory, export anything you need and use **Daten zurücksetzen** before removing the integration. That reset retains general settings, categories and event types. Remove an unused threshold helper separately in Home Assistant only after checking that no other automation or dashboard uses it. Do not edit `.storage` files by hand.
 

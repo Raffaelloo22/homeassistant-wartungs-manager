@@ -110,7 +110,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 | **Nach Geräteanzeige** | Bei Bedarf gemäss Anzeige am Gerät erledigen. Aus mehreren Erledigungen wird ein unverbindlicher typischer Abstand ermittelt. |
 | **Ohne Fälligkeit** | Eine Arbeit ohne festen Termin vorhalten und bei Bedarf dokumentieren. |
 
-- **Heute erledigen** steht oben. Klicke eine Kachel unter **Zu erledigen**, um die Aufgabe für heute auszuwählen; ein erneuter Klick entfernt sie wieder. Die Auswahl gilt für alle Nutzer und wird um Mitternacht zurückgesetzt. Darunter stehen **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** und **Nachkaufen**.
+- **Heute erledigen** steht oben. Klicke eine Kachel unter **Zu erledigen**, um die Aufgabe für heute auszuwählen; ein erneuter Klick entfernt sie wieder. Die Auswahl gilt für alle Nutzer und wird um Mitternacht zurückgesetzt. Der Fortschrittsbalken zählt die erledigten Aufgaben der gemeinsamen Tagesauswahl. Suchfilter verändern den Fortschritt nicht. Machst du eine Erledigung am selben Tag rückgängig, erscheint die Aufgabe wieder in der Tagesauswahl. Darunter stehen **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** und **Nachkaufen**.
 - **Jetzt** ist die Standardauswahl. **Bald** umfasst morgen bis einschliesslich in 14 Tagen, **Alle** zeigt alle offenen Aufgaben. Die Suche berücksichtigt Gerät und Aufgabentext.
 - Das Info-Symbol neben **Fälligkeitsregel** öffnet Erklärungen und Beispiele zu allen sieben Regelarten direkt im Formular; die bisherigen Eingaben bleiben erhalten.
 - Sensor und Verbrauchsmaterial über Suchfelder auswählen; bei Rotationen kann jeder Arbeitsschritt ein anderes Material verwenden.
@@ -158,17 +158,15 @@ Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardm
 
 ## Installation
 
-### Marketplace oder HACS
+### Marketplace
 
 [Repository in Home Assistant öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Raffaelloo22&repository=homeassistant-wartungs-manager&category=integration).
 
-Solange das Repository noch nicht im gemeinsamen Katalog gelistet ist, `https://github.com/Raffaelloo22/homeassistant-wartungs-manager` als benutzerdefiniertes Repository mit Typ **Integration** hinzufügen. Einen Release herunterladen und einem angezeigten Neustart-Hinweis folgen.
+Suche im Marketplace nach **Wartungs-Manager**. Lade die Integration herunter und starte Home Assistant neu, wenn du dazu aufgefordert wirst.
 
 Anschliessend unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **Wartungs-Manager** suchen. Nach der Einrichtung steht **Wartung** in der Seitenleiste zur Verfügung.
 
 [Einrichtung direkt starten](https://my.home-assistant.io/redirect/config_flow_start/?domain=ha_wartung).
-
-Der Marketplace ist seit Home Assistant 2026.11 eingebaut und nutzt denselben Katalog wie HACS. Die Aufnahme in diesen Katalog wird gesondert geprüft; ein funktionierender Installationslink bedeutet noch keine Katalogaufnahme.
 
 ### Manuell
 
@@ -199,19 +197,47 @@ Prozentwarnungen werden in der Oberfläche berechnet. Sie sind keine separat ges
 
 Für **Messwert** werden Sensor, Fälligkeitsschwelle und Zielwert erfasst. Das Formular zeigt den aktuellen Wert samt Einheit. Unbekannte, nicht verfügbare, wiederhergestellte oder nicht numerische Werte bleiben ausstehend. Sobald ein Messwert die Aufgabe fällig macht, schliesst ein späterer neuer Home-Assistant-Bericht am oder über dem Zielwert sie automatisch ab. Der Abschluss erscheint in der Historie; ein verknüpfter Materialbestand wird dabei nicht automatisch abgebucht.
 
+## Aktualisierung und Diagnose
+
+Beim Einrichten bestätigst du den lokalen Betrieb ohne Zugangsdaten. Sprache, Währung, Batteriewarnung und Benachrichtigungen legst du im Wartungs-Manager unter **Einstellungen** fest.
+
+Das geöffnete Dashboard prüft etwa einmal pro Minute auf Änderungen. Home Assistant prüft auch bei geschlossenem Dashboard jede Minute Messwertziele, geplante Meldungen und die Tagesauswahl. Die Sensorwerte stammen aus Home Assistant. Wie oft neue Werte eintreffen, hängt von der jeweiligen Geräteintegration ab.
+
+**Beispiel für eine Automation**
+
+Du kannst montags direkt aus einer Home-Assistant-Benachrichtigung die Aufgabenplanung öffnen. Dafür brauchst du ein Administratorkonto. Für regelmässige Zusammenfassungen genügt die eingebaute Meldung in den Einstellungen.
+
+```yaml
+alias: Wartungsplanung am Montag
+triggers:
+  - trigger: time
+    at: "08:00:00"
+conditions:
+  - condition: time
+    weekday: [mon]
+actions:
+  - action: persistent_notification.create
+    data:
+      message: "[Wartungs-Manager öffnen](/wartung)"
+```
+
+Unter **Einstellungen → Geräte & Dienste → Wartungs-Manager** kannst du über das Menü des Eintrags Diagnosedaten herunterladen. Der Beitrag der Integration enthält nur den Ladestatus und bei geladenem Verzeichnis die Anzahl der Geräte, Regeln, Historieneinträge und Nachkaufaufträge. Prüfe vor dem Teilen auch die von Home Assistant ergänzten Systeminformationen.
+
+Falls das Verzeichnis ungültig ist und keine gültige Rückfallkopie vorliegt, erscheint unter **Einstellungen → System → Reparaturen** ein Hinweis. Sichere zuerst den aktuellen Stand. Stelle eine geprüfte Home-Assistant-Sicherung mit gültigen Wartungsdaten wieder her. Nach erfolgreichem Laden verschwindet der Hinweis.
+
 ## Daten, Sicherung und Updates
 
 Die Daten liegen lokal im Home-Assistant-Integrationsspeicher ausserhalb des Code-Verzeichnisses. Eine vollständige Home-Assistant-Sicherung mit Konfigurationsverzeichnis enthält sie. Es gibt keine Telemetrie oder automatische Übermittlung der Wartungsdaten.
 
 Unter **Einstellungen → Daten exportieren und importieren** kann das Verzeichnis zusätzlich als JSON gespeichert werden. Exporte enthalten unter Umständen Namen, Seriennummern, Notizen und Kaufdaten. Sie sind privat zu behandeln. Ein Import ersetzt nach Bestätigung das vorhandene Verzeichnis; er führt es nicht zusammen.
 
-Updates über Marketplace oder HACS installieren und anschliessend einem Neustart-Hinweis folgen. Vor dem Update eine aktuelle HA-Sicherung erstellen. Die Domäne und der Speichername bleiben `ha_wartung`; vorhandene Verzeichnisse bleiben beim Austausch einer älteren Installation derselben Integration erhalten. Zwei Repositories mit dieser Domäne dürfen nicht gleichzeitig installiert werden.
+Updates über Marketplace installieren und anschliessend einem Neustart-Hinweis folgen. Vor dem Update eine aktuelle HA-Sicherung erstellen. Die Domäne und der Speichername bleiben `ha_wartung`; vorhandene Verzeichnisse bleiben beim Austausch einer älteren Installation derselben Integration erhalten. Zwei Repositories mit dieser Domäne dürfen nicht gleichzeitig installiert werden.
 
 **Daten zurücksetzen** entfernt Geräte, Aufgaben, Historie, Nachkäufe und Verbrauchsmaterial endgültig. Kategorien, Ereignisarten mit Reihenfolge sowie allgemeine Einstellungen bleiben erhalten. Home-Assistant-Geräte, Helfer, Entitäten und Automationen werden nicht entfernt.
 
 ## Entfernen und erneute Einrichtung
 
-Die Integration unter **Einstellungen → Geräte & Dienste** entfernen, danach ihren Code über Marketplace oder HACS entfernen und gegebenenfalls neu starten. Der Seitenleisteneintrag verschwindet. Wartungsdaten und Batterieschwellenwert-Helfer bleiben erhalten. Bei erneuter Einrichtung kann das gespeicherte Verzeichnis wieder geladen werden.
+Die Integration unter **Einstellungen → Geräte & Dienste** entfernen, danach ihren Code über Marketplace entfernen und gegebenenfalls neu starten. Der Seitenleisteneintrag verschwindet. Wartungsdaten und Batterieschwellenwert-Helfer bleiben erhalten. Bei erneuter Einrichtung kann das gespeicherte Verzeichnis wieder geladen werden.
 
 Wer die Wartungsdaten entfernen möchte, exportiert vorher benötigte Angaben und führt **Daten zurücksetzen** vor dem Entfernen der Integration aus. Dieser Vorgang behält allgemeine Einstellungen, Kategorien und Ereignisarten. Einen nicht mehr benötigten Helfer separat in Home Assistant entfernen und vorher prüfen, ob ihn andere Automationen oder Dashboards nutzen. `.storage`-Dateien nicht von Hand bearbeiten.
 

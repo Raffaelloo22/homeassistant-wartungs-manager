@@ -8,7 +8,7 @@ source=ast.parse((ROOT/'custom_components/ha_wartung/__init__.py').read_text())
 cls=next(n for n in source.body if isinstance(n,ast.ClassDef) and n.name=='Directory')
 method=next(n for n in cls.body if isinstance(n,ast.AsyncFunctionDef) and n.name=='commit')
 namespace={'engine':engine,'deepcopy':deepcopy,'apply_ha_device_areas':ns['apply_ha_device_areas'],'DOMAIN':'ha_wartung'}
-exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),'real_commit','exec'),namespace)
+exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(ROOT / 'custom_components/ha_wartung/__init__.py'),'exec'),namespace)
 
 class PersistenceCleanup(unittest.IsolatedAsyncioTestCase):
  async def test_real_commit_sanitizes_both_stores_before_publishing(self):

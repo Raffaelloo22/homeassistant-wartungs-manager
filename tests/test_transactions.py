@@ -12,7 +12,7 @@ cls=next(x for x in source.body if isinstance(x,ast.ClassDef) and x.name=='Direc
 method=next(x for x in cls.body if isinstance(x,ast.AsyncFunctionDef) and x.name=='execute')
 mod=ast.Module(body=[x for x in source.body if isinstance(x,ast.FunctionDef)]+[method],type_ignores=[]);ast.fix_missing_locations(mod)
 ns={'deepcopy':deepcopy,'dt_util':SimpleNamespace(now=lambda:datetime(2026,11,21,tzinfo=timezone.utc)),'engine':engine,'re':re,'uuid4':uuid4,'return_event_stock':return_event_stock}
-exec(compile(mod,'transaction_after.py','exec'),ns)
+exec(compile(mod,str(ROOT / 'custom_components/ha_wartung/__init__.py'),'exec'),ns)
 class Transactions(unittest.IsolatedAsyncioTestCase):
  def obj(self,stock=3):
   obj=SimpleNamespace(data={**engine.blank(),'settings':{'battery_inventory':{'AAA':stock}},'devices':{'d':{'id':'d','name':'Sensor','battery_type':'AAA','battery_quantity':2}}},lock=asyncio.Lock())
@@ -24,6 +24,17 @@ class Transactions(unittest.IsolatedAsyncioTestCase):
   return obj
  async def call(self,obj,action,**p):return await ns['execute'](obj,action,{'revision':obj.data['revision'],**p})
  async def replace(self,obj,op='op',**value):return await self.call(obj,'battery_replacement',operation_id=op,value={'device_id':'d',**value})
+ async def test_shared_progress_and_undo(self):
+  obj=self.obj()
+  today='2026-11-21'
+  await self.call(obj,'set_today_tasks',date=today,rule_ids=['battery:d'])
+  result=await self.replace(obj)
+  self.assertEqual(obj.data['today_tasks'],dict(date=today,rule_ids=[],completed={result['id']:'battery:d'}))
+  await self.call(obj,'set_today_tasks',date=today,rule_ids=[])
+  await self.call(obj,'undo_completion',id=result['id'])
+  self.assertEqual(obj.data['today_tasks'],dict(date=today,rule_ids=['battery:d']))
+  ns['sanitize_today_task_selection'](obj.data,'2026-11-22')
+  self.assertEqual(obj.data['today_tasks'],dict(date='2026-11-22',rule_ids=[]))
  async def test_deduct_threshold_duplicate_and_undo(self):
   o=self.obj();r=await self.replace(o);self.assertEqual(o.data['settings']['battery_inventory']['AAA'],1)
   self.assertFalse(o.data['shopping']['battery-stock:AAA']['done']);self.assertEqual(o.data['logs'][r['id']]['battery_stock_movement']['quantity'],2)

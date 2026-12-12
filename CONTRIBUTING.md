@@ -49,3 +49,5 @@ Prüfe bei Änderungen am Dashboard sowohl eine schmale Smartphone-Ansicht als a
 Tag, Manifest-Version und Laufzeitversion müssen übereinstimmen. Führe vor einem Antrag auf Katalogaufnahme die HACS- und hassfest-Prüfungen ohne übersprungene Validierungen aus. Veröffentliche einen vollständigen GitHub-Release und nicht nur einen Tag. Änderungen für Nutzerinnen und Nutzer stehen in [CHANGELOG.md](CHANGELOG.md).
 
 Mit einem Beitrag erklärst du dich einverstanden, dass er unter der MIT-Lizenz dieses Repositorys veröffentlicht wird. Behalte Urheberrechts- und Lizenzhinweise für Material Dritter bei.
+
+[Prüfbericht zur Integration Quality Scale](docs/quality-scale.md)

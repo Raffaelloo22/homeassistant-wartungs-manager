@@ -14,7 +14,9 @@ from uuid import uuid4
 import probatio as vol
 from homeassistant.components import frontend, panel_custom, persistent_notification, websocket_api
 from homeassistant.components.http import StaticPathConfig
-from homeassistant.core import callback
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 from homeassistant.helpers import config_validation as cv
@@ -33,7 +35,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.26'
+VERSION = '1.2.27'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -143,6 +145,14 @@ def available_today_task_ids(data):
     return available
 
 
+def finish_today_task(data: dict, today: str, task_id: str, log_id: str) -> None:
+    """Only count completions from the shared daily selection."""
+    selection = data.get('today_tasks', {})
+    if selection.get('date') == today and task_id in selection.get('rule_ids', []):
+        selection['rule_ids'].remove(task_id)
+        selection.setdefault('completed', {})[log_id] = task_id
+
+
 def sanitize_today_task_selection(data, today):
     """Drop stale task references after restores or task/device removals."""
     selection = data.get('today_tasks', {})
@@ -153,6 +163,20 @@ def sanitize_today_task_selection(data, today):
         cleaned = {'date':today, 'rule_ids':list(dict.fromkeys(
             identity for identity in selection.get('rule_ids', []) if identity in available
         ))}
+        completed = {}
+        for log_id, task_id in selection.get('completed', {}).items():
+            log = data['logs'].get(log_id)
+            if not log:
+                continue
+            if log.get('deleted_at') or log.get('undone_at'):
+                if task_id in available and task_id not in cleaned['rule_ids']:
+                    cleaned['rule_ids'].append(task_id)
+            elif log.get('rule_id') == task_id or (
+                log.get('battery_stock_movement') and task_id == 'battery:' + log['device_id']
+            ):
+                completed[log_id] = task_id
+        if completed:
+            cleaned['completed'] = completed
     if cleaned != selection:
         data['today_tasks'] = cleaned
         return True
@@ -215,14 +239,14 @@ class Directory:
                 rollback = await self.rollback.async_load()
                 if rollback is None:
                     raise ConfigEntryNotReady(
-                        'Wartungsdaten sind ungültig und es ist keine Sicherung vorhanden.'
+                        translation_domain=DOMAIN, translation_key='missing_backup',
                     ) from primary_error
                 try:
                     self.data = engine.validate_data(rollback)
                 except ValueError as rollback_error:
                     _LOGGER.error('Wartungsdaten und Sicherung sind ungültig: %s', rollback_error)
                     raise ConfigEntryNotReady(
-                        'Wartungsdaten und Sicherung sind ungültig. Dateien wurden nicht überschrieben.'
+                        translation_domain=DOMAIN, translation_key='invalid_backup',
                     ) from rollback_error
                 await self.store.async_save(deepcopy(self.data))
                 persistent_notification.async_create(
@@ -294,8 +318,8 @@ class Directory:
         today = now.date().isoformat()
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
-                      today_tasks={'date':today, 'rule_ids':today_tasks.get('rule_ids', []) if today_tasks.get('date') == today else []},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='01.12.26')
+                      today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='12.12.26')
         return result
 
     async def commit(self, new):
@@ -310,7 +334,7 @@ class Directory:
 
     def registry(self, *, areas_only=False):
         areas = ar.async_get(self.hass)
-        devices = list(dr.async_get(self.hass).devices.values())
+        devices = list(dr.async_get(self.hass).devices)
         device_areas = {}
         for device in devices:
             area = areas.async_get_area(device.area_id) if device.area_id else None
@@ -358,12 +382,12 @@ class Directory:
             period = engine.notification_due_period(settings, now)
             send_digest = bool(period and settings.get(period[0]) != period[1])
             today_tasks = self.data.get('today_tasks', {})
-            reset_today_tasks = bool(today_tasks.get('rule_ids') and today_tasks.get('date') != today)
+            reset_today_tasks = bool((today_tasks.get('rule_ids') or today_tasks.get('completed')) and today_tasks.get('date') != today)
             if send_digest or reset_today_tasks:
                 async with self.lock:
                     new = deepcopy(self.data)
                     changed = False
-                    if reset_today_tasks and new.get('today_tasks', {}).get('date') != today and new.get('today_tasks', {}).get('rule_ids'):
+                    if reset_today_tasks and new.get('today_tasks', {}).get('date') != today:
                         new['today_tasks'] = {'date':today, 'rule_ids':[]}
                         changed = True
                     if send_digest and new.get('settings', {}).get(period[0]) != period[1]:
@@ -423,6 +447,7 @@ class Directory:
                         new, rule['id'], event_date=now.date().isoformat(), now=now,
                         operation_id=operation_id, expected_revision=new['revision'],
                         note=f"Automatisch erledigt: Zielwert {target:g} erreicht (Messwert {value:g}).")
+                    finish_today_task(new, now.date().isoformat(), rule['id'], _log_id)
                     changed = True
             if changed:
                 # Multiple automatic completions in the same tick are one durable
@@ -543,7 +568,8 @@ class Directory:
                 allowed = available_today_task_ids(new)
                 if any(identity not in allowed for identity in rule_ids):
                     raise ValueError('Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.')
-                new['today_tasks'] = {'date':now.date().isoformat(), 'rule_ids':list(dict.fromkeys(rule_ids))}
+                sanitize_today_task_selection(new, now.date().isoformat())
+                new['today_tasks']['rule_ids'] = list(dict.fromkeys(rule_ids))
             elif action == 'preferences':
                 value = p.get('value', {})
                 if not isinstance(value, dict):
@@ -697,6 +723,7 @@ class Directory:
                     cost=cost, recorded_at=now.isoformat(), operation_id=identity,
                     battery_stock_movement=dict(type=kind, quantity=quantity, before=before, after=stocks[kind]))
                 new['operations'][identity] = log_id
+                finish_today_task(new, now.date().isoformat(), 'battery:' + device['id'], log_id)
                 result.update(id=log_id, battery_type=kind, quantity=quantity, stock=stocks[kind])
             elif action == 'edit_log':
                 new = engine.edit_log(new,p['id'],p['value'],now)
@@ -848,6 +875,7 @@ class Directory:
                     event_date=p.get('event_date') or now.date().isoformat(), now=now,
                     operation_id=p['operation_id'],expected_revision=p['revision'],
                     note=p.get('note',''),cost=p.get('cost'),shopping=p.get('shopping'),cycle=p.get('cycle'))
+                finish_today_task(new, now.date().isoformat(), p['rule_id'], identity)
                 if type(p.get('consume_material', False)) is not bool:
                     raise ValueError('Bitte den Bestandsabzug ausdrücklich bestätigen.')
                 if p.get('consume_material'):
@@ -1156,6 +1184,8 @@ class Directory:
                         new['shopping'][identity] = dict(new['shopping'].get(identity, {}), id=identity, name=material['name'] + ' nachkaufen', consumable_id=material['id'], done=False)
                     elif identity in new['shopping']:
                         new['shopping'][identity]['done'] = True
+            if action in ('undo_completion', 'delete_log', 'delete_rule', 'purge_trash', 'purge_trash_device', 'delete_device'):
+                sanitize_today_task_selection(new, now.date().isoformat())
             self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)
@@ -1170,7 +1200,8 @@ class Directory:
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_request(hass, connection, msg):
-    directory = hass.data.get(DOMAIN,{}).get('directory')
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    directory = entries[0].runtime_data if entries else None
     if directory is None:
         connection.send_error(msg['id'],'not_loaded','Wartungsverzeichnis ist nicht geladen.')
         return
@@ -1188,27 +1219,33 @@ async def ws_request(hass, connection, msg):
 
 
 async def async_setup(hass, config):
-    hass.data.setdefault(DOMAIN,{})
     websocket_api.async_register_command(hass,ws_request)
     await hass.http.async_register_static_paths([StaticPathConfig(
         '/ha_wartung/panel.js',str(Path(__file__).parent/'frontend'/'panel.js'),False)])
     return True
 
 
-async def async_setup_entry(hass, entry):
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry[Directory]) -> bool:
     directory = Directory(hass)
-    await directory.load()
-    hass.data[DOMAIN]['directory'] = directory
+    try:
+        await directory.load()
+    except ConfigEntryNotReady:
+        ir.async_create_issue(
+            hass, DOMAIN, 'invalid_storage', is_fixable=False,
+            severity=ir.IssueSeverity.ERROR, translation_key='invalid_storage',
+        )
+        raise
+    ir.async_delete_issue(hass, DOMAIN, 'invalid_storage')
     panel_path = Path(__file__).parent/'frontend'/'panel.js'
-    panel_revision = panel_path.stat().st_mtime_ns
+    panel_revision = (await hass.async_add_executor_job(panel_path.stat)).st_mtime_ns
     await panel_custom.async_register_panel(hass,frontend_url_path='wartung',
         webcomponent_name='ha-wartung-panel',sidebar_title='Wartung',
         sidebar_icon='mdi:tools',module_url=f'/ha_wartung/panel.js?v={VERSION}&t={panel_revision}',require_admin=True)
+    entry.runtime_data = directory
     entry.async_on_unload(async_track_time_interval(hass,directory.tick,timedelta(minutes=1)))
     return True
 
 
-async def async_unload_entry(hass, entry):
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry[Directory]) -> bool:
     frontend.async_remove_panel(hass,'wartung')
-    hass.data[DOMAIN].pop('directory',None)
     return True

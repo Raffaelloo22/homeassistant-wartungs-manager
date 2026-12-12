@@ -1,5 +1,12 @@
 # Änderungsverlauf
 
+## 1.2.27
+
+- Die Aufgabenansicht zeigt den Fortschritt für heute. Auf Gerätekacheln steht der nächste Termin.
+- Beim Verbrauchsmaterial zeigen «Ausreichend», «Knapp» und «Aufgebraucht» den Bestand an. Das Log stellt Ereignisse als Zeitverlauf dar.
+- Home Assistant erhält eine Diagnosefunktion und übersetzte Reparaturhinweise. Die Geräteabfrage nutzt die neue Schnittstelle für das Geräteverzeichnis.
+- Zusätzliche Tests prüfen unter anderem die Tagesauswahl, Fälligkeitsregeln und die Wiederherstellung von Daten.
+
 ## 1.2.26
 
 - Datumsfelder akzeptieren gültige Zahlenangaben wie `3.12.26` ohne führende Nullen. Zweistellige und vierstellige Jahreszahlen werden unterstützt; unmögliche Kalenderdaten bleiben ungültig.

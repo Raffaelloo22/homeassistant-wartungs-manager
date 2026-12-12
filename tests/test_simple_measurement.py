@@ -34,7 +34,7 @@ def read_sample(state=None, manual=None, registered=True, **rule_fields):
             SimpleNamespace(entity_id='sensor.test') if registered and identity == 'registry-id' else None)),
         'dt_util': SimpleNamespace(parse_datetime=parse_datetime),
     }
-    exec(compile(module, 'actual-directory-sample', 'exec'), namespace)
+    exec(compile(module, str(ROOT / 'custom_components/ha_wartung/__init__.py'), 'exec'), namespace)
     obj = SimpleNamespace(data=data, hass=SimpleNamespace(states=SimpleNamespace(get=lambda identity: state)))
     before = deepcopy(data)
     sample = namespace['sample'](obj, rule(**rule_fields))

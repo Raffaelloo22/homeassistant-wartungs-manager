@@ -142,7 +142,7 @@ class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase)
         snapshot = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == 'snapshot')
         module = ast.fix_missing_locations(ast.Module(body=[snapshot], type_ignores=[]))
         namespace = {**ns, 'VERSION': 'test', 'STATUS': {}}
-        exec(compile(module, 'device_change_snapshot', 'exec'), namespace)
+        exec(compile(module, str(ROOT / 'custom_components/ha_wartung/__init__.py'), 'exec'), namespace)
         obj = self.obj()
         obj.registry = lambda **kwargs: {'devices': []}
         obj.hass = SimpleNamespace(config=SimpleNamespace(time_zone='Europe/Zurich', currency='CHF'))

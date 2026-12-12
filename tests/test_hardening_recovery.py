@@ -89,7 +89,8 @@ class StoreRecovery(DirectoryTestCase):
             async_add_executor_job=executor
         )
         class NotReady(Exception):
-            pass
+            def __init__(self, **kwargs):
+                super().__init__(kwargs["translation_key"])
 
         missing = object()
         keys = ('_LOGGER', 'DOMAIN', 'ConfigEntryNotReady', 'persistent_notification',
