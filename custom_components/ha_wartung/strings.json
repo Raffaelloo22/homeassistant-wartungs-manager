@@ -10,5 +10,19 @@
     "abort": {
       "already_configured": "Wartungs-Manager is already configured."
     }
+  },
+  "exceptions": {
+    "missing_backup": {
+      "message": "Maintenance data is invalid and no fallback copy exists."
+    },
+    "invalid_backup": {
+      "message": "Both maintenance data and the fallback copy are invalid. No files were overwritten."
+    }
+  },
+  "issues": {
+    "invalid_storage": {
+      "title": "Restore maintenance data",
+      "description": "Back up the current configuration. Restore a known good Home Assistant backup containing the maintenance directory, then restart Home Assistant. Removing the integration does not repair its data."
+    }
   }
 }

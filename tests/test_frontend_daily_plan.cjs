@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const {fixture} = require('./test_frontend_cleanup.cjs');
+const {p,body} = fixture();
+p.tab = 'tasks';
+p.taskPeriod = 'all';
+p.taskQuery = '';
+p.data.shopping = {};
+p.data.today_tasks = {date:p.data.today, rule_ids:['r'], completed:{log:'earlier'}};
+p.body();
+assert.match(body.innerHTML,/progress value="1" max="2"/);
+assert.match(body.innerHTML,/data-tone="today"/);
+assert.equal(body.innerHTML.match(/data-today-task-toggle="r"/g).length,1);
+p.taskQuery='no results';
+p.body();
+assert.match(body.innerHTML,/progress value="1" max="2"/);
+p.data.today_tasks.date = '2020-01-01';
+assert.equal(p.dailyProgress(),'');
+const item = {kind:'battery',id:'AA',threshold:2};
+assert.match(p.stockBadge({...item,quantity:3}),/Ausreichend/);
+assert.match(p.stockBadge({...item,quantity:2}),/Knapp/);
+assert.match(p.stockBadge({...item,quantity:-1}),/Aufgebraucht/);
+assert.equal(p.stockBadge(item),'');
+p.data.settings.battery_no_restock=['AA'];
+assert.equal(p.stockBadge({...item,quantity:0}),'');
+for(const [language,label] of [['en','Low'],['fr','Stock faible']]){
+  p.data.settings.language=language;
+  assert(p.stockBadge({...item,kind:'material',quantity:1}).includes(label));
+  assert.notEqual(p.tr('Wartungsverzeichnis ist nicht geladen.'),'Wartungsverzeichnis ist nicht geladen.');
+}
+console.log('PASS: shared daily totals, filters, midnight, stock thresholds and translations.');

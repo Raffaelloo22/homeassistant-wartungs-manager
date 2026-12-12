@@ -11,7 +11,7 @@ function fixture(){
 async function run(){
  const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/frontend_cleanup_device_html.json'),'utf8'));
  {
-  const {p,body}=fixture();p.body();assert.equal(body.innerHTML,expected.list,'device list HTML must remain identical');
+  const {p,body}=fixture();p.body();assert.equal(body.innerHTML,expected.list,'device list includes icon and next date');
   let lists=0;const list=p.deviceList;p.deviceList=function(...args){lists++;return list.apply(this,args);};p.selected='d';p.body();
   assert(body.innerHTML.includes('class="device-summary" data-tour-target="device-summary"'),'the walkthrough can highlight the device record');
   assert(body.innerHTML.includes('data-action="newrule" data-id="d" data-tour-target="device-task-create"'),'the walkthrough can highlight task creation');
@@ -57,6 +57,6 @@ async function run(){
   await p.act('materialstock','salt');assert(dialog.html.includes('min="-100000"'));await dialog.save(new Map([['quantity','-2']]));assert.equal(writes.pop().payload.value.quantity,-2);
   assert(p.field('cost','Kosten',1,'number').includes('min="0"'),'costs remain nonnegative');
  }
- console.log('PASS: Listen-/Detail-HTML unverändert, keine verworfene Übersicht/doppelte Metadaten, Rotationsmaterial-Vorrang, tote UI-Aktionen entfernt, Papierkorbhinweis einheitlich und negative Materialbestände bearbeitbar.');
+ console.log('PASS: Listen- und Detailansicht geprüft, keine verworfene Übersicht/doppelte Metadaten, Rotationsmaterial-Vorrang, tote UI-Aktionen entfernt, Papierkorbhinweis einheitlich und negative Materialbestände bearbeitbar.');
 }
 module.exports={fixture};if(require.main===module)run().catch(error=>{console.error(error);process.exitCode=1;});

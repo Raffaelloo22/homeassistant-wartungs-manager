@@ -398,6 +398,9 @@ async def lifecycle(session, phase):
         check(response.get("require_restart") is False, f"Reload result: {response}")
         await assert_snapshot(api, state["expected"], shop_urls=state["shop_urls"])
     elif phase == "reinstall":
+        report = await api.request("GET", "/api/diagnostics/config_entry/" + state["entry_id"])
+        counts = {key: len(state["expected"][key]) for key in ("devices", "rules", "logs", "shopping")}
+        check(report["data"] == {"loaded": True, "counts": counts}, "Diagnostics expose counts only")
         response = await api.request("DELETE", "/api/config/config_entries/entry/" + state["entry_id"])
         check(response.get("require_restart") is False, f"Removal result: {response}")
         await api.ws({"type": DOMAIN + "/request", "action": "get", "payload": {}}, expect_error="not_loaded")

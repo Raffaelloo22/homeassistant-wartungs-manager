@@ -10,5 +10,19 @@
     "abort": {
       "already_configured": "Der Wartungs-Manager ist bereits eingerichtet."
     }
+  },
+  "exceptions": {
+    "missing_backup": {
+      "message": "Die Wartungsdaten sind ungültig. Es gibt keine Rückfallkopie."
+    },
+    "invalid_backup": {
+      "message": "Wartungsdaten und Rückfallkopie sind ungültig. Keine Datei wurde überschrieben."
+    }
+  },
+  "issues": {
+    "invalid_storage": {
+      "title": "Wartungsdaten wiederherstellen",
+      "description": "Sichere die aktuelle Konfiguration. Stelle eine funktionierende Home-Assistant-Sicherung mit dem Wartungsverzeichnis wieder her und starte Home Assistant neu. Entfernen der Integration repariert die Daten nicht."
+    }
   }
 }

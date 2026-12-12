@@ -45,8 +45,8 @@ class RegistryCleanup(unittest.TestCase):
         source=ast.parse((ROOT/'custom_components/ha_wartung/__init__.py').read_text())
         cls=next(node for node in source.body if isinstance(node,ast.ClassDef) and node.name=='Directory')
         method=next(node for node in cls.body if isinstance(node,ast.FunctionDef) and node.name=='registry')
-        namespace={'ar':Obj(async_get=lambda hass:areas),'dr':Obj(async_get=lambda hass:Obj(devices={d.id:d for d in devices})),'er':Obj(async_get=get_entities)}
-        exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),'real_registry','exec'),namespace)
+        namespace={'ar':Obj(async_get=lambda hass:areas),'dr':Obj(async_get=lambda hass:Obj(devices=iter(devices))),'er':Obj(async_get=get_entities)}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(ROOT / 'custom_components/ha_wartung/__init__.py'),'exec'),namespace)
         return namespace['registry'],Obj(hass=Obj()),entities,lookups
 
     def test_full_registry_keeps_all_fields_order_and_filtering_with_one_entity_scan(self):

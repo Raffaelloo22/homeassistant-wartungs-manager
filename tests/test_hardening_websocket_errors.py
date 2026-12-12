@@ -17,14 +17,16 @@ class WebsocketErrorMessages(unittest.IsolatedAsyncioTestCase):
         namespace = {
             'DOMAIN': 'ha_wartung', '_LOGGER': logging.getLogger(__name__)
         }
-        exec(compile(module, 'ws_request', 'exec'), namespace)
+        exec(compile(module, str(ROOT / 'custom_components/ha_wartung/__init__.py'), 'exec'), namespace)
         errors = []
 
         class Directory:
             async def execute(self, _action, _payload):
                 raise KeyError('private field detail')
 
-        hass = SimpleNamespace(data={'ha_wartung': {'directory': Directory()}})
+        entry = SimpleNamespace(runtime_data=Directory())
+        hass = SimpleNamespace(config_entries=SimpleNamespace(
+            async_loaded_entries=lambda domain: [entry]))
         connection = SimpleNamespace(send_error=lambda *args: errors.append(args))
 
         await namespace['ws_request'](hass, connection, {

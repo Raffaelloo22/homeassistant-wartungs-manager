@@ -1,0 +1,28 @@
+{
+  "title": "Wartungs-Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wartungs-Manager",
+        "description": "Configurez les appareils, les tâches et l’historique en local. Les données restent dans Home Assistant. Seuls les administrateurs peuvent accéder au tableau de bord."
+      }
+    },
+    "abort": {
+      "already_configured": "Le gestionnaire de maintenance est déjà configuré."
+    }
+  },
+  "exceptions": {
+    "missing_backup": {
+      "message": "Les données de maintenance sont invalides et aucune copie de secours n’existe."
+    },
+    "invalid_backup": {
+      "message": "Les données et la copie de secours sont invalides. Aucun fichier n’a été écrasé."
+    }
+  },
+  "issues": {
+    "invalid_storage": {
+      "title": "Restaurer les données de maintenance",
+      "description": "Sauvegardez la configuration actuelle. Restaurez une sauvegarde valide de Home Assistant contenant le répertoire de maintenance, puis redémarrez Home Assistant. Supprimer l’intégration ne répare pas les données."
+    }
+  }
+}

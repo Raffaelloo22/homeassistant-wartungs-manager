@@ -4,9 +4,18 @@ A finding is a review prompt, never a proposed automatic merge or repair.
 Registry presence is checked separately from sensor availability: an unavailable
 sensor is not a broken assignment, and manual device records need no HA link.
 """
+from __future__ import annotations
+
 import re
 import unicodedata
 from collections import defaultdict
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from homeassistant.config_entries import ConfigEntry
+    from homeassistant.core import HomeAssistant
+    from . import Directory
+
 
 try:
     from .engine import normalize_battery_type, validate_consumable_link
@@ -14,23 +23,23 @@ except ImportError:  # Pure-module imports in the offline test harness.
     from engine import normalize_battery_type, validate_consumable_link
 
 
-def _text(value):
+def _text(value: object) -> str:
     return ''.join(c for c in unicodedata.normalize('NFKD', str(value or ''))
                    if not unicodedata.combining(c)).casefold().strip()
 
 
-def _battery_change(value):
+def _battery_change(value: object) -> bool:
     """Recognise replacement, without treating checks or charging as consumption."""
     text = _text(value)
     return bool(re.search(r'\bbatterie(?:n)?\b.*\b(?:wechseln|ersetzen|tauschen)\b|'
                           r'\bbatteriewechsel\b|\bwechsel(?:n)?\s+auf\s+lithium\b', text))
 
 
-def _fixed_battery(value):
+def _fixed_battery(value: object) -> bool:
     return bool(re.search(r'fest.*verbaut|integriert|eingebaut', _text(value)))
 
 
-def _unknown_battery(value):
+def _unknown_battery(value: object) -> bool:
     return not str(value or '').strip() or bool(re.search(
         r'unbekannt|nicht dokumentiert|zu klaren|\boffen\b|nicht bekannt', _text(value)))
 
@@ -183,3 +192,15 @@ def inspect_directory(data, registry):
     issues.sort(key=lambda issue: (issue['code'], tuple(issue['device_ids']),
                                   issue.get('rule_id', ''), issue.get('step', ''), issue['detail']))
     return {'issues': issues, 'checked_devices': len(devices), 'checked_rules': len(rules)}
+
+
+async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ConfigEntry[Directory]) -> dict[str, object]:
+    """Return only aggregate counts, never record contents or registry identifiers."""
+    directory = getattr(entry, "runtime_data", None)
+    if directory is None:
+        return {"loaded": False}
+    data = directory.data
+    return {
+        "loaded": True,
+        "counts": {key: len(data.get(key, {})) for key in ("devices", "rules", "logs", "shopping")},
+    }

@@ -673,6 +673,12 @@ def validate_data(data):
         or not isinstance(today_tasks.get('rule_ids', []), list)
         or any(not isinstance(identity, str) or not identity for identity in today_tasks.get('rule_ids', []))):
         raise ValueError('Ungültige Aufgaben-Auswahl für heute.')
+    completed = today_tasks.get('completed', {})
+    if not isinstance(completed, dict) or any(
+        not isinstance(key, str) or not key or not isinstance(value, str) or not value
+        for key, value in completed.items()
+    ):
+        raise ValueError('Ungültiger Tagesfortschritt.')
     if today_tasks.get('date'):
         parse_date(today_tasks['date'])
     _validate_inventory_settings(data.get('settings', {}))

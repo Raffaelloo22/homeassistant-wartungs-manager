@@ -1,5 +1,7 @@
 """Repeatable, previewed device capture. No entity state or maintenance rules are changed."""
 from collections import Counter
+from datetime import datetime
+from typing import Any
 import unicodedata
 
 TYPES = {
@@ -11,10 +13,10 @@ TYPES = {
 }
 CATEGORIES = {'light':'Licht','cover':'Beschattung','heating':'Heizung','power':'Smart Home','lock':'Zutritt','camera':'Kameras','media':'Audio und Medien','appliance':'Haushalt','safety':'Gefahrenmelder','contact':'Tür- und Fenstermelder','motion':'Bewegungsmelder','weather':'Temperatursensoren','air':'Sensoren','button':'Buttons','sensor':'Sensoren'}
 
-def name_key(name):
+def name_key(name: object) -> str:
  return ''.join(c for c in unicodedata.normalize('NFKD',str(name or '')).casefold() if c.isalnum())
 
-def device_type(device):
+def device_type(device: dict[str, Any]) -> str | None:
  entities=device.get('entity_types',[])
  domains={e['domain'] for e in entities}; classes={e.get('device_class') for e in entities}
  for domain,kind in [('climate','heating'),('water_heater','heating'),('fan','heating'),('vacuum','appliance'),('lawn_mower','appliance'),('camera','camera'),('lock','lock'),('cover','cover'),('media_player','media'),('light','light'),('switch','power')]:
@@ -30,7 +32,7 @@ def device_type(device):
  if 'button' in domains:return 'button'
  return None
 
-def capture_preview(data, registry, selected_types=None):
+def capture_preview(data: dict[str, Any], registry: dict[str, Any], selected_types: list[str] | None = None) -> dict[str, Any]:
  if selected_types is not None and (not isinstance(selected_types,list) or not selected_types or any(not isinstance(t,str) or t not in TYPES for t in selected_types) or len(set(selected_types))!=len(selected_types)):
   raise ValueError('Bitte gültige Gerätetypen auswählen.')
  existing=list(data.get('devices',{}).values())
@@ -38,7 +40,11 @@ def capture_preview(data, registry, selected_types=None):
  known_names={name_key(d.get('name')) for d in existing}
  devices=[d for d in registry['devices'] if not d.get('disabled') and not d.get('service') and d.get('entity_types')]
  counts=Counter(name_key(d.get('name')) for d in devices)
- candidates=[];skipped=[];catalogue=Counter();existing_counts=Counter();new_counts=Counter();conflict_counts=Counter()
+ candidates=[];skipped=[]
+ catalogue: Counter[str] = Counter()
+ existing_counts: Counter[str] = Counter()
+ new_counts: Counter[str] = Counter()
+ conflict_counts: Counter[str] = Counter()
  for device in devices:
   kind=device_type(device)
   if not kind:continue
@@ -56,7 +62,7 @@ def capture_preview(data, registry, selected_types=None):
   else:candidates.append(row)
  return {'types':[{'id':key,'name':name,'count':catalogue[key],'existing_count':existing_counts[key],'new_count':new_counts[key],'conflict_count':conflict_counts[key]} for key,name in TYPES.items()], 'candidates':sorted(candidates,key=lambda d:d['name'].casefold()),'skipped':skipped,'last_capture':data.get('settings',{}).get('last_device_capture') or data.get('settings',{}).get('initial_device_capture')}
 
-def apply_capture(data, registry, types, ids, confirmed, now):
+def apply_capture(data: dict[str, Any], registry: dict[str, Any], types: list[str], ids: list[str], confirmed: bool, now: datetime) -> dict[str, Any]:
  if confirmed is not True:raise ValueError('Bitte die Sammelerfassung bestätigen.')
  if not isinstance(ids,list) or not ids or len(ids)>5000 or any(not isinstance(i,str) for i in ids) or len(set(ids))!=len(ids):raise ValueError('Bitte unterschiedliche Geräte auswählen.')
  preview=capture_preview(data,registry,types)

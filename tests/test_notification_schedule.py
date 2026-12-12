@@ -37,7 +37,7 @@ class NotificationSchedule(DirectoryTestCase):
         namespace = {'engine': engine, 'deepcopy': deepcopy,
                      'dt_util': SimpleNamespace(now=lambda: clock.value),
                      '_LOGGER': logging.getLogger(__name__)}
-        exec(compile(TICK_MODULE, 'notification_tick', 'exec'), namespace)
+        exec(compile(TICK_MODULE, str(Path(__file__).resolve().parents[1] / 'custom_components/ha_wartung/__init__.py'), 'exec'), namespace)
         return obj, sent, clock, namespace['tick']
 
     async def save(self, obj, value):

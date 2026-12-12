@@ -47,6 +47,7 @@ def main():
   language: en
 http:
 frontend:
+diagnostics:
 config:
 api:
 websocket_api:

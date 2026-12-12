@@ -3,6 +3,9 @@ from copy import deepcopy
 from datetime import date
 from unicodedata import normalize
 from uuid import uuid4
+from typing import Any
+
+Record = dict[str, Any]
 
 
 DEVICE_COPY_FIELDS = (
@@ -12,7 +15,7 @@ DEVICE_COPY_FIELDS = (
 DEVICE_COPY_OVERRIDE_FIELDS = frozenset((*DEVICE_COPY_FIELDS, 'name'))
 
 
-def _source_device(data, source_id):
+def _source_device(data: Record, source_id: str) -> Record:
     devices = data.get('devices', {})
     source = devices.get(source_id) if isinstance(source_id, str) else None
     if not isinstance(source, dict):
@@ -22,11 +25,11 @@ def _source_device(data, source_id):
     return source
 
 
-def _name_key(value):
+def _name_key(value: object) -> str:
     return normalize('NFKC', ' '.join(str(value).split())).casefold()
 
 
-def device_copy_name(data, source_id, name=None):
+def device_copy_name(data: Record, source_id: str, name: str | None = None) -> str:
     """Preview a unique name across all device states, without allocating an ID."""
     source = _source_device(data, source_id)
     base = source.get('name') if name is None else name
@@ -43,7 +46,7 @@ def device_copy_name(data, source_id, name=None):
     return candidate
 
 
-def build_device_copy(data, source_id, overrides=None):
+def build_device_copy(data: Record, source_id: str, overrides: Record | None = None) -> Record:
     """Return a new active device; the caller owns commit, retries and timestamps.
 
     HA links, serials, relationships, material links and all lifecycle/history
