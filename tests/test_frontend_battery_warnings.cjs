@@ -47,7 +47,8 @@ p._hass.states['sensor.battery'].state='unavailable';p.updateBatteryWarnings();a
 console.log('PASS: Batteriewarnungen zeigen Stand und echte/Ersatzschwelle, behalten strikte Grenzen und Deduplizierung, aktualisieren vorhandene DOM-Knoten.');
 
 // Device cards show only the measured percentage, red strictly below the current threshold.
-const cards=setup(),low=value=>'| Batterie: <span class="due">'+value+' %</span>',normal=value=>'| Batterie: <span>'+value+' %</span>';
+const meter=(value,tone)=>`| <span class="battery-meter" style="--level:${value}%" data-tone="${tone}" aria-hidden="true"></span>`;
+const cards=setup(),low=value=>meter(value,'late')+'Batterie: <span class="due">'+value+' %</span>',normal=value=>meter(value,'done')+'Batterie: <span>'+value+' %</span>';
 assert.equal(cards.inlineStatus(cards.data.devices.d),low(19.9));
 cards._hass.states['sensor.battery'].state='20';assert.equal(cards.inlineStatus(cards.data.devices.d),normal(20),'equality is never red');
 cards._hass.states['sensor.battery'].state='80';assert.equal(cards.inlineStatus(cards.data.devices.d),normal(80));
