@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.28
+
+- In der Geräteakte stehen «Bearbeiten» und «Entfernen» bei erledigten Aufgaben untereinander. Lange Titel, Termine und der nächste Schritt einer Wartungsrotation haben mehr Platz.
+- Kopfzeile, Navigation und Einstellungskacheln beginnen an derselben linken Kante.
+- Bei sichtbarer Home-Assistant-Seitenleiste entfällt der zweite Menüknopf. Auf schmalen Bildschirmen und bei ausgeblendeter Seitenleiste bleibt er verfügbar.
+
 ## 1.2.27
 
 - Die Aufgabenansicht zeigt den Fortschritt für heute. Auf Gerätekacheln steht der nächste Termin.
