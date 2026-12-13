@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.30
+
+- Die Geräteakte zeigt Foto oder Symbol, Stammdaten, Notizen und Verknüpfungen in einer gemeinsamen Kachel. Duplizieren und Entfernen sind im Drei-Punkte-Menü erreichbar.
+- Aufgaben und Historie stehen auf grossen Bildschirmen nebeneinander und auf schmalen untereinander. Der Gerätename entfällt in den einzelnen Aufgabenkarten.
+- Die Geräteakte blendet die Such- und Filterleiste aus. Beim Zurückkehren zur Übersicht bleiben die gewählten Filter erhalten.
+
 ## 1.2.29
 
 - «Heute erledigen» zeigt den Tagesfortschritt als Ring. Farbige Zeitangaben machen überfällige und bevorstehende Aufgaben leichter erkennbar.

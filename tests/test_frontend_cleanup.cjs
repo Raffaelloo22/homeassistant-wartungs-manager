@@ -15,8 +15,20 @@ async function run(){
   let lists=0;const list=p.deviceList;p.deviceList=function(...args){lists++;return list.apply(this,args);};p.selected='d';p.body();
   assert(body.innerHTML.includes('class="device-summary" data-tour-target="device-summary"'),'the walkthrough can highlight the device record');
   assert(body.innerHTML.includes('data-action="newrule" data-id="d" data-tour-target="device-task-create"'),'the walkthrough can highlight task creation');
-  const detailWithoutTourTargets=body.innerHTML.replace(/ data-tour-target="(?:device-summary|device-task-create)"/g,'').replace('data-id="d">Neue Aufgabe','data-id="d" >Neue Aufgabe');
-  assert.equal(detailWithoutTourTargets,expected.detail,'device detail otherwise matches its snapshot');assert.equal(lists,0,'detail rendering must not build and discard the list');
+  assert.equal(body.innerHTML,expected.detail,'device record matches its snapshot');assert.equal(lists,0,'detail rendering must not build and discard the list');
+ }
+ {
+  const {p,body}=fixture(),d=p.data.devices.d;
+  Object.assign(d,{serial:'<SN>',battery_type:'AA',battery_quantity:2,purchase_date:null,purchase_period:'2024-11'});
+  p.selected=d.id;p.body();
+  const [card,activity]=body.innerHTML.split('</article>');
+  assert.match(card,/11.2024/);assert.match(card,/&lt;SN&gt;/);
+  assert.match(card,/2 × AA/);assert.match(card,/data-action="batterylog"/);
+  assert.match(card,/Notiz &lt;Test&gt;/);assert.match(card,/class="device-symbol"/);
+  assert.match(activity,/Prüfen/);assert(!activity.includes('class="device-name"'));
+  d.archived=true;p.body();
+  assert(!/data-action="(newrule|log|batterylog)"/.test(body.innerHTML));
+  assert.match(body.innerHTML,/data-action="duplicatedevice"/);
  }
  {
   const {p}=fixture();let metadata=0,counts=0;const meta=p.deviceMetadata,count=p.deviceTaskCount;

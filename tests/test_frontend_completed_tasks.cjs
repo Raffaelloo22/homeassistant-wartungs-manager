@@ -21,7 +21,7 @@ const view=(p,id)=>p.data.views.find(value=>value.rule_id===id);
 function sections(html){
  const completed=html.indexOf('<details class="completed-tasks"');
  const history=html.indexOf('<section class="timeline">');
- const tasks=html.indexOf('<h2>Aufgaben</h2>');
+ const tasks=html.indexOf('<div class="record-task-list">');
  assert(tasks>=0&&history>tasks);
  return {open:html.slice(tasks,completed>=0?completed:history),completed:completed>=0?html.slice(completed,history):'',history:html.slice(history)};
 }

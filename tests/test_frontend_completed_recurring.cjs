@@ -11,7 +11,7 @@ function recurringFixture(ruleExtra={},viewExtra={}){
  return {p,body,rule,view};
 }
 function sections(html){
- const tasks=html.indexOf('<h2>Aufgaben</h2>'),completed=html.indexOf('<details class="completed-tasks"'),history=html.indexOf('<section class="timeline">');
+ const tasks=html.indexOf('<div class="record-task-list">'),completed=html.indexOf('<details class="completed-tasks"'),history=html.indexOf('<section class="timeline">');
  assert(tasks>=0&&history>tasks);
  return {open:html.slice(tasks,completed<0?history:completed),completed:completed<0?'':html.slice(completed,history),history:html.slice(history)};
 }
