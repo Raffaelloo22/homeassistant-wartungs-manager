@@ -5,7 +5,7 @@ const panel=()=>Object.create(Panel.prototype);
 
 function categoryFiltering(){
   const p=panel();Object.assign(p,{tab:'devices',query:'',area:'',categoryFilter:'',deviceMode:'active',selected:null,data:{settings:{device_categories:['Licht','Haushalt'],category_aliases:{Buttons:'Licht'}},views:[],rules:{},devices:{lamp:{id:'lamp',name:'Zoé Lampe',area:'OG Zoé',category:'Buttons'},oven:{id:'oven',name:'Backofen',area:'EG Küche',category:'Haushalt'},spare:{id:'spare',name:'Reserve',category:'Licht',in_storage:true},gone:{id:'gone',name:'Entfernt',category:'Licht',deleted_at:'2026-11-22'}}}});
-  p.batteryTasks=()=>[];p.inlineStatus=()=>'';p.deviceMetadata=()=>'';
+  p.batteryTasks=()=>[];p.inlineStatus=()=>'';p.deviceMaterialText=()=>'';
   let output='',renders=0;const clear={hidden:true};p.shadowRoot={querySelector:selector=>selector==='#clearsearch'?clear:null};p.body=()=>{renders++;output=p.deviceList(false);};
   p.body();assert(output.includes('Zoé Lampe')&&output.includes('Backofen'));assert(!output.includes('Reserve')&&!output.includes('Entfernt'));
   p.selected='oven';p.filterChanged('categoryFilter','Licht');assert(output.includes('Zoé Lampe'));assert(!output.includes('Backofen'));assert.equal(p.selected,null);
@@ -17,6 +17,17 @@ function categoryFiltering(){
   assert.equal(p.category({name:'Lampe',category:'Buttons'}),'Licht','saved category aliases still normalize renamed categories');
   p.deviceBatteryOptions=()=>[];p.batteryThreshold=()=>({value:20});p.archived=()=>false;p.haDeviceAssignmentFields=()=>'';p.relatedDeviceEditor=()=>'';
   const form=p.deviceFields({name:'Lampe'});assert(!form.includes('Automatisch zuordnen'));assert(form.includes('<option value="Ohne Kategorie" selected>Ohne Kategorie</option>'));assert(form.includes('<option value="Licht"'), 'manual device forms still allow an explicit category');
+  p.reg={area_names:{z:'Zimmer',a:'Bad & WC'}};
+  assert(form.includes('name="manual_area_id"'));
+  const edited=p.deviceFields({name:'Melder',manual_area_id:'a'});
+  assert(edited.includes('<option value="a" selected>Bad &amp; WC</option>'));
+  assert(edited.indexOf('Bad &amp; WC')<edited.indexOf('Zimmer'));
+  assert(p.deviceMetadata({area:'Bad & WC'}).includes('Bad &amp; WC'));
+  const values=new Map([['manual_area_id','a']]);values.getAll=()=>[];
+  assert.equal(p.readDevice(values).manual_area_id,'a');
+  values.set('ha_device_id','ha');assert.equal(p.readDevice(values).manual_area_id,null);
+  values.clear();assert.equal(p.readDevice(values).manual_area_id,null);
+
 }
 
 function sortableFixture(type){

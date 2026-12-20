@@ -1,5 +1,12 @@
 # Änderungsverlauf
 
+## 1.2.31
+
+- Die Geräteübersicht zeigt ein kleines Gerätefoto. Fehlt ein Foto, bleibt das Gerätesymbol sichtbar.
+- In der Bildbibliothek können mehrere Geräte dasselbe Motiv verwenden. Bei neuen Geräten schlägt der Wartungs-Manager ein passendes Foto vor, wenn Hersteller und Modell eindeutig übereinstimmen.
+- Unter **Einstellungen → Bildbibliothek** lassen sich Bildpakete importieren und die Zuordnungen prüfen. Die Datensicherung enthält auch die Bildbibliothek.
+- Manuell erfassten Geräten lässt sich ein Home-Assistant-Bereich zuweisen. Verknüpfte Geräte übernehmen ihren Bereich weiterhin automatisch.
+
 ## 1.2.30
 
 - Die Geräteakte zeigt Foto oder Symbol, Stammdaten, Notizen und Verknüpfungen in einer gemeinsamen Kachel. Duplizieren und Entfernen sind im Drei-Punkte-Menü erreichbar.

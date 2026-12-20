@@ -98,13 +98,13 @@ def sanitize_directory(data):
 
 
 DEVICE_CHANGE_ACTIONS = frozenset({
-    'save_device', 'duplicate_device', 'archive_device', 'delete_device', 'restore_device',
+    'import_photos', 'save_device', 'duplicate_device', 'archive_device', 'delete_device', 'restore_device',
     'replace_device', 'initial_capture_commit', 'bulk', 'save_categories', 'delete_category',
     'edit_battery_type', 'normalize_battery_devices', 'purge_trash', 'purge_trash_device',
 })
 DEVICE_MASTER_FIELDS = (
     'name', 'manufacturer', 'model', 'category', 'serial', 'purchase_date', 'purchase_period',
-    'notes', 'photo_thumbnail', 'ha_device_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
+    'notes', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
 )
 
 
@@ -660,6 +660,51 @@ def _validate_inventory_settings(settings):
         strings(ids, identity)
 
 
+def photo_key(name, src):
+    """Identify small local raster previews by content, independently of filenames."""
+    if (not isinstance(name, str) or not name.strip() or len(name) > 160
+            or not isinstance(src, str) or len(src) > 40000
+            or not re.fullmatch(r'data:image/(?:webp;base64,UklGR|jpeg;base64,/9j/|png;base64,iVBORw0KGgo)[A-Za-z0-9+/]+={0,2}', src)):
+        raise ValueError('Foto konnte nicht geladen werden.')
+    return sha256(src.encode('ascii')).hexdigest()
+
+
+def register_photo(data, name, src):
+    key = photo_key(name, src)
+    data.setdefault('photos', {}).setdefault(key, {'name': name.strip(), 'src': src})
+    return key
+
+
+def import_photos(data, package):
+    """Only update photo references on the working copy of the directory."""
+    if (not isinstance(package, dict) or package.get('format') != 'ha_wartung.photos.1'
+            or not isinstance(package.get('photos'), list) or not package['photos']):
+        raise ValueError('Ungültige Bildbibliothek.')
+    assigned = set()
+    replaced = set()
+    for item in package['photos']:
+        if not isinstance(item, dict) or not isinstance(item.get('devices'), list):
+            raise ValueError('Ungültige Bildbibliothek.')
+        key = register_photo(data, item.get('name'), item.get('src'))
+        for identity in item['devices']:
+            device = data['devices'].get(identity) if isinstance(identity, str) else None
+            if not device or device.get('deleted_at') or identity in assigned:
+                raise ValueError('Ungültige Bildzuordnung.')
+            assigned.add(identity)
+            previous = device.get('photo_id')
+            if previous and previous != key and previous == item.get('replaces'):
+                if data['photos'][previous]['name'] != item['name']:
+                    raise ValueError('Bildname stimmt nicht überein.')
+                replaced.add(previous)
+            device.pop('photo_thumbnail', None)
+            device['photo_id'] = key
+    if replaced:
+        replaced.difference_update(d.get('photo_id') for d in data['devices'].values())
+        for previous in replaced:
+            del data['photos'][previous]
+    return len(assigned)
+
+
 def validate_data(data):
     """Reject malformed imports/restores before any persistent mutation."""
     if not isinstance(data, dict) or data.get('schema') != 1 or type(data.get('revision')) is not int:
@@ -688,9 +733,22 @@ def validate_data(data):
         raise ValueError('Währung benötigt einen dreistelligen Code, zum Beispiel CHF oder EUR.')
     if 'battery_threshold_entity' in settings and (not isinstance(settings['battery_threshold_entity'], str) or not re.fullmatch(r'input_number\.[a-z0-9_]+', settings['battery_threshold_entity'])):
         raise ValueError('Die Batterieschwelle benötigt einen input_number-Helfer.')
+    photos = data.get('photos', {})
+    if not isinstance(photos, dict):
+        raise ValueError('Ungültige Bildbibliothek.')
+    for key, item in photos.items():
+        if (not isinstance(item, dict) or set(item) != {'name', 'src'}
+                or photo_key(item['name'], item['src']) != key):
+            raise ValueError('Ungültige Bildbibliothek.')
     for identity, device in data['devices'].items():
         if not isinstance(device, dict) or device.get('id') != identity or not str(device.get('name', '')).strip():
             raise ValueError('Gerätename und ID sind erforderlich.')
+        area_id = device.get('manual_area_id')
+        if area_id is not None and (not isinstance(area_id, str) or not area_id.strip() or len(area_id) > 255):
+            raise ValueError('Ungültiger Bereich.')
+        ref = device.get('photo_id')
+        if ref is not None and (not isinstance(ref, str) or ref not in photos or device.get('photo_thumbnail')):
+            raise ValueError('Ungültige Bildzuordnung.')
         photo = device.get('photo_thumbnail')
         if photo is not None and (
             not isinstance(photo, str) or len(photo) > 40000

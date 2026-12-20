@@ -37,7 +37,7 @@ class RegistryCleanup(unittest.TestCase):
             entity('light','light','d2',device_class='light'),
         ]})
         lookups=[]
-        area=Obj(name='Kitchen')
+        area=Obj(id='a',name='Kitchen')
         areas=Obj(async_get_area=lambda identity: area if identity=='a' else None, async_list_areas=lambda:[area])
         def get_entities(hass):
             lookups.append('entities')
@@ -69,7 +69,7 @@ class RegistryCleanup(unittest.TestCase):
 
     def test_area_only_registry_skips_entity_registry_entirely(self):
         registry,obj,entities,lookups=self.setup_registry()
-        self.assertEqual(registry(obj,areas_only=True),{'devices':[
+        self.assertEqual(registry(obj,areas_only=True),{'area_names':{'a':'Kitchen'},'devices':[
             {'id':'d1','area':'Kitchen'},{'id':'d2','area':None},{'id':'d3','area':None}]})
         self.assertEqual(entities.reads,0)
         self.assertEqual(lookups,[])

@@ -1,6 +1,5 @@
 from backend_test_support import DirectoryTestCase, deepcopy, ns
 import json
-from datetime import datetime
 
 class DataTransfer(DirectoryTestCase):
  async def test_restore_roundtrip_includes_all_data_and_preserves_monotonic_revision(self):
@@ -15,7 +14,7 @@ class DataTransfer(DirectoryTestCase):
   revision=o.data['revision'];await ns['execute'](o,'restore',{'revision':revision,'value':backup})
   self.assertEqual(o.data['revision'],revision+1)
   for key,value in backup.items():
-   if key=='today_tasks':self.assertEqual(o.data[key],{'date':datetime.now().date().isoformat(),'rule_ids':[]},key)
+   if key=='today_tasks':self.assertEqual(o.data[key],{'date':ns['dt_util'].now().date().isoformat(),'rule_ids':[]},key)
    elif key!='revision':self.assertEqual(o.data[key],value,key)
  async def test_invalid_restore_keeps_current_data(self):
   o=self.obj();before=deepcopy(o.data);broken=deepcopy(before);broken['rules']={'r':{'id':'r','device_id':'missing','name':'Fehler','kind':'none'}}

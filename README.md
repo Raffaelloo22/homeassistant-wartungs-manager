@@ -89,6 +89,8 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 ### Geräte und Home Assistant
 
 - Manuelle Geräteakten und direkt mit Home Assistant verknüpfte Geräte gemeinsam verwalten: Hersteller, Modell, Kaufdatum, Seriennummer, Batterieangaben und Notizen. Kosten lassen sich bei Historienereignissen erfassen.
+- In **Gerät bearbeiten** ein Foto hochladen oder ein vorhandenes Motiv aus der **Bildbibliothek** auswählen. Mehrere Geräte können dasselbe Bild verwenden. Bei neuen Geräten schlägt das Formular ein Bild vor, wenn Hersteller und Modell eindeutig zu einem Motiv passen.
+- Unter **Einstellungen → Bildbibliothek** siehst du die Motive und die Anzahl ihrer Zuordnungen. **Bilder importieren** übernimmt ein Bildpaket im Format `ha_wartung.photos.1` mit passenden Geräte-IDs. Vorhandene Fotos der enthaltenen Geräte werden ersetzt. Die übrigen Fotos bleiben erhalten. Die vollständige Datensicherung enthält auch die Bibliothek.
 - Bei manuellen Geräteakten die Kategorie ausdrücklich auswählen. Es gibt keine Namens-, Hersteller- oder Modell-Regeln mehr; ohne Kategoriezuordnung erscheint das Gerät unter **Ohne Kategorie**. Bei der ausdrücklich gestarteten HA-Sammelerfassung wird die gewählte HA-Geräteart weiterhin einer Kategorie zugeordnet.
 - HA-Geräte gesammelt übernehmen: nach Gerätetyp und Text suchen, pro Typ bereits erfasste Geräte, neue Kandidaten und Konflikte sehen und die Auswahl vor der Übernahme prüfen. Die Sammelerfassung ist wiederholbar und berücksichtigt auch Lager, Archiv und Papierkorb beim Duplikatschutz.
 - Geräte miteinander verknüpfen und die Verknüpfung von beiden Seiten bearbeiten; Gerät und zugehörige Komponenten über anklickbare Tags öffnen.
@@ -180,7 +182,7 @@ Pro Home-Assistant-Instanz gibt es ein Wartungsverzeichnis. Es startet leer; der
 ## Erste Schritte
 
 1. Unter **Geräte** ein neues Gerät anlegen oder **Import von Home Assistant** wählen. Gerätetypen und Vorschau vor der Übernahme prüfen.
-2. Kategorie festlegen und bei Wechselbatterien Typ und Anzahl eintragen. Der Bereich stammt aus der Home-Assistant-Gerätezuordnung.
+2. Kategorie festlegen und bei Wechselbatterien Typ und Anzahl eintragen. Bei manuellen Geräten wählst du unter **Bereich** einen vorhandenen Home-Assistant-Bereich aus. Mit **Kein Bereich** entfernst du die Zuordnung. Verknüpfte Geräte übernehmen ihren Bereich automatisch aus Home Assistant.
 3. In der Geräteakte **Neue Aufgabe** wählen. Neue Aufgaben starten mit **Ohne Fälligkeit**; bei Bedarf einen Termin, ein Intervall, eine Saison oder eine Rotation einstellen.
 4. Unter **Verbrauchsmaterial** Bestände erfassen und Material mit Aufgaben und Geräten verknüpfen.
 5. Unter **Aufgaben** Erledigungen erfassen. Der Dialog fragt einen Bestandsabzug ab. Für 30 Sekunden steht **Rückgängig** bereit; Historieneinträge lassen sich auch danach bearbeiten.

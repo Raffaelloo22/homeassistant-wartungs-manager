@@ -35,7 +35,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.30'
+VERSION = '1.2.31'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -125,7 +125,10 @@ def sync_battery_shopping(data, previous):
 def apply_ha_device_areas(data, registry):
     areas = {device['id']:device.get('area') for device in registry['devices']}
     for device in data.get('devices', {}).values():
-        device['area'] = areas.get(device.get('ha_device_id'))
+        if device.get('ha_device_id'):
+            device['area'] = areas.get(device['ha_device_id'])
+        else:
+            device['area'] = registry.get('area_names', {}).get(device.get('manual_area_id'))
     return data
 
 
@@ -319,7 +322,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='12.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='20.12.26')
         return result
 
     async def commit(self, new):
@@ -335,12 +338,10 @@ class Directory:
     def registry(self, *, areas_only=False):
         areas = ar.async_get(self.hass)
         devices = list(dr.async_get(self.hass).devices)
-        device_areas = {}
-        for device in devices:
-            area = areas.async_get_area(device.area_id) if device.area_id else None
-            device_areas[device.id] = area.name if area else None
+        area_names = {area.id: area.name for area in areas.async_list_areas()}
+        device_areas = {device.id: area_names.get(device.area_id) for device in devices}
         if areas_only:
-            return {'devices':[{'id':device.id, 'area':device_areas[device.id]} for device in devices]}
+            return {'area_names':area_names, 'devices':[{'id':device.id, 'area':device_areas[device.id]} for device in devices]}
         entity_types, sensors = {}, []
         for entity in er.async_get(self.hass).entities.values():
             if not entity.disabled_by and entity.entity_category is None:
@@ -356,7 +357,7 @@ class Directory:
                 'area':device_areas[device.id], 'disabled':bool(device.disabled_by),
                 'service':getattr(device.entry_type,'value',device.entry_type)=='service',
                 'entity_types':entity_types.get(device.id, [])} for device in devices],
-            'sensors':sensors, 'areas':[area.name for area in areas.async_list_areas()]}
+            'sensors':sensors, 'areas':list(area_names.values()), 'area_names':area_names}
 
     async def digest(self):
         snap = self.snapshot()
@@ -730,6 +731,8 @@ class Directory:
                 result['id'] = p['id']
             elif action == 'restore_device':
                 new = engine.restore_device(new,p['id'])
+            elif action == 'import_photos':
+                result['assigned'] = engine.import_photos(new, p.get('value'))
             elif action == 'duplicate_device':
                 value = build_device_copy(new, p.get('id'), p.get('value'))
                 new['devices'][value['id']] = value
@@ -742,6 +745,16 @@ class Directory:
                     and requested_value.get('battery_type') in new.get('settings', {}).get('battery_no_restock', [])):
                     raise ValueError('Für diesen Batterietyp ist Nachkaufen deaktiviert.')
                 value = dict(p['value'])
+                if collection == 'devices':
+                    upload = value.pop('photo_upload', None)
+                    if upload is not None:
+                        if not isinstance(upload, dict):
+                            raise ValueError('Foto konnte nicht geladen werden.')
+                        value['photo_id'] = engine.register_photo(new, upload.get('name'), upload.get('src'))
+                    if 'photo_id' in value:
+                        value['photo_thumbnail'] = None
+                    elif 'photo_thumbnail' in value:
+                        value['photo_id'] = None
                 protected_fields = {
                     'devices':('deleted_at', 'successor_id', 'predecessor_id', 'created_at',
                                'device_updated_at', 'in_storage', 'archived', 'archived_at',

@@ -49,3 +49,25 @@ p.act('logpurchases').then(()=>{
   assert.equal(p.deviceSymbol(device),fallback);
   assert.equal(p.deviceSymbol({...device,ha_device_id:null}),fallback);
 }
+
+{
+  const {p}=fixture();
+  p.data.photos={one:{name:'A & B',src:'data:image/webp;base64,UklGRabc'}};
+  const d=p.data.devices.d;
+  Object.assign(d,{manufacturer:'A',model:'X',photo_id:'one'});
+  assert.match(p.devicePhoto(d),/webp/);
+  assert.ok(p.deviceList(false).includes(p.devicePhoto(d)));
+  assert.ok(!p.deviceList(false).includes(p.deviceSymbol(d)));
+  d.photo_id='missing';
+  assert.ok(p.deviceList(false).includes(p.deviceSymbol(d)));
+  d.photo_thumbnail='data:image/jpeg;base64,/9j/2Q==';
+  assert.match(p.deviceList(false),/<img class="record-photo"[^>]*image\/jpeg/);
+  delete d.photo_thumbnail;
+  d.photo_id='one';
+  assert.match(p.photoField(d),/A &amp; B/);
+  assert.match(p.photoLibrary(p.data),/importphotos/);
+  assert.equal(p.matchingPhoto(' a ','X'),'one');
+  p.data.devices.other={...d,photo_id:'two'};
+  assert.equal(p.matchingPhoto('A','X'),'');
+  assert.equal(p.validPhoto('data:image/svg+xml;base64,UklGRabc'),false);
+}
