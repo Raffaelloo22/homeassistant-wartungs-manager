@@ -62,7 +62,8 @@ def build_device_copy(data: Record, source_id: str, overrides: Record | None = N
     value = {key: deepcopy(source[key]) for key in DEVICE_COPY_FIELDS if key in source}
     if source.get('device_type_id'):
         value['device_type_id'] = source['device_type_id']
-        value['info_url'] = source.get('info_url') or ''
+        if 'info_url' in source:
+            value['info_url'] = source['info_url']
     value.update(deepcopy(overrides))
     value['name'] = device_copy_name(data, source_id, overrides.get('name'))
     for key in ('manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type'):

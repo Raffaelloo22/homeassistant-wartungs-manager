@@ -36,6 +36,18 @@ def directory():
 
 
 class DeviceCopy(unittest.TestCase):
+    def test_typed_copy_preserves_info_link_across_restart(self):
+        for url in (None, 'https://example.org/device'):
+            data = engine.blank()
+            data['devices']['a'] = dict(id='a', name='Sensor', category='Smart Home', battery_type='AA', battery_quantity=2)
+            if url:
+                data['devices']['a']['info_url'] = url
+            engine.ensure_device_types(data)
+            copy = build_device_copy(data, 'a')
+            data['devices'][copy['id']] = copy
+            self.assertEqual(copy.get('info_url'), url)
+            self.assertEqual(engine.validate_data(engine.storage_data(data))['devices'][copy['id']], copy)
+
     def test_copies_metadata_and_has_a_new_identity_without_reusing_device_state(self):
         data = directory()
         before = deepcopy(data)

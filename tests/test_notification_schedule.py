@@ -164,7 +164,9 @@ class NotificationSchedule(DirectoryTestCase):
             raise OSError('simulated storage failure')
 
         obj.commit = failed_commit
-        await tick(obj, None)
+        with self.assertLogs(__name__, level='ERROR') as logged:
+            await tick(obj, None)
+        self.assertIn('simulated storage failure', logged.output[0])
         await tick(obj, None)
 
         self.assertEqual(sent and len(sent), 1)
