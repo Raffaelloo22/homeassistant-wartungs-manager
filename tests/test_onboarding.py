@@ -5,6 +5,20 @@ def registry():
  return {'devices':[{'id':'ha-a','name':'Licht Büro','manufacturer':'Hue','model':'Lily','area':'Büro','entity_types':[{'domain':'light','device_class':None}]},{'id':'ha-b','name':'Fenster Zoé','manufacturer':'Aqara','model':'Door','area':'Zoé','entity_types':[{'domain':'binary_sensor','device_class':'window'}]}]}
 
 class Capture(DirectoryTestCase):
+ async def test_capture_creates_and_reuses_device_types(self):
+  o=self.obj()
+  reg=registry()
+  lamp=reg['devices'][0]
+  reg['devices'].extend([dict(lamp,id='second',name='Lampe 2'),dict(lamp,id='third',name='Lampe 3',model=None)])
+  o.registry=lambda:reg
+  for ids in [['ha-a'],['second','third']]:
+   await ns['execute'](o,'initial_capture_commit',dict(revision=o.data['revision'],types=['light'],device_ids=ids,confirmed=True))
+  refs=[o.data['devices']['ha-initial:'+key]['device_type_id'] for key in ('ha-a','second','third')]
+  self.assertEqual(refs[0],refs[1])
+  self.assertNotEqual(refs[0],refs[2])
+  self.assertEqual(o.data['device_types'][refs[0]]['name'],'Hue Lily')
+  self.assertEqual(o.data['device_types'][refs[2]]['name'],'Lampe 3')
+
  async def test_repeatable_capture_and_no_rules(self):
   o=self.obj();o.registry=registry
   o.data['settings']['initial_device_capture']={'completed_at':'2026-01-01','created':0}

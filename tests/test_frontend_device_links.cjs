@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {fixture}=require('./test_frontend_cleanup.cjs');
+const {p}=fixture();
+const render=info_url=>p.deviceNotes({info_url});
+const full='https://example.org/abcdefghijk?one=1&two=2';
+assert.match(render(full),/Link: <a .*?>example\.org\/abcdefgh\.\.\.<\/a>/);
+assert(render(full).includes('href="'+full.replace('&','&amp;')+'"'));
+assert.match(render('http://example.org'),/>example\.org<\/a>/);
+assert.match(render('HTTPS://example.org/abcdefgh'),/>example\.org\/abcdefgh<\/a>/);
+assert.equal(render('javascript:void(0)'),'');
+assert.equal(render(''),'');
+p.language=()=> 'fr';
+assert.match(render(full),/Lien: <a /);

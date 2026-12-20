@@ -79,8 +79,33 @@ def validate_consumable_link(link, shape_error='Ungültige Verbrauchsmaterial-Ve
         raise ValueError('Die Verbrauchsmenge muss grösser als null sein.')
 
 
+def migrate_purchase_history(data):
+    """Move legacy purchase metadata into history once, preserving partial dates."""
+    devices = data.get('devices', {})
+    if not any('purchase_date' in d or 'purchase_period' in d for d in devices.values()):
+        return
+    logs = data['logs']
+    purchased = {event.get('device_id') for event in logs.values()
+                 if event.get('kind') == 'purchase' and not event.get('deleted_at')}
+    for identity, device in devices.items():
+        day = parse_date(device.get('purchase_date'))
+        period = str(device.get('purchase_period') or '').strip()
+        if identity not in purchased and (day or period):
+            key = str(uuid4())
+            event = dict(id=key, device_id=identity, kind='purchase',
+                         recorded_at=datetime.now(timezone.utc).isoformat())
+            if day:
+                event['event_date'] = day.isoformat()
+            else:
+                event['event_period'] = period
+            logs[key] = event
+        device.pop('purchase_date', None)
+        device.pop('purchase_period', None)
+
+
 def sanitize_directory(data):
     """Compatibility cleanup at the existing load, write and rollback boundaries."""
+    migrate_purchase_history(data)
     data.get('settings', {}).pop('relationship_types', None)
     for rule in data.get('rules', {}).values():
         rule.pop('booked', None)
@@ -98,13 +123,13 @@ def sanitize_directory(data):
 
 
 DEVICE_CHANGE_ACTIONS = frozenset({
-    'import_photos', 'save_device', 'duplicate_device', 'archive_device', 'delete_device', 'restore_device',
+    'save_device_type', 'delete_device_type', 'import_photos', 'delete_photo', 'save_device', 'duplicate_device', 'archive_device', 'delete_device', 'restore_device',
     'replace_device', 'initial_capture_commit', 'bulk', 'save_categories', 'delete_category',
     'edit_battery_type', 'normalize_battery_devices', 'purge_trash', 'purge_trash_device',
 })
 DEVICE_MASTER_FIELDS = (
-    'name', 'manufacturer', 'model', 'category', 'serial', 'purchase_date', 'purchase_period',
-    'notes', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
+    'name', 'manufacturer', 'model', 'category', 'serial',
+    'device_type_id', 'notes', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
 )
 
 
@@ -259,18 +284,6 @@ def delete_event_type(data, identity, confirmed):
     # Keep the label for old entries; only remove it from new selections.
     hidden.add(identity)
     data.setdefault('settings', {})['hidden_event_types'] = sorted(hidden)
-
-
-def fill_purchase_date(data, event):
-    """Fill a missing device purchase date from an explicitly dated purchase."""
-    if event.get('kind') != 'purchase' or event.get('deleted_at') or not event.get('event_date'):
-        return
-    if event.get('date_precision') in ('year', 'month', 'period', 'approximate'):
-        return
-    device = data.get('devices', {}).get(event.get('device_id'))
-    if device is None or device.get('deleted_at') or str(device.get('purchase_date') or '').strip():
-        return
-    device['purchase_date'] = parse_date(event['event_date']).isoformat()
 
 
 def add_months(day, months):
@@ -569,8 +582,6 @@ def import_new(data, records):
         if collection == 'logs':
             value.setdefault('recorded_at',datetime.now(timezone.utc).isoformat())
         output[collection][identity] = value
-        if collection == 'logs':
-            fill_purchase_date(output, value)
         output['imports'][key] = {'collection': collection, 'id': identity,
                                   'review_status': 'matched'}
         counts['new'] += 1
@@ -698,16 +709,246 @@ def import_photos(data, package):
                 replaced.add(previous)
             device.pop('photo_thumbnail', None)
             device['photo_id'] = key
+    for key, item in data.get('device_types', {}).items():
+        images = {d.get('photo_id') for d in data['devices'].values() if d.get('device_type_id') == key}
+        if len(images) == 1 and None not in images:
+            item['photo_id'] = next(iter(images))
     if replaced:
+        replaced.difference_update(t.get('photo_id') for t in data.get('device_types', {}).values())
         replaced.difference_update(d.get('photo_id') for d in data['devices'].values())
         for previous in replaced:
             del data['photos'][previous]
     return len(assigned)
 
 
+# Storage v2 keeps shared values on the type. Runtime projections keep the
+# existing device API intact for rules, stock accounting and notifications.
+TYPE_FIELDS = ('manufacturer', 'model', 'category', 'battery_type', 'battery_quantity', 'photo_id', 'info_url')
+TYPE_ONLY = ('category', 'battery_type', 'battery_quantity')
+
+
+def _type_signature(item):
+    return tuple(item.get(k) or None for k in TYPE_ONLY)
+
+
+def _model_key(item):
+    return tuple(str(item.get(k) or '').strip().casefold() for k in ('manufacturer', 'model'))
+
+
+def ensure_device_types(data, *, match_import=False):
+    """Group legacy records conservatively. Never infer a battery from an image."""
+    types = data.setdefault('device_types', {})
+    if all('device_type_id' in d for d in data['devices'].values()):
+        return
+    names = {t['name'].casefold() for t in types.values()}
+    by_photo, by_model = {}, {}
+
+    def index(key, item):
+        if item.get('photo_id'):
+            by_photo.setdefault((item['photo_id'], _model_key(item), _type_signature(item)), set()).add(key)
+        if all(_model_key(item)):
+            by_model.setdefault(_model_key(item), set()).add(key)
+
+    for key, item in types.items():
+        index(key, item)
+    variants = {}
+    for device in data['devices'].values():
+        if device.get('photo_id'):
+            variants.setdefault(device['photo_id'], set()).add(_type_signature(device))
+    for device in data['devices'].values():
+        if 'device_type_id' in device:
+            continue
+        photo = device.get('photo_id')
+        model = _model_key(device)
+        candidates = (by_photo.get((photo, model, _type_signature(device)), set()) if photo
+                      else by_model.get(model, set()))
+        if match_import and not photo and not device.get('battery_type') and len(candidates) == 1:
+            # A category inferred from the HA domain is only a fallback.
+            assign_device_type(data, device, next(iter(candidates)))
+            continue
+        matching = [key for key in candidates if _type_signature(types[key]) == _type_signature(device)]
+        if len(matching) == 1:
+            device['device_type_id'] = matching[0]
+            continue
+        title = data.get('photos', {}).get(photo, {}).get('name')
+        if not title:
+            title = ' '.join(str(device.get(k) or '').strip() for k in ('manufacturer','model')).strip() if model[1] else ''
+        title = (title or device['name']).strip()[:160]
+        name = title
+        if len(variants.get(photo, ())) > 1 and device.get('battery_type'):
+            name = title[:95] + ' · ' + str(device['battery_type'])[:60]
+        if name.casefold() in names:
+            suffix = ' · '.join(str(device[k]) for k in ('battery_type','category') if device.get(k))
+            if suffix:
+                name = title[:75] + ' · ' + suffix[:80]
+        n = 2
+        while name.casefold() in names:
+            name = f'{title[:145]} ({n})'
+            n += 1
+        key = str(uuid4())
+        item = {k: device[k] for k in TYPE_FIELDS if device.get(k) is not None}
+        item['name'] = name
+        types[key] = item
+        device['device_type_id'] = key
+        names.add(name.casefold())
+        index(key, item)
+
+
+def storage_data(data):
+    """Keep only installation data and explicit legacy exceptions in stored records."""
+    result = deepcopy(data)
+    if 'device_types' not in result:
+        return result
+    result['schema'] = 2
+    for device in result['devices'].values():
+        item = result['device_types'].get(device.get('device_type_id'))
+        if not item:
+            continue
+        for field in TYPE_FIELDS:
+            if device.get(field) == item.get(field) or (field in (*TYPE_ONLY, 'info_url') and not device.get(field) and not item.get(field)):
+                device.pop(field, None)
+            elif field in TYPE_ONLY:
+                raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+            else:
+                device.setdefault(field, '' if field == 'info_url' else None)
+    return result
+
+
+def validate_device_types(data):
+    packed = data['schema'] == 2
+    types = data.get('device_types', {} if not packed else None)
+    if not isinstance(types, dict):
+        raise ValueError('Ungültige Gerätetypen.')
+    seen = set()
+    for key, item in types.items():
+        if (not isinstance(key, str) or not key or not isinstance(item, dict)
+                or set(item) - {'name', *TYPE_FIELDS} or not isinstance(item.get('name'), str)
+                or not 1 <= len(item['name'].strip()) <= 160 or item['name'].strip().casefold() in seen):
+            raise ValueError('Ungültige oder doppelte Typbezeichnung.')
+        seen.add(item['name'].strip().casefold())
+        for field in TYPE_FIELDS:
+            value = item.get(field)
+            if value is None:
+                continue
+            if field == 'battery_quantity':
+                if type(value) is not int or not 1 <= value <= 1000:
+                    raise ValueError('Batterieanzahl muss eine ganze Zahl zwischen 1 und 1000 sein.')
+            elif not isinstance(value, str):
+                raise ValueError('Ungültige Gerätetypen.')
+        if item.get('photo_id') is not None and item['photo_id'] not in data.get('photos', {}):
+            raise ValueError('Ungültige Bildzuordnung.')
+        if 'info_url' in item:
+            item['info_url'] = normalize_shop_url(item['info_url'])
+    for device in data['devices'].values():
+        if not isinstance(device, dict):
+            raise ValueError('Ungültige Geräteakte.')
+        if packed and 'device_type_id' not in device:
+            raise ValueError('Ungültige Typzuordnung.')
+        key = device.get('device_type_id')
+        if key is None:
+            continue
+        if not isinstance(key, str) or key not in types:
+            raise ValueError('Ungültige Typzuordnung.')
+        if packed:
+            if any(field in device for field in TYPE_ONLY):
+                raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+            for field in TYPE_FIELDS:
+                if field in types[key]:
+                    device.setdefault(field, types[key][field])
+        if _type_signature(device) != _type_signature(types[key]):
+            raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+    data['schema'] = 1
+
+
+def assign_device_type(data, device, key):
+    if not isinstance(key, str) or key not in data.get('device_types', {}):
+        raise ValueError('Ungültige Typzuordnung.')
+    item = data['device_types'][key]
+    device['device_type_id'] = key
+    for field in TYPE_FIELDS:
+        if field in item:
+            device[field] = item[field]
+        else:
+            device.pop(field, None)
+    if item.get('photo_id'):
+        device.pop('photo_thumbnail', None)
+
+
+def save_device_type(data, payload):
+    """Edit one template and its membership on the revision-checked working copy."""
+    types = data.setdefault('device_types', {})
+    key = payload.get('id')
+    value = payload.get('value')
+    if not isinstance(value, dict) or (key is not None and (not isinstance(key, str) or key not in types)):
+        raise ValueError('Ungültige Typzuordnung.')
+    previous = types.get(key, {})
+    item = {**previous, **value}
+    upload = item.pop('photo_upload', None)
+    if upload is not None:
+        if not isinstance(upload, dict):
+            raise ValueError('Ungültige Bildzuordnung.')
+        item['photo_id'] = register_photo(data, item.get('name'), upload.get('src'))
+    if not item.get('battery_type'):
+        item.pop('battery_quantity', None)
+    key = key or str(uuid4())
+    types[key] = item
+    members = payload.get('device_ids')
+    if members is not None:
+        if not isinstance(members, list) or any(not isinstance(k, str) or k not in data['devices']
+                                                or data['devices'][k].get('deleted_at') for k in members):
+            raise ValueError('Ungültige Typzuordnung.')
+        members = set(members)
+    changed = {f for f in TYPE_FIELDS if previous.get(f) != item.get(f)}
+    if changed.intersection(('battery_type','battery_quantity')):
+        changed.update(('battery_type','battery_quantity'))
+    for identity, device in data['devices'].items():
+        linked = device.get('device_type_id') == key
+        if members is not None and not device.get('deleted_at'):
+            if linked and identity not in members:
+                device['device_type_id'] = None
+                for field in TYPE_FIELDS:
+                    if device.get(field) == previous.get(field):
+                        device.pop(field, None)
+                continue
+            if not linked and identity in members:
+                assign_device_type(data, device, key)
+                continue
+        if linked:
+            for field in changed:
+                if field in item:
+                    device[field] = item[field]
+                else:
+                    device.pop(field, None)
+            if 'photo_id' in changed:
+                device.pop('photo_thumbnail', None)
+    if 'photo_id' in changed:
+        remove_unused_photo(data, previous.get('photo_id'))
+    validate_device_types(data)
+    return key
+
+
+def remove_unused_photo(data, photo_id):
+    """Remove only the released photo, preserving all other library entries."""
+    if photo_id and not any(item.get('photo_id') == photo_id
+                            for collection in ('devices', 'device_types')
+                            for item in data[collection].values()):
+        data['photos'].pop(photo_id, None)
+
+
+def delete_device_type(data, key):
+    """Detach all members, including trashed devices, retaining non-photo fields."""
+    photo_id = data['device_types'].pop(key).get('photo_id')
+    for device in data['devices'].values():
+        if device.get('device_type_id') == key:
+            device['device_type_id'] = None
+            if photo_id and device.get('photo_id') == photo_id:
+                device.pop('photo_id')
+    remove_unused_photo(data, photo_id)
+
+
 def validate_data(data):
     """Reject malformed imports/restores before any persistent mutation."""
-    if not isinstance(data, dict) or data.get('schema') != 1 or type(data.get('revision')) is not int:
+    if not isinstance(data, dict) or data.get('schema') not in (1, 2) or type(data.get('revision')) is not int:
         raise ValueError('Nicht unterstütztes Datenformat.')
     for key in ('devices', 'rules', 'logs', 'shopping', 'imports', 'operations'):
         if not isinstance(data.get(key), dict):
@@ -740,6 +981,7 @@ def validate_data(data):
         if (not isinstance(item, dict) or set(item) != {'name', 'src'}
                 or photo_key(item['name'], item['src']) != key):
             raise ValueError('Ungültige Bildbibliothek.')
+    validate_device_types(data)
     for identity, device in data['devices'].items():
         if not isinstance(device, dict) or device.get('id') != identity or not str(device.get('name', '')).strip():
             raise ValueError('Gerätename und ID sind erforderlich.')
@@ -932,7 +1174,6 @@ def edit_log(data, identity, changes, now):
         event['edits'] = [*original.get('edits', []), {'edited_at': now.isoformat(), 'previous': snapshot}]
         event['edited_at'] = now.isoformat()
     output['logs'][identity] = event
-    fill_purchase_date(output, event)
     return validate_data(output)
 
 

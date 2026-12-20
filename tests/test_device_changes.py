@@ -128,7 +128,7 @@ class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase)
         await self.call(obj, 'edit_battery_type', type='AA', new_type='AA (Lithium)', quantity=4, device_ids=[])
         self.assertEqual(obj.data['devices']['d']['device_updated_at'], NOW.isoformat())
 
-    async def test_task_completion_logs_purchase_date_autofill_and_stock_do_not_stamp(self):
+    async def test_task_completion_purchase_logs_and_stock_do_not_stamp(self):
         obj = self.linked(stock=5)
         obj.data['devices']['d'].update(created_at=CREATED, device_updated_at=OLD)
         result = await self.call(obj, 'complete', rule_id='r', operation_id='complete-op', consume_material=True)
@@ -137,7 +137,7 @@ class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase)
         await self.call(obj, 'save_shopping', value={'id': 'manual', 'name': 'Batterien', 'battery_type': 'AA'})
         await self.call(obj, 'battery_purchase', id='manual', quantity=2, operation_id='purchase-op')
         await self.call(obj, 'add_log', value={'id': 'purchase', 'device_id': 'd', 'kind': 'purchase', 'event_date': '2026-11-01'})
-        self.assertEqual(obj.data['devices']['d']['purchase_date'], '2026-11-01')
+        self.assertNotIn('purchase_date', obj.data['devices']['d'])
         self.assertEqual(obj.data['devices']['d']['created_at'], CREATED)
         self.assertEqual(obj.data['devices']['d']['device_updated_at'], OLD)
 
@@ -226,7 +226,7 @@ class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase)
                 await self.call(obj, 'import', records=[{
                     'collection': 'logs', 'source_key': 'purchase-entry', 'value': {
                         'id': 'purchase', 'device_id': 'd', 'kind': 'purchase', 'event_date': '2026-11-01'}}])
-                self.assertEqual(obj.data['devices']['d']['purchase_date'], '2026-11-01')
+                self.assertNotIn('purchase_date', obj.data['devices']['d'])
                 for field in ('created_at', 'device_updated_at'):
                     self.assertEqual(obj.data['devices']['d'].get(field), before.get(field))
                     self.assertEqual(field in obj.data['devices']['d'], field in before)

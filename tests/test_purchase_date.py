@@ -1,25 +1,51 @@
+"""Purchases live in device history only."""
 from backend_test_support import DirectoryTestCase, deepcopy, engine, ns
+
+
 class PurchaseDate(DirectoryTestCase):
- async def add(self,o,kind='purchase',**value):
-  return await ns['execute'](o,'add_log',{'revision':o.data['revision'],'value':{'id':'new-log','device_id':'d','kind':kind,'event_date':'2026-03-23',**value}})
- async def test_new_purchase_fills_missing_date_atomically(self):
-  for date in [None,'']:
-   o=self.obj();o.data['devices']['d']['purchase_date']=date
-   await self.add(o);self.assertEqual(o.data['devices']['d']['purchase_date'],'2026-03-23');self.assertIn('new-log',o.data['logs'])
- async def test_existing_purchase_date_is_preserved(self):
-  o=self.obj();o.data['devices']['d']['purchase_date']='2025-01-01';await self.add(o);self.assertEqual(o.data['devices']['d']['purchase_date'],'2025-01-01')
- async def test_other_kinds_and_period_only_do_not_fill(self):
-  for kind,fields in [('maintenance',{}),('purchase',{'event_date':None,'event_period':'2026-03'}),('purchase',{'date_precision':'month'})]:
-   o=self.obj();await self.add(o,kind,**fields);self.assertFalse(o.data['devices']['d'].get('purchase_date'))
- async def test_invalid_entry_does_not_change_device(self):
-  o=self.obj();before=deepcopy(o.data)
-  with self.assertRaises(ValueError):await self.add(o,event_date='not-a-date')
-  self.assertEqual(o.data,before)
- async def test_edit_to_purchase_fills_but_later_correction_does_not_overwrite(self):
-  o=self.obj();await self.add(o,'note')
-  await ns['execute'](o,'edit_log',{'revision':o.data['revision'],'id':'new-log','value':{'kind':'purchase'}});self.assertEqual(o.data['devices']['d']['purchase_date'],'2026-03-23')
-  await ns['execute'](o,'edit_log',{'revision':o.data['revision'],'id':'new-log','value':{'event_date':'2026-03-24'}});self.assertEqual(o.data['devices']['d']['purchase_date'],'2026-03-23')
- def test_import_fills_date_only_for_new_dated_purchase(self):
-  data=self.obj().data;record={'collection':'logs','source_key':'purchase-source','value':{'id':'buy','device_id':'d','kind':'purchase','event_date':'2026-03-23'}}
-  result,counts=engine.import_new(data,[record]);self.assertEqual(counts['new'],1);self.assertEqual(result['devices']['d']['purchase_date'],'2026-03-23')
-  result['devices']['d']['purchase_date']='2020-01-01';again,counts=engine.import_new(result,[record]);self.assertEqual(again['devices']['d']['purchase_date'],'2020-01-01');self.assertEqual(counts['existing'],1)
+    def test_legacy_purchase_is_migrated_once(self):
+        for fields, expected in [
+            (dict(purchase_date='2025-02-01', purchase_period='2025'), {'event_date':'2025-02-01'}),
+            (dict(purchase_period='2024-11'), {'event_period':'2024-11'}),
+            (dict(purchase_period='2012'), {'event_period':'2012'}),
+            (dict(purchase_date=None), {}),
+        ]:
+            data = self.obj().data
+            data['devices']['d'].update(fields)
+            engine.sanitize_directory(data)
+            self.assertNotIn('purchase_date', data['devices']['d'])
+            self.assertNotIn('purchase_period', data['devices']['d'])
+            events = [e for e in data['logs'].values() if e['kind']=='purchase']
+            self.assertEqual(len(events), int(bool(expected)))
+            if expected:
+                self.assertEqual(events[0]['device_id'], 'd')
+                self.assertLessEqual(expected.items(), events[0].items())
+            self.assertEqual(engine.sanitize_directory(deepcopy(data)), data)
+
+    def test_keep_existing_purchases_including_partial_dates(self):
+        for date in ['2024-01-01', None]:
+            data = self.obj().data
+            data['devices']['d']['purchase_date'] = '2026-03-23'
+            data['logs']['buy'] = dict(id='buy', device_id='d', event_date=date, kind='purchase', cost=15)
+            before = deepcopy(data['logs'])
+            engine.sanitize_directory(data)
+            self.assertEqual(before, data['logs'])
+            self.assertNotIn('purchase_date', data['devices']['d'])
+
+    async def test_add_and_edit_purchase_never_recreate_device_field(self):
+        obj = self.obj()
+        await ns['execute'](obj,'add_log',dict(revision=obj.data['revision'], value=dict(
+            id='buy',device_id='d',kind='purchase',event_date='2026-03-23')))
+        self.assertNotIn('purchase_date',obj.data['devices']['d'])
+        await ns['execute'](obj,'edit_log',dict(revision=obj.data['revision'],id='buy',
+            value={'event_date':'2026-03-24'}))
+        self.assertNotIn('purchase_date',obj.data['devices']['d'])
+        self.assertEqual(obj.data['logs']['buy']['event_date'],'2026-03-24')
+
+    async def test_invalid_entry_does_not_change_device(self):
+        obj = self.obj()
+        before = deepcopy(obj.data)
+        with self.assertRaises(ValueError):
+            await ns['execute'](obj,'add_log',dict(revision=obj.data['revision'], value=dict(
+                id='buy',device_id='d',kind='purchase',event_date='not-a-date')))
+        self.assertEqual(obj.data,before)

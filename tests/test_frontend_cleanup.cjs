@@ -22,7 +22,7 @@ async function run(){
   Object.assign(d,{serial:'<SN>',battery_type:'AA',battery_quantity:2,purchase_date:null,purchase_period:'2024-11'});
   p.selected=d.id;p.body();
   const [card,activity]=body.innerHTML.split('</article>');
-  assert.match(card,/11.2024/);assert.match(card,/&lt;SN&gt;/);
+  assert.doesNotMatch(card,/Kaufdatum|11.2024/);assert.doesNotMatch(p.deviceFields(d),/purchase_date/);assert.match(card,/&lt;SN&gt;/);
   assert.match(card,/2 × AA/);assert.match(card,/data-action="batterylog"/);
   assert.match(card,/Notiz &lt;Test&gt;/);assert.match(card,/class="device-symbol"/);
   assert.match(activity,/Prüfen/);assert(!activity.includes('class="device-name"'));

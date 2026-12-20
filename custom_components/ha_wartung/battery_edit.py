@@ -45,7 +45,7 @@ def edit_battery_type(data, old, new, quantity, device_ids, normalize, validate_
   if url:urls[new]=url
   else:urls.pop(new,None)
  if new!=old:
-  for device in data['devices'].values():
+  for device in (*data['devices'].values(), *data.get('device_types', {}).values()):
    if normalize(device.get('battery_type'))==old:device['battery_type']=new
   for rule in data['rules'].values():
    for link in [rule.get('consumable'),*rule.get('consumables_by_step',{}).values()]:

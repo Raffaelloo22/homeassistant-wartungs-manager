@@ -65,7 +65,6 @@ p.act('logpurchases').then(()=>{
   delete d.photo_thumbnail;
   d.photo_id='one';
   assert.match(p.photoField(d),/A &amp; B/);
-  assert.match(p.photoLibrary(p.data),/importphotos/);
   assert.equal(p.matchingPhoto(' a ','X'),'one');
   p.data.devices.other={...d,photo_id:'two'};
   assert.equal(p.matchingPhoto('A','X'),'');

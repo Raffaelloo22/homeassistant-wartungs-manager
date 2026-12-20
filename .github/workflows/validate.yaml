@@ -61,3 +61,12 @@ jobs:
         run: docker pull ghcr.io/home-assistant/home-assistant:${{ matrix.version }}
       - name: Fresh install and real lifecycle tests
         run: python scripts/test_ha_lifecycle.py --version '${{ matrix.version }}'
+      - name: Load 1.2.31 as the legacy upgrade fixture
+        uses: actions/checkout@v7
+        with:
+          ref: b75b63abbd57a4be9c1594d33c15138382bd4140
+          path: legacy
+          sparse-checkout: custom_components/ha_wartung
+          persist-credentials: false
+      - name: Upgrade from legacy device records and verify persistence
+        run: python scripts/test_ha_lifecycle.py --version '${{ matrix.version }}' --upgrade-from legacy/custom_components/ha_wartung

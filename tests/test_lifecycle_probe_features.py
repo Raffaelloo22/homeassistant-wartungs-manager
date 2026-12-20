@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ast.parse((ROOT / 'scripts/ha_lifecycle_probe.py').read_text())
-names = {'check', 'supports_shop_urls', 'supports_device_copy', 'set_shop_urls', 'assert_snapshot', 'wait_running'}
+names = {'check', 'expanded_device', 'supports_shop_urls', 'supports_device_copy', 'set_shop_urls', 'assert_snapshot', 'wait_running'}
 module = ast.fix_missing_locations(ast.Module(
     body=[node for node in source.body if getattr(node, 'name', None) in names
           or isinstance(node, ast.Assign) and any(getattr(target, 'id', None) == 'DEVICE_COPY_OPERATION'
@@ -20,7 +20,7 @@ exec(compile(module, 'lifecycle_probe_features', 'exec'), namespace)
 
 
 def fixture(with_links):
-    data = {'devices': {'fixture-device': {'notes': 'Synthetic device note'}},
+    data = {'schema': 1, 'devices': {'fixture-device': {'notes': 'Synthetic device note'}},
             'rules': {'fixture-rule': {'completed_due_date': '2020-01-01'}},
             'logs': {'completion': {'note': 'Done'}},
             'settings': {'battery_inventory': {'AA': 3}, 'consumables': {

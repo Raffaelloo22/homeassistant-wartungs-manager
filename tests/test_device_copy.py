@@ -43,8 +43,7 @@ class DeviceCopy(unittest.TestCase):
         self.assertEqual(copy, dict(
             id=copy['id'], name='AirTag R (Kopie)', manufacturer='Apple', model='AirTag',
             category='Smart Home', notes='Rucksack – Eléa', battery_type='CR2032',
-            battery_quantity=1, battery_alert_enabled=True, purchase_date='2026-03-14',
-            purchase_period='März 2026', in_storage=False, archived=False, archived_at=None,
+            battery_quantity=1, battery_alert_enabled=True, in_storage=False, archived=False, archived_at=None,
         ))
         self.assertEqual(UUID(copy['id']).version, 4)
         self.assertNotEqual(copy['id'], data['devices']['airtag']['id'])
@@ -108,7 +107,7 @@ class DeviceCopy(unittest.TestCase):
         data = directory()
         overrides = dict(name='AirTag A', manufacturer='Andere Marke', model='Modell 2',
                          category='Sensoren', notes='', battery_type='CR2450', battery_quantity=2,
-                         battery_alert_enabled=False, purchase_date='2026-11-23', purchase_period=None)
+                         battery_alert_enabled=False)
         before, before_overrides = deepcopy(data), deepcopy(overrides)
         copy = build_device_copy(data, 'airtag', overrides)
         for key, value in overrides.items():
