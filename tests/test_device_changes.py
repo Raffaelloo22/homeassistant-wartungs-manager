@@ -24,6 +24,20 @@ class DeviceChangeFixture:
 
 
 class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase):
+    async def test_manual_area_save_export_clear_and_validate(self):
+        obj = self.tracked()
+        await self.call(obj, 'save_device', value={'id':'d', 'manual_area_id':'floor'})
+        saved = engine.validate_data(engine.sanitize_directory(deepcopy(obj.data)))
+        device = saved['devices']['d']
+        self.assertEqual(device['manual_area_id'], 'floor')
+        self.assertEqual(device['device_updated_at'], NOW.isoformat())
+        device['manual_area_id'] = []
+        with self.assertRaises(ValueError):
+            engine.validate_data(saved)
+        await self.call(obj, 'save_device', when=LATER, value={'id':'d', 'manual_area_id':None})
+        self.assertIsNone(obj.data['devices']['d'].get('manual_area_id'))
+        self.assertEqual(obj.data['devices']['d']['device_updated_at'], LATER.isoformat())
+
     async def test_thumbnail_survives_export_and_can_be_removed(self):
         obj = self.tracked()
         photo = 'data:image/jpeg;base64,/9j/2Q=='

@@ -76,7 +76,7 @@ class DailyPlan(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(snapshot['views'][0]['status'], 'due')
         self.obj.data['devices']['d']['in_storage'] = True
         self.assertEqual(self.obj.snapshot()['views'][0]['status'], 'archived')
-        self.assertEqual(await self.obj.execute('registry', {}), dict(devices=[], sensors=[], areas=[]))
+        self.assertEqual(await self.obj.execute('registry', {}), dict(devices=[], sensors=[], areas=[], area_names={}))
 
     async def test_registry_ownership(self):
         from copy import deepcopy

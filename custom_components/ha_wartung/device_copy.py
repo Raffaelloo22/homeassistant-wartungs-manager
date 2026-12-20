@@ -9,7 +9,7 @@ Record = dict[str, Any]
 
 
 DEVICE_COPY_FIELDS = (
-    'manufacturer', 'model', 'category', 'notes', 'battery_type',
+    'photo_id', 'manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type',
     'battery_quantity', 'battery_alert_enabled', 'purchase_date', 'purchase_period',
 )
 DEVICE_COPY_OVERRIDE_FIELDS = frozenset((*DEVICE_COPY_FIELDS, 'name'))
@@ -63,7 +63,7 @@ def build_device_copy(data: Record, source_id: str, overrides: Record | None = N
     value = {key: deepcopy(source[key]) for key in DEVICE_COPY_FIELDS if key in source}
     value.update(deepcopy(overrides))
     value['name'] = device_copy_name(data, source_id, overrides.get('name'))
-    for key in ('manufacturer', 'model', 'category', 'notes', 'battery_type', 'purchase_date', 'purchase_period'):
+    for key in ('manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type', 'purchase_date', 'purchase_period'):
         if value.get(key) is not None and not isinstance(value[key], str):
             raise ValueError('Ungültiger Text in den Gerätestammdaten: ' + key)
     quantity = value.get('battery_quantity')
