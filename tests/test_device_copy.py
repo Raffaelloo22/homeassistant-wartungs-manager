@@ -36,6 +36,18 @@ def directory():
 
 
 class DeviceCopy(unittest.TestCase):
+    def test_typed_copy_preserves_info_link_across_restart(self):
+        for url in (None, 'https://example.org/device'):
+            data = engine.blank()
+            data['devices']['a'] = dict(id='a', name='Sensor', category='Smart Home', battery_type='AA', battery_quantity=2)
+            if url:
+                data['devices']['a']['info_url'] = url
+            engine.ensure_device_types(data)
+            copy = build_device_copy(data, 'a')
+            data['devices'][copy['id']] = copy
+            self.assertEqual(copy.get('info_url'), url)
+            self.assertEqual(engine.validate_data(engine.storage_data(data))['devices'][copy['id']], copy)
+
     def test_copies_metadata_and_has_a_new_identity_without_reusing_device_state(self):
         data = directory()
         before = deepcopy(data)
@@ -43,8 +55,7 @@ class DeviceCopy(unittest.TestCase):
         self.assertEqual(copy, dict(
             id=copy['id'], name='AirTag R (Kopie)', manufacturer='Apple', model='AirTag',
             category='Smart Home', notes='Rucksack – Eléa', battery_type='CR2032',
-            battery_quantity=1, battery_alert_enabled=True, purchase_date='2026-03-14',
-            purchase_period='März 2026', in_storage=False, archived=False, archived_at=None,
+            battery_quantity=1, battery_alert_enabled=True, in_storage=False, archived=False, archived_at=None,
         ))
         self.assertEqual(UUID(copy['id']).version, 4)
         self.assertNotEqual(copy['id'], data['devices']['airtag']['id'])
@@ -108,7 +119,7 @@ class DeviceCopy(unittest.TestCase):
         data = directory()
         overrides = dict(name='AirTag A', manufacturer='Andere Marke', model='Modell 2',
                          category='Sensoren', notes='', battery_type='CR2450', battery_quantity=2,
-                         battery_alert_enabled=False, purchase_date='2026-11-23', purchase_period=None)
+                         battery_alert_enabled=False)
         before, before_overrides = deepcopy(data), deepcopy(overrides)
         copy = build_device_copy(data, 'airtag', overrides)
         for key, value in overrides.items():

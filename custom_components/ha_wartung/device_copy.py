@@ -1,6 +1,5 @@
 """Prepare an independent physical device without copying its operational state."""
 from copy import deepcopy
-from datetime import date
 from unicodedata import normalize
 from uuid import uuid4
 from typing import Any
@@ -10,7 +9,7 @@ Record = dict[str, Any]
 
 DEVICE_COPY_FIELDS = (
     'photo_id', 'manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type',
-    'battery_quantity', 'battery_alert_enabled', 'purchase_date', 'purchase_period',
+    'battery_quantity', 'battery_alert_enabled',
 )
 DEVICE_COPY_OVERRIDE_FIELDS = frozenset((*DEVICE_COPY_FIELDS, 'name'))
 
@@ -61,9 +60,13 @@ def build_device_copy(data: Record, source_id: str, overrides: Record | None = N
     if 'name' in overrides and (not isinstance(overrides['name'], str) or not overrides['name'].strip()):
         raise ValueError('Gerätename ist erforderlich.')
     value = {key: deepcopy(source[key]) for key in DEVICE_COPY_FIELDS if key in source}
+    if source.get('device_type_id'):
+        value['device_type_id'] = source['device_type_id']
+        if 'info_url' in source:
+            value['info_url'] = source['info_url']
     value.update(deepcopy(overrides))
     value['name'] = device_copy_name(data, source_id, overrides.get('name'))
-    for key in ('manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type', 'purchase_date', 'purchase_period'):
+    for key in ('manufacturer', 'model', 'category', 'manual_area_id', 'notes', 'battery_type'):
         if value.get(key) is not None and not isinstance(value[key], str):
             raise ValueError('Ungültiger Text in den Gerätestammdaten: ' + key)
     quantity = value.get('battery_quantity')
@@ -71,11 +74,6 @@ def build_device_copy(data: Record, source_id: str, overrides: Record | None = N
         raise ValueError('Batterieanzahl muss eine ganze Zahl zwischen 1 und 1000 sein.')
     if 'battery_alert_enabled' in value and type(value['battery_alert_enabled']) is not bool:
         raise ValueError('Die Batteriewarnung muss ein- oder ausgeschaltet sein.')
-    if value.get('purchase_date'):
-        try:
-            date.fromisoformat(value['purchase_date'])
-        except ValueError as error:
-            raise ValueError('Ungültiges Kaufdatum.') from error
     if not str(value.get('battery_type') or '').strip():
         value.update(battery_quantity=None, battery_alert_enabled=False)
     identity = str(uuid4())

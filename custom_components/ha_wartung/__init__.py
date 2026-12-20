@@ -35,7 +35,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.31'
+VERSION = '1.2.32'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -236,7 +236,7 @@ class Directory:
         saved = await self.store.async_load()
         if saved is not None:
             try:
-                self.data = engine.validate_data(saved)
+                self.data = engine.validate_data(deepcopy(saved))
             except ValueError as primary_error:
                 _LOGGER.error('Gespeicherte Wartungsdaten sind ungültig: %s', primary_error)
                 rollback = await self.rollback.async_load()
@@ -251,7 +251,7 @@ class Directory:
                     raise ConfigEntryNotReady(
                         translation_domain=DOMAIN, translation_key='invalid_backup',
                     ) from rollback_error
-                await self.store.async_save(deepcopy(self.data))
+                await self.store.async_save(engine.storage_data(self.data))
                 persistent_notification.async_create(
                     self.hass,
                     'Daten aus Sicherung wiederhergestellt. Bitte prüfe Geräte und Aufgaben.',
@@ -261,12 +261,16 @@ class Directory:
         self.data.setdefault('questions', [])
         self.data.setdefault('samples', {})
         cleaned = apply_ha_device_areas(engine.sanitize_directory(deepcopy(self.data)), self.registry(areas_only=True))
+        engine.ensure_device_types(cleaned)
         remove_disabled_battery_shopping(cleaned)
         today = dt_util.now().date().isoformat()
         sanitize_today_task_selection(cleaned, today)
         if cleaned != self.data:
             cleaned['revision'] += 1
-            await self.store.async_save(cleaned)
+            if self.data.get('devices') and 'device_types' not in self.data:
+                await self.rollback.async_save(engine.storage_data(engine.sanitize_directory(deepcopy(self.data))))
+            engine.validate_data(cleaned)
+            await self.store.async_save(engine.storage_data(cleaned))
             self.data = cleaned
         rollback = await self.rollback.async_load()
         if rollback is not None:
@@ -301,7 +305,7 @@ class Directory:
         now = dt_util.now()
         result = apply_ha_device_areas(deepcopy(self.data), self.registry(areas_only=True))
         result['trash'] = [{'id':d['id'],'name':d['name'],'deleted_at':d['deleted_at'],
-                            **{field:d[field] for field in ('created_at', 'device_updated_at') if field in d}}
+                            **{field:d[field] for field in ('created_at', 'device_updated_at', 'photo_id') if field in d}}
                            for d in result['devices'].values() if d.get('deleted_at')]
         result['devices'] = {k:d for k,d in result['devices'].items() if not d.get('deleted_at')}
         for collection in ('rules','logs'):
@@ -328,10 +332,11 @@ class Directory:
     async def commit(self, new):
         engine.sanitize_directory(new)
         apply_ha_device_areas(new, self.registry(areas_only=True))
+        engine.ensure_device_types(new)
         engine.validate_data(new)
         # A recoverable previous version, then one durable atomic store write.
-        await self.rollback.async_save(engine.sanitize_directory(deepcopy(self.data)))
-        await self.store.async_save(new)
+        await self.rollback.async_save(engine.storage_data(engine.sanitize_directory(deepcopy(self.data))))
+        await self.store.async_save(engine.storage_data(new))
         self.data = new
         self.hass.bus.async_fire(DOMAIN + '_changed', {'revision':new['revision']})
 
@@ -507,6 +512,8 @@ class Directory:
         if action == 'initial_capture_preview':
             return capture_preview(self.data, self.registry(), p.get('types'))
         if action == 'export':
+            if 'fields' not in p and 'device_query' not in p:
+                return engine.storage_data(self.data)
             return project_directory(deepcopy(self.data), p)
         if action == 'test_digest':
             return await self.digest()
@@ -670,7 +677,7 @@ class Directory:
             elif action == 'normalize_battery_devices':
                 changed = 0
                 for device in new['devices'].values():
-                    if device.get('deleted_at') or not device.get('battery_type'):
+                    if not device.get('battery_type') or (device.get('deleted_at') and not device.get('device_type_id')):
                         continue
                     original = device['battery_type']
                     match = re.match(r'^(\d+)\s*[×x]\s*', original.strip())
@@ -685,6 +692,11 @@ class Directory:
                             device.setdefault('battery_description', original)
                         device.update(battery_type=normalized, battery_quantity=quantity)
                         changed += 1
+                for item in new.get('device_types', {}).values():
+                    if item.get('battery_type'):
+                        match = re.match(r'^(\d+)\s*[×x]\s*', item['battery_type'].strip())
+                        item['battery_quantity'] = item.get('battery_quantity') or (int(match[1]) if match else 1)
+                        item['battery_type'] = battery_type(item['battery_type'])
                 result['updated_devices'] = changed
             elif action == 'battery_replacement':
                 value = p.get('value', {})
@@ -731,8 +743,23 @@ class Directory:
                 result['id'] = p['id']
             elif action == 'restore_device':
                 new = engine.restore_device(new,p['id'])
+            elif action == 'save_device_type':
+                result['id'] = engine.save_device_type(new, p)
+            elif action == 'delete_device_type':
+                key = p.get('id')
+                if p.get('confirmed') is not True or not isinstance(key, str) or key not in new.get('device_types', {}):
+                    raise ValueError('Ungültiger Gerätetyp oder fehlende Bestätigung.')
+                engine.delete_device_type(new, key)
             elif action == 'import_photos':
                 result['assigned'] = engine.import_photos(new, p.get('value'))
+            elif action == 'delete_photo':
+                key = p.get('id')
+                if p.get('confirmed') is not True or not isinstance(key, str) or key not in new.get('photos', {}):
+                    raise ValueError('Ungültige Bildauswahl oder fehlende Bestätigung.')
+                for device in (*new['devices'].values(), *new.get('device_types', {}).values()):
+                    if device.get('photo_id') == key:
+                        del device['photo_id']
+                del new['photos'][key]
             elif action == 'duplicate_device':
                 value = build_device_copy(new, p.get('id'), p.get('value'))
                 new['devices'][value['id']] = value
@@ -801,6 +828,14 @@ class Directory:
                         material['notes'] = notes
                         value.pop('notes', None)
                 if collection == 'devices':
+                    type_name = value.pop('new_type_name', None)
+                    if type_name is not None:
+                        fields = {k:value[k] for k in engine.TYPE_FIELDS if k in value}
+                        key = engine.save_device_type(new, {'value':dict(fields, name=type_name)})
+                        engine.assign_device_type(new, value, key)
+                    elif 'device_type_id' in requested_value and (not existing.get('device_type_id')
+                            or existing.get('device_type_id') != value['device_type_id']):
+                        engine.assign_device_type(new, value, value['device_type_id'])
                     if 'info_url' in value:
                         value['info_url'] = engine.normalize_shop_url(value['info_url'])
                     status = value.pop('device_status', None)
@@ -879,8 +914,6 @@ class Directory:
                 elif not str(value.get('name','')).strip():
                     raise ValueError('Bezeichnung ist erforderlich.')
                 new[collection][identity] = value
-                if collection == 'logs':
-                    engine.fill_purchase_date(new, value)
                 result['id'] = identity
             elif action == 'complete':
                 completed_rule = deepcopy(new['rules'][p['rule_id']])
@@ -933,8 +966,8 @@ class Directory:
                         seen.add(value)
                         value = aliases[value]
                     return value
-                for device in new['devices'].values():
-                    if device['id'] in affected or resolved(device.get('category')) == name:
+                for device in (*new['devices'].values(), *new.get('device_types', {}).values()):
+                    if device.get('id') in affected or resolved(device.get('category')) == name:
                         device['category'] = 'Ohne Kategorie'
                 for alias in list(aliases):
                     if resolved(alias) == name:
@@ -966,7 +999,7 @@ class Directory:
                     aliases = {key:new_name if value == old_name else value for key,value in aliases.items()}
                     aliases[old_name] = new_name
                     settings['category_aliases'] = {key:value for key,value in aliases.items() if key != value}
-                    for device in new['devices'].values():
+                    for device in (*new['devices'].values(), *new.get('device_types', {}).values()):
                         if device.get('category') == old_name:
                             device['category'] = new_name
                 elif not set(existing).issubset(categories):
@@ -1199,6 +1232,8 @@ class Directory:
                         new['shopping'][identity]['done'] = True
             if action in ('undo_completion', 'delete_log', 'delete_rule', 'purge_trash', 'purge_trash_device', 'delete_device'):
                 sanitize_today_task_selection(new, now.date().isoformat())
+            if action in ('initial_capture_commit', 'bulk'):
+                engine.ensure_device_types(new, match_import=True)
             self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)

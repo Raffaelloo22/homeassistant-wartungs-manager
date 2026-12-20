@@ -165,6 +165,30 @@ def supports_device_copy(version):
     return tuple(map(int, version.split('.'))) >= (1, 2, 9)
 
 
+def expanded_device(export, identity):
+    """Compare API records even when shared fields live on the type in storage."""
+    device = export["devices"][identity]
+    if export["schema"] == 1:
+        return device
+    item = export["device_types"][device["device_type_id"]]
+    return {**{k: v for k, v in item.items() if k != "name"}, **device}
+
+
+def verify_type_upgrade(before, after):
+    """Only the storage representation and one revision may change in this fixture."""
+    check(before["schema"] == 1 and after["schema"] == 2, "Upgrade to typed device storage")
+    restored = deepcopy(after)
+    used = set()
+    for identity in restored["devices"]:
+        record = expanded_device(after, identity)
+        used.add(record.pop("device_type_id"))
+        restored["devices"][identity] = record
+    check(used == set(restored.pop("device_types")), "Every migrated type has an installation")
+    restored["schema"] = 1
+    restored["revision"] -= 1
+    check(restored == before, "Migration preserves the complete legacy fixture")
+
+
 async def exercise_device_copy(api, viewer):
     """Exercise the actual admin-only, retry-safe WS mutation on synthetic data."""
     before = await api.action("export")
@@ -177,7 +201,10 @@ async def exercise_device_copy(api, viewer):
     check(len(after["devices"]) == len(before["devices"]) + 1, "Exactly one device was copied")
     check({key: value for key, value in after["devices"].items() if key != identity} == before["devices"],
           "Device duplication leaves the original and every other device unchanged")
-    copied, source = after["devices"][identity], before["devices"]["fixture-device"]
+    copied, source = expanded_device(after, identity), expanded_device(before, "fixture-device")
+    if after["schema"] == 2:
+        check(copied["device_type_id"] == source["device_type_id"] and after["device_types"] == before["device_types"],
+              "Copy shares its source type")
     check(copied["name"] == result["name"] == source["name"] + " (Kopie)", "Copy result names the new device")
     for field in ("category", "notes", "battery_type", "battery_quantity"):
         check(copied[field] == source[field], "Copied metadata: " + field)
@@ -210,7 +237,7 @@ async def exercise_mark_devices_changed(api, viewer):
     identities = ["fixture-device", "fixture-linked"]
     selected = await api.action("get_devices", device_ids=identities)
     check(set(selected) == {"devices", "revision", "today", "timezone"}, "Selected read exposes only its bounded response")
-    check(selected["devices"] == {identity:before["devices"][identity] for identity in identities}
+    check(selected["devices"] == {identity:expanded_device(before, identity) for identity in identities}
           and selected["revision"] == before["revision"], "Selected read returns exactly the requested records")
     check(selected["today"] and selected["timezone"], "Selected read includes date and timezone context")
     check(await api.action("export") == before, "Selected-device reads do not write or increment revision")
@@ -264,7 +291,7 @@ async def assert_snapshot(api, expected, *, shop_urls):
     check(snapshot["settings"]["consumables"]["fixture-filter"]["quantity"] == 1.5, "Material stock persisted")
     copy_id = expected.get("operations", {}).get(DEVICE_COPY_OPERATION)
     if copy_id:
-        check(snapshot["devices"][copy_id] == expected["devices"][copy_id], "The independent device copy persisted")
+        check(snapshot["devices"][copy_id] == expanded_device(expected, copy_id), "The independent device copy persisted")
     if shop_urls:
         check(snapshot["settings"]["battery_shop_urls"]["AA"] == BATTERY_SHOP_URL, "Battery shop link persisted")
         check(snapshot["settings"]["consumables"]["fixture-filter"]["shop_url"] == MATERIAL_SHOP_URL, "Material shop link persisted")
@@ -376,6 +403,11 @@ async def lifecycle(session, phase):
             raise
         except Exception:
             await asyncio.sleep(1)
+    if phase == "package-update" and state["expected"]["schema"] == 1:
+        migrated = await api.action("export")
+        verify_type_upgrade(state["expected"], migrated)
+        state["expected"] = migrated
+        STATE.write_text(json.dumps(state))
     await assert_snapshot(api, state["expected"], shop_urls=state["shop_urls"])
     if phase == "preferences":
         version = (await api.action("get", fields=["version"]))["version"]

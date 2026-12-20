@@ -1,5 +1,14 @@
 # Änderungsverlauf
 
+## 1.2.32
+
+**Vor dem Update** empfehlen wir eine JSON-Sicherung unter **Einstellungen → Daten exportieren und importieren**. Die neue Version stellt das Datenformat beim ersten Laden automatisch um. Für eine Rückkehr zur alten Version benötigst du die vorherige Sicherung.
+
+- **Gerätetypen** bündeln Hersteller, Modell, Kategorie, Batterie und Foto. Der Import aus Home Assistant berücksichtigt die Gerätetypen.
+- **Geräte und Gerätetypen** lassen sich als Liste oder Galerie anzeigen. Farbige Abschnittstitel mit Anzahl und Trennlinie machen die Kategorien leichter erkennbar. Neue Filter zeigen Geräte ohne Bereich und Gerätetypen ohne Foto.
+- Fotos lassen sich direkt bei den Gerätetypen verwalten und vergrössern. Beim Entfernen eines Typs bleiben die Geräte und ihre Historie bestehen. Gemeinsam genutzte Fotos bleiben erhalten.
+- Kaufdaten stehen in der Historie. Fehlt ein Kaufeintrag, übernimmt der Wartungs-Manager das bisherige Kaufdatum oder den Kaufzeitraum. Vorhandene Kaufeinträge haben Vorrang.
+
 ## 1.2.31
 
 - Die Geräteübersicht zeigt ein kleines Gerätefoto. Fehlt ein Foto, bleibt das Gerätesymbol sichtbar.
