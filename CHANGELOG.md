@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## 1.2.34
+
+- In der Liste und Galerie von **Geräten** und **Gerätetypen** erscheinen Weblinks im gleichen Grau wie die Detailangaben. Die Unterstreichung bleibt erhalten.
+- In der **Geräteakte** heisst das Feld «Standort» jetzt «Bereich», wie in Home Assistant.
+
 ## 1.2.33
 
 - **Geräte und Gerätetypen** zeigen in Liste und Galerie neben den Detailangaben einen anklickbaren **Link**, sofern eine Webadresse hinterlegt ist. Der Link öffnet sich in einem neuen Tab. Geräte ohne eigenen Link verwenden den Link ihres Gerätetyps.
