@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 1.2.33
+
+- **Geräte und Gerätetypen** zeigen in Liste und Galerie neben den Detailangaben einen anklickbaren **Link**, sofern eine Webadresse hinterlegt ist. Der Link öffnet sich in einem neuen Tab. Geräte ohne eigenen Link verwenden den Link ihres Gerätetyps.
+
 ## 1.2.32
 
 **Vor dem Update** empfehlen wir eine JSON-Sicherung unter **Einstellungen → Daten exportieren und importieren**. Die neue Version stellt das Datenformat beim ersten Laden automatisch um. Für eine Rückkehr zur alten Version benötigst du die vorherige Sicherung.
