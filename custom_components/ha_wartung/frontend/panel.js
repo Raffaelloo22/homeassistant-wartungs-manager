@@ -784,6 +784,11 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .type-card button.gallery-image:is(:hover,:focus-visible){outline:2px solid var(--accent)}
 .type-master{min-width:0;border:1px solid var(--edge);border-radius:12px;padding:12px;margin:12px 0}
 .type-master[hidden]{display:none}
+.device-info-link{position:relative;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.device-info-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gallery-record{position:relative}
+.gallery-record button{background:transparent;padding:0;min-height:0;font:inherit;text-align:inherit;white-space:normal;overflow-wrap:anywhere}
+.gallery-record button::after{content:"";position:absolute;inset:0;border-radius:16px}
 .gallery-card strong{font-size:17px;line-height:1.35;margin-top:5px}
 .gallery-image{display:grid;place-items:center;height:165px;background:#e3eaec;border-radius:10px;padding:12px;box-sizing:border-box}
 .gallery-image .record-photo{width:100%;height:141px;object-fit:contain;background:transparent}
@@ -1686,6 +1691,13 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
   typeEntries(){
     return Object.entries(this.data.device_types||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name,this.language(),{numeric:true}));
   }
+  linkedDetails(item,details){
+    const url=this.safeShopUrl(item.info_url||this.data.device_types?.[item.device_type_id]?.info_url);
+    if(!url)return details;
+    const label=this.language()==='fr'?'Lien':'Link';
+    const link=`<a class="device-info-link" href="${E(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} – ${E(item.name)}">${label}</a>`;
+    return details?`${details} ·&nbsp;${link}`:link;
+  }
   typeInfo(type){
     return [type.manufacturer,type.model,type.category,type.battery_type&&`${type.battery_quantity||1} × ${type.battery_type}`].filter(Boolean).join(' · ');
   }
@@ -1708,7 +1720,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       const links=members.sort((a,b)=>a.name.localeCompare(b.name)).map(d=>this.button('record',d.name,d.id,'class="device-link-tag"')).join('');
       return {category:type.category,html:`<article class="gallery-card type-card">
         ${image?`<button type="button" class="gallery-image" data-action="previewtype" data-id="${E(id)}" aria-label="${E(type.name)}" aria-haspopup="dialog">${image}</button>`:'<span class="gallery-image"></span>'}
-        <strong>${E(type.name)}</strong><span class="small sub">${E(this.typeInfo(type))}</span>
+        <strong>${E(type.name)}</strong><span class="small sub">${this.linkedDetails(type,E(this.typeInfo(type)))}</span>
         <details data-preserve-key="type-${E(id)}"><summary>${members.length} ${E(this.tr(members.length===1?'Gerät':'Geräte'))}</summary>${links}</details>
         ${this.button('edittype','Bearbeiten',id)}
       </article>`};
@@ -1735,12 +1747,13 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
     return `<div class="device-gallery" lang="${this.language()}">${rows.map(d=>{
       const photo=this.devicePhoto(d);
       const model=this.data.device_types?.[d.device_type_id]?.name||(photo&&this.data.photos?.[d.photo_id]?.name)||[d.manufacturer,d.model].filter(Boolean).join(' ');
-      return `<button class="gallery-card" data-action="record" data-id="${E(d.id)}">
+      const details=this.linkedDetails(d,model&&model!==d.name?E(model):'');
+      return `<article class="gallery-card gallery-record">
         <span class="gallery-image">${photo}</span>
-        <strong>${E(d.name)}</strong>
-        ${model&&model!==d.name?`<span>${E(model)}</span>`:''}
+        <strong><button data-action="record" data-id="${E(d.id)}">${E(d.name)}</button></strong>
+        ${details?`<span>${details}</span>`:''}
         <span class="gallery-status">${E(status)}</span>
-      </button>`;
+      </article>`;
     }).join('')}</div>`;
   }
   deviceList(archived){
@@ -1752,7 +1765,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       const previous=nextDates.get(view.device_id);
       if(!previous||previous>view.due)nextDates.set(view.device_id,view.due);
     }
-    return this.deviceSections(rows,devices=>`<div class="device-grid">${devices.map(d=>{const metadata=[this.deviceMetadata(d),!archived&&!d.in_storage&&nextDates.has(d.id)?E(this.tr('Nächster Termin'))+' · '+E(dateText(nextDates.get(d.id))):''].filter(Boolean).join(' · '),taskCount=this.deviceTaskCount(d,taskCounts);return `<div class="row" ${nextDates.get(d.id)<this.data.today?'data-overdue="true"':''}><div class="device-card-content"><div class="device-card-heading"><div class="device-card-title">${this.devicePhoto(d)||this.deviceSymbol(d)}${this.button('record',d.name,d.id,'class="device-name"')}${d.manufacturer?` <span class="device-manufacturer">| ${E(d.manufacturer)}</span>`:''} <span class="device-inline-status" data-inline-status-device="${E(d.id)}">${this.inlineStatus(d)}</span></div><span class="tag count-tag device-task-count" data-task-count-device="${E(d.id)}" ${taskCount?'':'hidden'}>${E(taskCount)}</span></div>${metadata?`<div class="meta">${metadata}</div>`:''}</div></div>`;}).join('')}</div>`);
+    return this.deviceSections(rows,devices=>`<div class="device-grid">${devices.map(d=>{const metadata=this.linkedDetails(d,[this.deviceMetadata(d),!archived&&!d.in_storage&&nextDates.has(d.id)?E(this.tr('Nächster Termin'))+' · '+E(dateText(nextDates.get(d.id))):''].filter(Boolean).join(' · ')),taskCount=this.deviceTaskCount(d,taskCounts);return `<div class="row" ${nextDates.get(d.id)<this.data.today?'data-overdue="true"':''}><div class="device-card-content"><div class="device-card-heading"><div class="device-card-title">${this.devicePhoto(d)||this.deviceSymbol(d)}${this.button('record',d.name,d.id,'class="device-name"')}${d.manufacturer?` <span class="device-manufacturer">| ${E(d.manufacturer)}</span>`:''} <span class="device-inline-status" data-inline-status-device="${E(d.id)}">${this.inlineStatus(d)}</span></div><span class="tag count-tag device-task-count" data-task-count-device="${E(d.id)}" ${taskCount?'':'hidden'}>${E(taskCount)}</span></div>${metadata?`<div class="meta">${metadata}</div>`:''}</div></div>`;}).join('')}</div>`);
   }
   field(name,label,value='',type='text',options=null){if(type==='date'||type==='month')return `<label>${E(label)}<span class="date-input"><input name="${E(name)}" type="text" data-date-format="${type}" value="${E(dateText(value))}" placeholder="${type==='date'?'d.m.yy':'mm.yy'}" inputmode="numeric" autocomplete="off"><span class="date-calendar">▦<input type="${type}" value="${E(value||'')}" data-date-picker="${E(name)}" aria-label="${E(label+' im Kalender wählen')}"></span></span></label>`;return `<label>${E(label)}${options?`<select name="${E(name)}">${options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${E(v)}" ${String(v)===String(value??'')?'selected':''}>${E(l)}</option>`;}).join('')}</select>`:type==='textarea'?`<textarea name="${E(name)}">\n${E(value)}</textarea>`:`<input name="${E(name)}" type="${type}" value="${E(value)}" ${type==='number'?'step="any" min="0"':''}>`}</label>`;}
   photoDevices(d){
