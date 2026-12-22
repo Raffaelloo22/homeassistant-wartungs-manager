@@ -35,7 +35,7 @@ Completions, consumption and purchases need your confirmation. Purchase reminder
 
 ## Screenshots
 
-The new screenshots show a configured installation. Additional images labelled as fictional examples use an isolated test installation. New installations start empty.
+All screenshots show a fictional household. A new installation starts without devices or tasks. The guided tour shows you how to import devices, assign device models and create your first maintenance task.
 
 ![Tasks with due dates, battery quantities and purchase reminders](docs/images/tasks-desktop.jpg)
 
@@ -43,6 +43,13 @@ The new screenshots show a configured installation. Additional images labelled a
 <summary>Device overview with categories, areas and change filter</summary>
 
 ![Device overview with search, filters and grouped device cards](docs/images/devices-desktop.jpg)
+
+</details>
+
+<details>
+<summary>Device model gallery with linked device counts</summary>
+
+![Device model gallery with linked device counts](docs/images/device-models-gallery.jpg)
 
 </details>
 
@@ -75,7 +82,7 @@ The new screenshots show a configured installation. Additional images labelled a
 </details>
 
 <details>
-<summary>Phone layout — fictional example</summary>
+<summary>Consumables on a phone</summary>
 
 <img src="docs/images/consumables-mobile.jpg" alt="Compact stock buttons, notes and actions on a phone" width="320">
 

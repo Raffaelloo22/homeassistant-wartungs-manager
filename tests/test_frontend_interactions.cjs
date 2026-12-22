@@ -19,6 +19,24 @@ function categoryFiltering(){
   const form=p.deviceFields({name:'Lampe'});assert(!form.includes('Automatisch zuordnen'));assert(form.includes('<option value="Ohne Kategorie" selected>Ohne Kategorie</option>'));assert(form.includes('<option value="Licht"'), 'manual device forms still allow an explicit category');
   p.reg={area_names:{z:'Zimmer',a:'Bad & WC'}};
   assert(form.includes('name="manual_area_id"'));
+  assert(form.includes('data-linked-area readonly'));
+  assert(form.includes('Wird von Home Assistant übernommen'));
+  const manual={hidden:false},linked={hidden:true};
+  const area={value:'a',closest:()=>manual},display={closest:()=>linked};
+  const selected={value:'ha'},input={value:''},remove={};
+  const fields={'[data-ha-device-search]':input,'[name=ha_device_id]':selected,
+    '[data-ha-device-remove]':remove,'[name=manual_area_id]':area,'[data-linked-area]':display};
+  p.reg.devices=[{id:'ha',name:'Melder',area:'Flur'}];
+  p.bindHaDeviceSearch({querySelector:key=>fields[key]||{}});
+  assert(manual.hidden && area.disabled && !linked.hidden);
+  assert.equal(display.value,'Flur');
+  p.reg.devices[0].area=null;input.oninput();
+  assert.equal(display.value,'Kein Bereich');
+  selected.value='missing';input.oninput();
+  assert.equal(display.value,'Bereich nicht verfügbar');
+  remove.onclick();
+  assert(!manual.hidden && !area.disabled && linked.hidden);
+  assert.equal(area.value,'a');
   const edited=p.deviceFields({name:'Melder',manual_area_id:'a'});
   assert(edited.includes('<option value="a" selected>Bad &amp; WC</option>'));
   assert(edited.indexOf('Bad &amp; WC')<edited.indexOf('Zimmer'));

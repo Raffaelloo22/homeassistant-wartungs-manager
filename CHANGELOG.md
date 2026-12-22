@@ -1,5 +1,14 @@
 # Änderungsverlauf
 
+## 1.2.38
+
+- Beim Anlegen und Bearbeiten eines Geräts bleibt der Bereich sichtbar. Für manuelle Geräte wählst du ihn selbst. Bei verknüpften Geräten siehst du den Bereich und den Hinweis «Wird von Home Assistant übernommen».
+- In der Geräteakte sind die Angaben und Aktionen für Gerät und Modell getrennt. Ein Klick auf das Foto in Liste oder Galerie öffnet die Grossansicht, ein Klick auf den Namen die Geräteakte.
+- Beim Bearbeiten von Geräten und Modellen bleiben «Abbrechen» und «Speichern» oben sichtbar. Die Einführungstexte nutzen die verfügbare Breite.
+- Gerätemodelle lassen sich nach fehlenden Geräten, Bildern oder Links filtern.
+- Bei leerer Tagesauswahl öffnet sich die Erklärung zu «Heute erledigen» automatisch.
+- Acht neue Screenshots zeigen einen fiktiven Haushalt, einschliesslich der Modellgalerie.
+
 ## 1.2.37
 
 - Ein Klick auf das Foto in der Geräteakte öffnet dieselbe Grossansicht wie beim Gerätemodell. Beim Schliessen bleibst du in der Geräteakte.
