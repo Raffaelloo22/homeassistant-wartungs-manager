@@ -83,13 +83,14 @@ The new screenshots show a configured installation. Additional images labelled a
 
 ## What it does
 
-- Keep manual device records or link them to Home Assistant devices. Import selected Home Assistant device types with a preview and duplicate checks.
+- **Device models** share a photo, manufacturer, category and battery details across linked devices. Each device has its own area, tasks and history. Select an existing model or create one when adding a device.
+- Keep manual device records or link them to Home Assistant devices. Import selected Home Assistant device groups with a preview and duplicate checks.
 - Plan tasks by one-off date, interval, annual season, rotating work steps, sensor value, device indication or without a due date. A rotation can link a different material to each step. Record completion dates, costs and notes, and edit the resulting history.
 - Link tasks to batteries or other consumables. Confirm stock deductions on completion; quantities for batteries come from the device record.
 - Search batteries and other consumables instantly by name, notes, unit, shop address or linked device, with accent-insensitive matching and a clear button. Switch between cards and a compact stock list showing quantity, name and associated devices. The list groups batteries and other materials and sorts each group alphabetically; clicking an article name opens its edit dialog. Other actions remain in the card view; removal is available in the item’s edit dialog.
 - **Gerätezuordnung: Alle | mit | ohne** shows all articles, those with linked devices, or those without them. It combines with text search in cards, list view and PDF exports.
 - Download the filtered stock list as a compact PDF with one line per article. Long text is visibly shortened with an ellipsis. Group headings appear once; column headings repeat on new pages. The title has no subtitle lines. Each footer shows the logo on the left, date and time in the centre, and the page number on the right. The assignment filter also applies to PDF exports.
-- Select recorded battery types in the device form. Battery cards show the summed battery demand of their associated devices.
+- Select the battery type in the device model. Battery cards show the summed battery demand of their associated devices.
 - Enable **Nicht nachkaufen** (do not restock) in the battery type editor to suppress linked open purchase reminders and its purchase action, for example for rechargeable batteries. The threshold is retained for re-enabling, and recorded purchases remain intact.
 - Add an optional shop URL to a battery type or material. Its **Shop** link opens in a new tab from the inventory or the associated purchase reminder.
 - Track stock, individual purchase thresholds, purchase requests, notes and the devices that use each item. Battery usage lists include the required quantity per device; linked purchase notes are shared with the material.
@@ -134,7 +135,7 @@ Only one Wartungs-Manager directory is configured per Home Assistant instance. I
 
 ## First steps
 
-1. Open **Geräte** and add a device, or use **Import von Home Assistant** to preview selected device types before importing them.
+1. Open **Geräte** and add a device, or use **Import von Home Assistant** to preview selected device groups before importing them.
 2. Assign a category and, for replaceable batteries, enter the battery type and quantity. Areas come from the linked Home Assistant device.
 3. Open a device and choose **Neue Aufgabe**. A new task defaults to **Ohne Fälligkeit** (no due date); set a date, interval, season or rotation when needed.
 4. Add batteries and materials in **Verbrauchsmaterial**, then link them to the relevant tasks and devices.

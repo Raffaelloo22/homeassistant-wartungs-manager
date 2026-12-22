@@ -35,7 +35,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.34'
+VERSION = '1.2.35'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -326,7 +326,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='20.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='22.12.26')
         return result
 
     async def commit(self, new):
@@ -748,7 +748,7 @@ class Directory:
             elif action == 'delete_device_type':
                 key = p.get('id')
                 if p.get('confirmed') is not True or not isinstance(key, str) or key not in new.get('device_types', {}):
-                    raise ValueError('Ungültiger Gerätetyp oder fehlende Bestätigung.')
+                    raise ValueError('Ungültiges Gerätemodell oder fehlende Bestätigung.')
                 engine.delete_device_type(new, key)
             elif action == 'import_photos':
                 result['assigned'] = engine.import_photos(new, p.get('value'))
