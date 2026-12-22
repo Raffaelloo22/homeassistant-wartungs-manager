@@ -798,7 +798,6 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .type-list{display:grid;gap:8px}
 .type-list .type-card{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(135px,24%) auto;grid-template-rows:auto auto;align-items:center;gap:2px 16px;padding:12px 16px;background:var(--tile-surface);border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere}
 .type-list .gallery-image{grid-area:1/1/3/2;height:54px;padding:4px}
-.type-list .type-card button.gallery-image:not([data-tone]){background:var(--wash)}
 .type-list .gallery-image .record-photo{height:46px;min-width:0}
 .type-list .type-card strong{margin:0;align-self:end}
 .type-list .type-card .sub{grid-column:2;align-self:start}
@@ -820,7 +819,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .model-impact{padding:10px 12px;background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:8px;font-weight:600;line-height:1.5}
 .type-card details button{white-space:normal;overflow-wrap:anywhere;display:block;text-align:left;margin:4px 0;width:100%}
 .type-card>button[data-action="edittype"]{margin-top:auto}
-.type-card button.gallery-image{cursor:zoom-in;min-width:0;width:100%;background:#e3eaec}
+.type-card button.gallery-image{cursor:zoom-in;min-width:0;width:100%}
 .type-card button.gallery-image:is(:hover,:focus-visible){outline:2px solid var(--accent)}
 .type-master{min-width:0;border:0;padding:0;margin:10px 0 0}
 .type-master[hidden]{display:none}
@@ -831,11 +830,10 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .gallery-record button{background:transparent;padding:0;min-height:0;font:inherit;text-align:inherit;white-space:normal;overflow-wrap:anywhere}
 .gallery-record button::after{content:"";position:absolute;inset:0;border-radius:16px}
 .gallery-card strong{font-size:17px;line-height:1.35;margin-top:5px}
-.gallery-image{display:grid;place-items:center;height:165px;background:#e3eaec;border-radius:10px;padding:12px;box-sizing:border-box}
+.gallery-image{display:grid;place-items:center;height:165px;border-radius:10px;padding:12px;box-sizing:border-box}
 .gallery-image .record-photo{width:100%;height:141px;object-fit:contain;background:transparent}
-:is(.gallery-image,.record-image,.device-card-title > .record-photo)[data-tone="dark"]{background:#35434d}
-:is(.gallery-image,.record-image,.device-card-title > .record-photo)[data-tone="light"]{background:#eef2f4}
-.gallery-image:empty{background:color-mix(in srgb,var(--ink) 16%,var(--tile-surface))}
+:is(.gallery-image,.record-image[data-tone],.photo-preview,.device-card-title > .record-photo){background:color-mix(in srgb,var(--ink) 16%,var(--tile-surface))}
+:is(.gallery-image,.record-image,.photo-preview,.device-card-title > .record-photo)[data-tone="light"]{background:#fff}
 .gallery-status{color:var(--muted);margin-top:auto;padding-top:8px}
 @container(max-width:540px){
   .device-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:10px}
@@ -860,8 +858,8 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .type-photos .tag{margin-inline-start:6px}
 .photo-gallery button{padding:0;background:transparent;cursor:zoom-in;margin-bottom:6px}
 .photo-gallery button:hover{outline:2px solid var(--accent)}
-.photo-preview .record-photo{width:100%;height:min(48dvh,480px);padding:12px;box-sizing:border-box;background:#e3eaec}
-.photo-preview{overflow-wrap:anywhere}
+.photo-preview .record-photo{width:100%;height:min(48dvh,480px);padding:12px;box-sizing:border-box;background:transparent}
+.photo-preview{border-radius:12px;overflow-wrap:anywhere}
 dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
 .photo-field label{min-width:0;max-width:100%}
 .stock-symbol,.event-symbol{display:inline-grid;place-items:center;vertical-align:middle;border-radius:10px;background:color-mix(in srgb,currentColor 12%,var(--tile-surface));color:var(--tone,var(--accent));width:32px;height:32px;flex:none}
@@ -897,6 +895,8 @@ dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
 article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb,var(--accent) 58%,var(--tile-surface));border-radius:17px;padding:0;line-height:1.45;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
 .record-identity{display:grid;grid-template-columns:clamp(168px,21%,240px) minmax(0,1fr);gap:20px 32px;padding:24px}
 .record-image{grid-row:1/3;display:grid;grid-template:100% / 100%;place-items:center;background:color-mix(in srgb,var(--canvas) 72%,transparent);border-radius:12px;align-self:center;aspect-ratio:1.08;width:100%;overflow:hidden}
+button.record-image{padding:0;border:0;cursor:zoom-in}
+button.record-image:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
 .record-image .record-photo{width:100%;height:100%;min-height:0;object-fit:contain}
 .record-image[data-tone] .record-photo{background:transparent}
 .record-image .device-symbol{grid-area:auto;width:100%;height:100%;--mdc-icon-size:78px}
@@ -1160,7 +1160,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
     }
     if(this.tab==='settings')html='<section class="settings-sheet">'+html+'</section>';
     this.batteryTaskKey=JSON.stringify(this.batteryTasks().map(v=>v.device_id));
-    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyPhotoBackgrounds(el);this.translateTree(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
+    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyPhotoBackgrounds(el);this.loadDetailPhoto(el,this.selected&&this.data.devices[this.selected]?.photo_id);this.translateTree(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
   }
   updateDeviceStatuses(){const elements=this.shadowRoot.querySelectorAll?.('[data-task-count-device]')||[],counts=elements.length?this.deviceTaskCounts():null;for(const el of elements){const device=this.data.devices[el.dataset.taskCountDevice];if(device){const text=this.tr(this.deviceTaskCount(device,counts));if(el.textContent!==text)el.textContent=text;el.hidden=!text;}}for(const el of this.shadowRoot.querySelectorAll?.('[data-inline-status-device]')||[]){const d=this.data.devices[el.dataset.inlineStatusDevice];if(d){const html=this.inlineStatus(d);if(el.innerHTML!==html)el.innerHTML=html;this.translateTree(el);}}}
   batteryUsageQuantity(device,type){
@@ -1416,7 +1416,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
   settingsView(d){return `${this.settingsMetrics(d)}<section class="settings-card"><h2>Erste Schritte</h2><p>Die Einführung führt vom Home-Assistant-Import über die Gerätemodelle, das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.</p><div class="actions settings-actions">${this.button('startwalkthrough','Einführung starten')}</div></section>${this.generalSettingsCard(d)}<details class="settings-card settings-categories"><summary>Kategorien bearbeiten <span class="tag count-tag">${this.categories().length}</span></summary>${this.categoryEditor().replace('<h2>Kategorien</h2>','')}</details>${this.eventTypesSettings()}${this.dataCheckSettings()}<section class="settings-card"><h2>Daten exportieren und importieren</h2><p>Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.</p><div class="actions settings-actions">${this.button('export','Daten exportieren')}${this.button('restore','Daten importieren')}</div></section><section class="settings-card"><h2>Daten zurücksetzen</h2><p>Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</p><div class="actions settings-actions">${this.button('resetalldata','Daten zurücksetzen')}</div></section><p class="small sub settings-version">Version ${E(d.version)} · ${E(d.version_date||'')}</p>`;}
   async readDirectoryFile(file){
     if(!file||typeof file.text!=='function'||!file.size)throw Error('Bitte eine Exportdatei auswählen.');
-    if(file.size>5000000)throw Error('Die Datei darf höchstens 5 MB gross sein.');
+    if(file.size>200000000)throw Error(this.tr('Ungültige Bildbibliothek.'));
     let value;try{value=JSON.parse(await file.text());}catch{throw Error('Die Datei enthält kein gültiges JSON.');}
     const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
     if(!object(value)||(![1,2].includes(value.schema)||(value.schema===2&&!object(value.device_types)))||!Number.isSafeInteger(value.revision)||value.revision<0||!object(value.settings)||['devices','rules','logs','shopping','imports','operations'].some(key=>!object(value[key])))throw Error('Die Datei ist kein unterstützter vollständiger Wartungs-Manager-Export.');
@@ -1849,7 +1849,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
     return weight&&lightness/weight>=145?'dark':'light';
   }
   applyPhotoBackgrounds(root){
-    const images=root.querySelectorAll('.gallery-image > .record-photo, .record-image > .record-photo, .device-card-title > .record-photo');
+    const images=root.querySelectorAll('.gallery-image > .record-photo, .record-image > .record-photo, .photo-preview > .record-photo, .device-card-title > .record-photo');
     if(!images.length)return;
     const cache=this.photoTones??=new Map();
     let context;
@@ -1881,6 +1881,65 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       if(image.complete)apply(image);
       else image.addEventListener('load',()=>apply(image),{once:true});
     }
+  }
+  async loadDetailPhoto(root,id){
+    const ref=id&&this.data.photo_details?.[id];
+    if(!ref)return;
+    const image=root.querySelector('.record-image > img, .photo-preview > img');
+    if(!image)return;
+    try{
+      const {detail}=await this.api('photo_detail',{id,ref});
+      if(!image.isConnected||this.data.photo_details?.[id]!==ref)return;
+      const src='data:image/webp;base64,'+detail;
+      const preload=new Image();
+      preload.src=src;
+      await preload.decode();
+      if(image.isConnected&&this.data.photo_details?.[id]===ref)image.src=src;
+    }catch{
+      // Keep the preview when the private file is missing or a connection drops.
+      if(image.isConnected)this.notice(this.tr('Foto konnte nicht geladen werden.'),true);
+    }
+  }
+  async transferPhotos(items,transfer){
+    let next=0,done=0;
+    const worker=async()=>{
+      while(next<items.length){
+        await transfer(items[next++]);
+        if(++done%10===0||done===items.length)this.notice(done+' / '+items.length);
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(3,items.length)},worker));
+  }
+  async upgradePhotos(items){
+    const revision=this.data.revision,refs=Object.create(null);
+    if(!items.length||new Set(items.map(i=>i.id)).size!==items.length||
+       items.some(i=>!this.data.photos?.[i.id]||this.data.photos[i.id].name!==i.name))
+      throw Error(this.tr('Ungültige Bildzuordnung.'));
+    await this.transferPhotos(items,async({id,src,detail})=>{
+      refs[id]=(await this.api('stage_photo',{src,detail})).ref;
+    });
+    return this.change('upgrade_photos',{revision,refs});
+  }
+  async exportWithPhotos(){
+    const value=await this.api('export');
+    const entries=Object.entries(value.photo_details||{});
+    if(entries.length){
+      value.photo_files={};
+      await this.transferPhotos(entries,async([id,ref])=>{
+        value.photo_files[ref]=await this.api('photo_detail',{id,ref});
+      });
+    }
+    return value;
+  }
+  async restoreWithPhotos(value){
+    const {photo_files,...directory}=value,revision=this.data.revision;
+    if(photo_files){
+      await this.transferPhotos([...new Set(Object.values(directory.photo_details||{}))],async ref=>{
+        const {src,detail}=photo_files[ref]||{};
+        if((await this.api('stage_photo',{src,detail})).ref!==ref)throw Error(this.tr('Ungültige Bildbibliothek.'));
+      });
+    }
+    return this.change('restore',{value:directory,revision});
   }
   devicePhoto(d){
     const src=this.data?.photos?.[d.photo_id]?.src||d.photo_thumbnail;
@@ -1939,16 +1998,27 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error();
       bitmap=await createImageBitmap(file);
       const canvas=document.createElement('canvas');
-      // Some WebViews encode PNG regardless of requested WebP quality.
-      for(const size of [240,180,128,96,72]){
+      const render=(size,quality)=>{
         const scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));
         canvas.width=Math.max(1,Math.round(bitmap.width*scale));
         canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-        canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
-        const src=canvas.toDataURL('image/webp',.82);
+        const context=canvas.getContext('2d');
+        context.imageSmoothingQuality='high';
+        context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL('image/webp',quality);
+      };
+      let detail;
+      for(const quality of [.93,.86,.78,.68]){
+        const big=render(1200,quality);
+        if(!big.startsWith('data:image/webp;base64,'))break;
+        if(big.length<=900023){detail=big.split(',')[1];break;}
+      }
+      // Preserve the legacy thumbnail fallback on WebViews without WebP encoding.
+      for(const size of [240,180,128,96,72]){
+        const src=render(size,.86);
         if(this.validPhoto(src)){
           const name=file.name.replace(/\.[^.]+$/,'').trim().slice(0,160);
-          return {photo_upload:{name:name||form.get('model')||form.get('name'),src}};
+          return {photo_upload:{name:name||form.get('model')||form.get('name'),src,detail}};
         }
       }
       throw Error();
@@ -1957,6 +2027,14 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
   }
   recordMenu(actions){
     return `<details class="task-menu record-menu"><summary aria-label="Weitere Aktionen" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions">${actions}</div></details>`;
+  }
+  recordImage(a){
+    const image=this.devicePhoto(a);
+    const type=this.data.device_types?.[a.device_type_id];
+    if(!image||!this.data.photos?.[a.photo_id])
+      return `<div class="record-image">${image||this.deviceSymbol(a)}</div>`;
+    const byModel=type?.photo_id===a.photo_id;
+    return `<button type="button" class="record-image" data-action="${byModel?'previewtype':'previewphoto'}" data-id="${E(byModel?a.device_type_id:a.photo_id)}" aria-label="${E(byModel?type.name:a.name)}" aria-haspopup="dialog">${image}</button>`;
   }
   deviceSummary(a){
     const archived=this.archived(a);
@@ -1970,7 +2048,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       +this.button('duplicatedevice','Duplizieren',a.id)+this.button('delete','Entfernen',a.id);
     return `<article class="device-summary" data-tour-target="device-summary">
       <div class="record-identity">
-        <div class="record-image">${this.devicePhoto(a)||this.deviceSymbol(a)}</div>
+        ${this.recordImage(a)}
         <div class="record-heading"><h2>${E(a.name)}</h2>${model?`<p>${E(model)}</p>`:''}${archived?'<span class="tag">Archiv</span>':''}</div>
         <dl>
           ${field('Gerätemodell',this.data.device_types?.[a.device_type_id]?.name)}${field('Bereich',a.area)}${field('Kategorie',this.category(a))}
@@ -2436,6 +2514,9 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       if(action!=='removephoto'){
         this.modal(type?.name||photo.name,`<div class="photo-preview">${this.devicePhoto({photo_id:photoId})}</div>${usage}`,null,null,
           this.button('removephoto',remove,photoId,'type="button" class="photo-remove"'));
+        const dialog=this.shadowRoot.querySelector('dialog');
+        this.applyPhotoBackgrounds(dialog);
+        this.loadDetailPhoto(dialog,photoId);
       }else{
         const warning=this.tr('Dieses Bild endgültig aus der Bibliothek, allen Gerätemodellen und Geräteakten entfernen? Geräte und Historie bleiben erhalten.');
         this.modal(remove,`<strong>${E(photo.name)}</strong>${usage}<p>${E(warning)}</p>`,async()=>{
@@ -2449,19 +2530,20 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
       this.modal('Bilder importieren',`<p>${E(this.tr('Nur die enthaltenen Bildzuordnungen werden ersetzt. Alle weiteren Gerätedaten bleiben erhalten.'))}</p>
         <label>${E(this.tr('Bildbibliothek'))} (JSON)<input type="file" name="library" accept=".json" required></label>`,async f=>{
         const file=f.get('library');
-        if(!file?.size||file.size>950000)throw Error(this.tr('Ungültige Bildbibliothek.'));
+        if(!file?.size||file.size>200000000)throw Error(this.tr('Ungültige Bildbibliothek.'));
         const value=JSON.parse(await file.text());
-        if(value?.format!=='ha_wartung.photos.1'||!Array.isArray(value.photos))throw Error(this.tr('Ungültige Bildbibliothek.'));
+        if(value?.format==='ha_wartung.photos.hd.1'&&Array.isArray(value.photos))return this.upgradePhotos(value.photos);
+        if(file.size>950000||value?.format!=='ha_wartung.photos.1'||!Array.isArray(value.photos))throw Error(this.tr('Ungültige Bildbibliothek.'));
         await this.change('import_photos',{value});
       },'Bilder importieren');
       return;
     }
-    if(action==='export'){const exportData=await this.api('export');const u=URL.createObjectURL(new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=`Wartungs-Manager-${data.today}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return;}
+    if(action==='export'){const exportData=await this.exportWithPhotos();const u=URL.createObjectURL(new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=`Wartungs-Manager-${data.today}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return;}
     if(action==='restore'){
       this.modal('Daten importieren','<p>Wähle eine zuvor exportierte JSON-Datei. Anschliessend kannst du den Inhalt prüfen.</p><label>Exportdatei<input type="file" name="file" accept="application/json,.json" required></label>',async form=>{
         const value=await this.readDirectoryFile(form.get('file')),devices=Object.values(value.devices),materials=value.settings.consumables||{},batteries=value.settings.battery_inventory||{};
         const summary='<p><strong>'+devices.length+' Geräte</strong>, davon '+devices.filter(d=>d.deleted_at).length+' im Papierkorb und '+devices.filter(d=>!d.deleted_at&&(d.archived||d.archived_at)).length+' im Archiv.</p><p>'+Object.keys(value.rules).length+' Aufgaben · '+Object.keys(value.logs).length+' Historieneinträge · '+Object.keys(batteries).length+' Batterietypen · '+Object.keys(materials).length+' weitere Verbrauchsmaterialien.</p>';
-        this.close();this.modal('Datenimport bestätigen',summary+'<p class="error" role="alert"><strong>Achtung: Alle bestehenden Wartungsdaten werden gelöscht und durch die Daten aus der Datei ersetzt.</strong></p><p>Dies betrifft Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen. Home-Assistant-Geräte und deren Konfiguration werden nicht verändert.</p><label class="check"><input type="checkbox" name="confirm" required>Ich bestätige, dass alle bestehenden Wartungsdaten gelöscht und durch die Daten aus der Datei ersetzt werden</label>',async confirmation=>{if(!confirmation.has('confirm'))throw Error('Bitte das Ersetzen der Daten bestätigen.');await this.change('restore',{value});this.selected=null;},'Daten importieren');
+        this.close();this.modal('Datenimport bestätigen',summary+'<p class="error" role="alert"><strong>Achtung: Alle bestehenden Wartungsdaten werden gelöscht und durch die Daten aus der Datei ersetzt.</strong></p><p>Dies betrifft Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen. Home-Assistant-Geräte und deren Konfiguration werden nicht verändert.</p><label class="check"><input type="checkbox" name="confirm" required>Ich bestätige, dass alle bestehenden Wartungsdaten gelöscht und durch die Daten aus der Datei ersetzt werden</label>',async confirmation=>{if(!confirmation.has('confirm'))throw Error('Bitte das Ersetzen der Daten bestätigen.');await this.restoreWithPhotos(value);this.selected=null;},'Daten importieren');
       },'Datei prüfen');return;
     }
   }

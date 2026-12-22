@@ -977,6 +977,10 @@ def validate_data(data):
     photos = data.get('photos', {})
     if not isinstance(photos, dict):
         raise ValueError('Ungültige Bildbibliothek.')
+    details = data.get('photo_details', {})
+    if (not isinstance(details, dict) or not details.keys() <= photos.keys()
+            or any(not isinstance(ref, str) or not re.fullmatch('[a-f0-9]{64}', ref) for ref in details.values())):
+        raise ValueError('Ungültige Bildzuordnung.')
     for key, item in photos.items():
         if (not isinstance(item, dict) or set(item) != {'name', 'src'}
                 or photo_key(item['name'], item['src']) != key):

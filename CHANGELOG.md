@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.2.37
+
+- Ein Klick auf das Foto in der Geräteakte öffnet dieselbe Grossansicht wie beim Gerätemodell. Beim Schliessen bleibst du in der Geräteakte.
+- Listen und Galerien verwenden kleine Vorschaubilder. Die Geräteakte und die Grossansicht laden bei Bedarf ein separates Bild mit bis zu 1200 Pixeln nach. Der Hintergrund wechselt je nach Bildhelligkeit zwischen Grau und Weiss.
+- Der Datenexport und der Import berücksichtigen die hochauflösenden Bilder. Bestehende Bildzuordnungen bleiben erhalten. Für ältere Vorschaubilder kannst du das Original erneut hochladen.
+
 ## 1.2.36
 
 - Die Geräteakte und die Listen für Geräte und Gerätemodelle wählen jetzt wie die Galerien den Bildhintergrund automatisch. Helle Geräte erscheinen auf dunklem Grund, dunkle auf hellem. Die Farbe der Listenzeilen bleibt unverändert.
