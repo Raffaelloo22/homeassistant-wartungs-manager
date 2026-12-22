@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 1.2.36
+
+- Die Geräteakte und die Listen für Geräte und Gerätemodelle wählen jetzt wie die Galerien den Bildhintergrund automatisch. Helle Geräte erscheinen auf dunklem Grund, dunkle auf hellem. Die Farbe der Listenzeilen bleibt unverändert.
+
 ## 1.2.35
 
 - **Gerätemodelle** ist der neue Name für «Gerätetypen». Die Einführung und das Geräteformular erklären, welche Angaben alle Geräte eines Modells teilen und welche zum einzelnen Gerät gehören.
