@@ -30,12 +30,13 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from . import engine
+from .photo_media import PhotoMedia
 
 DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.2.36'
+VERSION = '1.2.37'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -226,6 +227,7 @@ def project_directory(data, payload):
 class Directory:
     def __init__(self, hass):
         self.hass = hass
+        self.media = PhotoMedia(hass.config.path('.storage', 'ha_wartung_media'))
         self.store = Store(hass, 1, DOMAIN, private=True, atomic_writes=True)
         self.rollback = Store(hass, 1, DOMAIN + '.rollback', private=True, atomic_writes=True)
         self.data = engine.blank()
@@ -278,6 +280,8 @@ class Directory:
             if cleaned_rollback != rollback:
                 await self.rollback.async_save(cleaned_rollback)
 
+        if self.data.get('photo_details'):
+            await self.hass.async_add_executor_job(self.media.load_previews, self.data['photo_details'].values())
         await self.hass.async_add_executor_job(purge_device_image_files, self.hass.config.path('.storage', 'ha_wartung_images'))
 
     def sample(self, rule):
@@ -304,6 +308,9 @@ class Directory:
     def snapshot(self):
         now = dt_util.now()
         result = apply_ha_device_areas(deepcopy(self.data), self.registry(areas_only=True))
+        for key, ref in result.get('photo_details', {}).items():
+            if ref in self.media.previews:
+                result['photos'][key]['src'] = self.media.previews[ref]
         result['trash'] = [{'id':d['id'],'name':d['name'],'deleted_at':d['deleted_at'],
                             **{field:d[field] for field in ('created_at', 'device_updated_at', 'photo_id') if field in d}}
                            for d in result['devices'].values() if d.get('deleted_at')]
@@ -497,6 +504,17 @@ class Directory:
                 raise ValueError('Der Sensor gehört nicht zum ausgewählten HA-Gerät.')
 
     async def execute(self, action, p):
+        if action == 'photo_detail':
+            ref = self.data.get('photo_details', {}).get(p.get('id'))
+            if not ref or ref != p.get('ref'):
+                raise ValueError('Ungültige Bildzuordnung.')
+            try:
+                return await self.hass.async_add_executor_job(self.media.read, ref)
+            except OSError as exc:
+                raise ValueError('Foto konnte nicht geladen werden.') from exc
+        if action == 'stage_photo':
+            ref = await self.hass.async_add_executor_job(self.media.stage, p.get('src'), p.get('detail'))
+            return {'ref': ref}
         if action == 'get_devices':
             selected = select_devices(self.data, p.get('device_ids'))
             return dict(devices=deepcopy(selected), revision=self.data['revision'],
@@ -750,6 +768,13 @@ class Directory:
                 if p.get('confirmed') is not True or not isinstance(key, str) or key not in new.get('device_types', {}):
                     raise ValueError('Ungültiges Gerätemodell oder fehlende Bestätigung.')
                 engine.delete_device_type(new, key)
+            elif action == 'upgrade_photos':
+                refs = p.get('refs')
+                if (not isinstance(refs, dict) or not refs or not refs.keys() <= new.get('photos', {}).keys()
+                        or not all(isinstance(ref, str) for ref in refs.values())):
+                    raise ValueError('Ungültige Bildzuordnung.')
+                new.setdefault('photo_details', {}).update(refs)
+                result['upgraded'] = len(refs)
             elif action == 'import_photos':
                 result['assigned'] = engine.import_photos(new, p.get('value'))
             elif action == 'delete_photo':
@@ -1234,10 +1259,33 @@ class Directory:
                 sanitize_today_task_selection(new, now.date().isoformat())
             if action in ('initial_capture_commit', 'bulk'):
                 engine.ensure_device_types(new, match_import=True)
+            if action in ('save_device', 'save_device_type'):
+                upload = p['value'].get('photo_upload')
+                if upload and upload.get('detail'):
+                    key = engine.photo_key(upload.get('name') or p['value'].get('name'), upload['src'])
+                    ref = await self.hass.async_add_executor_job(self.media.stage, upload['src'], upload['detail'])
+                    new.setdefault('photo_details', {})[key] = ref
+            old_refs = set(self.data.get('photo_details', {}).values())
+            if 'photo_details' in new:
+                new['photo_details'] = {k:v for k,v in new['photo_details'].items() if k in new.get('photos', {})}
+            refs = set(new.get('photo_details', {}).values())
+            pending = refs if action in ('restore', 'upgrade_photos') else refs - old_refs
+            prepared = {}
+            if pending:
+                try:
+                    prepared = await self.hass.async_add_executor_job(self.media.prepare, pending)
+                except OSError as exc:
+                    raise ValueError('Ungültige Bildbibliothek.') from exc
             self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)
             await self.commit(new)
+            if prepared or old_refs - refs:
+                self.media.previews.update(prepared)
+                try:
+                    await self.hass.async_add_executor_job(self.media.cleanup, refs, old_refs - refs)
+                except OSError:
+                    _LOGGER.warning('Bildbereinigung unvollständig')
             if action == 'reset_all_data':
                 await self.rollback.async_remove()
             return dict(result, revision=new['revision'])

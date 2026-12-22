@@ -15,6 +15,7 @@ function thumbnail(container,src,complete=true){
 const gallery=thumbnail('gallery-image','white');
 const modelList=thumbnail('gallery-image','black');
 const record=thumbnail('record-image','white');
+const preview=thumbnail('photo-preview','black');
 const deviceList=thumbnail('device-card-title','black',false);
 let onLoad;
 deviceList.addEventListener=(name,fn)=>{assert.equal(name,'load');onLoad=fn;};
@@ -23,10 +24,12 @@ p.applyPhotoBackgrounds({querySelectorAll(selector){
   assert.deepEqual(selector.split(', '),[
     '.gallery-image > .record-photo',
     '.record-image > .record-photo',
+    '.photo-preview > .record-photo',
     '.device-card-title > .record-photo'
   ]);
-  return [gallery,modelList,record,deviceList];
+  return [gallery,modelList,record,preview,deviceList];
 }});
+assert.equal(preview.parentElement.dataset.tone,'light');
 assert.equal(gallery.parentElement.dataset.tone,'dark');
 assert.equal(modelList.parentElement.dataset.tone,'light');
 assert.equal(record.parentElement.dataset.tone,'dark');
