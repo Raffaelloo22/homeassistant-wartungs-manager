@@ -798,7 +798,7 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .type-list{display:grid;gap:8px}
 .type-list .type-card{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(135px,24%) auto;grid-template-rows:auto auto;align-items:center;gap:2px 16px;padding:12px 16px;background:var(--tile-surface);border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere}
 .type-list .gallery-image{grid-area:1/1/3/2;height:54px;padding:4px}
-.type-list .type-card button.gallery-image{background:var(--wash)}
+.type-list .type-card button.gallery-image:not([data-tone]){background:var(--wash)}
 .type-list .gallery-image .record-photo{height:46px;min-width:0}
 .type-list .type-card strong{margin:0;align-self:end}
 .type-list .type-card .sub{grid-column:2;align-self:start}
@@ -833,8 +833,8 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .gallery-card strong{font-size:17px;line-height:1.35;margin-top:5px}
 .gallery-image{display:grid;place-items:center;height:165px;background:#e3eaec;border-radius:10px;padding:12px;box-sizing:border-box}
 .gallery-image .record-photo{width:100%;height:141px;object-fit:contain;background:transparent}
-.device-gallery .gallery-image[data-tone="dark"]{background:#35434d}
-.device-gallery .gallery-image[data-tone="light"]{background:#eef2f4}
+:is(.gallery-image,.record-image,.device-card-title > .record-photo)[data-tone="dark"]{background:#35434d}
+:is(.gallery-image,.record-image,.device-card-title > .record-photo)[data-tone="light"]{background:#eef2f4}
 .gallery-image:empty{background:color-mix(in srgb,var(--ink) 16%,var(--tile-surface))}
 .gallery-status{color:var(--muted);margin-top:auto;padding-top:8px}
 @container(max-width:540px){
@@ -898,6 +898,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
 .record-identity{display:grid;grid-template-columns:clamp(168px,21%,240px) minmax(0,1fr);gap:20px 32px;padding:24px}
 .record-image{grid-row:1/3;display:grid;grid-template:100% / 100%;place-items:center;background:color-mix(in srgb,var(--canvas) 72%,transparent);border-radius:12px;align-self:center;aspect-ratio:1.08;width:100%;overflow:hidden}
 .record-image .record-photo{width:100%;height:100%;min-height:0;object-fit:contain}
+.record-image[data-tone] .record-photo{background:transparent}
 .record-image .device-symbol{grid-area:auto;width:100%;height:100%;--mdc-icon-size:78px}
 .record-image svg{width:42%;height:auto}
 .record-heading{align-self:end}
@@ -1159,7 +1160,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
     }
     if(this.tab==='settings')html='<section class="settings-sheet">'+html+'</section>';
     this.batteryTaskKey=JSON.stringify(this.batteryTasks().map(v=>v.device_id));
-    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyGalleryBackgrounds(el);this.translateTree(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
+    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyPhotoBackgrounds(el);this.translateTree(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
   }
   updateDeviceStatuses(){const elements=this.shadowRoot.querySelectorAll?.('[data-task-count-device]')||[],counts=elements.length?this.deviceTaskCounts():null;for(const el of elements){const device=this.data.devices[el.dataset.taskCountDevice];if(device){const text=this.tr(this.deviceTaskCount(device,counts));if(el.textContent!==text)el.textContent=text;el.hidden=!text;}}for(const el of this.shadowRoot.querySelectorAll?.('[data-inline-status-device]')||[]){const d=this.data.devices[el.dataset.inlineStatusDevice];if(d){const html=this.inlineStatus(d);if(el.innerHTML!==html)el.innerHTML=html;this.translateTree(el);}}}
   batteryUsageQuantity(device,type){
@@ -1836,7 +1837,7 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
   photoEntries(){
     return Object.entries(this.data?.photos||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   }
-  galleryTone(pixels){
+  photoTone(pixels){
     // Ignore transparent padding and faint shadows around cutouts.
     let weight=0,lightness=0;
     for(let i=0;i<pixels.length;i+=4){
@@ -1847,10 +1848,10 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
     }
     return weight&&lightness/weight>=145?'dark':'light';
   }
-  applyGalleryBackgrounds(root){
-    const images=root.querySelectorAll('.device-gallery .gallery-image img');
+  applyPhotoBackgrounds(root){
+    const images=root.querySelectorAll('.gallery-image > .record-photo, .record-image > .record-photo, .device-card-title > .record-photo');
     if(!images.length)return;
-    const cache=this.galleryTones??=new Map();
+    const cache=this.photoTones??=new Map();
     let context;
     const apply=image=>{
       if(!image.isConnected||!image.naturalWidth)return;
@@ -1866,12 +1867,15 @@ article.device-summary{display:block;margin:0;border:1px solid color-mix(in srgb
           }
           context.clearRect(0,0,32,32);
           context.drawImage(image,0,0,32,32);
-          tone=this.galleryTone(context.getImageData(0,0,32,32).data);
+          tone=this.photoTone(context.getImageData(0,0,32,32).data);
           if(cache.size>=512)cache.delete(cache.keys().next().value);
           cache.set(src,tone);
         }catch{return;} // Keep the neutral background if a thumbnail cannot be sampled.
       }
-      image.parentElement.dataset.tone=tone;
+      // List thumbnails sit next to the device name without an image wrapper.
+      const frame=image.parentElement;
+      const target=frame.classList.contains('device-card-title')?image:frame;
+      target.dataset.tone=tone;
     };
     for(const image of images){
       if(image.complete)apply(image);

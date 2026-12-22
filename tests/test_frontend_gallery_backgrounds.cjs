@@ -2,20 +2,35 @@ const assert = require('node:assert/strict');
 const {fixture} = require('./test_frontend_cleanup.cjs');
 const {p} = fixture();
 const white = [244,244,244,255], black = [21,22,23,255];
-assert.equal(p.galleryTone(white),'dark');
-assert.equal(p.galleryTone(black),'light');
-assert.equal(p.galleryTone([...black,...white,...white]),'dark');
-assert.equal(p.galleryTone([...white,...black,...black]),'light');
-assert.equal(p.galleryTone([...Array(80).fill(0),...white]),'dark');
-assert.equal(p.galleryTone([255,255,255,0,255,255,255,45,...black]),'light');
-const image = {naturalWidth:96,isConnected:true,complete:true,getAttribute:()=> 'test',parentElement:{dataset:{}}};
+assert.equal(p.photoTone(white),'dark');
+assert.equal(p.photoTone(black),'light');
+assert.equal(p.photoTone([...black,...white,...white]),'dark');
+assert.equal(p.photoTone([...white,...black,...black]),'light');
+assert.equal(p.photoTone([...Array(80).fill(0),...white]),'dark');
+assert.equal(p.photoTone([255,255,255,0,255,255,255,45,...black]),'light');
+function thumbnail(container,src,complete=true){
+  const parentElement={classList:{contains:name=>name===container},dataset:{}};
+  return {naturalWidth:96,isConnected:true,complete,getAttribute:()=>src,parentElement,dataset:{}};
+}
+const gallery=thumbnail('gallery-image','white');
+const modelList=thumbnail('gallery-image','black');
+const record=thumbnail('record-image','white');
+const deviceList=thumbnail('device-card-title','black',false);
 let onLoad;
-const late = {...image,complete:false,parentElement:{dataset:{}},addEventListener:(name,fn)=>{assert.equal(name,'load');onLoad=fn;}};
-p.galleryTones=new Map([['test','dark']]);
-p.applyGalleryBackgrounds({querySelectorAll(selector){
-  assert.equal(selector,'.device-gallery .gallery-image img');
-  return [image,late];
+deviceList.addEventListener=(name,fn)=>{assert.equal(name,'load');onLoad=fn;};
+p.photoTones=new Map([['white','dark'],['black','light']]);
+p.applyPhotoBackgrounds({querySelectorAll(selector){
+  assert.deepEqual(selector.split(', '),[
+    '.gallery-image > .record-photo',
+    '.record-image > .record-photo',
+    '.device-card-title > .record-photo'
+  ]);
+  return [gallery,modelList,record,deviceList];
 }});
-assert.equal(image.parentElement.dataset.tone,'dark');
+assert.equal(gallery.parentElement.dataset.tone,'dark');
+assert.equal(modelList.parentElement.dataset.tone,'light');
+assert.equal(record.parentElement.dataset.tone,'dark');
+assert.equal(deviceList.dataset.tone,undefined);
 onLoad();
-assert.equal(late.parentElement.dataset.tone,'dark');
+assert.equal(deviceList.dataset.tone,'light');
+assert.equal(deviceList.parentElement.dataset.tone,undefined);
