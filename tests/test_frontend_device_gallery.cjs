@@ -15,7 +15,10 @@ const {fixture}=require('./test_frontend_cleanup.cjs');
   assert.match(html,/data-id="gallery" aria-pressed="true">Galerie/);
   assert.match(html,/data-action="record" data-id="d"/);
   assert.match(html,/Modell &lt;1&gt;/);
-  assert.match(html,/class="record-photo"/);
+  assert.match(html,/class="gallery-image" data-action="previewphoto" data-id="a"[^>]*><img class="record-photo"/);
+  assert.match(p.deviceGallery([{...p.data.devices.d,photo_id:null,photo_thumbnail:p.data.photos.a.src}]),/data-action="previewthumbnail" data-id="d"/);
+  p.data.device_types={lamp:{name:'Lampe',photo_id:'a'}};
+  p.data.devices.d.device_type_id='lamp';
   assert.doesNotMatch(html,/class="device-symbol"/);
   assert.equal(html.split('<span class="gallery-image"></span>').length-1,2);
   assert.equal(html.match(/class="device-gallery"/g).length,2);
@@ -38,6 +41,7 @@ const {fixture}=require('./test_frontend_cleanup.cjs');
   for(const mode of ['cards','gallery']){
     await p.act('devicelayout',mode);
     assert.match(body.innerHTML,/Testlampe/);
+    assert.match(body.innerHTML,/data-action="previewtype" data-id="lamp"[^>]*><img [^>]+><\/button>[^]*data-action="record" data-id="d"[^>]*>Testlampe/);
     assert.doesNotMatch(body.innerHTML,/AAA|Zeder|Garten/);
   }
   p.area='Küche';

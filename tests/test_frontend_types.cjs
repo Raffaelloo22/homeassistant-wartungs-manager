@@ -6,7 +6,8 @@ const {fixture}=require('./test_frontend_cleanup.cjs');
   for(const d of Object.values(p.data.devices))d.device_type_id='one';
   p.draw=()=>p.body();
   const record=p.deviceSummary({...p.data.devices.d,ha_device_id:'ha-d'});
-  assert.match(record,/data-action="edittype" data-id="one"[^]*ha-device-link/);
+  assert.match(record,/<div class="record-heading">\s*<div><h2>[^<]+<\/h2><\/div>\s*<div class="record-tools"><button data-action="device"[^>]*>Gerät<\/button><details class="task-menu record-menu">/);
+  assert.match(record,/ha-device-link[^]*class="record-model">\s*<div class="record-heading">\s*<h3>Type &amp; One<\/h3>\s*<button data-action="edittype" data-id="one"[^>]*>Gerätemodell<\/button>\s*<\/div>[^]*2 × AA[^]*class="record-actions"/);
   assert.doesNotMatch(p.deviceSummary({...p.data.devices.d,device_type_id:null}),/edittype/);
   await p.act('tab','devices');
   const [noArea,label]=p.areaOptions()[0];
@@ -63,15 +64,42 @@ const {fixture}=require('./test_frontend_cleanup.cjs');
   assert.match(body.innerHTML,/2 × AA/);
   assert.match(body.innerHTML,/data-action="record" data-id="d"/);
   assert.match(p.typeFilterOptions(),/Licht/);
-  p.typeCategory='Licht';p.typesNoImage=true;
-  assert.match(p.typeGallery(),/Type &amp; One/);
-  assert.doesNotMatch(p.typeGallery(),/Spare/);
-  p.data.device_types.one.photo_thumbnail='data:image/jpeg;base64,/9j/2Q==';
-  assert.doesNotMatch(p.typeGallery(),/Type &amp; One/);
-  p.typeCategory='';p.typesNoImage=false;
+  assert.match(p.typeMissingFilter(),/selected>Alle<.*>ohne Gerät<.*>ohne Bild<.*>ohne Link</);
+  for(const layout of ['cards','gallery']){
+    p.typeLayout=layout;
+    p.typeMissing='device';
+    assert.match(p.typeMissingFilter(),/value="device" selected/);
+    assert.match(p.typeGallery(),/Spare/);
+    assert.doesNotMatch(p.typeGallery(),/Type &amp; One/);
+    p.typeMissing='link';
+    p.data.device_types.one.info_url='https://example.org';
+    assert.doesNotMatch(p.typeGallery(),/Type &amp; One/);
+    assert.match(p.typeGallery(),/Spare/);
+    delete p.data.device_types.one.info_url;
+    p.typeCategory='Licht';p.typeMissing='image';
+    assert.match(p.typeGallery(),/Type &amp; One/);
+    assert.doesNotMatch(p.typeGallery(),/Spare/);
+    p.data.device_types.one.photo_thumbnail='data:image/jpeg;base64,/9j/2Q==';
+    assert.doesNotMatch(p.typeGallery(),/Type &amp; One/);
+    p.typeCategory='';p.typeMissing='';
+    delete p.data.device_types.one.photo_thumbnail;
+  }
   assert.equal(p.searchKey(),'typeQuery');p.typeQuery='Testlampe';p.body();
   assert.doesNotMatch(body.innerHTML,/Spare/);
   assert.match(body.innerHTML,/Verknüpft/);
+  for(const action of ['device','edittype']){
+    let markup;
+    p.modal=(title,html,onSave,save='Speichern',footer='',topActions=false)=>{
+      markup=p.modalForm(title,html,save,footer,topActions);
+    };
+    await p.act(action,action==='device'?'d':'one');
+    assert.match(markup,/^<form><div class="edit-heading"><h2>[^<]+ bearbeiten<\/h2><div class="edit-controls"><button [^>]*>Abbrechen<\/button><button [^>]*>Speichern<\/button>/);
+    assert.equal(markup.match(/type="submit"/g).length,1);
+    if(action==='edittype')assert.match(markup,/class="footer"><button data-action="deletetype"/);
+    await p.act(action,'');
+    assert.doesNotMatch(markup,/edit-heading/);
+    assert.match(markup,/class="footer">[^]*Abbrechen[^]*Speichern/);
+  }
   let form,submit,footer;
   p.modal=(_,html,save,label,actions)=>{form=html;submit=save;footer=actions;};
   await p.act('edittype','one');

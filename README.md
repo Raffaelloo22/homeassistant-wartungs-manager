@@ -34,7 +34,7 @@ Die tatsächliche Erledigung, verbrauchte Mengen und Einkäufe werden von dir be
 
 ## Screenshots
 
-Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich als Demobilder gekennzeichneten Aufnahmen stammen aus einer separaten Testinstanz mit erfundenen Daten. Eine neue Installation startet ohne Geräte oder Beispielaufgaben. Eine geführte Einführung zeigt den Import, die Geräteerfassung, das Erstellen einer Wartungsaufgabe und danach die Aufgabenansicht.
+Alle Screenshots zeigen einen fiktiven Haushalt. Eine neue Installation startet ohne Geräte oder Aufgaben. Die Einführung zeigt dir, wie du Geräte importierst, Gerätemodelle zuordnest und die erste Wartungsaufgabe erfasst.
 
 **Aufgaben:** Fällige Arbeiten, Batterieanzahl und -typ sowie Nachkaufbedarf in einer Ansicht.
 
@@ -44,6 +44,13 @@ Die neuen Screenshots zeigen eine eingerichtete Installation. Die zusätzlich al
 <summary>Geräteübersicht mit Kategorien, Bereichen und Anpassungsfilter</summary>
 
 ![Geräteübersicht mit Suche, Filtern und gruppierten Gerätekacheln](docs/images/devices-desktop.jpg)
+
+</details>
+
+<details>
+<summary>Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte</summary>
+
+![Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte](docs/images/device-models-gallery.jpg)
 
 </details>
 
@@ -78,7 +85,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 </details>
 
 <details>
-<summary>Verbrauchsmaterial auf dem Smartphone – Beispiel mit Demodaten</summary>
+<summary>Verbrauchsmaterial auf dem Smartphone</summary>
 
 <img src="docs/images/consumables-mobile.jpg" alt="Smartphone-Ansicht mit antippbaren Bestandszahlen, Notizen und kompakten Aktionen" width="320">
 

@@ -41,7 +41,7 @@ function setup(){const f=fixture();Object.assign(f.p,{deviceChangePeriod:'all',d
   p.tab='tasks';p.draw();assert(root.innerHTML.match(/<label class="device-change-filter"[^>]*>/)[0].includes('hidden'),'device changes filter is limited to devices');
  }
  {
-  const {p,body}=setup();p.selected='d';p.body();const actions=body.innerHTML.match(/<div class="record-actions">(.*?)<\/div>/s)[1];assert(actions.indexOf('data-action="duplicatedevice"')>0);assert(actions.indexOf('data-action="duplicatedevice"')<actions.indexOf('data-action="delete"'),'Duplizieren immediately precedes Entfernen');
+  const {p,body}=setup();p.selected='d';p.body();const actions=body.innerHTML.match(/<div class="record-tools">(.*?)<\/div>/s)[1];assert(actions.indexOf('data-action="duplicatedevice"')>0);assert(actions.indexOf('data-action="duplicatedevice"')<actions.indexOf('data-action="delete"'),'Duplizieren immediately precedes Entfernen');
   const original=plain(p.data),writes=[];let modal;
   p.modal=(title,html,submit,label)=>modal={title,html,submit,label};p.change=async(action,payload)=>{writes.push({action,payload:plain(payload)});return {id:'copy-1'};};p.body=()=>{};
   await p.act('duplicatedevice','d');assert.equal(writes.length,0,'opening and cancelling duplication never creates a record');assert.equal(modal.title,'Gerät duplizieren');assert(modal.html.includes('name="name"')&&modal.html.includes('name="notes"'));
