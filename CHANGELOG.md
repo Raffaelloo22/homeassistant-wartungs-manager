@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 1.3.0
+
+- Die Reihe 1.3 startet mit der überarbeiteten Geräteakte, sichtbaren Bereichen, neuen Modellfiltern und der automatischen Hilfe zur Tagesauswahl aus 1.2.38. Die Datenstruktur bleibt unverändert.
+
 ## 1.2.38
 
 - Beim Anlegen und Bearbeiten eines Geräts bleibt der Bereich sichtbar. Für manuelle Geräte wählst du ihn selbst. Bei verknüpften Geräten siehst du den Bereich und den Hinweis «Wird von Home Assistant übernommen».
