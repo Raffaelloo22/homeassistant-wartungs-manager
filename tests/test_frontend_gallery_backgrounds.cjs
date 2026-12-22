@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const {fixture} = require('./test_frontend_cleanup.cjs');
+const {p} = fixture();
+const white = [244,244,244,255], black = [21,22,23,255];
+assert.equal(p.galleryTone(white),'dark');
+assert.equal(p.galleryTone(black),'light');
+assert.equal(p.galleryTone([...black,...white,...white]),'dark');
+assert.equal(p.galleryTone([...white,...black,...black]),'light');
+assert.equal(p.galleryTone([...Array(80).fill(0),...white]),'dark');
+assert.equal(p.galleryTone([255,255,255,0,255,255,255,45,...black]),'light');
+const image = {naturalWidth:96,isConnected:true,complete:true,getAttribute:()=> 'test',parentElement:{dataset:{}}};
+let onLoad;
+const late = {...image,complete:false,parentElement:{dataset:{}},addEventListener:(name,fn)=>{assert.equal(name,'load');onLoad=fn;}};
+p.galleryTones=new Map([['test','dark']]);
+p.applyGalleryBackgrounds({querySelectorAll(selector){
+  assert.equal(selector,'.device-gallery .gallery-image img');
+  return [image,late];
+}});
+assert.equal(image.parentElement.dataset.tone,'dark');
+onLoad();
+assert.equal(late.parentElement.dataset.tone,'dark');

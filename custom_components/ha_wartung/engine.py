@@ -808,7 +808,7 @@ def storage_data(data):
             if device.get(field) == item.get(field) or (field in (*TYPE_ONLY, 'info_url') and not device.get(field) and not item.get(field)):
                 device.pop(field, None)
             elif field in TYPE_ONLY:
-                raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+                raise ValueError('Kategorie und Batterie werden am Gerätemodell gepflegt.')
             else:
                 device.setdefault(field, '' if field == 'info_url' else None)
     return result
@@ -818,13 +818,13 @@ def validate_device_types(data):
     packed = data['schema'] == 2
     types = data.get('device_types', {} if not packed else None)
     if not isinstance(types, dict):
-        raise ValueError('Ungültige Gerätetypen.')
+        raise ValueError('Ungültige Gerätemodelle.')
     seen = set()
     for key, item in types.items():
         if (not isinstance(key, str) or not key or not isinstance(item, dict)
                 or set(item) - {'name', *TYPE_FIELDS} or not isinstance(item.get('name'), str)
                 or not 1 <= len(item['name'].strip()) <= 160 or item['name'].strip().casefold() in seen):
-            raise ValueError('Ungültige oder doppelte Typbezeichnung.')
+            raise ValueError('Ungültiger oder doppelter Modellname.')
         seen.add(item['name'].strip().casefold())
         for field in TYPE_FIELDS:
             value = item.get(field)
@@ -834,7 +834,7 @@ def validate_device_types(data):
                 if type(value) is not int or not 1 <= value <= 1000:
                     raise ValueError('Batterieanzahl muss eine ganze Zahl zwischen 1 und 1000 sein.')
             elif not isinstance(value, str):
-                raise ValueError('Ungültige Gerätetypen.')
+                raise ValueError('Ungültige Gerätemodelle.')
         if item.get('photo_id') is not None and item['photo_id'] not in data.get('photos', {}):
             raise ValueError('Ungültige Bildzuordnung.')
         if 'info_url' in item:
@@ -843,26 +843,26 @@ def validate_device_types(data):
         if not isinstance(device, dict):
             raise ValueError('Ungültige Geräteakte.')
         if packed and 'device_type_id' not in device:
-            raise ValueError('Ungültige Typzuordnung.')
+            raise ValueError('Ungültige Modellzuordnung.')
         key = device.get('device_type_id')
         if key is None:
             continue
         if not isinstance(key, str) or key not in types:
-            raise ValueError('Ungültige Typzuordnung.')
+            raise ValueError('Ungültige Modellzuordnung.')
         if packed:
             if any(field in device for field in TYPE_ONLY):
-                raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+                raise ValueError('Kategorie und Batterie werden am Gerätemodell gepflegt.')
             for field in TYPE_FIELDS:
                 if field in types[key]:
                     device.setdefault(field, types[key][field])
         if _type_signature(device) != _type_signature(types[key]):
-            raise ValueError('Kategorie und Batterie werden am Gerätetyp gepflegt.')
+            raise ValueError('Kategorie und Batterie werden am Gerätemodell gepflegt.')
     data['schema'] = 1
 
 
 def assign_device_type(data, device, key):
     if not isinstance(key, str) or key not in data.get('device_types', {}):
-        raise ValueError('Ungültige Typzuordnung.')
+        raise ValueError('Ungültige Modellzuordnung.')
     item = data['device_types'][key]
     device['device_type_id'] = key
     for field in TYPE_FIELDS:
@@ -880,7 +880,7 @@ def save_device_type(data, payload):
     key = payload.get('id')
     value = payload.get('value')
     if not isinstance(value, dict) or (key is not None and (not isinstance(key, str) or key not in types)):
-        raise ValueError('Ungültige Typzuordnung.')
+        raise ValueError('Ungültige Modellzuordnung.')
     previous = types.get(key, {})
     item = {**previous, **value}
     upload = item.pop('photo_upload', None)
@@ -896,7 +896,7 @@ def save_device_type(data, payload):
     if members is not None:
         if not isinstance(members, list) or any(not isinstance(k, str) or k not in data['devices']
                                                 or data['devices'][k].get('deleted_at') for k in members):
-            raise ValueError('Ungültige Typzuordnung.')
+            raise ValueError('Ungültige Modellzuordnung.')
         members = set(members)
     changed = {f for f in TYPE_FIELDS if previous.get(f) != item.get(f)}
     if changed.intersection(('battery_type','battery_quantity')):

@@ -1,21 +1,27 @@
 # Änderungsverlauf
 
+## 1.2.35
+
+- **Gerätemodelle** ist der neue Name für «Gerätetypen». Die Einführung und das Geräteformular erklären, welche Angaben alle Geräte eines Modells teilen und welche zum einzelnen Gerät gehören.
+- Beim Bearbeiten eines Modells siehst du, wie viele Geräte von der Änderung betroffen sind.
+- In beiden Galerien erhalten helle Gerätebilder einen dunklen und dunkle Gerätebilder einen hellen Hintergrund. Transparente Bildränder bleiben bei der Farbauswahl unberücksichtigt.
+
 ## 1.2.34
 
-- In der Liste und Galerie von **Geräten** und **Gerätetypen** erscheinen Weblinks im gleichen Grau wie die Detailangaben. Die Unterstreichung bleibt erhalten.
+- In der Liste und Galerie von **Geräten** und **Gerätemodellen** erscheinen Weblinks im gleichen Grau wie die Detailangaben. Die Unterstreichung bleibt erhalten.
 - In der **Geräteakte** heisst das Feld «Standort» jetzt «Bereich», wie in Home Assistant.
 
 ## 1.2.33
 
-- **Geräte und Gerätetypen** zeigen in Liste und Galerie neben den Detailangaben einen anklickbaren **Link**, sofern eine Webadresse hinterlegt ist. Der Link öffnet sich in einem neuen Tab. Geräte ohne eigenen Link verwenden den Link ihres Gerätetyps.
+- **Geräte und Gerätemodelle** zeigen in Liste und Galerie neben den Detailangaben einen anklickbaren **Link**, sofern eine Webadresse hinterlegt ist. Der Link öffnet sich in einem neuen Tab. Geräte ohne eigenen Link verwenden den Link ihres Gerätemodells.
 
 ## 1.2.32
 
 **Vor dem Update** empfehlen wir eine JSON-Sicherung unter **Einstellungen → Daten exportieren und importieren**. Die neue Version stellt das Datenformat beim ersten Laden automatisch um. Für eine Rückkehr zur alten Version benötigst du die vorherige Sicherung.
 
-- **Gerätetypen** bündeln Hersteller, Modell, Kategorie, Batterie und Foto. Der Import aus Home Assistant berücksichtigt die Gerätetypen.
-- **Geräte und Gerätetypen** lassen sich als Liste oder Galerie anzeigen. Farbige Abschnittstitel mit Anzahl und Trennlinie machen die Kategorien leichter erkennbar. Neue Filter zeigen Geräte ohne Bereich und Gerätetypen ohne Foto.
-- Fotos lassen sich direkt bei den Gerätetypen verwalten und vergrössern. Beim Entfernen eines Typs bleiben die Geräte und ihre Historie bestehen. Gemeinsam genutzte Fotos bleiben erhalten.
+- **Gerätemodelle** bündeln Hersteller, Modell, Kategorie, Batterie und Foto. Der Import aus Home Assistant berücksichtigt die Gerätemodelle.
+- **Geräte und Gerätemodelle** lassen sich als Liste oder Galerie anzeigen. Farbige Abschnittstitel mit Anzahl und Trennlinie machen die Kategorien leichter erkennbar. Neue Filter zeigen Geräte ohne Bereich und Gerätemodelle ohne Foto.
+- Fotos lassen sich direkt bei den Gerätemodellen verwalten und vergrössern. Beim Entfernen eines Modells bleiben die Geräte und ihre Historie bestehen. Gemeinsam genutzte Fotos bleiben erhalten.
 - Kaufdaten stehen in der Historie. Fehlt ein Kaufeintrag, übernimmt der Wartungs-Manager das bisherige Kaufdatum oder den Kaufzeitraum. Vorhandene Kaufeinträge haben Vorrang.
 
 ## 1.2.31

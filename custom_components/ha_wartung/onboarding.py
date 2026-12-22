@@ -34,7 +34,7 @@ def device_type(device: dict[str, Any]) -> str | None:
 
 def capture_preview(data: dict[str, Any], registry: dict[str, Any], selected_types: list[str] | None = None) -> dict[str, Any]:
  if selected_types is not None and (not isinstance(selected_types,list) or not selected_types or any(not isinstance(t,str) or t not in TYPES for t in selected_types) or len(set(selected_types))!=len(selected_types)):
-  raise ValueError('Bitte gültige Gerätetypen auswählen.')
+  raise ValueError('Bitte gültige Gerätegruppen auswählen.')
  existing=list(data.get('devices',{}).values())
  known_ids={d.get('ha_device_id') for d in existing if d.get('ha_device_id')}
  known_names={name_key(d.get('name')) for d in existing}
