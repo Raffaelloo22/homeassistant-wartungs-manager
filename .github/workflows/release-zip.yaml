@@ -1,0 +1,46 @@
+name: Release ZIP
+
+# Hängt ha_wartung.zip an jeden veröffentlichten Release.
+# Der Marketplace installiert daraus, GitHub zählt die Downloads.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Bestehender Release-Tag ohne ZIP, z. B. v1.3.1'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+      - name: Check that tag and manifest version match
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version custom_components/ha_wartung/manifest.json)"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG passt nicht zur Manifest-Version $version"
+            exit 1
+          fi
+      - name: Build ZIP
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output=ha_wartung.zip HEAD:custom_components/ha_wartung
+          unzip -tq ha_wartung.zip
+          unzip -p ha_wartung.zip manifest.json | jq -e '.domain == "ha_wartung"'
+      # Ohne --clobber: Überschreiben würde den Download-Zähler zurücksetzen.
+      - name: Attach ZIP to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" ha_wartung.zip --repo "$GITHUB_REPOSITORY"

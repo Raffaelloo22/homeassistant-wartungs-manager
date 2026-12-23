@@ -2,6 +2,8 @@
 
 <img src="custom_components/ha_wartung/brand/icon.png" alt="Wartungs-Manager-Symbol" width="64" height="64">
 
+[![Downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/total)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+
 Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
 
 Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:

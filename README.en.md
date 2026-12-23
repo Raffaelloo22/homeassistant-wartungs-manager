@@ -2,6 +2,8 @@
 
 <img src="custom_components/ha_wartung/brand/icon.png" alt="Wartungs-Manager icon" width="64" height="64">
 
+[![Downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/total)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
 As your smart home grows, practical questions keep coming up:
