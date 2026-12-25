@@ -45,7 +45,7 @@ const UI_TRANSLATIONS={
     "Daten wurden geändert. Bitte Ansicht aktualisieren.": "The data has changed. Refresh the view.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Verlasse das Feld erneut, um es nochmals zu speichern.": "The data has changed. Your entries are still here. Leave the field again to save.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.": "The data has changed. Your entries are still here. Check them and save again.",
-    "Keine Auswahl": "No tasks selected", "Alles erledigt": "All done", "Eine Aufgabe übrig": "One task left", "Aufgaben übrig": "tasks left", "Tagesauswahl erklären": "About today’s tasks", "Gerätefoto (optional)": "Device photo (optional)", "Foto entfernen": "Remove photo", "Foto konnte nicht geladen werden.": "Could not load photo.", "Erledigte Aufgaben pro Monat": "Tasks completed per month", "Monat unbekannt": "Unknown month", "Bestand im Verhältnis zur Nachkaufgrenze": "Stock relative to reorder level",
+    "Keine Auswahl": "No tasks selected", "Alles erledigt": "All done", "Eine Aufgabe übrig": "One task left", "Aufgaben übrig": "tasks left", "Tagesauswahl erklären": "About today’s tasks", "Gerätefoto (optional)": "Device photo (optional)", "Foto entfernen": "Remove photo", "Foto konnte nicht geladen werden.": "Could not load photo.", "Erledigte Aufgaben pro Monat": "Tasks completed per month", "Monat unbekannt": "Unknown month",
     "Käufe anzeigen":"Show purchases", "Käufe ausblenden":"Hide purchases", "Batteriewarnungen": "Battery warnings", "Anschaffungswert": "Purchase value", "Wartungskosten": "Maintenance costs", "Keine passenden Einträge.": "No matching entries.", "Erfasste Käufe aktiver Geräte": "Recorded purchases of active devices", "Wartungen mit Kosten": "Maintenance entries with costs", "Details schliessen": "Close details",
     "Aktive Geräte": "Active devices", "Jetzt fällige Aufgaben": "Tasks due now", "Nächste 14 Tage": "Next 14 days", "Offene Nachkäufe": "Open purchases",
     "Erledigt heute": "Completed", "Ausreichend": "Sufficient", "Knapp": "Low", "Aufgebraucht": "Out of stock", "Wartungsverzeichnis ist nicht geladen.": "Maintenance directory is not loaded.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Invalid request. Refresh the view.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Could not save the change. Refresh the view.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Data changed. Refresh the view.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "The day has changed. Refresh today’s tasks.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "The selection contains a task that is no longer available.", "Ungültiger Tagesfortschritt.": "Invalid daily progress.", "Nächster Termin": "Next due",
@@ -55,7 +55,7 @@ const UI_TRANSLATIONS={
     "Daten wurden geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Verlasse das Feld erneut, um es nochmals zu speichern.": "Les données ont changé. Vos saisies sont conservées. Quittez à nouveau le champ pour enregistrer.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.": "Les données ont changé. Vos saisies sont conservées. Vérifiez-les et enregistrez à nouveau.",
-    "Keine Auswahl": "Aucune tâche sélectionnée", "Alles erledigt": "Tout est terminé", "Eine Aufgabe übrig": "Une tâche restante", "Aufgaben übrig": "tâches restantes", "Tagesauswahl erklären": "Aide sur la sélection du jour", "Gerätefoto (optional)": "Photo de l’appareil (facultatif)", "Foto entfernen": "Retirer la photo", "Foto konnte nicht geladen werden.": "Impossible de charger la photo.", "Erledigte Aufgaben pro Monat": "Tâches terminées par mois", "Monat unbekannt": "Mois inconnu", "Bestand im Verhältnis zur Nachkaufgrenze": "Stock par rapport au seuil de réapprovisionnement",
+    "Keine Auswahl": "Aucune tâche sélectionnée", "Alles erledigt": "Tout est terminé", "Eine Aufgabe übrig": "Une tâche restante", "Aufgaben übrig": "tâches restantes", "Tagesauswahl erklären": "Aide sur la sélection du jour", "Gerätefoto (optional)": "Photo de l’appareil (facultatif)", "Foto entfernen": "Retirer la photo", "Foto konnte nicht geladen werden.": "Impossible de charger la photo.", "Erledigte Aufgaben pro Monat": "Tâches terminées par mois", "Monat unbekannt": "Mois inconnu",
     "Käufe anzeigen":"Afficher les achats", "Käufe ausblenden":"Masquer les achats", "Batteriewarnungen": "Alertes de batterie", "Anschaffungswert": "Valeur d’achat", "Wartungskosten": "Frais d’entretien", "Keine passenden Einträge.": "Aucune entrée correspondante.", "Erfasste Käufe aktiver Geräte": "Achats enregistrés des appareils actifs", "Wartungen mit Kosten": "Entretiens avec frais", "Details schliessen": "Fermer les détails",
     "Aktive Geräte": "Appareils actifs", "Jetzt fällige Aufgaben": "Tâches à échéance", "Nächste 14 Tage": "14 prochains jours", "Offene Nachkäufe": "Achats en attente",
     "Erledigt heute": "Terminé", "Ausreichend": "Suffisant", "Knapp": "Stock faible", "Aufgebraucht": "Épuisé", "Wartungsverzeichnis ist nicht geladen.": "Le répertoire de maintenance n’est pas chargé.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Requête incorrecte. Actualisez la vue.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Enregistrement impossible. Actualisez la vue.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "Le jour a changé. Actualisez la sélection du jour.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "La sélection contient une tâche qui n’est plus disponible.", "Ungültiger Tagesfortschritt.": "Progression du jour non valide.", "Nächster Termin": "Prochaine échéance",
@@ -401,16 +401,16 @@ class WartungPanel extends HTMLElement {
     const icon=item.kind!=='battery'?'batteries':rechargeable?'recharge':/^(CR|BR|LR|SR|AG)\s*\d/i.test(item.id)?'coin':'cell';
     return `<span class="stock-symbol" aria-hidden="true">${this.panelIcon(icon)}</span>`;
   }
-  stockBar(item){
-    const status=this.stockState(item);
-    if(!status)return '';
-    const level=Math.min(100,Math.max(0,item.threshold>0?50*item.quantity/item.threshold:item.quantity>0?100:0));
-    const title=this.tr('Bestand im Verhältnis zur Nachkaufgrenze')+' · '+item.quantity+' / '+item.threshold;
-    return `<span class="stock-bar" data-tone="${status.tone}" style="--level:${level}%;--marker:${item.threshold>0?50:0}%" title="${E(title)}" aria-hidden="true"></span>`;
-  }
   inventoryCard(item){
     const battery=item.kind==='battery',meta=battery?E(this.inventoryBatteryUsageText(item.devices,item.id)):E(item.unit)+' · Nachkaufen ab '+E(item.threshold);
-    return '<div class="row inventory-item"><div class="info"><strong>'+this.stockSymbol(item)+E(item.name)+this.stockBadge(item)+this.stockBar(item)+'</strong><div class="meta'+(battery?' inventory-device-count':'')+'">'+meta+'</div>'+this.inventoryUsage(item)+this.inventoryNotes(item.notes)+'</div>'+this.inventoryControls(item.kind,item.id,item.quantity,battery?item.id:item.name,item.unit,{shopUrl:item.shop_url})+'</div>';
+    return `<div class="row inventory-item">
+      <div class="info"><strong>${this.stockSymbol(item)}${E(item.name)}${this.stockBadge(item)}</strong>
+        <div class="meta${battery?' inventory-device-count':''}">${meta}</div>
+      </div>
+      ${this.inventoryControls(item.kind,item.id,item.quantity,battery?item.id:item.name,item.unit,{shopUrl:item.shop_url})}
+      ${this.inventoryUsage(item)}
+      ${this.inventoryNotes(item.notes)}
+    </div>`;
   }
   inventoryListRow(item){
     const devices=item.devices.map(device=>device.name).join(', ')||'—';
@@ -457,7 +457,8 @@ class WartungPanel extends HTMLElement {
     const battery=kind==='battery';
     const stock=this.button(battery?'batterystock':'materialstock',quantity??'?',id,'class="stock-quantity stock-edit '+(quantity<0?'due':'')+'" aria-label="'+E(name+': Bestand '+(quantity??'unbekannt')+' '+unit+' ändern')+'" title="Bestand ändern"');
     const edit=this.button(battery?'editbatterytype':'material','Bearbeiten',id);
-    return '<div class="inventory-controls">'+stock+'<div class="actions inventory-actions" role="group" aria-label="'+E('Aktionen für '+name)+'">'+this.shopLink(options.shopUrl,name)+(battery&&this.data.settings?.battery_no_restock?.includes(id)?'':this.button('requestpurchase','Nachkaufen',kind+':'+id,'class="inventory-purchase"'))+'<span class="inventory-desktop-actions">'+edit+'</span><details class="task-menu inventory-menu"><summary aria-label="'+E('Weitere Aktionen für '+name)+'" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">'+edit+'</div></details></div></div>';
+    const purchase=battery&&this.data.settings?.battery_no_restock?.includes(id)?'':this.button('requestpurchase','Nachkaufen',kind+':'+id,'class="inventory-purchase"');
+    return `<div class="inventory-controls">${stock}<div class="inventory-actions" role="group" aria-label="${E('Aktionen für '+name)}">${edit}${this.shopLink(options.shopUrl,name)}${purchase}</div></div>`;
   }
   panelIcon(id){
     const paths={
@@ -563,7 +564,7 @@ nav{gap:24px;margin-top:14px}nav button{border-radius:0;padding:11px 0 13px;back
 .main{background:var(--canvas);padding:24px max(24px,calc((100% - 1280px)/2));scrollbar-color:#728087 transparent}#body{padding:0 0 24px}.toolbar{padding:0;margin-bottom:20px;background:transparent;gap:10px}.toolbar .searchbox{max-width:450px}.searchbox{position:relative}input,select,textarea{background:var(--field);border:1px solid var(--edge);border-radius:8px;min-height:36px;font-size:13px;padding:8px 10px}input::placeholder{color:var(--muted)}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}.searchbox input{padding-right:36px}.searchbox #clearsearch{position:absolute;right:4px;background:transparent}
 h2{font-size:15px;font-weight:650;letter-spacing:-.15px;margin:24px 0 12px}h3{font-size:13px;font-weight:650;margin:20px 0 10px}.task-stand{margin:0 0 18px;font-size:11px;opacity:.85}.task-section{margin:0 0 24px}.task-section h2{margin:0 0 12px}.task-count{font-size:11px;font-weight:500;margin-left:9px;opacity:.7}.small,.sub,.meta{font-size:11px;line-height:1.5}.task-grid{gap:12px;align-items:stretch}.task-tile,.task-grid>.task-tile{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;grid-template-areas:'content deadline controls';min-width:0;gap:12px;padding:13px 14px;min-height:76px;margin:0;border:0;border-radius:10px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a}.task-content{grid-area:content;min-width:0}.task-title{font-size:13px;line-height:1.55}.task-title .device-name{color:var(--ink);font-size:13px;font-weight:650}.task-deadline{grid-area:deadline;font-size:10px;gap:3px;text-align:right;flex-direction:column;white-space:normal}.task-deadline strong{font-size:12px;font-weight:600}.task-controls{grid-area:controls;gap:4px}.task-menu-actions{background:var(--tile-surface);box-shadow:0 10px 24px #0004;border:1px solid var(--wash)}.task-primary{background:var(--tint);color:var(--accent);font-weight:600;white-space:nowrap}.task-primary:hover{background:var(--tint)}.task-menu>summary{color:var(--muted)}.task-empty{font-size:12px;color:var(--muted)}
 button{font-family:inherit;font-size:12px;line-height:1.4;min-height:30px;padding:6px 10px;border:0;border-radius:7px;background:var(--wash);color:var(--ink);cursor:pointer;box-shadow:none}button:hover{background:var(--wash)}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.device-name{color:var(--accent);font-weight:600;padding:0;background:transparent;border-radius:2px}.device-name:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.task-controls .task-primary{background:var(--tint);color:var(--accent)}.task-menu>summary{width:26px;min-height:30px}.actions{gap:6px;align-items:center}.device-inline-status{font-size:11px;color:var(--muted)}.device-inline-status .due{color:var(--danger);background:transparent;font-weight:700}.device-grid>.row,.row,.history-row,.log-list>.row{border:0;border-radius:10px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a;padding:13px 14px;margin:0 0 12px;gap:12px;min-width:0}.row .info{min-width:0}.row .meta{margin-top:5px}.device-grid .row{margin-bottom:12px}.device-category{break-inside:avoid}.index-switch{margin:18px 0 4px;padding:3px;gap:2px;border:0;border-radius:8px;background:var(--field)}.index-switch button{font-size:12px;padding:6px 12px;border:0!important;border-radius:6px!important;background:transparent}.index-switch button[aria-pressed=true]{background:var(--tile-surface);color:var(--ink)}.inventory-add-actions{margin:12px 0 18px}.inventory-add-actions button,.actions>[data-action=device]:not([data-id]),[data-action=addcategory]{background:var(--tint);color:var(--accent)}.stock-edit{font-size:30px!important;min-width:48px!important;min-height:44px;font-weight:650!important;color:var(--ink);background:transparent!important;letter-spacing:-1px}.stock-edit:hover{background:var(--wash)!important}.stock-quantity.due{color:var(--danger)}.device-grid .row>.actions{flex-wrap:nowrap;justify-content:flex-end;max-width:none}.device-grid .row>.actions .stock-edit{margin-right:3px}.tag{background:var(--wash);border:0;border-radius:4px;color:var(--muted);font-size:10px;padding:3px 6px}.log-entry{gap:18px;align-items:baseline}.log-date{font-size:11px;flex-basis:80px;color:var(--muted)}.log-entry .info>strong{font-size:13px;font-weight:500}.log-entry .small{margin-top:5px;max-width:80ch}.log-list>.row{padding:13px 16px}.settings-sheet{margin:0;border:0;border-radius:12px;padding:6px 22px 22px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a}.settings-sheet>h2:not(:first-child){border-top:1px solid var(--wash);padding-top:22px;margin-top:24px}.category-order-row{padding:9px 0;border-bottom:1px solid var(--wash);gap:12px;grid-template-columns:16px minmax(0,1fr) auto}.category-order-row strong{font-size:12px;font-weight:500}.category-order-row .small{font-size:11px;color:var(--muted)}.category-drag{color:var(--muted)}.category-order-row button{font-size:11px;min-height:28px;padding:5px 9px}.category-order{margin-bottom:14px}.category-order-row [data-action=deletecategory]{background:transparent;color:var(--muted)}.category-order-row [data-action=deletecategory]:hover{background:#8d423c40;color:var(--danger)}.device-summary{border:0;background:var(--tile-surface);padding:16px;border-radius:10px;line-height:1.8}.record-layout{gap:24px}.record-layout h2{margin-top:22px}.history-row{box-shadow:none;background:var(--tile-surface)}.history-actions button{font-size:10px}.history-date{font-size:11px}.history-note{font-size:12px}.history-text{line-height:1.55}.history-detail{font-size:12px}
-dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:22px;box-shadow:0 24px 70px #0007;width:min(600px,calc(100vw - 32px))}dialog::backdrop{background:#111b2266;backdrop-filter:blur(4px)}dialog h2{font-size:19px;margin:0 0 16px}dialog .footer{gap:8px;margin-top:22px}dialog .primary{background:#82cfcd;color:#14343a;font-weight:650}.errors{color:var(--danger)}.stock-stepper>input{font-size:52px}.stock-stepper>button{background:var(--wash);border-radius:50%;width:44px;min-height:44px}.settings-sheet p{max-width:78ch}.settings-sheet>[data-action=digest]{margin-left:8px}.settings-card form[data-settings-form=currency] .currency-label{white-space:nowrap}.category-order{max-width:none}.category-order-row .category-name-link{display:inline-flex;align-items:baseline;justify-content:flex-start;gap:5px;flex:1;min-width:0;min-height:0;padding:0;background:transparent;color:var(--accent);text-align:left;font-size:12px;font-weight:550;white-space:nowrap}.category-order-row .category-name-link:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.category-name-link .small{font-size:11px;color:var(--muted);font-weight:400}.record-layout{display:grid;grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr)}.device-status .tag{background:transparent;padding:0;color:var(--muted)}.device-summary .device-status{gap:12px;align-self:flex-end;align-items:flex-end}.inventory-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0}.inventory-actions{flex-wrap:wrap;justify-content:flex-end}dialog .footer .inventory-remove{margin-right:auto;background:transparent;border:0;box-shadow:none;color:var(--muted)}dialog .footer .inventory-remove:hover{text-decoration:underline;text-underline-offset:3px;color:var(--danger)}@container(max-width:700px){dialog .footer .inventory-remove{min-height:44px}}@container(max-width:700px){.inventory-actions>button{min-height:44px}}#notice:empty{display:none}#notice:not(:empty){padding:10px 12px;margin-bottom:14px;background:var(--tint);border-radius:7px;font-size:12px}
+dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:22px;box-shadow:0 24px 70px #0007;width:min(600px,calc(100vw - 32px))}dialog::backdrop{background:#111b2266;backdrop-filter:blur(4px)}dialog h2{font-size:19px;margin:0 0 16px}dialog .footer{gap:8px;margin-top:22px}dialog .primary{background:#82cfcd;color:#14343a;font-weight:650}.errors{color:var(--danger)}.stock-stepper>input{font-size:52px}.stock-stepper>button{background:var(--wash);border-radius:50%;width:44px;min-height:44px}.settings-sheet p{max-width:78ch}.settings-sheet>[data-action=digest]{margin-left:8px}.settings-card form[data-settings-form=currency] .currency-label{white-space:nowrap}.category-order{max-width:none}.category-order-row .category-name-link{display:inline-flex;align-items:baseline;justify-content:flex-start;gap:5px;flex:1;min-width:0;min-height:0;padding:0;background:transparent;color:var(--accent);text-align:left;font-size:12px;font-weight:550;white-space:nowrap}.category-order-row .category-name-link:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.category-name-link .small{font-size:11px;color:var(--muted);font-weight:400}.record-layout{display:grid;grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr)}.device-status .tag{background:transparent;padding:0;color:var(--muted)}.device-summary .device-status{gap:12px;align-self:flex-end;align-items:flex-end}.inventory-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0}dialog .footer .inventory-remove{margin-right:auto;background:transparent;border:0;box-shadow:none;color:var(--muted)}dialog .footer .inventory-remove:hover{text-decoration:underline;text-underline-offset:3px;color:var(--danger)}@container(max-width:700px){dialog .footer .inventory-remove{min-height:44px}}@container(max-width:700px){.inventory-actions>button{min-height:44px}}#notice:empty{display:none}#notice:not(:empty){padding:10px 12px;margin-bottom:14px;background:var(--tint);border-radius:7px;font-size:12px}
 @container(max-width:1150px){.task-tile,.task-grid>.task-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content controls' 'deadline controls';gap:5px 10px}.task-deadline{flex-direction:row;text-align:left;gap:6px}.task-deadline strong{font-size:11px}}
 @container(max-width:700px){header{padding:12px 14px 0}h1{font-size:22px}.header-brand{width:29px;height:29px}nav{gap:19px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-top:12px}nav button{flex:none;font-size:12px;padding-top:8px;padding-bottom:12px}.main{padding:18px 14px}.task-grid{grid-template-columns:minmax(0,1fr)}.task-tile,.task-grid>.task-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content content' 'deadline controls';padding:12px 13px;gap:8px}.task-controls{justify-content:flex-end}.task-deadline{align-items:center;flex-wrap:wrap}.task-title .device-name,.task-title{font-size:13px}.task-primary{min-height:36px}.task-menu>summary{width:32px;min-height:36px}.device-grid{column-count:1}.device-grid .row>.actions{max-width:none}.device-grid .row>.info{flex:1 1 auto}.row{flex-wrap:wrap}.row .info{flex-basis:auto}.settings-sheet{padding:4px 14px 18px}.category-order-row{gap:8px;grid-template-columns:14px minmax(0,1fr) auto}.category-order-row .actions{gap:4px}.category-order-row button{padding:5px 6px}.category-order-row .small{display:block}.log-entry{gap:7px}.log-entry .info{flex:1;min-width:0}.log-date{flex:0 0 65px}.toolbar{gap:8px}.toolbar .searchbox{flex-basis:100%;max-width:none}.toolbar select{flex:1;min-width:0}.history-row{padding:10px}.sidebar-toggle{width:44px;flex-basis:44px;min-height:44px;height:44px}.record-layout{grid-template-columns:1fr}.index-switch button{padding:6px 9px}button{touch-action:manipulation}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -605,28 +606,28 @@ dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--ed
 .data-check-list{list-style:none;padding:0;margin:12px 0 0}.data-check-list>li{padding:12px 0;border-top:1px solid var(--edge)}.data-check-list>li>strong{font-size:13px}.data-check-list .actions{margin-top:8px}
 #completion-undo{position:fixed;z-index:50;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 14px;background:var(--tile-surface);color:var(--ink);border-radius:10px;box-shadow:0 8px 28px #0005;font-size:13px}#completion-undo>span{min-width:0}#completion-undo [data-action=undocomplete]{background:var(--tint);color:var(--accent);font-weight:600;white-space:nowrap}#completion-undo [data-action=dismissundo]{background:transparent;font-size:20px;padding:2px 7px}
 
-.inventory-desktop-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}.inventory-menu,.inventory-usage-mobile{display:none}
+.device-grid>.row.inventory-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+.inventory-item>.inventory-controls{flex-wrap:nowrap}
+.inventory-item .inventory-actions{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:6px 0}
+.inventory-actions>button{grid-column:2}
+.inventory-actions>.shop-link{grid-area:2/1;margin-right:8px;justify-content:center}
+.inventory-actions>.shop-link:last-child{grid-column:2;margin-right:0}
+.inventory-actions>.inventory-purchase{grid-row:2}
+.inventory-item>.inventory-usage,.inventory-item>.inventory-notes{grid-column:1/-1;margin:0;min-width:0}
+.inventory-item .inventory-usage>summary{cursor:pointer;color:var(--muted)}
+.inventory-item .usage-device-tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));align-items:stretch;gap:6px}
+.inventory-item .usage-device-tags>button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.inventory-usage-mobile{display:none}
 @container(max-width:700px){
-  .device-grid>.row.inventory-item{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;grid-template-rows:auto auto auto auto;column-gap:8px;row-gap:0;align-items:start;padding:12px;margin-bottom:9px;overflow:visible}
-  .inventory-item>.info,.inventory-item>.inventory-controls,.inventory-item .inventory-actions{display:contents}
-  .inventory-item>.info>strong{grid-column:1/3;grid-row:1;align-self:center;min-width:0;min-height:44px;display:flex;align-items:center;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
-  .inventory-item .stock-edit{grid-column:3;grid-row:1;justify-self:end;align-self:center;min-height:44px;font-size:32px!important;margin:0;padding:0 2px}
-  .inventory-item>.info>.meta{grid-column:1/-1;grid-row:2;margin:2px 0 0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-  .inventory-item>.info>.inventory-device-count{display:none}
-  .inventory-item>.info>.inventory-notes{grid-column:1/-1;grid-row:3;margin:6px 0 3px;font-size:13px;line-height:1.4}
-  .inventory-item .inventory-usage{grid-column:1/-1;grid-row:4;min-width:0;margin:4px 0 0}
-  .inventory-item .inventory-usage>summary{max-width:calc(100% - 148px);min-height:44px;padding:0;line-height:44px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--muted)}
-  .inventory-usage-desktop,.inventory-item .inventory-desktop-actions{display:none}
+  .device-grid>.row.inventory-item{padding:12px;column-gap:8px}
+  .inventory-item>.inventory-controls{display:contents}
+  .inventory-item .stock-edit{grid-column:2;grid-row:1;justify-self:end;padding:0 2px}
+  .inventory-item .inventory-actions{grid-column:1/-1;justify-self:end}
+  .inventory-item>.info>strong{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+  .inventory-item>.info>.inventory-device-count,.inventory-usage-desktop{display:none}
   .inventory-usage-mobile{display:inline}
-  .inventory-item>.info>.inventory-device-count+.inventory-usage{grid-row:2;margin:0}
-  .inventory-item>.info>.inventory-device-count+.inventory-usage>summary{max-width:100%;white-space:normal;line-height:1.4;padding:12px 0}
-  .inventory-item .inventory-purchase{grid-column:2;grid-row:4;align-self:start;justify-self:end;min-height:44px;margin-top:4px;padding:0 10px;white-space:nowrap;font-size:13px;position:relative;z-index:1}
-  .inventory-item .inventory-menu{display:block;grid-column:3;grid-row:4;align-self:start;justify-self:end;margin-top:4px;z-index:2}
-  .inventory-item .inventory-menu>summary{width:44px;min-width:44px;min-height:44px;padding:0}
-  .inventory-menu .task-menu-actions{background:var(--tile-surface);max-width:calc(100vw - 48px)}
-  .inventory-menu .task-menu-actions>button{min-height:44px;white-space:nowrap}
-  .inventory-item .inventory-usage>.usage-device-tags{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;margin-top:5px}
-  .inventory-item .inventory-usage>.usage-device-tags>button{width:100%;min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;color:var(--accent);background:transparent}
+  .inventory-item .inventory-usage>summary{min-height:44px;line-height:1.4;padding:12px 0;font-size:13px}
+  .inventory-item .usage-device-tags>button{min-height:44px;font-size:13px}
 }
 .rule-kind-help{display:block;width:100%;max-width:none;box-sizing:border-box;grid-column:1/-1}
 
@@ -637,7 +638,7 @@ dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--ed
 .toolbar.inventory-toolbar{flex-wrap:wrap}.toolbar.inventory-toolbar .searchbox{flex:1 1 220px;min-width:160px}#inventory-count{flex:none;white-space:nowrap}.inventory-assignment-filter{flex:0 0 auto;margin-left:auto}#inventory-layout{flex:none;margin-left:0}.inventory-view-switch{margin:0}.inventory-add-actions{gap:8px}.shop-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 9px;border-radius:6px;background:var(--wash);color:var(--accent);font-size:13px;line-height:1.25;text-decoration:none;white-space:nowrap}.shop-link:hover{background:var(--edge);text-decoration:underline;text-underline-offset:3px}.shopping-controls{flex-wrap:wrap}
 @container(max-width:520px){.toolbar.inventory-toolbar{gap:8px}.toolbar.inventory-toolbar .searchbox{flex:1 1 100%;min-width:0;max-width:none}.inventory-assignment-filter{flex:0 0 auto;flex-wrap:wrap;row-gap:0;margin-left:auto}#inventory-layout{margin-left:0}}
 .inventory-list-group+.inventory-list-group{margin-top:20px}.inventory-list-group>h3{margin:0 0 10px}.inventory-list{display:grid;grid-template-columns:max-content fit-content(280px) minmax(0,1fr);column-gap:12px;background:var(--tile-surface);border-radius:12px}.inventory-list>.row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;gap:12px;align-items:baseline;min-width:0;margin:0;padding:10px 14px;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;background:transparent}.inventory-list>.row:first-child{border-radius:12px 12px 0 0}.inventory-list>.row:last-child{border-bottom:0;border-radius:0 0 12px 12px}.inventory-list>.row:only-child{border-radius:12px}.inventory-list-stock{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.inventory-list-stock>strong{font-size:16px}.inventory-stock-low{color:var(--danger)}.inventory-list-name{font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;min-width:0;min-height:28px;padding:0;background:transparent;border:0;box-shadow:none;text-align:left;color:var(--accent);justify-self:start;border-radius:2px}.inventory-list-name:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.inventory-list-devices{font-size:12px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
-@container(max-width:700px){.shop-link{min-height:44px}.inventory-item .shop-link{grid-column:1/-1;grid-row:5;justify-self:start;margin-top:4px}.inventory-list{grid-template-columns:max-content minmax(85px,.9fr) minmax(0,1.1fr);column-gap:8px}.inventory-list>.row{gap:8px;padding:9px 10px}.inventory-list-name{min-height:44px}.inventory-list-stock{flex-direction:column;gap:0;align-items:flex-end;white-space:normal;max-width:70px}.inventory-list-stock .small{font-size:10px;text-align:right}.inventory-view-switch button{min-height:44px;padding:6px 8px}}
+@container(max-width:700px){.shop-link{min-height:44px}.inventory-list{grid-template-columns:max-content minmax(85px,.9fr) minmax(0,1.1fr);column-gap:8px}.inventory-list>.row{gap:8px;padding:9px 10px}.inventory-list-name{min-height:44px}.inventory-list-stock{flex-direction:column;gap:0;align-items:flex-end;white-space:normal;max-width:70px}.inventory-list-stock .small{font-size:10px;text-align:right}.inventory-view-switch button{min-height:44px;padding:6px 8px}}
 
 
 .device-change-filter{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.device-change-filter>span{white-space:nowrap}.device-change-filter select{min-width:130px}@container(max-width:700px){.toolbar>#categoryfilter,.toolbar>#area{flex:1 1 calc(50% - 4px)}.device-change-filter{flex:1 1 100%;min-width:0}.device-change-filter select{flex:1;min-width:0}}
@@ -858,10 +859,10 @@ button.gallery-image:is(:hover,:focus-visible){outline:2px solid var(--accent)}
 .device-card-title .list-image{width:36px;height:36px;border-radius:8px;padding:0;cursor:zoom-in}
 .list-image .record-photo{width:100%;height:100%;border-radius:inherit;background:transparent}
 .device-card-title :is(.device-symbol,.list-image){position:absolute;left:0;top:50%;transform:translateY(-50%)}
-.battery-meter,.stock-bar{position:relative;display:inline-block;background:var(--edge);border-radius:6px}
+.battery-meter{position:relative;display:inline-block;background:var(--edge);border-radius:6px}
 .battery-meter{width:25px;height:11px;margin:0 7px 0 4px;vertical-align:middle;border:1px solid var(--muted);border-radius:3px}
 .battery-meter:after{content:'';position:absolute;right:-4px;top:2px;width:2px;height:5px;background:var(--muted)}
-.battery-meter:before,.stock-bar:before{content:'';display:block;height:100%;border-radius:inherit;background:var(--tone);width:var(--level)}
+.battery-meter:before{content:'';display:block;height:100%;border-radius:inherit;background:var(--tone);width:var(--level)}
 .record-photo{display:block;object-fit:contain;border-radius:12px;background:var(--wash)}
 .photo-field{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14em),1fr));gap:12px;margin-top:16px}
@@ -879,8 +880,6 @@ dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
 .stock-symbol,.event-symbol{display:inline-grid;place-items:center;vertical-align:middle;border-radius:10px;background:color-mix(in srgb,currentColor 12%,var(--tile-surface));color:var(--tone,var(--accent));width:32px;height:32px;flex:none}
 .stock-symbol{margin-right:7px;color:color-mix(in srgb,#9862ef 61%,var(--ink))}
 .inventory-item>.info>strong{display:flex;align-items:center;flex-wrap:wrap;row-gap:5px}
-.stock-bar{height:5px;flex:0 0 100%;margin:4px 0}
-.stock-bar:after{content:'';position:absolute;left:var(--marker);top:-2px;height:9px;width:2px;background:var(--muted)}
 .inventory-item:has([data-tone=late]){border-left:3px solid var(--danger)}
 .inventory-item:has([data-tone=today]){border-left:3px solid var(--warning-color,#ee9c41)}
 .event-symbol[data-tone=violet]{--tone:color-mix(in srgb,#9862ef 65%,var(--ink))}
@@ -1564,7 +1563,10 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return [...new Set([...(d.related_devices||[]).map(link=>link.id),...Object.values(this.data.devices).filter(other=>(other.related_devices||[]).some(link=>link.id===d.id)).map(other=>other.id)])].filter(id=>id!==d.id&&this.data.devices[id]&&!this.data.devices[id].deleted_at).sort((a,b)=>this.data.devices[a].name.localeCompare(this.data.devices[b].name,'de',{sensitivity:'base',numeric:true}));
   }
   haDeviceName(d){return this.reg?.devices?.find(device=>device.id===d.ha_device_id)?.name||d.name;}
-  relatedDevices(d){const ids=this.linkedDeviceIds(d);return ids.length?'<section class="device-relations"><h3>Verknüpfte Geräte</h3><div class="device-link-tags">'+ids.map(id=>this.button('record',this.data.devices[id].name,id,'class="tag device-link-tag"')).join('')+'</div></section>':'';}
+  relatedDevices(d){
+    const links=this.linkedDeviceIds(d).map(id=>this.button('record',this.data.devices[id].name,id,'class="tag device-link-tag"'));
+    return `<section class="device-relations"><h3>Verknüpfte Geräte</h3><div class="device-link-tags">${links.join('')||'-'}</div></section>`;
+  }
   bindBatteryFields(dialog){
     const battery=dialog.querySelector('[name=battery_type]'),selector=dialog.querySelector('[name=device_type_id]');
     if(!battery&&!selector)return;
@@ -2064,24 +2066,26 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const symbol=this.deviceSymbol(d);
     return frame==='record-image'?`<div class="record-image">${symbol}</div>`:symbol;
   }
+  recordField(label,value,wide=false){
+    const text=String(value??'').trim()||'-';
+    return `<div${wide?' class="wide"':''}><dt>${E(this.tr(label))}</dt><dd>${E(text)}</dd></div>`;
+  }
   recordModel(a){
     const type=this.data.device_types?.[a.device_type_id];
     const model=type||a;
-    const field=(label,value,wide=false)=>value?`<div${wide?' class="wide"':''}><dt>${E(this.tr(label))}</dt><dd>${E(value)}</dd></div>`:'';
     const materials=this.deviceMaterials(a).map(m=>m.name).join(', ');
-    const fields=field('Hersteller',model.manufacturer)+field('Modell',model.model)
-      +field('Kategorie',model.category&&this.category(model))
-      +field('Batterie',model.battery_type&&(model.battery_quantity||1)+' × '+model.battery_type)
-      +field('Verbrauchsmaterial',materials,true);
+    const fields=this.recordField('Hersteller',model.manufacturer)+this.recordField('Modell',model.model)
+      +this.recordField('Kategorie',model.category?.trim()&&this.category(model))
+      +this.recordField('Batterie',model.battery_type?.trim()&&(model.battery_quantity||1)+' × '+model.battery_type)
+      +this.recordField('Verbrauchsmaterial',materials,true);
     const link=this.deviceNotes({info_url:model.info_url});
-    if(!type&&!fields&&!link)return '';
     return `<section class="record-model">
       <div class="record-heading">
         <h3>${E(type?.name||this.tr('Gerätemodell'))}</h3>
         ${type?this.button('edittype','Gerätemodell',a.device_type_id):''}
       </div>
-      ${fields?`<dl>${fields}</dl>`:''}
-      ${link}
+      <dl>${fields}</dl>
+      ${link||`<section class="device-notes"><p>${this.language()==='fr'?'Lien':'Link'}: -</p></section>`}
     </section>`;
   }
   deviceSummary(a){
@@ -2096,19 +2100,19 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
             <div><h2>${E(a.name)}</h2>${archived?'<span class="tag">Archiv</span>':''}</div>
             <div class="record-tools">${this.button('device','Gerät',a.id)}${this.recordMenu(extra)}</div>
           </div>
-          ${a.area||a.serial||a.battery_entity_id?`<dl>
-            ${a.area?`<div><dt>${E(this.tr('Bereich'))}</dt><dd>${E(a.area)}</dd></div>`:''}
-            ${a.serial?`<div><dt>${E(this.tr('Seriennummer'))}</dt><dd>${E(a.serial)}</dd></div>`:''}
-            ${a.battery_entity_id?`<div><dt>${E(this.tr('Batteriestand'))}</dt><dd>${this.batteryBadge(a)}</dd></div>`:''}
-          </dl>`:''}
+          <dl>
+            ${this.recordField('Bereich',a.area)}
+            ${this.recordField('Seriennummer',a.serial)}
+            <div><dt>${E(this.tr('Batteriestand'))}</dt><dd>${a.battery_entity_id?.trim()?this.batteryBadge(a):'-'}</dd></div>
+          </dl>
           <div class="record-links">
-            ${a.ha_device_id?`<a class="tag ha-device-link" href="/config/devices/device/${E(a.ha_device_id)}" target="_blank" rel="noopener">${E(this.haDeviceName(a))} (HA)</a>`:''}
+            ${a.ha_device_id?`<a class="tag ha-device-link" href="/config/devices/device/${E(a.ha_device_id)}" target="_blank" rel="noopener">${E(this.haDeviceName(a))} (HA)</a>`:`<span class="sub">${E(this.tr('Gerät in Home Assistant'))}: -</span>`}
             ${a.predecessor_id?this.button('record','Vorgänger',a.predecessor_id):''}
             ${a.successor_id?this.button('record','Nachfolger',a.successor_id):''}
           </div>
         </div>
       </div>
-      ${this.deviceNotes({notes:a.notes})}
+      ${this.deviceNotes({notes:a.notes?.trim()?a.notes:'-'})}
       ${this.relatedDevices(a)}
       ${this.recordModel(a)}
       ${archived?'':`<div class="record-actions">

@@ -32,6 +32,8 @@ jobs:
           set -euo pipefail
           node --check custom_components/ha_wartung/frontend/panel.js
           for testfile in tests/test_frontend_*.cjs; do node "$testfile"; done
+      - name: Verify Marketplace ZIP
+        run: python scripts/package_release.py
       - name: Check whitespace
         run: git diff --check
   hassfest:

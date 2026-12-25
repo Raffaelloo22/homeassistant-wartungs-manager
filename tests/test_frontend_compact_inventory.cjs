@@ -23,14 +23,19 @@ function expectAction(rows,action,id,count,label){
   const stock=expectAction(rows,stockAction,id,1,String(quantity))[0];
   assert(stock.aria.includes(name+': Bestand '+quantity+' '+unit+' ändern'),'quantity remains directly editable with its unit');
   expectAction(rows,'requestpurchase',kind+':'+id,1,'Nachkaufen');
-  expectAction(rows,editAction,id,2,'Bearbeiten');
+  expectAction(rows,editAction,id,1,'Bearbeiten');
   expectAction(rows,removeAction,id,0,'Entfernen');
-  assert(html.includes('inventory-desktop-actions'),'desktop retains its visible edit action');
-  assert(/<details\b[^>]*class="[^"]*\btask-menu\b[^"]*\binventory-menu\b/.test(html),'mobile menu uses the shared native task-menu behavior');
-  assert(html.includes('task-menu-actions'),'the mobile menu contains the existing action group');
-  assert(html.includes('Weitere Aktionen für '+name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')),'menu has an accessible article-specific name');
+  const linked=p.inventoryControls(kind,id,quantity,name,unit,{shopUrl:'https://example.org/shop'});
+  assert.match(linked,/Bearbeiten<\/button><a class="shop-link"[^]*?<\/a><button data-action="requestpurchase"/);
+  assert(!html.includes('shop-link'));
+  assert(html.includes('Aktionen für '+name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')),'group has an accessible article-specific name');
   assert(!html.includes('<&>'),'labels and identifiers are escaped before entering markup');
  }
+ const noRestock=fixture().p;
+ noRestock.data.settings.battery_no_restock=['AA'];
+ const shopOnly=noRestock.inventoryControls('battery','AA',2,'AA','Stück',{shopUrl:'https://example.org/shop'});
+ assert.match(shopOnly,/Bearbeiten<\/button><a class="shop-link"/);
+ assert(!shopOnly.includes('requestpurchase'));
  const html=p.inventoryControls('material','unknown',null,'Unbekannt','kg'),rows=buttons(html);
  assert.equal(expectAction(rows,'materialstock','unknown',1,'?')[0].aria,'Unbekannt: Bestand unbekannt kg ändern','unknown quantity is preserved, not silently turned into zero');
  assert.equal(JSON.stringify(p.data),before,'rendering stock/menu controls never modifies data');

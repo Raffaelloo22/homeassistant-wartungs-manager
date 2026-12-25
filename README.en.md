@@ -37,19 +37,19 @@ Completions, consumption and purchases need your confirmation. Purchase reminder
 
 All screenshots show a fictional household. A new installation starts without devices or tasks. The guided tour shows you how to import devices, assign device models and create your first maintenance task.
 
+![Device model gallery with linked device counts](docs/images/device-models-gallery.jpg)
+
+<details>
+<summary>Tasks with due dates, battery requirements and purchase reminders</summary>
+
 ![Tasks with due dates, battery quantities and purchase reminders](docs/images/tasks-desktop.jpg)
+
+</details>
 
 <details>
 <summary>Device overview with categories, areas and change filter</summary>
 
 ![Device overview with search, filters and grouped device cards](docs/images/devices-desktop.jpg)
-
-</details>
-
-<details>
-<summary>Device model gallery with linked device counts</summary>
-
-![Device model gallery with linked device counts](docs/images/device-models-gallery.jpg)
 
 </details>
 
@@ -91,6 +91,7 @@ All screenshots show a fictional household. A new installation starts without de
 ## What it does
 
 - **Device models** share a photo, manufacturer, category and battery details across linked devices. Each device has its own area, tasks and history. Select an existing model or create one when adding a device.
+- The device record shows individual details above the shared model details. A dash (`-`) marks empty fields in both sections.
 - Keep manual device records or link them to Home Assistant devices. Import selected Home Assistant device groups with a preview and duplicate checks.
 - Plan tasks by one-off date, interval, annual season, rotating work steps, sensor value, device indication or without a due date. A rotation can link a different material to each step. Record completion dates, costs and notes, and edit the resulting history.
 - Link tasks to batteries or other consumables. Confirm stock deductions on completion; quantities for batteries come from the device record.
@@ -100,6 +101,7 @@ All screenshots show a fictional household. A new installation starts without de
 - Select the battery type in the device model. Battery cards show the summed battery demand of their associated devices.
 - Enable **Nicht nachkaufen** (do not restock) in the battery type editor to suppress linked open purchase reminders and its purchase action, for example for rechargeable batteries. The threshold is retained for re-enabling, and recorded purchases remain intact.
 - Add an optional shop URL to a battery type or material. Its **Shop** link opens in a new tab from the inventory or the associated purchase reminder.
+- On desktop and mobile, cards show stock and status without a bar. **Edit** appears above **To buy**, with **Shop** to the left of **To buy** when available. Expand the device list to use the full card width.
 - Track stock, individual purchase thresholds, purchase requests, notes and the devices that use each item. Battery usage lists include the required quantity per device; linked purchase notes are shared with the material.
 - Find low batteries in the task view using a shared Home Assistant threshold helper.
 - Organize devices as active, stored, archived or in the trash; link related devices in both directions, and edit or reorder categories and event types. Stored and archived devices retain history without active reminders.
@@ -109,7 +111,7 @@ All screenshots show a fictional household. A new installation starts without de
 
 The **Log** view combines text search with an immediate year filter based on the event date or period. Settings are split into three cards: **Battery warning**, **Home Assistant notification**, and **Regional settings** for currency and language. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
 
-The dashboard has **Tasks**, **Devices**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
+The dashboard has **Tasks**, **Devices**, **Device models**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
 
 ## Requirements
 
@@ -121,7 +123,13 @@ Dates use the `dd.mm.yy` format and decimal points. The currency for costs is co
 
 ## Installation
 
+[![ZIP downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/ha_wartung.zip?displayAssetName=false&label=ZIP%20downloads&color=16818c)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+
+The counter tracks downloads of `ha_wartung.zip` starting with the first release that includes this file. Updates and repeat downloads count too. Earlier downloads are unknown.
+
 ### Marketplace
+
+Starting with version 1.3.1, Marketplace installs the verified `ha_wartung.zip` package.
 
 [Open this repository in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Raffaelloo22&repository=homeassistant-wartungs-manager&category=integration).
 

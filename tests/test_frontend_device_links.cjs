@@ -11,3 +11,22 @@ assert.equal(render('javascript:void(0)'),'');
 assert.equal(render(''),'');
 p.language=()=> 'fr';
 assert.match(render(full),/Lien: <a /);
+
+{
+  const {p}=fixture();
+  p.data.device_types={empty:{name:'Basis',manufacturer:'  ',info_url:'javascript:void(0)'}};
+  const device={id:'empty',name:'Gerät',device_type_id:'empty',notes:'  ',serial:'  '};
+  const html=p.deviceSummary(device);
+  for(const label of ['Bereich','Seriennummer','Batteriestand','Hersteller','Modell','Kategorie','Batterie','Verbrauchsmaterial']){
+    assert(html.includes(`<dt>${label}</dt><dd>-</dd>`),label);
+  }
+  assert.match(html,/Gerät in Home Assistant: -/);
+  assert.match(html,/Notizen<\/h3><p>-<\/p>/);
+  assert.match(html,/Verknüpfte Geräte<\/h3><div class="device-link-tags">-<\/div>/);
+  assert.match(html,/Link: -<\/p>/);
+  assert.doesNotMatch(html,/javascript:|href=/);
+  device.battery_entity_id='sensor.test';
+  assert.match(p.deviceSummary(device),/>Unbekannt<\/span>/);
+  p._hass={states:{'sensor.test':{state:'0',attributes:{unit_of_measurement:'%'}}}};
+  assert.match(p.deviceSummary(device),/ 0 %<\/span>/);
+}

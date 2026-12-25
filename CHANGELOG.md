@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.3.1
+
+- In der Geräteakte kennzeichnet ein Strich fehlende Angaben zu Gerät und Gerätemodell.
+- Verbrauchsmaterial zeigt Bestand und Status ohne Balken. «Bearbeiten» steht über «Nachkaufen», der optionale Shop-Link daneben. Aufgeklappte Geräte nutzen die ganze Kachelbreite.
+- Der Marketplace installiert die Integration aus dem geprüften Paket `ha_wartung.zip`. Ab dieser Version weist GitHub die ZIP-Downloads aus. Updates und wiederholte Abrufe zählen mit.
+
 ## 1.3.0
 
 - Die Reihe 1.3 startet mit der überarbeiteten Geräteakte, sichtbaren Bereichen, neuen Modellfiltern und der automatischen Hilfe zur Tagesauswahl aus 1.2.38. Die Datenstruktur bleibt unverändert.
