@@ -10,8 +10,11 @@ assert.equal(p.relativeDue('2026-04'),'');
 assert(!p.devicePhoto({photo_thumbnail:'https://example.org/test'}));
 assert(p.devicePhoto({photo_thumbnail:'data:image/jpeg;base64,/9j/2Q=='}).includes('<img'));
 assert.match(p.stockSymbol({kind:'battery',id:'CR2032'}),/<circle/);
-assert.match(p.stockBar({quantity:1,threshold:1}),/--level:50%/);
-assert.match(p.stockBar({quantity:-1,threshold:2}),/--level:0%/);
+for(const [kind,id] of [['battery','CR2032'],['material','Salz']]){
+  const card=p.inventoryCard({kind,id,name:id,quantity:1,threshold:1,unit:'Stück',devices:[]});
+  assert.doesNotMatch(card,/stock-bar/);
+  assert.match(card,/class="stock-badge"[^>]*>Knapp</);
+}
 const chart=p.yearlyChart([{event_date:'2026-01-02'},{event_period:'2026-01'},{event_period:'2026'}],'2026');
 assert.equal(chart.match(/<li>/g).length,12);
 assert.match(chart,/<b>2<\/b>/);

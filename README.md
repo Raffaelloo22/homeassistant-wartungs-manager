@@ -36,21 +36,19 @@ Die tatsächliche Erledigung, verbrauchte Mengen und Einkäufe werden von dir be
 
 Alle Screenshots zeigen einen fiktiven Haushalt. Eine neue Installation startet ohne Geräte oder Aufgaben. Die Einführung zeigt dir, wie du Geräte importierst, Gerätemodelle zuordnest und die erste Wartungsaufgabe erfasst.
 
-**Aufgaben:** Fällige Arbeiten, Batterieanzahl und -typ sowie Nachkaufbedarf in einer Ansicht.
+![Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte](docs/images/device-models-gallery.jpg)
+
+<details>
+<summary>Aufgaben mit Fälligkeiten, Batteriebedarf und Nachkäufen</summary>
 
 ![Aufgaben mit Wartungsterminen, Batterieangaben und Nachkäufen](docs/images/tasks-desktop.jpg)
+
+</details>
 
 <details>
 <summary>Geräteübersicht mit Kategorien, Bereichen und Anpassungsfilter</summary>
 
 ![Geräteübersicht mit Suche, Filtern und gruppierten Gerätekacheln](docs/images/devices-desktop.jpg)
-
-</details>
-
-<details>
-<summary>Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte</summary>
-
-![Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte](docs/images/device-models-gallery.jpg)
 
 </details>
 
@@ -96,6 +94,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 ### Geräte und Home Assistant
 
 - In **Gerätemodelle** siehst du jedes Modell einmal. Wie unter **Geräte** kannst du zwischen **Liste** und **Galerie** wechseln. Die Suche findet auch verknüpfte Gerätenamen. Öffne die Geräteliste beim Modell, um zu den einzelnen Akten zu gelangen. Unter **Bearbeiten** kannst du Modellname, Hersteller, Modellnummer, Kategorie, Batterietyp, Anzahl, Info-Seite und Bild pflegen sowie Geräte zuordnen oder lösen.
+- In der Geräteakte stehen die individuellen Angaben oben und die gemeinsamen Modellangaben darunter. Ein Strich ( `-` ) kennzeichnet leere Felder in beiden Abschnitten.
 - Unter **Neues Gerät** wählst du im Abschnitt **Gerätemodell** ein vorhandenes Modell oder legst ein neues an. Unter **Mein Gerät** erfasst du die Angaben zum einzelnen Gerät. Name, Bereich, Seriennummer, Home-Assistant-Verknüpfung, individuelle Batteriewarnung, Notizen, Aufgaben und Historie gehören zur einzelnen Geräteakte. Käufe erfasst du in der Geräteakte über **Aufgabe nachtragen → Kauf**. Vorhandene Kaufdaten werden beim Laden in die Historie übernommen, falls noch kein Kauf eingetragen ist. Änderungen an Kategorie und Batterie gelten für alle Geräte dieses Modells.
 - Unter **Gerätemodelle → Bearbeiten → Entfernen** löschst du nach Bestätigung das Modell. Die Geräte verlieren das Modellbild, behalten aber alle weiteren Angaben, Aufgaben und Historieneinträge. Das Foto wird aus der Bibliothek gelöscht, wenn es kein anderes Gerät und kein anderes Modell mehr verwendet.
 - Unter **Gerätemodelle** öffnet ein Klick auf das Bild die Grossansicht mit der Anzahl verknüpfter Modelle und Geräte. **Bild überall entfernen** entfernt das Motiv nach Bestätigung auch aus anderen Modellen und dem Papierkorb. Für ein einzelnes Modell wählst du **Bearbeiten → Bild entfernen**. Unter **Bilder ohne Zuordnung** findest du ungenutzte Motive. **Bilder importieren** übernimmt ein Bildpaket im Format `ha_wartung.photos.1` mit passenden Geräte-IDs. Vorhandene Fotos der enthaltenen Geräte werden ersetzt. Die übrigen Fotos bleiben erhalten. Die vollständige Datensicherung enthält auch die Bibliothek.
@@ -137,6 +136,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 - Beim Gerätemodell den Batterietyp aus den erfassten Typen auswählen und die Anzahl getrennt erfassen. Batteriekacheln zeigen den summierten Bedarf aller zugeordneten Geräte. Geräte erscheinen anhand ihres Batterietyps automatisch in der Verwendungsliste; zusätzliche manuelle Zuordnungen sind möglich. **Geräte anzeigen** nennt die benötigte Batterieanzahl je Gerät. Fest verbaute Akkus werden nicht als Wechselbatterievorrat geführt.
 - Neue Batterietypen starten mit Bestand 1. Weitere Materialien unterstützen eigene Einheiten, Dezimalmengen und einen zunächst unbekannten Bestand; negative Bestände zeigen fehlende Mengen an.
 - **Nicht nachkaufen** im Batterietyp-Bearbeitungsfenster unterdrückt typgebundene offene Nachkaufaufträge und die Nachkaufaktion, beispielsweise für Akkus. Die Nachkaufgrenze bleibt gespeichert; nach dem Ausschalten gelten wieder die normalen Bestandsgrenzen. Bereits gebuchte Einkäufe bleiben erhalten.
+- Die Kacheln zeigen Bestand und Status ohne Balken. **Bearbeiten** steht über **Nachkaufen**. Ist ein Shop verlinkt, steht **Shop** links neben **Nachkaufen**. Die aufgeklappte Geräteliste nutzt die ganze Kachelbreite.
 - Bestand direkt über die grosse Zahl bearbeiten. **Nachkaufen** erfasst auch unabhängig von der Grenze einen manuellen Nachkaufauftrag mit gewünschter Menge.
 - Aufgaben mit Material verknüpfen. Die Erledigung zeigt die Verbrauchsmenge und den resultierenden Bestand vor dem bestätigten Abzug. Eine Geräte-Material-Verknüpfung dient der Zuordnung; für den Verbrauch wird das Material zusätzlich mit der Aufgabe verknüpft.
 - **Eingekauft** fragt die tatsächlich gekaufte Menge ab und addiert sie zum Bestand. Automatische Nachkäufe bleiben bei weiterhin zu niedrigem Bestand offen. Artikelnotizen sind auch beim Nachkauf sichtbar und bearbeitbar.
@@ -156,7 +156,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 - **Datenprüfung** aufrufen: fehlende HA-Geräte und Sensoren, unvollständige Batterieangaben, ungültige Materialzuordnungen, verwaiste Verknüpfungen und mögliche Dubletten mit Links zu den betroffenen Akten prüfen. Die Prüfung verändert keine Daten.
 - Verzeichnis inklusive Gerätemodellen und Einstellungen als JSON exportieren und nach ausdrücklicher Bestätigung wiederherstellen. **Daten zurücksetzen** entfernt Gerätedaten, Aufgaben und Vorräte; Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.
 
-Auf Desktop und Smartphone bleiben dieselben Funktionen verfügbar. Auf dem Smartphone verwenden die Reiter Symbole und Verbrauchsmaterial-Kacheln eine kompakte Aktionszeile. Die geöffnete Oberfläche aktualisiert Daten regelmässig und übernimmt Batteriewerte aus Home Assistant; offene Formulare werden dabei geschützt.
+Auf Desktop und Smartphone bleiben dieselben Funktionen verfügbar. Auf dem Smartphone verwenden die Reiter Symbole und Verbrauchsmaterial-Kacheln dieselben sichtbaren Aktionen wie am Desktop. Die geöffnete Oberfläche aktualisiert Daten regelmässig und übernimmt Batteriewerte aus Home Assistant; offene Formulare werden dabei geschützt.
 
 ## Voraussetzungen
 
@@ -167,6 +167,10 @@ Auf Desktop und Smartphone bleiben dieselben Funktionen verfügbar. Auf dem Smar
 Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardmässig folgt die Sprache Home Assistant oder dem System; in den regionalen Einstellungen lässt sie sich festlegen. Datumsformat: `dd.mm.yy`; Dezimalzeichen: Punkt. Die Währung für Kosten ist einstellbar. Vorhandene Installationen behalten CHF; eine neue Einrichtung verwendet die Home-Assistant-Währung, sofern vorhanden.
 
 ## Installation
+
+[![ZIP-Downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/ha_wartung.zip?displayAssetName=false&label=ZIP-Downloads&color=16818c)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+
+Der Marketplace verwendet ab Version 1.3.1 das geprüfte Installationspaket `ha_wartung.zip`. Gezählt werden Downloads von `ha_wartung.zip` ab dem ersten Release mit Installationsdatei. Updates und wiederholte Downloads zählen mit. Frühere Downloads sind unbekannt.
 
 ### Marketplace
 

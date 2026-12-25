@@ -36,7 +36,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.3.0'
+VERSION = '1.3.1'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -333,7 +333,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='22.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='25.12.26')
         return result
 
     async def commit(self, new):
