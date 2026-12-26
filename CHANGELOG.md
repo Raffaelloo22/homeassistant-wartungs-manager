@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.3.2
+
+- Englische und französische Übersetzungen in Ansichten, Formularen, Hinweisen und Fehlermeldungen ergänzt. Batteriehinweise behalten ihre Sprache auch bei Sensoraktualisierungen.
+- Bestands-PDF und Home-Assistant-Benachrichtigungen berücksichtigen die Sprachwahl.
+- Automatische Sprachprüfung für Deutsch, Englisch und Französisch im Release-Ablauf ergänzt.
+
 ## 1.3.1
 
 - In der Geräteakte kennzeichnet ein Strich fehlende Angaben zu Gerät und Gerätemodell.

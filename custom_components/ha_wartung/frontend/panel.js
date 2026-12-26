@@ -213,7 +213,486 @@ Object.assign(UI_TRANSLATIONS.en,{'Gerätemodelle filtern':'Filter device models
 Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodelle filtern':'Filtrer les modèles d’appareils','ohne Gerät':'Sans appareil','ohne Bild':'Sans image','ohne Link':'Sans lien'});
 Object.assign(UI_TRANSLATIONS.en,{'Wird von Home Assistant übernommen':'Provided by Home Assistant'});
 Object.assign(UI_TRANSLATIONS.fr,{'Wird von Home Assistant übernommen':'Défini par Home Assistant'});
+// UI labels shared by the panel, dialogs and accessibility attributes.
+for(const [key,en,fr] of [
+  ["Nachtragen","Add past entry","Ajouter une entrée passée"],
+  ["Home-Assistant-Navigation öffnen","Open Home Assistant navigation","Ouvrir la navigation de Home Assistant"],
+  ["Suchen","Search","Rechercher"],
+  ["Jetzt: fällige Aufgaben bis heute · Bald: morgen bis einschließlich in 14 Tagen · Ohne: Aufgaben ohne Fälligkeitsdatum · Alle: alle offenen Aufgaben","Now: due today or overdue · Soon: tomorrow through the next 14 days · None: no due date · All: all open tasks","Maintenant : échéance aujourd’hui ou dépassée · Bientôt : les 14 prochains jours dès demain · Sans : sans échéance · Toutes : toutes les tâches ouvertes"],
+  ["Änderungen am Gerät","Device changes","Modifications de l’appareil"],
+  ["Erfassungen oder Änderungen an Gerätedaten, keine Aufgaben oder Historie. Woche: vergangene 7 Tage, Monat: vergangene 30 Tage einschliesslich heute.","Device additions and edits only, excluding tasks and history. Week: last 7 days. Month: last 30 days, including today.","Créations et modifications des appareils, hors tâches et historique. Semaine : 7 derniers jours. Mois : 30 derniers jours, aujourd’hui inclus."],
+  ["Geräteinformationen","Device information","Informations sur l’appareil"],
+  ["Log durchsuchen","Search log","Rechercher dans le journal"],
+  ["Einführung starten","Start tour","Démarrer la visite guidée"],
+  ["Gespeichert im Home-Assistant-Helfer","Stored in the Home Assistant helper","Enregistré dans l’assistant Home Assistant"],
+  [". Der Helfer wird nur angelegt, wenn du die Schaltfläche unten betätigst.",". The helper is only created when you click the button below.",". L’assistant est créé uniquement si vous cliquez sur le bouton ci-dessous."],
+  [". Der vorhandene Wert bleibt erhalten.",". The existing value is kept.",". La valeur actuelle est conservée."],
+  ["Am Griff ziehen, um die Reihenfolge der Gerätekategorien zu ändern. Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.","Drag the handle to reorder device categories. Select a category to see its devices.","Faites glisser la poignée pour réorganiser les catégories. Sélectionnez une catégorie pour afficher ses appareils."],
+  ["Am Griff ziehen, um die Reihenfolge zu ändern. Diese Reihenfolge gilt beim Nachtragen und Bearbeiten einer Aufgabe. Änderungen an Bezeichnungen gelten auch für bestehende Einträge. Entfernte Arten bleiben in bisherigen Einträgen erhalten.","Drag to reorder event types for adding or editing entries. Renaming also affects existing entries. Removed types remain in past entries.","Faites glisser les types d’événements pour changer leur ordre lors de la saisie ou de la modification. Les noms modifiés s’appliquent aussi aux anciennes entrées. Les types supprimés restent dans l’historique."],
+  ["Ersatz","Replacement","Remplacement"],
+  ["Kauf / Bestellung","Purchase / order","Achat / commande"],
+  ["Ereignisart hinzufügen","Add event type","Ajouter un type d’événement"],
+  ["Prüft Home-Assistant-Verknüpfungen, Verbrauchsmaterial-Zuordnungen, Batteriedaten und mögliche doppelte Geräte. Es werden keine Daten verändert.","Check Home Assistant links, consumables, battery data and possible duplicate devices without changing any data.","Vérifiez les liens Home Assistant, les consommables, les piles et les éventuels doublons sans modifier les données."],
+  ["Batterieschwellenwert in Prozent","Battery threshold in percent","Seuil des piles en pourcentage"],
+  ["Batteriewarnung Helfer","Battery warning helper","Assistant d’alerte de pile"],
+  ["Keine Batterie","No battery","Aucune pile"],
+  ["Keine Zuordnung · Manuelles Gerät","Unlinked · Manual device","Sans association · Appareil manuel"],
+  ["Gefundene Home Assistant Geräte","Matching Home Assistant devices","Appareils Home Assistant trouvés"],
+  ["Beispiel: Einmalige Sichtprüfung ohne festen Termin.","Example: A one-off visual inspection with no fixed date.","Exemple : inspection visuelle unique sans date fixe."],
+  ["Beispiel: Bäume schneiden am 01.02.27.","Example: Prune trees on 1 February 2027.","Exemple : tailler les arbres le 1er février 2027."],
+  ["Beispiel: Alle 3 Monate: erledigt 10.01.27 → nächster Termin 10.04.27.","Example: Every 3 months. Completed on 10 Jan 2027 → next due on 10 Apr 2027.","Exemple : tous les 3 mois. Tâche effectuée le 10.01.27 → prochaine échéance le 10.04.27."],
+  ["Beispiel: 01.11.26 mit Samstag = Sa, 31.10.26 → nächster Termin Sa, 30.10.27.","Example: 1 Nov 2026 with Saturday selected → Sat 31 Oct 2026, then Sat 30 Oct 2027.","Exemple : 01.11.26 avec samedi → sam. 31.10.26, puis sam. 30.10.27."],
+  ["Beispiel: Akkustand Türschloss unter 30 %: 29 % Aufladen fällig, 30 % nicht.","Example: Recharge the door lock below 30%. Due at 29%, not at 30%.","Exemple : recharger la serrure sous 30 %. Recharge requise à 29 %, pas à 30 %."],
+  ["Beispiel: Reinigen → Entkalken → Prüfen, rotiert in dieser Abfolge alle 2 Monate.","Example: Clean → descale → inspect. Move to the next step every 2 months.","Exemple : nettoyer → détartrer → contrôler. Passer à l’étape suivante tous les 2 mois."],
+  ["Beispiel: Entkalken, wenn die Kaffeemaschine es meldet.","Example: Descale when prompted by the coffee machine.","Exemple : détartrer à la demande de la machine à café."],
+  ["Kein Termin und keine Wiederholung. Nach dem Erledigen ist die Aufgabe abgeschlossen.","No due date or recurrence. Completing the task closes it.","Sans échéance ni répétition. La tâche est clôturée une fois effectuée."],
+  ["Genau am Kalendertag","On the exact calendar date","À la date exacte"],
+  ["Das Gerät ist keinem Home-Assistant-Gerät zugeordnet.","This device is not linked to a Home Assistant device.","Cet appareil n’est associé à aucun appareil Home Assistant."],
+  ["Kein Verbrauchsmaterial","No consumables","Aucun consommable"],
+  ["Bei Batterien wird die Anzahl aus den Gerätedaten verwendet. Der Abzug wird beim Erledigen abgefragt.","Battery quantities come from the device record. Confirm the stock deduction when completing the task.","Le nombre de piles provient de la fiche de l’appareil. Confirmez le retrait du stock à la fin de la tâche."],
+  ["Verbrauchsmaterial je Arbeitsschritt","Consumables per step","Consommables par étape"],
+  ["Die Zuordnung je Schritt hat Vorrang vor der allgemeinen Auswahl.","Step assignments take priority over the general selection.","Les affectations par étape ont priorité sur la sélection générale."],
+  ["Zuerst die Arbeitsschritte der Rotation eingeben.","Enter the rotation steps first.","Saisissez d’abord les étapes de la rotation."],
+  ["Fälligkeitsregeln erklärt","Due date rules explained","Explication des règles d’échéance"],
+  ["Gefundenes Verbrauchsmaterial","Matching consumables","Consommables trouvés"],
+  ["Batterietyp bearbeiten","Edit battery type","Modifier le type de pile"],
+  ["Geräte auswählen, die dieses Verbrauchsmaterial benötigen. Änderungen werden mit „Speichern“ übernommen.","Select the devices that use this consumable, then click Save.","Sélectionnez les appareils utilisant ce consommable, puis cliquez sur Enregistrer."],
+  ["Für dieses Gerät sind keine Sensoren verfügbar.","No sensors are available for this device.","Aucun capteur disponible pour cet appareil."],
+  ["Der bisherige Sensor ist diesem Gerät nicht zugeordnet.","The previous sensor is not linked to this device.","Le capteur précédent n’est pas associé à cet appareil."],
+  ["Der Schwellenwert-Helfer ist nicht verfügbar.","The threshold helper is unavailable.","L’assistant de seuil est indisponible."],
+  ["Wird gespeichert …","Saving…","Enregistrement…"],
+  ["Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.","No matching items. Adjust the search or device filter.","Aucun article correspondant. Modifiez la recherche ou le filtre d’affectation."],
+  ["Noch kein Verbrauchsmaterial erfasst.","No consumables added yet.","Aucun consommable enregistré."],
+  ["Keine Gerätemodelle.","No device models.","Aucun modèle d’appareil."],
+  ["Stück","units","unités"],
+  ["d.m.yy","d.m.yy","j.m.aa"],
+  ["mm.yy","mm.yy","mm.aa"],
+  ["Weitere Aktionen für","More actions for","Autres actions pour"],
+  ["Aktionen für","Actions for","Actions pour"],
+  ["Heute-Aufgaben auswählen:","Select for today:","Sélectionner pour aujourd’hui :"],
+  ["Zugeordnet:","Assigned:","Associé :"],
+  ["Die PDF-Datei konnte nicht erstellt werden.","Could not create the PDF.","Impossible de créer le PDF."],
+  ["Wechsel erfassen","Record replacement","Enregistrer le remplacement"],
+  ["Batterien gewechselt","Batteries replaced","Piles remplacées"],
+  ["Anzahl nicht erfasst","Quantity not recorded","Quantité non renseignée"],
+  ["Papierkorb leeren","Empty trash","Vider la corbeille"],
+  ["Währungsänderungen ändern die Anzeige, rechnen vorhandene Beträge aber nicht um. Ein vorhandener Helfer behält seinen Wert; der Standardhelfer wird nur nach deiner Bestätigung angelegt.","Changing currency does not convert amounts. Existing helpers keep their value. Creating the default helper requires confirmation.","Changer de devise ne convertit pas les montants. Les assistants existants conservent leur valeur. La création de l’assistant par défaut nécessite votre confirmation."],
+  ["Nach dem Anlegen öffnest du ein Gerät, um sein Dossier mit Stammdaten, Aufgaben und Historie anzusehen.","Open the new device to see its details, tasks and history.","Ouvrez le nouvel appareil pour consulter sa fiche, ses tâches et son historique."],
+  ["Bitte eine Exportdatei auswählen.","Select an export file.","Sélectionnez un fichier exporté."],
+  ["Die Datei enthält kein gültiges JSON.","This file does not contain valid JSON.","Le fichier ne contient pas de JSON valide."],
+  ["Die Datei ist kein unterstützter vollständiger Wartungs-Manager-Export.","This is not a supported full Maintenance Manager export.","Ce fichier n’est pas un export complet compatible du gestionnaire de maintenance."],
+  ["Keine neuen Geräte für diese Auswahl. Bereits erfasste Geräte und mögliche Dubletten werden übersprungen.","No new devices in this selection. Existing devices and possible duplicates are skipped.","Aucun nouvel appareil dans cette sélection. Les appareils existants et les doublons potentiels sont ignorés."],
+  ["Prüfe die Auswahl. Anders benannte manuelle Geräteakten können nicht zuverlässig erkannt werden; wähle solche Geräte hier ab. Ein Textfilter ändert die Auswahl nicht.","Review your selection. Deselect manually added devices with different names, as they may not be detected. Filtering keeps your selection.","Vérifiez la sélection. Désélectionnez les appareils saisis manuellement sous un autre nom, qui peuvent ne pas être détectés. Le filtre conserve la sélection."],
+  ["Geräte filtern","Filter devices","Filtrer les appareils"],
+  ["Übersprungene Geräte anzeigen","Show skipped devices","Afficher les appareils ignorés"],
+  ["Ich habe die Auswahl geprüft.","I have reviewed the selection.","J’ai vérifié la sélection."],
+  ["Bitte mindestens ein neues Gerät auswählen.","Select at least one new device.","Sélectionnez au moins un nouvel appareil."],
+  ["Bitte die Auswahl bestätigen.","Confirm the selection.","Confirmez la sélection."],
+  ["Ausgewählte Geräte erfassen","Add selected devices","Ajouter les appareils sélectionnés"],
+  ["Vorschau anzeigen","Show preview","Afficher l’aperçu"],
+  ["Der Helfer ist bereits vorhanden.","The helper already exists.","Cet assistant existe déjà."],
+  ["Für diese Entitäts-ID existiert bereits ein Eintrag. Bitte prüfe den Helfer in Home Assistant.","This entity ID is in use. Check the helper in Home Assistant.","Cet identifiant d’entité est déjà utilisé. Vérifiez l’assistant dans Home Assistant."],
+  ["Home Assistant konnte den Helfer nicht unter der vorgesehenen Entitäts-ID anlegen.","Home Assistant could not create the helper with the requested entity ID.","Home Assistant n’a pas pu créer l’assistant avec cet identifiant."],
+  ["Für dieses Gerät ist kein Batteriestand-Sensor zugeordnet.","No battery level sensor is linked to this device.","Aucun capteur de niveau de pile associé à cet appareil."],
+  ["Batterietyp wurde nicht gefunden.","Battery type not found.","Type de pile introuvable."],
+  ["Notizen dürfen höchstens 20000 Zeichen enthalten.","Notes cannot exceed 20,000 characters.","Les notes sont limitées à 20 000 caractères."],
+  ["Bitte unterschiedliche, vorhandene Geräte verknüpfen.","Link different existing devices.","Associez des appareils distincts existants."],
+  ["Temperatur und Wetter","Temperature and weather","Température et météo"],
+  ["Strom & Smart Home","Power & smart home","Électricité et domotique"],
+  ["Aktoren und Smart Plugs","Actuators and smart plugs","Actionneurs et prises connectées"],
+  ["Audio & Medien","Audio & media","Audio et médias"],
+  ["Smart Buttons","Smart buttons","Boutons connectés"],
+  ["Entferntes Material","Removed item","Article supprimé"],
+  ["Bisheriges Material (nicht mehr verfügbar)","Previous item (unavailable)","Ancien article (indisponible)"],
+  ["Allgemeine Auswahl","General selection","Sélection générale"],
+  ["Bitte das passende Verbrauchsmaterial auswählen.","Select the correct consumable.","Sélectionnez le consommable approprié."],
+  ["Bitte einen Artikel aus den Treffern auswählen.","Choose an item from the results.","Sélectionnez un article parmi les résultats."],
+  ["Material oder Bestand nicht verfügbar. Die Aufgabe kann ohne Bestandsabzug erledigt werden.","Item or stock unavailable. You can complete this task without deducting stock.","Article ou stock indisponible. Vous pouvez terminer la tâche sans déduction du stock."],
+  ["Bisheriges Gerät (in Home Assistant nicht gefunden)","Previous device (not found in Home Assistant)","Appareil précédent (introuvable dans Home Assistant)"],
+  ["Bitte das passende Gerät auswählen.","Select the correct device.","Sélectionnez l’appareil approprié."],
+  ["Bitte ein Gerät aus den Treffern auswählen.","Choose a device from the results.","Sélectionnez un appareil parmi les résultats."],
+  ["Bitte ein Gerät auswählen.","Select a device.","Sélectionnez un appareil."],
+  ["Geräte im Papierkorb erscheinen nicht in Aufgaben oder Meldungen. Ihre Historie bleibt wiederherstellbar. Beim Leeren des Papierkorbs werden die Geräte samt Aufgaben und Historie endgültig entfernt.","Devices in the trash are excluded from tasks and notifications. You can restore their history until you empty the trash, which permanently deletes devices, tasks and history.","Les appareils dans la corbeille sont exclus des tâches et notifications. Leur historique reste récupérable. Vider la corbeille supprime définitivement les appareils, leurs tâches et leur historique."],
+  ["Beim Speichern wird das Gerät samt Aufgaben und Historie in den Papierkorb verschoben. Es erscheint nicht mehr in Aufgaben oder Meldungen und kann unter Geräte → Papierkorb wiederhergestellt werden.","Saving moves the device, tasks and history to the trash. Tasks and notifications stop. Restore it under Devices → Trash.","L’enregistrement déplace l’appareil, ses tâches et son historique dans la corbeille et suspend ses notifications. Restaurez-le sous Appareils → Corbeille."],
+  ["Lagergeräte sind noch vorhanden, aber aktuell nicht im Einsatz. Sie können später wieder aktiviert werden. Automatische Aufgaben und Meldungen sind ausgesetzt.","Stored devices are currently unused. Automatic tasks and notifications are paused until reactivation.","Les appareils en stock ne sont pas utilisés. Les tâches et notifications automatiques sont suspendues jusqu’à la réactivation."],
+  ["Archivierte Geräte sind dauerhaft ausser Betrieb, zum Beispiel verkauft, entsorgt oder ersetzt. Geräteakte und Historie bleiben erhalten; automatische Aufgaben und Meldungen entfallen.","Archived devices are permanently out of service, for example sold, discarded or replaced. Records and history remain. Automatic tasks and notifications stop.","Les appareils archivés sont définitivement hors service, par exemple vendus, jetés ou remplacés. La fiche et l’historique restent disponibles. Les tâches et notifications automatiques cessent."],
+  ["Bitte einen gültigen Gerätestatus auswählen.","Choose a valid device status.","Sélectionnez un état valide."],
+  ["Erledigung rückgängig gemacht.","Completion undone.","Validation annulée."],
+  ["Dieses Gerät kann nicht dupliziert werden.","This device cannot be duplicated.","Cet appareil ne peut pas être dupliqué."],
+  ["Die Kopie wird als aktives Gerät angelegt. Seriennummer, Home-Assistant-Zuordnung, Geräteverknüpfungen, Aufgaben und Historie werden nicht übernommen.","The copy will be active. Serial number, Home Assistant link, device links, tasks and history are not copied.","La copie sera active. Le numéro de série, les liens Home Assistant et les associations, les tâches et l’historique ne sont pas copiés."],
+  ["Duplikat anlegen","Create duplicate","Créer une copie"],
+  ["Bitte zuerst ein Gerät anlegen.","Add a device first.","Ajoutez d’abord un appareil."],
+  ["Aufgabe wurde nicht gefunden.","Task not found.","Tâche introuvable."],
+  ["Die Geräteakte und die bisherigen Historieneinträge bleiben erhalten. Die Aufgabe erscheint danach nicht mehr in der Aufgabenliste oder Wochenmeldung.","The device record and history remain. This task will disappear from the task list and weekly notification.","La fiche et l’historique sont conservés. La tâche disparaîtra de la liste et de la notification hebdomadaire."],
+  ["Gerät wurde nicht gefunden.","Device not found.","Appareil introuvable."],
+  ["Der Batteriestand bleibt sichtbar. Du kannst die automatische Aufgabe in den Stammdaten des Geräts wieder einschalten.","The battery level stays visible. You can re-enable the automatic task in the device settings.","Le niveau de pile reste visible. Vous pouvez réactiver la tâche automatique dans la fiche de l’appareil."],
+  ["Verbrauchsmaterial wurde nicht gefunden.","Consumable not found.","Consommable introuvable."],
+  ["Offene Nachkäufe werden geschlossen. Bisherige Bestandsbuchungen und die Historie bleiben erhalten.","Open purchase requests will be closed. Past stock transactions and history remain.","Les demandes d’achat en cours seront clôturées. Les mouvements de stock et l’historique sont conservés."],
+  ["Geräteangaben und bisherige Batteriewechsel bleiben erhalten. Du kannst den Typ später wieder hinzufügen.","Device details and past replacements remain. You can add the type again later.","Les données de l’appareil et les remplacements passés sont conservés. Vous pourrez réajouter ce type."],
+  ["Bitte eine ganze Zahl zwischen -100000 und 100000 eingeben.","Enter a whole number from -100000 to 100000.","Saisissez un entier entre -100000 et 100000."],
+  ["Batterietyp auswählen","Choose battery type","Sélectionner le type de pile"],
+  ["Die verwendete Anzahl wird beim Speichern vom Bestand abgezogen. Negative Bestände zeigen fehlende Mengen an.","Saving deducts the quantity used. Negative stock indicates missing units.","La quantité utilisée sera déduite à l’enregistrement. Un stock négatif indique les unités manquantes."],
+  ["Bitte den Batterietyp auswählen.","Choose a battery type.","Sélectionnez un type de pile."],
+  ["Bitte eine ganze Anzahl zwischen 1 und 1000 angeben.","Enter a whole number from 1 to 1000.","Saisissez un entier de 1 à 1000."],
+  ["Historieneintrag wurde nicht gefunden.","History entry not found.","Entrée d’historique introuvable."],
+  ["Die gebuchte Batteriemenge wird dem Bestand wieder gutgeschrieben.","The batteries used will be returned to stock.","Les piles utilisées seront remises en stock."],
+  ["Die gebuchte Verbrauchsmenge wird dem Bestand wieder gutgeschrieben.","The quantity used will be returned to stock.","La quantité utilisée sera remise en stock."],
+  ["Die verknüpfte Aufgabe und ihre Fälligkeit werden anhand der verbleibenden Historie aktualisiert.","The linked task and due date will be updated using the remaining history.","La tâche associée et son échéance seront recalculées selon l’historique restant."],
+  ["Eintrag entfernen","Remove entry","Supprimer l’entrée"],
+  ["Diese Wartung ist mit einer Aufgabe verknüpft. Eine Datumskorrektur aktualisiert deren Fälligkeit; der Saison- oder Rotationszyklus bleibt erhalten.","This entry is linked to a task. Changing the date updates its due date and preserves the seasonal or rotation cycle.","Cette entrée est liée à une tâche. Corriger la date met à jour son échéance en conservant le cycle saisonnier ou de rotation."],
+  ["Das archivierte Gerät in den Papierkorb legen? Beim Leeren des Papierkorbs werden Geräteakte, Aufgaben und Historie endgültig gelöscht.","Move the archived device to the trash? Emptying the trash permanently deletes its record, tasks and history.","Mettre cet appareil archivé à la corbeille ? Vider la corbeille supprime définitivement sa fiche, ses tâches et son historique."],
+  ["Im Archiv bleibt die Geräteakte mit Historie für dauerhaft ausser Betrieb genommene Geräte erhalten. Im Papierkorb wird sie beim Leeren endgültig gelöscht.","Archiving keeps the record and history of a retired device. Emptying the trash permanently deletes them.","L’archivage conserve la fiche et l’historique d’un appareil retiré. Vider la corbeille les supprime définitivement."],
+  ["Das Gerät erscheint in beiden Fällen nicht mehr in der aktiven Aufgabenliste.","In both cases the device leaves the active task list.","Dans les deux cas, l’appareil quitte la liste des tâches actives."],
+  ["In den Papierkorb legen","Move to trash","Mettre à la corbeille"],
+  ["Ereignisart umbenennen","Rename event type","Renommer le type d’événement"],
+  ["Dieser Kategorie sind keine Geräte zugeordnet.","No devices assigned to this category.","Aucun appareil affecté à cette catégorie."],
+  ["Kategorie entfernen bestätigen","Confirm category removal","Confirmer la suppression de la catégorie"],
+  ["Bitte das Entfernen bestätigen.","Confirm removal.","Confirmez la suppression."],
+  ["Danach können diese Geräte hier nicht mehr wiederhergestellt werden.","You will no longer be able to restore these devices here.","Vous ne pourrez plus restaurer ces appareils ici."],
+  ["Endgültiges Entfernen bestätigen","Confirm permanent deletion","Confirmer la suppression définitive"],
+  ["Gerät ist nicht im Papierkorb.","Device is not in the trash.","Cet appareil n’est pas dans la corbeille."],
+  ["Danach ist keine Wiederherstellung im Wartungs-Manager möglich. Andere Geräte im Papierkorb bleiben erhalten.","You cannot restore this device afterwards. Other devices in the trash are unaffected.","Cet appareil ne pourra plus être restauré. Les autres appareils de la corbeille ne seront pas affectés."],
+  ["Bitte das endgültige Entfernen bestätigen.","Confirm permanent deletion.","Confirmez la suppression définitive."],
+  ["Für diesen Batterietyp ist Nachkaufen deaktiviert.","Restocking is disabled for this battery type.","Le réapprovisionnement est désactivé pour ce type de pile."],
+  ["Erscheint unter Aufgaben → Nachkaufen.","Appears under Tasks → To buy.","Apparaît sous Tâches → À acheter."],
+  ["Bitte eine gültige positive Menge eingeben.","Enter a valid positive quantity.","Saisissez une quantité positive valide."],
+  ["Nachkaufauftrag speichern","Save purchase request","Enregistrer la demande d’achat"],
+  ["Der Bestand bleibt unverändert. Bei erneutem Bedarf kann wieder ein automatischer Nachkaufauftrag entstehen.","Stock remains unchanged. A new purchase request may be created automatically when needed.","Le stock reste inchangé. Une nouvelle demande d’achat pourra être créée automatiquement si nécessaire."],
+  ["Nachkaufauftrag gelöscht","Purchase request deleted","Demande d’achat supprimée"],
+  ["Nachkaufauftrag wurde nicht gefunden oder ist bereits erledigt.","Purchase request missing or already completed.","Demande d’achat introuvable ou déjà traitée."],
+  ["Diese Notizen gelten auch für das verknüpfte Verbrauchsmaterial.","These notes also apply to the linked consumable.","Ces notes s’appliquent également au consommable associé."],
+  ["Bitte eine gültige positive Nachkaufmenge eingeben.","Enter a valid positive purchase quantity.","Saisissez une quantité d’achat positive valide."],
+  ["Einkauf buchen","Record purchase","Enregistrer l’achat"],
+  ["Wähle eine zuvor exportierte JSON-Datei. Anschliessend kannst du den Inhalt prüfen.","Select an exported JSON file to review its contents.","Choisissez un fichier JSON exporté pour en vérifier le contenu."],
+  ["Dies betrifft Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen. Home-Assistant-Geräte und deren Konfiguration werden nicht verändert.","This affects all devices including the archive and trash, tasks, history, consumables and settings. Home Assistant devices and their configuration are unaffected.","Cela concerne tous les appareils, archives et corbeille comprises, les tâches, l’historique, les consommables et les paramètres. Les appareils Home Assistant et leur configuration restent inchangés."],
+  ["Ich bestätige, dass alle bestehenden Wartungsdaten gelöscht und durch die Daten aus der Datei ersetzt werden","I confirm that all existing maintenance data will be deleted and replaced with the file contents","Je confirme la suppression de toutes les données de maintenance et leur remplacement par le contenu du fichier"],
+  ["Bitte das Ersetzen der Daten bestätigen.","Confirm data replacement.","Confirmez le remplacement des données."],
+  ["Datei prüfen","Check file","Vérifier le fichier"],
+  ["Gefundene Geräte","Matching devices","Appareils trouvés"],
+  ["Bestand erhöhen","Increase stock","Augmenter le stock"],
+  ["Bestand verringern","Decrease stock","Réduire le stock"],
+  ["Bestand um eins erhöhen","Increase stock by one","Augmenter le stock d’une unité"],
+  ["Bestand um eins verringern","Decrease stock by one","Réduire le stock d’une unité"],
+  ["Datum im Kalender auswählen","Select date in calendar","Choisir la date dans le calendrier"],
+  ["Einen Tag früher","One day earlier","Jour précédent"],
+  ["Einen Tag später","One day later","Jour suivant"],
+  ["Erledigung speichern","Save completion","Enregistrer la réalisation"],
+  ["Erledigungsdatum","Completion date","Date de réalisation"],
+  ["Erledigungsdatum im Kalender auswählen","Choose completion date in calendar","Choisir la date de réalisation dans le calendrier"],
+  ["Archivieren","Archive","Archiver"],
+  ["Daten endgültig zurücksetzen","Permanently reset data","Réinitialiser définitivement les données"],
+  ["Exportdatei","Export file","Fichier exporté"],
+  ["Batterie ersetzen","Replace battery","Remplacer la pile"],
+  [". Der ausgewählte Helfer wird verwendet; sein bestehender Wert bleibt erhalten.",". The selected helper keeps its current value.",". L’assistant sélectionné conserve sa valeur actuelle."],
+  ["Helfer wird angelegt …","Creating helper…","Création de l’assistant…"],
+  ["Helfer angelegt. Home Assistant aktualisiert die Anzeige.","Helper created. Home Assistant is refreshing the display.","Assistant créé. Home Assistant actualise l’affichage."],
+  ["Der Helfer ist bereits vorhanden. Home Assistant aktualisiert die Anzeige.","Helper already exists. Home Assistant is refreshing the display.","L’assistant existe déjà. Home Assistant actualise l’affichage."],
+  ["Bitte wähle zuerst den Standardhelfer aus, um ihn anzulegen.","Select the default helper before creating it.","Sélectionnez l’assistant par défaut avant de le créer."],
+  ["Batterie","Battery","Pile"],
+  ["Batterien wechseln","Replace batteries","Remplacer les piles"],
+  ["Kein passendes Verbrauchsmaterial gefunden.","No matching consumables.","Aucun consommable correspondant."],
+  ["Keine passenden Home Assistant Geräte gefunden.","No matching Home Assistant devices.","Aucun appareil Home Assistant correspondant."],
+  ["Akku-Batterie muss ein Wahrheitswert sein.", "Rechargeable must be true or false.", "Rechargeable doit être vrai ou faux."],
+  ["Aktivierung muss ein Wahrheitswert sein.", "Enabled must be true or false.", "Activé doit être vrai ou faux."],
+  ["Archivdatum darf nicht in der Zukunft liegen.", "Archive date cannot be in the future.", "La date d’archivage ne peut pas être future."],
+  ["Archivierte Geräte können nicht abgeschlossen werden.", "Cannot complete tasks for archived devices.", "Impossible de terminer une tâche sur un appareil archivé."],
+  ["Aufgabe und Geräteakte sind erforderlich.", "Task and device record required.", "Tâche et fiche d’appareil requises."],
+  ["Aufgabe wurde gelöscht.", "Task deleted.", "Tâche supprimée."],
+  ["Aufgabe wurde gelöscht. Bitte Ansicht aktualisieren.", "Task deleted. Refresh the view.", "Tâche supprimée. Actualisez la vue."],
+  ["Aufgabe wurde nicht gefunden oder bereits gelöscht.", "Task missing or already deleted.", "Tâche introuvable ou déjà supprimée."],
+  ["Austauschdatum darf nicht in der Zukunft liegen.", "Replacement date cannot be in the future.", "La date de remplacement ne peut pas être future."],
+  ["Auswahl ist veraltet oder enthält mögliche Dubletten. Bitte Vorschau erneut öffnen.", "Selection outdated or possible duplicates. Reopen the preview.", "Sélection périmée ou doublons possibles. Rouvrez l’aperçu."],
+  ["Batterie-Nachkauf wurde nicht gefunden.", "Battery restock not found.", "Réapprovisionnement de piles introuvable."],
+  ["Batterieanzahl muss eine ganze Zahl zwischen 1 und 1000 sein.", "Enter a whole battery count from 1 to 1000.", "Indiquez un nombre entier de piles entre 1 et 1000."],
+  ["Batterieanzahl muss zwischen 1 und 1000 liegen.", "Battery count must be between 1 and 1000.", "Le nombre de piles doit être compris entre 1 et 1000."],
+  ["Batterietyp für Notizen wurde nicht gefunden.", "Battery type for notes not found.", "Type de pile introuvable pour les notes."],
+  ["Batterietyp für den Shop-Link wurde nicht gefunden.", "Battery type for shop link not found.", "Type de pile introuvable pour le lien d’achat."],
+  ["Batterietyp für die Akku-Einstellung wurde nicht gefunden.", "Battery type for rechargeable setting not found.", "Type de pile introuvable pour le réglage de recharge."],
+  ["Batterietyp für die Nachkaufeinstellung wurde nicht gefunden.", "Battery type for restock setting not found.", "Type de pile introuvable pour le réapprovisionnement."],
+  ["Batterietyp ist nicht mehr im Inventar.", "Battery type no longer in inventory.", "Ce type de pile ne figure plus dans le stock."],
+  ["Batterietypen und Bestände fehlen.", "Missing battery types and stock levels.", "Types de piles et stocks manquants."],
+  ["Batteriewechsel bitte über Historie bearbeiten ändern.", "Edit battery replacements in history.", "Modifiez les remplacements de piles dans l’historique."],
+  ["Batteriewechsel darf nicht in der Zukunft liegen.", "Battery replacement cannot be in the future.", "Le remplacement des piles ne peut pas être futur."],
+  ["Beim Duplizieren sind nur die angezeigten Stammdaten erlaubt.", "Only the displayed basic details may be copied.", "Seules les données de base affichées peuvent être copiées."],
+  ["Beim Umbenennen dürfen keine Kategorien verloren gehen.", "Renaming must preserve all categories.", "Le changement de nom doit conserver toutes les catégories."],
+  ["Bestand ausserhalb des erlaubten Bereichs.", "Stock outside allowed range.", "Stock hors limites."],
+  ["Bestand muss eine ganze Zahl zwischen -100000 und 100000 sein.", "Stock must be an integer between -100000 and 100000.", "Le stock doit être un entier entre -100000 et 100000."],
+  ["Bestand muss zwischen -100000 und 100000 und Nachkaufgrenze zwischen 0 und 100000 liegen.", "Stock must be between -100000 and 100000, restock threshold between 0 and 100000.", "Stock entre -100000 et 100000 et seuil de réapprovisionnement entre 0 et 100000 requis."],
+  ["Bestehende Kategorien dürfen nicht entfernt werden. Bitte umbenennen oder umsortieren.", "Existing categories can only be renamed or reordered.", "Vous pouvez uniquement renommer ou réordonner les catégories existantes."],
+  ["Bezeichnung ist erforderlich.", "Name required.", "Nom requis."],
+  ["Bildname stimmt nicht überein.", "Image name mismatch.", "Le nom de l’image ne correspond pas."],
+  ["Bitte 1 bis 100 unterschiedliche vorhandene Geräte auswählen.", "Select 1 to 100 distinct existing devices.", "Sélectionnez entre 1 et 100 appareils existants distincts."],
+  ["Bitte Datum oder Zeitraum angeben, nicht beides.", "Enter either a date or a period.", "Indiquez une date ou une période."],
+  ["Bitte Deutsch, Englisch oder Französisch auswählen.", "Select German, English or French.", "Sélectionnez l’allemand, l’anglais ou le français."],
+  ["Bitte alle verfügbaren Ereignisarten genau einmal angeben.", "Include each available event type exactly once.", "Incluez chaque type d’événement disponible une seule fois."],
+  ["Bitte den Bestandsabzug ausdrücklich bestätigen.", "Explicitly confirm the stock deduction.", "Confirmez explicitement la déduction du stock."],
+  ["Bitte die Batterieanzahl beim Gerät prüfen.", "Check the battery count on the device.", "Vérifiez le nombre de piles de l’appareil."],
+  ["Bitte die Sammelerfassung bestätigen.", "Confirm the bulk import.", "Confirmez l’import groupé."],
+  ["Bitte eine Bezeichnung angeben.", "Enter a name.", "Indiquez un nom."],
+  ["Bitte eine Bezeichnung mit höchstens 80 Zeichen eingeben.", "Enter a name of up to 80 characters.", "Indiquez un nom de 80 caractères maximum."],
+  ["Bitte eine Einheit angeben.", "Enter a unit.", "Indiquez une unité."],
+  ["Bitte eine Stückzahl zwischen 1 und 100000 eingeben.", "Enter a quantity between 1 and 100000.", "Indiquez une quantité entre 1 et 100000."],
+  ["Bitte eine gültige Nachkauf-Schwelle für einen vorhandenen Batterietyp eingeben.", "Enter a valid restock threshold for an existing battery type.", "Indiquez un seuil valide pour un type de pile existant."],
+  ["Bitte eine positive Nachkaufmenge angeben.", "Enter a positive restock quantity.", "Indiquez une quantité de réapprovisionnement positive."],
+  ["Bitte eine verfügbare Ereignisart auswählen.", "Select an available event type.", "Sélectionnez un type d’événement disponible."],
+  ["Bitte einen Batterietyp aus dem Batterie-Inventar wählen.", "Choose a battery type from inventory.", "Sélectionnez un type de pile du stock."],
+  ["Bitte einen Batterietyp ohne Mengenangabe eingeben.", "Enter the battery type without a quantity.", "Indiquez le type de pile sans quantité."],
+  ["Bitte einen Namen eingeben.", "Enter a name.", "Saisissez un nom."],
+  ["Bitte einen Termin eingeben.", "Enter a date.", "Saisissez une date."],
+  ["Bitte gültige Gerätegruppen auswählen.", "Select valid device groups.", "Choisissez des groupes d’appareils valides."],
+  ["Bitte unterschiedliche Geräte auswählen.", "Select different devices.", "Sélectionnez des appareils distincts."],
+  ["Bitte vorhandene Geräte für das Material auswählen.", "Select existing devices for this material.", "Sélectionnez des appareils existants pour ce consommable."],
+  ["Buchungskennung fehlt.", "Transaction ID missing.", "Identifiant de transaction manquant."],
+  ["Das ausgewählte HA-Gerät existiert nicht.", "Selected HA device does not exist.", "L’appareil HA sélectionné n’existe pas."],
+  ["Das endgültige Löschen der Geräte- und Aufgabendaten muss ausdrücklich bestätigt werden.", "Explicitly confirm permanent deletion of device and task data.", "Confirmez explicitement la suppression définitive des données des appareils et des tâches."],
+  ["Das verknüpfte Verbrauchsmaterial wurde entfernt. Bitte die Aufgabe bearbeiten.", "Linked consumable removed. Edit the task.", "Consommable associé supprimé. Modifiez la tâche."],
+  ["Das zu duplizierende Gerät wurde nicht gefunden.", "Device to duplicate not found.", "Appareil à dupliquer introuvable."],
+  ["Datum widerspricht der Reihenfolge der Wartungsrotation.", "Date conflicts with maintenance rotation order.", "La date ne respecte pas l’ordre de rotation."],
+  ["Der Aufgabe ist kein Verbrauchsmaterial zugeordnet.", "No consumables assigned to this task.", "Aucun consommable associé à cette tâche."],
+  ["Der Gesamtbestand darf 100000 nicht überschreiten.", "Total stock cannot exceed 100000.", "Le stock total ne peut pas dépasser 100000."],
+  ["Der Messwert wurde inzwischen geändert. Rücknahme nicht möglich.", "Reading has changed. Cannot undo.", "La mesure a changé. Annulation impossible."],
+  ["Der Monatstag muss zwischen 1 und 31 liegen.", "Day of month must be between 1 and 31.", "Le jour du mois doit être compris entre 1 et 31."],
+  ["Der Sensor gehört nicht zum ausgewählten HA-Gerät.", "Sensor does not belong to the selected HA device.", "Ce capteur n’appartient pas à l’appareil HA sélectionné."],
+  ["Der verknüpfte Batterietyp ist nicht mehr im Inventar.", "Linked battery type no longer in inventory.", "Le type de pile associé ne figure plus dans le stock."],
+  ["Die Artikelliste ist für ein PDF zu umfangreich.", "Item list too large for PDF.", "Liste trop longue pour le PDF."],
+  ["Die Batterieschwelle benötigt einen input_number-Helfer.", "Battery threshold requires an input_number helper.", "Le seuil de pile nécessite un assistant input_number."],
+  ["Die Batteriewarnung muss ein- oder ausgeschaltet sein.", "Battery warning must be on or off.", "L’alerte de pile doit être activée ou désactivée."],
+  ["Die Erledigung oder Aufgabe wurde inzwischen verändert. Bitte die Historie prüfen.", "Completion or task changed. Check history.", "La tâche ou sa réalisation a changé. Consultez l’historique."],
+  ["Die Uhrzeit muss im Format HH:MM angegeben werden.", "Enter time as HH:MM.", "Indiquez l’heure au format HH:MM."],
+  ["Die Uhrzeit wird in der Home-Assistant-Zeitzone angegeben.", "Time uses the Home Assistant time zone.", "L’heure utilise le fuseau horaire de Home Assistant."],
+  ["Die Verbrauchsmenge muss grösser als null sein.", "Consumption must be greater than zero.", "La consommation doit être supérieure à zéro."],
+  ["Diese Buchungskennung wurde bereits verwendet oder die Kopie endgültig entfernt.", "Transaction ID already used or copy permanently deleted.", "Identifiant déjà utilisé ou copie définitivement supprimée."],
+  ["Diese Ereignisart ist bereits vorhanden.", "Event type already exists.", "Ce type d’événement existe déjà."],
+  ["Diese Erledigung kann nicht mehr direkt rückgängig gemacht werden.", "This completion can no longer be undone directly.", "Cette réalisation ne peut plus être annulée directement."],
+  ["Diese Erledigung kann nicht rückgängig gemacht werden.", "Cannot undo this completion.", "Impossible d’annuler cette réalisation."],
+  ["Dieser Batterietyp existiert bereits. Typen werden nicht automatisch zusammengeführt.", "Battery type already exists. Types are not merged automatically.", "Ce type de pile existe déjà. La fusion n’est pas automatique."],
+  ["Dieser Saisonzyklus wurde bereits abgeschlossen.", "Seasonal cycle already completed.", "Cycle saisonnier déjà terminé."],
+  ["Ein Gerät darf nur einmal zugeordnet werden.", "A device may only be assigned once.", "Un appareil ne peut être associé qu’une fois."],
+  ["Ein neues Gerät kann nicht direkt im Papierkorb angelegt werden.", "Cannot create a device in the trash.", "Impossible de créer un appareil dans la corbeille."],
+  ["Eine verknüpfte Wartung benötigt Ereignistyp Wartung und ein Datum.", "Linked maintenance requires a maintenance event and a date.", "Un entretien associé nécessite un événement de maintenance et une date."],
+  ["Endgültiges Leeren muss bestätigt werden.", "Confirm permanent removal of all items.", "Confirmez la suppression définitive de tous les éléments."],
+  ["Ereignisart wurde nicht gefunden.", "Event type not found.", "Type d’événement introuvable."],
+  ["Erledigung ist nicht mehr zum Rückgängigmachen verfügbar.", "Completion no longer available to undo.", "Cette réalisation ne peut plus être annulée."],
+  ["Erledigungsdatum muss heute oder in der Vergangenheit liegen.", "Completion date must be today or earlier.", "La date de réalisation doit être antérieure ou égale à aujourd’hui."],
+  ["Erster Planmonat benötigt das Format JJJJ-MM.", "First planned month must use YYYY-MM.", "Indiquez le premier mois prévu au format AAAA-MM."],
+  ["Es gibt eine spätere Erledigung. Bitte zuerst diese rückgängig machen.", "Undo the later completion first.", "Annulez d’abord la réalisation plus récente."],
+  ["Es sind bereits 100 Ereignisarten vorhanden.", "There are already 100 event types.", "Il existe déjà 100 types d’événements."],
+  ["Für Saisonarbeiten ist der zugehörige Zyklus erforderlich.", "Seasonal tasks require a matching cycle.", "Les tâches saisonnières nécessitent le cycle correspondant."],
+  ["Für die Rückbuchung muss der Materialbestand zuerst wieder erfasst werden.", "Restore the material stock before reversing this entry.", "Rétablissez le stock avant d’annuler cette opération."],
+  ["Für diesen Eintrag ist keine direkte Rücknahme verfügbar.", "No direct undo for this entry.", "Annulation directe impossible pour cette entrée."],
+  ["Für ein PDF sind höchstens 1000 Artikel erlaubt.", "A PDF can contain at most 1000 items.", "Un PDF peut contenir 1000 articles au maximum."],
+  ["Gelöschte Batterietypen können nicht zugeordnet werden.", "Cannot assign deleted battery types.", "Impossible d’associer des types de piles supprimés."],
+  ["Gerät ist archiviert. Zuerst wieder aktivieren.", "Reactivate the archived device first.", "Réactivez d’abord l’appareil archivé."],
+  ["Gerät ist bereits archiviert.", "Device already archived.", "Appareil déjà archivé."],
+  ["Gerät ist bereits im Papierkorb.", "Device already in trash.", "Appareil déjà dans la corbeille."],
+  ["Gerät ist im Papierkorb. Zuerst wiederherstellen.", "Restore the device from trash first.", "Restaurez d’abord l’appareil depuis la corbeille."],
+  ["Gerät oder Aufgabe ist nicht mehr aktiv.", "Device or task no longer active.", "Appareil ou tâche inactif."],
+  ["Geräte im Papierkorb können nicht dupliziert werden.", "Cannot duplicate devices in trash.", "Impossible de dupliquer des appareils dans la corbeille."],
+  ["Gerätename ist erforderlich.", "Device name required.", "Nom d’appareil requis."],
+  ["Gerätename und ID sind erforderlich.", "Device name and ID required.", "Nom et identifiant d’appareil requis."],
+  ["Geräteänderungszeitpunkt benötigt eine Zeitzone.", "Device modification time requires a time zone.", "La date de modification nécessite un fuseau horaire."],
+  ["Historieneintrag darf nicht in der Zukunft liegen.", "History entry cannot be in the future.", "La date de l’entrée ne peut pas être future."],
+  ["Historieneintrag passt nicht zum Termin der Wartungsregel.", "Entry does not match the maintenance date.", "L’entrée ne correspond pas à la date d’entretien."],
+  ["Historieneintrag passt nicht zur Wartungsregel.", "Entry does not match the maintenance rule.", "L’entrée ne correspond pas à la règle d’entretien."],
+  ["Import-ID kollidiert mit einem bestehenden Datensatz.", "Import ID conflicts with an existing record.", "L’identifiant importé existe déjà."],
+  ["Intervall muss aus positiven ganzen Tagen/Monaten bestehen.", "Interval must use positive whole days or months.", "Utilisez un nombre entier positif de jours ou de mois."],
+  ["Invalid PDF language.", "Invalid PDF language.", "Langue du PDF non valide."],
+  ["Kategorie löschen muss bestätigt werden.", "Confirm category deletion.", "Confirmez la suppression de la catégorie."],
+  ["Kategorie wurde nicht gefunden.", "Category not found.", "Catégorie introuvable."],
+  ["Kategorie wurde zwischenzeitlich geändert.", "Category has changed.", "La catégorie a changé."],
+  ["Kategorienamen müssen 1 bis 80 Zeichen lang sein.", "Category names must contain 1 to 80 characters.", "Les noms de catégories doivent comporter entre 1 et 80 caractères."],
+  ["Kategorienamen müssen eindeutig sein.", "Category names must be unique.", "Les noms de catégories doivent être uniques."],
+  ["Keine Messwertregel.", "Not a sensor rule.", "Ce n’est pas une règle de mesure."],
+  ["Kosten müssen eine nicht negative Zahl sein.", "Cost must be a non-negative number.", "Le coût doit être un nombre positif ou nul."],
+  ["Löschen muss bestätigt werden.", "Confirm deletion.", "Confirmez la suppression."],
+  ["Löschzeitpunkt benötigt eine Zeitzone.", "Deletion time requires a time zone.", "La date de suppression nécessite un fuseau horaire."],
+  ["Materialkennung fehlt.", "Material ID missing.", "Identifiant du consommable manquant."],
+  ["Messwertregeln müssen dem neuen Sensor separat zugeordnet werden.", "Assign measurement rules separately to the new sensor.", "Associez séparément les règles de mesure au nouveau capteur."],
+  ["Mindestens eine Ereignisart muss verfügbar bleiben.", "Keep at least one event type available.", "Conservez au moins un type d’événement."],
+  ["Mindestens eine und höchstens 100 Kategorien sind erlaubt.", "Use between 1 and 100 categories.", "Utilisez de 1 à 100 catégories."],
+  ["Nachfolger existiert bereits.", "Successor already exists.", "Le successeur existe déjà."],
+  ["Nachkauf-Schwelle muss eine ganze Zahl zwischen 0 und 100000 sein.", "Restock threshold must be an integer between 0 and 100000.", "Le seuil de réapprovisionnement doit être un entier entre 0 et 100000."],
+  ["Nicht nachkaufen muss ein Wahrheitswert sein.", "Do not restock must be true or false.", "Ne pas racheter doit être vrai ou faux."],
+  ["Nicht unterstütztes Datenformat.", "Unsupported data format.", "Format de données non pris en charge."],
+  ["Notizen müssen Text mit höchstens 20000 Zeichen sein.", "Notes must be text of up to 20000 characters.", "Le texte des notes est limité à 20000 caractères."],
+  ["Rotation benötigt zwei bis 24 benannte Arbeitsschritte.", "Rotation requires 2 to 24 named steps.", "La rotation nécessite de 2 à 24 étapes nommées."],
+  ["Rotationsabstand muss ein bis 120 Monate betragen.", "Rotation interval must be 1 to 120 months.", "L’intervalle de rotation doit être compris entre 1 et 120 mois."],
+  ["Rotationsschritt hat sich geändert. Bitte aktualisieren.", "Rotation step changed. Refresh.", "L’étape de rotation a changé. Actualisez la vue."],
+  ["Saisonmonat und Tag müssen ganze Zahlen sein.", "Season month and day must be integers.", "Le mois et le jour de saison doivent être entiers."],
+  ["Sensor, gültiger Schwellenwert und Zielwert erforderlich.", "Sensor, valid threshold and target required.", "Capteur, seuil valide et cible requis."],
+  ["Sensor, gültiger Schwellenwert und Zielwert oberhalb der Fälligkeitsschwelle erforderlich.", "Select a sensor, a valid threshold and a target above the due threshold.", "Choisissez un capteur, un seuil valide et une cible supérieure au seuil de déclenchement."],
+  ["Sensorzuordnung ist ungültig.", "Invalid sensor assignment.", "Association de capteur non valide."],
+  ["Unbekannte Aktion.", "Unknown action.", "Action inconnue."],
+  ["Unbekannte Geräteakte im Import.", "Unknown device record in import.", "Fiche d’appareil inconnue dans l’import."],
+  ["Unbekannter Regeltyp.", "Unknown rule type.", "Type de règle inconnu."],
+  ["Unbekanntes HA-Gerät.", "Unknown HA device.", "Appareil HA inconnu."],
+  ["Ungültige Akku-Einstellungen für Batterien.", "Invalid rechargeable battery settings.", "Paramètres des piles rechargeables non valides."],
+  ["Ungültige Artikelgruppe im PDF.", "Invalid PDF item group.", "Groupe d’articles PDF non valide."],
+  ["Ungültige Aufgaben-Auswahl für heute.", "Invalid task selection for today.", "Sélection des tâches du jour non valide."],
+  ["Ungültige Aufgabenverknüpfung.", "Invalid task link.", "Lien de tâche non valide."],
+  ["Ungültige Auswahl für Heute erledigen.", "Invalid selection for today.", "Sélection du jour non valide."],
+  ["Ungültige Batterie-Notizen.", "Invalid battery notes.", "Notes de pile non valides."],
+  ["Ungültige Batterie-Shop-Links.", "Invalid battery shop links.", "Liens d’achat des piles non valides."],
+  ["Ungültige Datenfeldauswahl.", "Invalid field selection.", "Sélection de champs non valide."],
+  ["Ungültige Einstellungen im Import.", "Invalid imported settings.", "Paramètres importés non valides."],
+  ["Ungültige Geräteakte.", "Invalid device record.", "Fiche d’appareil non valide."],
+  ["Ungültige Geräteliste im PDF.", "Invalid device list in PDF.", "Liste d’appareils non valide dans le PDF."],
+  ["Ungültige Gerätesuche.", "Invalid device search.", "Recherche d’appareil non valide."],
+  ["Ungültige Geräteverknüpfung.", "Invalid device link.", "Lien d’appareil non valide."],
+  ["Ungültige Geräteverknüpfungen.", "Invalid device links.", "Liens d’appareils non valides."],
+  ["Ungültige Gerätezuordnung.", "Invalid device assignment.", "Association d’appareil non valide."],
+  ["Ungültige Importsammlung.", "Invalid import collection.", "Collection importée non valide."],
+  ["Ungültige Kosten.", "Invalid cost.", "Coût non valide."],
+  ["Ungültige Materialzuordnung für Arbeitsschritte.", "Invalid consumables for rotation steps.", "Consommables associés aux étapes non valides."],
+  ["Ungültige Meldungseinstellungen.", "Invalid notification settings.", "Paramètres de notification non valides."],
+  ["Ungültige Nachkaufeinstellungen für Batterien.", "Invalid battery restock settings.", "Paramètres de réapprovisionnement des piles non valides."],
+  ["Ungültige PDF-Daten.", "Invalid PDF data.", "Données PDF non valides."],
+  ["Ungültige Umbenennung.", "Invalid rename.", "Changement de nom non valide."],
+  ["Ungültige allgemeine Einstellungen.", "Invalid general settings.", "Paramètres généraux non valides."],
+  ["Ungültiger Batterietyp.", "Invalid battery type.", "Type de pile non valide."],
+  ["Ungültiger Bereich.", "Invalid area.", "Zone non valide."],
+  ["Ungültiger Bestand im PDF.", "Invalid stock in PDF.", "Stock non valide dans le PDF."],
+  ["Ungültiger Ereignistyp.", "Invalid event type.", "Type d’événement non valide."],
+  ["Ungültiger Historieneintrag.", "Invalid history entry.", "Entrée d’historique non valide."],
+  ["Ungültiger Messwert.", "Invalid reading.", "Mesure non valide."],
+  ["Ungültiger Rotationsstand.", "Invalid rotation state.", "État de rotation non valide."],
+  ["Ungültiger Saisontermin.", "Invalid seasonal date.", "Date saisonnière non valide."],
+  ["Ungültiger Saisonzyklus.", "Invalid seasonal cycle.", "Cycle saisonnier non valide."],
+  ["Ungültiger Text im Historieneintrag.", "Invalid text in history entry.", "Texte non valide dans l’historique."],
+  ["Ungültiger Wochentag.", "Invalid weekday.", "Jour de la semaine non valide."],
+  ["Ungültiger Zuordnungsfilter im PDF.", "Invalid assignment filter in PDF.", "Filtre d’association non valide dans le PDF."],
+  ["Ungültiges Feld im Historieneintrag.", "Invalid field in history entry.", "Champ non valide dans l’historique."],
+  ["Ungültiges Meldungsintervall.", "Invalid notification interval.", "Intervalle de notification non valide."],
+  ["Währung benötigt einen dreistelligen Code, zum Beispiel CHF oder EUR.", "Use a three-letter currency code such as CHF or EUR.", "Utilisez un code monétaire à trois lettres comme CHF ou EUR."],
+  ["Ältere Arbeiten bitte als Historie nachtragen; Rotation bleibt unverändert.", "Record earlier work in history. Rotation stays unchanged.", "Ajoutez les travaux antérieurs à l’historique. La rotation reste inchangée."],
+  ["Gestern", "Yesterday", "Hier"],
+  ["Materialzuordnung prüfen", "Check consumables", "Vérifier les consommables"],
+  ["Batteriezuordnung nicht verfügbar", "Battery link unavailable", "Association de pile indisponible"],
+  ["Verbrauchsmaterial nicht verfügbar", "Consumable unavailable", "Consommable indisponible"],
+  ["Home-Assistant-Sensor fehlt", "Missing Home Assistant sensor", "Capteur Home Assistant manquant"],
+  ["Batteriewechsel ohne Materialzuordnung", "No consumable for battery change", "Remplacement de pile sans consommable"],
+  ["Home-Assistant-Gerät fehlt", "Missing Home Assistant device", "Appareil Home Assistant manquant"],
+  ["Batteriesensor fehlt", "Missing battery sensor", "Capteur de pile manquant"],
+  ["Batterietyp ergänzen", "Add battery type", "Ajouter un type de pile"],
+  ["Batterieanzahl prüfen", "Check battery count", "Vérifier le nombre de piles"],
+  ["Verknüpftes Gerät fehlt", "Missing linked device", "Appareil associé manquant"],
+  ["Mehrere Akten für dasselbe Home-Assistant-Gerät", "Multiple records for one Home Assistant device", "Plusieurs fiches pour le même appareil Home Assistant"],
+  ["Möglicherweise doppelt erfasst", "Possible duplicate", "Doublon possible"],
+  ["Diese Geräteakten verwenden dieselbe Home-Assistant-Zuordnung. Bitte prüfen, ob beide benötigt werden.", "These records refer to the same Home Assistant device. Check whether both are needed.", "Ces fiches désignent le même appareil Home Assistant. Vérifiez si les deux sont nécessaires."],
+  ["Name sowie Hersteller/Modell stimmen überein. Dies ist nur ein Prüfhinweis; es wird nichts zusammengeführt.", "Name and make/model match. No records will be merged.", "Le nom et la marque ou le modèle correspondent. Aucune fusion ne sera effectuée."]
+]){UI_TRANSLATIONS.en[key]=en;UI_TRANSLATIONS.fr[key]=fr;}
+Object.assign(UI_TRANSLATIONS.fr,{
+  "Geräte verknüpfen": "Associer des appareils",
+  "Gerät oder Material suchen": "Rechercher un appareil ou un article",
+  "Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen": "Afficher automatiquement une tâche sous le seuil central",
+  "Verwerfe sie": "Ignorer",
+  "Zuletzt geändert": "Dernière modification",
+  "Alle offenen Aufgaben.": "Toutes les tâches ouvertes.",
+  "Quelle (optional)": "Source (facultative)",
+  "Änderungen werden beim Verlassen eines Feldes gespeichert.": "Les modifications sont enregistrées lorsque vous quittez le champ.",
+  "Benachrichtigung innerhalb von Home Assistant.": "Notification dans Home Assistant.",
+  "Im Papierkorb": "Dans la corbeille",
+  "Verbrauchsmaterial:": "Consommables :",
+  "Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.": "Sélectionnez et associez des appareils, puis cliquez sur Enregistrer.",
+  "10 von": "10 sur",
+  "Treffer. Bitte die Suche eingrenzen.": "résultats. Affinez la recherche.",
+  "Die Sprache folgt Home Assistant.": "La langue suit celle de Home Assistant.",
+  "Automatisch zuordnen": "Affectation automatique",
+  "Aktuelle Messwerte": "Mesures actuelles",
+  "Sensor suchen": "Rechercher un capteur",
+  "Verbrauchsmaterial suchen": "Rechercher des consommables",
+  "Filter": "Filtre",
+  "Keine passenden Artikel.": "Aucun article correspondant.",
+  "Material ohne Gerätezuordnung ausblenden": "Masquer les articles sans appareil",
+  "Geräte und Aufgaben geprüft": "Appareils et tâches vérifiés",
+  "Geräte dieser Kategorie anzeigen": "Afficher les appareils de cette catégorie",
+  "Keine passende Kategorie": "Aucune catégorie correspondante",
+  "Aufgaben bearbeiten": "Modifier les tâches",
+  "Im Archiv": "Dans les archives",
+  "Wiederholen": "Réessayer",
+  "Gerät nicht verknüpft": "Appareil non associé",
+  "Home Assistant Geräte": "Appareils Home Assistant",
+  "Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.": "Exporter ou restaurer toutes les données de maintenance au format JSON, y compris les appareils archivés et supprimés, les tâches, l’historique, les consommables et les paramètres.",
+  "Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.": "Réinitialiser les appareils, tâches, historiques et consommables. Les catégories, les types d’événements et les paramètres généraux sont conservés.",
+  "Daten seit der Prüfung geändert. Bitte erneut prüfen.": "Les données ont changé depuis la vérification. Veuillez les vérifier à nouveau."
+});
 class WartungPanel extends HTMLElement {
+  translateDetail(text){
+    const fr=this.language()==='fr';
+    const plural=n=>Number(n)===1?'':'s';
+    const devices=n=>n+' '+(fr?'appareil':'device')+plural(n);
+    const batteries=n=>n+' '+(fr?'pile'+plural(n):Number(n)===1?'battery':'batteries');
+    const unit=u=>u==='Stück'?(fr?'unités':'units'):u;
+    let m;
+    if((m=text.match(/^(\d+) Geräte und (\d+) Aufgaben geprüft · (.*)$/))){
+      const counts=devices(m[1])+(fr?' et ':' and ')+this.tr(m[2]+' Aufgaben');
+      return (fr?'Vérification de ':'Checked ')+counts+' · '+(m[3]==='Keine Auffälligkeiten gefunden.'?(fr?'Aucune anomalie.':'No issues found.'):this.tr(m[3]));
+    }
+    if((m=text.match(/^(.+ %) · (Warnschwelle|Ersatzschwelle) (.+ %)$/)))return m[1]+' · '+(m[2]==='Warnschwelle'?(fr?'seuil':'threshold'):(fr?'seuil de secours':'fallback threshold'))+' '+m[3];
+    if((m=text.match(/^Warnschwelle aus (.+)\. Die Warnung gilt strikt unter diesem Wert\.$/)))return (fr?'Alerte strictement en dessous du seuil de ':'Warning only below the threshold from ')+m[1]+'.';
+    if((m=text.match(/^(.+) ist nicht verfügbar oder ungültig; Ersatzschwelle 20 %\.$/)))return m[1]+(fr?' indisponible ou invalide. Seuil de secours de 20 %.':' unavailable or invalid. Using 20% instead.');
+    if((m=text.match(/^Aufgabe «(.+?)»(?:, Arbeitsschritt «(.+?)»)?: (.+)$/))){
+      const label=(fr?'Tâche ':'Task ')+m[1]+(m[2]?(fr?', étape ':', step ')+m[2]:'')+': ';
+      if(m[3].startsWith('Typ, Kennung'))return label+(fr?'Type, identifiant ou quantité non valide.':'Invalid type, ID or quantity.');
+      if(m[3].startsWith('Das zugeordnete Verbrauchsmaterial'))return label+(fr?'Consommable associé introuvable.':'Linked consumable missing.');
+      if(m[3].startsWith('Der Batterietyp «'))return label+(fr?'Type de pile manquant ':'Missing battery type ')+m[3].split('«')[1].split('»')[0];
+    }
+    if((m=text.match(/^(Der Sensor der Aufgabe|Für|Die Home-Assistant-Zuordnung von|Der zugeordnete Batteriesensor|Bei) «(.+)» (.+)$/))){
+      if(m[3]==='ist nicht mehr registriert.')return m[2]+(fr?' — association introuvable dans Home Assistant.':' — linked entry no longer registered in Home Assistant.');
+      if(m[3].startsWith('ist kein Verbrauchsmaterial verknüpft'))return m[2]+(fr?' — aucun consommable associé, donc aucune déduction du stock.':' — no consumable linked, so no stock can be deducted.');
+      if(m[3].startsWith('ist der benötigte Batterietyp'))return m[2]+(fr?' — type de pile manquant.':' — battery type missing.');
+      if(m[3].startsWith('fehlt eine ganze Batterieanzahl'))return m[2]+(fr?' — indiquez un nombre entier de piles entre 1 et 1000.':' — enter a whole battery count from 1 to 1000.');
+      if(m[3].startsWith('verweist eine Verknüpfung'))return m[2]+(fr?' — appareil associé introuvable.':' — linked device no longer exists.');
+    }
+
+    if((m=text.match(/^(\d+) Geräte? benötig(?:t|en) (mindestens )?(\d+) Batterien?(?: · Anzahl bei (\d+) Gerät(?:en)? nicht erfasst)?$/))){
+      const [,n,min,total,missing]=m;
+      return devices(n)+(fr?(n==='1'?' nécessite ':' nécessitent '):(n==='1'?' needs ':' need '))+
+        (min?(fr?'au moins ':'at least '):'')+batteries(total)+(missing?(fr?' · quantité inconnue pour ':' · quantity unknown for ')+devices(missing):'');
+    }
+    if((m=text.match(/^(\d+) Geräte? · Batterieanzahl nicht erfasst$/)))return devices(m[1])+(fr?' · nombre de piles inconnu':' · battery count unknown');
+    if((m=text.match(/^(.+) · (\d+) Batterien?$/)))return m[1]+' · '+batteries(m[2]);
+    if((m=text.match(/^(.+) · Anzahl nicht erfasst$/)))return m[1]+(fr?' · quantité inconnue':' · quantity unknown');
+    if((m=text.match(/^(.+) Batterie( bearbeiten)?$/)))return (m[2]?(fr?'Modifier la pile ':'Edit '):fr?'Pile ':'')+m[1]+(fr?'':' battery');
+    if((m=text.match(/^(\| )?Batterie: (.+)$/)))return (m[1]||'')+(fr?'Pile : ':'Battery: ')+({'kein Sensor':fr?'aucun capteur':'no sensor','unbekannt':fr?'inconnu':'unknown'}[m[2]]||m[2]);
+    if((m=text.match(/^(.+) · Nachkaufen ab (.+)$/)))return unit(m[1])+(fr?' · Racheter à partir de ':' · Restock at ')+m[2];
+    if((m=text.match(/^(.+): Bestand (.+?) (.+) ändern$/)))return (fr?'Modifier le stock de ':'Change stock for ')+m[1]+' ('+m[2]+' '+unit(m[3])+')';
+    if((m=text.match(/^Shop für (.+) öffnen \(neuer Tab\)$/)))return fr?'Ouvrir la boutique pour '+m[1]+' (nouvel onglet)':'Open shop for '+m[1]+' (new tab)';
+    if((m=text.match(/^(Weitere Aktionen für |Aktionen für |Heute-Aufgaben auswählen: |Zugeordnet: )(.+)$/)))return this.tr(m[1].trim())+' '+(m[2].endsWith(" nachkaufen")?this.tr(m[2]):m[2]);
+    if((m=text.match(/^Historieneintrag vom (.+) (bearbeiten|entfernen)$/)))return this.tr(m[2]==='bearbeiten'?'Bearbeiten':'Entfernen')+(fr?' : entrée du ':' history entry for ')+m[1];
+    if((m=text.match(/^\((\d+) (Geräte?|Eintrag|Einträge)\)$/)))return '('+(m[2].startsWith('G')?devices(m[1]):m[1]+' '+(fr?'entrée'+plural(m[1]):m[1]==='1'?'entry':'entries'))+')';
+    if((m=text.match(/^(.+): Reihenfolge mit Pfeiltasten ändern oder ziehen$/)))return this.tr(m[1])+(fr?' : déplacer avec les flèches ou faire glisser':': use arrow keys or drag to reorder');
+    if((m=text.match(/^Geräte der Kategorie (.+) anzeigen$/)))return (fr?'Afficher les appareils de la catégorie ':'Show devices in ')+this.tr(m[1]);
+    if((m=text.match(/^Batterieaufgabe unter dem zentralen Schwellenwert \((.+)\) automatisch anzeigen$/)))return (fr?'Afficher automatiquement la tâche de pile sous le seuil global':'Automatically show a battery task below the global threshold')+' ('+m[1]+')';
+    if((m=text.match(/^Verknüpfung mit (.+) entfernen$/)))return (fr?'Dissocier ':'Unlink ')+m[1];
+    if((m=text.match(/^(.+) im Kalender wählen$/)))return fr?'Choisir dans le calendrier : '+this.tr(m[1]):'Select in calendar: '+this.tr(m[1]);
+    if((m=text.match(/^Schwellenwert auf (.+) % gespeichert\.$/)))return fr?'Seuil enregistré à '+m[1]+' %.':'Threshold saved at '+m[1]+'%.';
+    if((m=text.match(/^Bitte einen Wert zwischen (.+) und (.+) in Schritten von (.+) eingeben\.$/)))return fr?'Saisissez une valeur de '+m[1]+' à '+m[2]+' par pas de '+m[3]+'.':'Enter a value from '+m[1]+' to '+m[2]+' in steps of '+m[3]+'.';
+    if((m=text.match(/^(.+) \(Bestand: (.+)\)$/)))return m[1]+(fr?' (stock : ':' (stock: ')+m[2]+')';
+    if((m=text.match(/^Batterien (.+?)( nachkaufen)?( · Stück)?$/)))return (m[2]?(fr?'Racheter des piles ':'Buy '):fr?'Piles ':'')+m[1]+(fr?'':' batteries')+(m[3]?' · '+unit('Stück'):'');
+    if((m=text.match(/^Batterie · (.+)$/)))return this.tr('Batterie')+' · '+m[1];
+    if((m=text.match(/^(Vorrat: )?([0-9.,?-]+) Stück$/)))return (m[1]?(fr?'Stock : ':'Stock: '):'')+m[2]+' '+(fr?'unité':'unit')+plural(m[2]);
+    if((m=text.match(/^Die automatische Batterieaufgabe für (.+) deaktivieren\?$/)))return fr?'Désactiver la tâche de pile automatique pour '+m[1]+' ?':'Disable the automatic battery task for '+m[1]+'?';
+    if((m=text.match(/^Die Aufgabe «(.+)» für (.+) entfernen\?$/)))return fr?'Supprimer la tâche « '+m[1]+' » pour '+m[2]+' ?':'Remove “'+m[1]+'” for '+m[2]+'?';
+    if((m=text.match(/^Den Eintrag «(.+)» vom (.+) entfernen\?$/)))return fr?'Supprimer « '+m[1]+' » du '+m[2]+' ?':'Remove “'+m[1]+'” dated '+m[2]+'?';
+    if((m=text.match(/^(Die Kategorie )?«(.+)»( aus dem Verbrauchsmaterial| aus der Auswahl)? entfernen\?$/)))return (fr?'Supprimer ':'Remove ')+(m[1]?(fr?'la catégorie ':'category '):'')+'«'+this.tr(m[2])+'»'+(m[3]?(m[3].includes('Auswahl')?(fr?' de la liste':' from the list'):(fr?' des consommables':' from consumables')):'')+(fr?' ?':'?');
+    if((m=text.match(/^(\d+) (?:Gerät ist|Geräte sind) zugeordnet\. Diese Geräte bleiben erhalten und stehen danach unter „Ohne Kategorie“\.$/)))return devices(m[1])+(fr?' → Sans catégorie. Aucun appareil ne sera supprimé.':' → Uncategorized. No devices will be deleted.');
+    if((m=text.match(/^(\d+) bestehende Einträge behalten diese Ereignisart\.$/)))return (fr?'Ce type sera conservé dans les entrées existantes : ':'Existing entries keeping this event type: ')+m[1];
+    if((m=text.match(/^Erfasst am (.+)$/)))return (fr?'Enregistré le ':'Recorded on ')+m[1];
+    if((m=text.match(/^Ausgewählt: (.+)$/)))return (fr?'Sélection : ':'Selected: ')+m[1];
+    if((m=text.match(/^(.+) nachkaufen$/)))return (fr?'Racheter ':'Buy ')+m[1];
+    if((m=text.match(/^(\d+) verknüpfte Aufgabe/)))return m[1]+(fr?' tâches seront dissociées mais conservées.':' linked tasks will be unlinked but kept.');
+    if((m=text.match(/^Der Batterieschwellenwert-Helfer konnte nicht angelegt werden: (.+)$/)))return (fr?'Création de l’assistant impossible : ':'Could not create threshold helper: ')+this.tr(m[1]);
+    if((m=text.match(/^Beobachteter Abstand: (.+) Tage\. Orientierung: (.+)\. Maßgeblich bleibt die Geräteanzeige\.$/)))return fr?'Intervalle observé : '+m[1]+' jours. Estimation : '+m[2]+'. Suivez les indications de l’appareil.':'Observed interval: '+m[1]+' days. Estimate: '+m[2]+'. Follow the device prompt.';
+    if((m=text.match(/^Intervall noch nicht ableitbar: (\d+) dokumentierte Erledigungen\.$/)))return (fr?'Intervalle inconnu. Réalisations : ':'Interval unknown. Recorded completions: ')+m[1];
+    if((m=text.match(/^Die Aufgabe bleibt sichtbar, bis Home Assistant mindestens (.+?) % meldet\. (.+) Ein erfasster Wechsel .+$/))){
+      const source=m[2].startsWith('Schwellenwert aus ')?m[2].slice(17):(fr?'Assistant indisponible, seuil par défaut de 20 %.':'Helper unavailable, using 20%.');
+      return fr?'Tâche visible jusqu’à ce que Home Assistant indique au moins '+m[1]+' %. '+source+' Le remplacement déduit les piles du stock.':'Visible until Home Assistant reports at least '+m[1]+'%. '+source+' Recording a replacement deducts the batteries from stock.';
+    }
+    if((m=text.match(/^(\d+) von (\d+) (Artikeln|Geräten)\. Suche eingrenzen\.$/)))return m[1]+(fr?' sur ':' of ')+m[2]+(fr?'. Affinez la recherche.':'. Narrow your search.');
+    return text;
+  }
+
   constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.addEventListener('change',event=>{if(event.target?.name==='rechargeable'&&event.target.checked){const noRestock=this.shadowRoot.querySelector('[name=no_restock]');if(noRestock)noRestock.checked=true;}});this.tab='tasks';this.query='';this.logQuery='';this.logYearFilter='';this.taskQuery='';this.inventoryQuery='';this.inventoryLayout='cards';this.inventoryAssignment='all';this.taskPeriod='now';this.area='';this.categoryFilter='';this.selected=null;this.pending=false;this.deviceMode='active';this.deviceChangePeriod='all';}
   get narrow(){return this._narrow;}
   set narrow(value){
@@ -241,8 +720,8 @@ class WartungPanel extends HTMLElement {
   }
   language(){const saved=this.data?.settings?.language;if(['de','en','fr'].includes(saved))return saved;const raw=this._hass?.language||this._hass?.locale?.language||globalThis.navigator?.language||globalThis.document?.documentElement?.lang||'de';const normalized=String(raw).toLowerCase().split(/[-_]/)[0];return ['de','en','fr'].includes(normalized)?normalized:'de';}
   localeTag(){return ({de:'de-CH',en:'en-GB',fr:'fr-CH'})[this.language()];}
-  tr(value){let text=String(value),key=text.replace(/\u00ad/g,'').trim(),translated=UI_TRANSLATIONS[this.language()]?.[text]||UI_TRANSLATIONS[this.language()]?.[key];if(translated)return translated;if(this.language()==='de')return text;if(this.language()!=='de'){const cost=text.match(/^Kosten in (.+) \(optional\)$/);if(cost)return this.language()==='en'?`Cost in ${cost[1]} (optional)`:`Coût en ${cost[1]} (facultatif)`;const requested=text.match(/^Gewünschte Menge in (.+)$/);if(requested)return this.language()==='en'?`Requested quantity in ${requested[1]}`:`Quantité souhaitée en ${requested[1]}`;const threshold=text.match(/^Batterieaufgaben erscheinen unter (.+) Prozent\. Wird mit Home Assistant synchronisiert\.$/);if(threshold)return this.language()==='en'?`Battery tasks appear below ${threshold[1]} percent. Synced with Home Assistant.`:`Les tâches de pile apparaissent sous ${threshold[1]} %. Synchronisé avec Home Assistant.`;if(text.startsWith('Zeitzone: ')&&text.endsWith('. Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.')){const zone=text.slice('Zeitzone: '.length,-'. Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.'.length);return this.language()==='en'?`Time zone: ${zone}. The notification appears in Home Assistant.`:`Fuseau horaire : ${zone}. La notification apparaît dans Home Assistant.`;}}const count=text.match(/^(\d+) (Aufgabe|Aufgaben|Gerät|Geräte|Artikel|Treffer|Hinweise)$/);if(count){const n=Number(count[1]),word=count[2];if(this.language()==='en')return `${n} ${word.startsWith('Aufgabe')?'task'+(n===1?'':'s'):word.startsWith('Gerät')?'device'+(n===1?'':'s'):word==='Artikel'?'items':word==='Treffer'?'matches':'notices'}`;return `${n} ${word.startsWith('Aufgabe')?'tâche'+(n===1?'':'s'):word.startsWith('Gerät')?'appareil'+(n===1?'':'s'):word==='Artikel'?'articles':word==='Treffer'?'résultats':'notifications'}`;}const articles=text.match(/^(\d+) von (\d+) Artikeln$/);if(articles)return this.language()==='en'?`${articles[1]} of ${articles[2]} items`:`${articles[1]} sur ${articles[2]} articles`;const needed=text.match(/^Benötigt für (\d+) Geräte?$/);if(needed)return this.language()==='en'?`Needed by ${needed[1]} device${needed[1]==='1'?'':'s'}`:`Nécessaire pour ${needed[1]} appareil${needed[1]==='1'?'':'s'}`;const battery=text.match(/^Batterie: (\d+(?:\.\d+)?) %$/);if(battery)return `${this.language()==='en'?'Battery':'Pile'}: ${battery[1]}%`;return text;}
-  translateTree(root){if(!root||this.language()==='de')return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const source=node.nodeValue.trim();if(!source)continue;const translated=this.tr(source);if(translated!==source)node.nodeValue=node.nodeValue.replace(source,translated);}for(const element of [root,...root.querySelectorAll('*')])for(const name of ['aria-label','title','placeholder'])if(element.hasAttribute?.(name)){const source=element.getAttribute(name),translated=this.tr(source);if(source!==translated)element.setAttribute(name,translated);}}
+  tr(value){let text=String(value),key=text.replace(/\u00ad/g,'').trim(),dictionary=UI_TRANSLATIONS[this.language()],translated=dictionary&&Object.hasOwn(dictionary,key)?dictionary[key]:undefined;if(translated)return translated;if(this.language()==='de')return text;if(this.language()!=='de'){const cost=text.match(/^Kosten in (.+) \(optional\)$/);if(cost)return this.language()==='en'?`Cost in ${cost[1]} (optional)`:`Coût en ${cost[1]} (facultatif)`;const requested=text.match(/^Gewünschte Menge in (.+)$/);if(requested){if(requested[1]==='Stück')requested[1]=this.tr('Stück');return this.language()==='en'?`Requested quantity in ${requested[1]}`:`Quantité souhaitée en ${requested[1]}`;}const threshold=text.match(/^Batterieaufgaben erscheinen unter (.+) Prozent\. Wird mit Home Assistant synchronisiert\.$/);if(threshold)return this.language()==='en'?`Battery tasks appear below ${threshold[1]} percent. Synced with Home Assistant.`:`Les tâches de pile apparaissent sous ${threshold[1]} %. Synchronisé avec Home Assistant.`;if(text.startsWith('Zeitzone: ')&&text.endsWith('. Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.')){const zone=text.slice('Zeitzone: '.length,-'. Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.'.length);return this.language()==='en'?`Time zone: ${zone}. The notification appears in Home Assistant.`:`Fuseau horaire : ${zone}. La notification apparaît dans Home Assistant.`;}}const count=text.match(/^(\d+) (Aufgabe|Aufgaben|Gerät|Geräte|Artikel|Treffer|Hinweise)$/);if(count){const n=Number(count[1]),word=count[2];if(this.language()==='en')return `${n} ${word.startsWith('Aufgabe')?'task'+(n===1?'':'s'):word.startsWith('Gerät')?'device'+(n===1?'':'s'):word==='Artikel'?(n===1?'item':'items'):word==='Treffer'?(n===1?'match':'matches'):(n===1?'notice':'notices')}`;return `${n} ${word.startsWith('Aufgabe')?'tâche'+(n===1?'':'s'):word.startsWith('Gerät')?'appareil'+(n===1?'':'s'):(word==='Artikel'?'article':word==='Treffer'?'résultat':'notification')+(n===1?'':'s')}`;}const articles=text.match(/^(\d+) von (\d+) Artikeln$/);if(articles)return this.language()==='en'?`${articles[1]} of ${articles[2]} items`:`${articles[1]} sur ${articles[2]} articles`;const needed=text.match(/^Benötigt für (\d+) Geräte?$/);if(needed)return this.language()==='en'?`Needed by ${needed[1]} device${needed[1]==='1'?'':'s'}`:`Nécessaire pour ${needed[1]} appareil${needed[1]==='1'?'':'s'}`;const battery=text.match(/^Batterie: (\d+(?:\.\d+)?) %$/);if(battery)return `${this.language()==='en'?'Battery':'Pile'}: ${battery[1]}%`;return this.translateDetail(text);}
+  translateTree(root){if(!root||this.language()==='de')return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const source=node.nodeValue.trim();if(!source||node.parentElement?.closest?.('style,script,textarea,code,[translate=no]'))continue;const translated=this.tr(source);if(translated!==source)node.nodeValue=node.nodeValue.replace(source,()=>translated);}for(const element of [root,...root.querySelectorAll('*')])for(const name of ['aria-label','title','placeholder'])if(element.hasAttribute?.(name)){const source=element.getAttribute(name),translated=this.tr(source);if(source!==translated)element.setAttribute(name,translated);}}
   async boot(){this.loading=true;try{[this.data,this.reg]=await Promise.all([this.api('get'),this.api('registry')]);this.draw();this.maybeStartWalkthrough();}catch(e){this.shadowRoot.innerHTML='<p role="alert">'+E(errorMessage(e))+'</p>';}finally{this.loading=false;}}
   backgroundBusy(){
     const root=this.shadowRoot,active=root.activeElement;
@@ -338,7 +817,7 @@ class WartungPanel extends HTMLElement {
     const main=this.shadowRoot.querySelector('.main');if(main){main.scrollTop=state.top;main.scrollLeft=state.left;}
   }
   notice(message,error=false){const el=this.shadowRoot.querySelector('#notice');if(el){el.textContent=this.tr(message);el.className=error?'error':'success';}}
-  async change(action,payload={}){if(this.pending)return;this.pending=true;try{const r=await this.api(action,{revision:this.data.revision,...payload});this.close();if(['complete','battery_replacement'].includes(action))this.offerCompletionUndo(r.id);this.data=await this.api('get');this.draw();this.notice('Gespeichert.');return r;}catch(e){let message=errorMessage(e);if(/Zwischenzeitlich geändert|Daten wurden geändert/.test(e?.originalMessage||message)){try{this.data=await this.api('get');message=this.tr('Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.');}catch{}}this.notice(message,true);const d=this.shadowRoot.querySelector('dialog .errors');if(d)d.textContent=message;throw new Error(message);}finally{this.pending=false;}}
+  async change(action,payload={}){if(this.pending)return;this.pending=true;try{const r=await this.api(action,{revision:this.data.revision,...payload});this.close();if(['complete','battery_replacement'].includes(action))this.offerCompletionUndo(r.id);this.data=await this.api('get');this.draw();this.notice('Gespeichert.');return r;}catch(e){let message=errorMessage(e);if(/Zwischenzeitlich geändert|Daten wurden geändert/.test(e?.originalMessage||message)){try{this.data=await this.api('get');message=this.tr('Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Bitte prüfe sie und klicke erneut auf Speichern.');}catch{}}this.notice(message,true);const d=this.shadowRoot.querySelector('dialog .errors');if(d)d.textContent=this.tr(message);throw new Error(message);}finally{this.pending=false;}}
   offerCompletionUndo(id){
     clearTimeout(this.undoTimer);this.undoEntry={id,expires:Date.now()+30000};this.renderCompletionUndo();
     this.undoTimer=setTimeout(()=>this.clearCompletionUndo(id),30000);
@@ -414,12 +893,12 @@ class WartungPanel extends HTMLElement {
   }
   inventoryListRow(item){
     const devices=item.devices.map(device=>device.name).join(', ')||'—';
-    return '<div class="row inventory-list-row" role="listitem"><div class="inventory-list-stock"><strong'+(item.quantity<0?' class="inventory-stock-low"':'')+'>'+E(item.quantity??'?')+'</strong>'+(item.kind==='battery'?'':'<span class="small sub">'+E(item.unit)+'</span>')+'</div>'+this.button(item.kind==='battery'?'editbatterytype':'material',item.name,item.id,'type="button" class="inventory-list-name" aria-label="'+E(item.name+' bearbeiten')+'" aria-haspopup="dialog"')+'<span class="inventory-list-devices sub">'+E(devices)+'</span></div>';
+    return '<div class="row inventory-list-row" role="listitem"><div class="inventory-list-stock"><strong'+(item.quantity<0?' class="inventory-stock-low"':'')+'>'+E(item.quantity??'?')+'</strong>'+(item.kind==='battery'?'':'<span class="small sub">'+E(item.unit)+'</span>')+'</div>'+this.button(item.kind==='battery'?'editbatterytype':'material',item.name,item.id,'type="button" class="inventory-list-name" aria-label="'+E(this.language()==='de'?item.name+' bearbeiten':this.tr('Bearbeiten')+' '+this.tr(item.name))+'" aria-haspopup="dialog"')+'<span class="inventory-list-devices sub">'+E(devices)+'</span></div>';
   }
   inventoryGroups(rows){return [['battery','Batterien'],['material','Weitere Verbrauchsmaterialien']].map(([kind,label])=>({label,items:rows.filter(item=>item.kind===kind).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}))})).filter(group=>group.items.length);}
   inventoryPdfPayload(){
     const rows=this.inventoryItems().filter(item=>this.inventoryMatches(item));
-    return {items:this.inventoryGroups(rows).flatMap(group=>group.items.map(item=>({kind:item.kind,name:item.name,quantity:item.quantity??null,unit:item.unit,devices:item.devices.map(device=>device.name),...(item.kind==='battery'?{usage:this.inventoryBatteryUsageText(item.devices,item.id)}:{})}))),query:this.inventoryQuery||'',assignment_filter:this.inventoryAssignment||'all'};
+    return {language:this.language(),items:this.inventoryGroups(rows).flatMap(group=>group.items.map(item=>({kind:item.kind,name:item.kind==='battery'?this.tr(item.name):item.name,quantity:item.quantity??null,unit:item.unit==='Stück'?this.tr(item.unit):item.unit,devices:item.devices.map(device=>device.name),...(item.kind==='battery'?{usage:this.tr(this.inventoryBatteryUsageText(item.devices,item.id))}:{})}))),query:this.inventoryQuery||'',assignment_filter:this.inventoryAssignment||'all'};
   }
   saveInventoryPdf(result){
     if(result.content_type!=='application/pdf'||typeof result.data!=='string')throw Error('Die PDF-Datei konnte nicht erstellt werden.');
@@ -1039,7 +1518,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     for(const rule of Object.values(this.data.rules||{}))if(rule.device_id===device.id&&!rule.deleted_at)for(const link of [rule.consumable,...Object.values(rule.consumables_by_step||{})])if(link?.kind==='material')ids.add(link.id);
     return [...ids].map(id=>this.data.settings?.consumables?.[id]).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}));
   }
-  deviceMaterialText(device){const names=this.deviceMaterials(device).map(material=>material.name);return names.length?'Verbrauchsmaterial: '+names.join(', '):'';}
+  deviceMaterialText(device){const names=this.deviceMaterials(device).map(material=>material.name);return names.length?this.tr('Verbrauchsmaterial:')+' '+names.join(', '):'';}
   shoppingNotes(item){return [...new Set([item.notes,item.battery_type?this.data.settings?.battery_notes?.[item.battery_type]:this.data.settings?.consumables?.[item.consumable_id]?.notes].filter(note=>typeof note==='string'&&note.trim()))].join('\n\n');}
   shoppingRow(x){return `<div class="row"><div class="info"><strong>${E(x.name)}</strong>${x.battery_type?`<div class="meta">Vorrat: ${E(x.quantity_remaining??0)} Stück</div>`:''}${this.shoppingNotes(x)?`<p class="small sub shopping-notes" style="white-space:pre-wrap;overflow-wrap:anywhere">${E(this.shoppingNotes(x))}</p>`:''}</div>${x.requested_quantity?`<span class="small sub">${E(x.requested_quantity)} ${E(x.requested_unit||'Stück')}</span>`:''}<div class="task-controls shopping-controls">${this.shopLink(this.shoppingShopUrl(x),x.name)}${this.button('bought','Eingekauft',x.id)}<details class="task-menu"><summary aria-label="${E('Weitere Aktionen für '+x.name)}" title="Weitere Aktionen">⋯</summary><div class="task-menu-actions" role="group" aria-label="Weitere Aktionen">${this.button('editshopping','Bearbeiten',x.id)}${this.button('deleteshopping','Entfernen',x.id)}</div></details></div></div>`;}
   shoppingMatches(item){
@@ -1079,7 +1558,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
         if(this.openMetric==='warnings'){
           const detail=this.shadowRoot.querySelector('#metric-detail');
           const html=this.metricDetail('warnings',this.tr('Batteriewarnungen'),warnings);
-          if(detail&&detail.innerHTML!==html&&!detail.querySelector(":focus"))detail.innerHTML=html;
+          if(detail&&detail.innerHTML!==html&&!detail.querySelector(":focus")){detail.innerHTML=html;this.translateTree(detail);}
         }
       }
     }
@@ -1121,7 +1600,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   task(v,todayToggle=false,todaySelected=false){
     const r=this.data.rules[v.rule_id]||{},warning=this.batteryWarning(v);
     const observed=v.status==='on_demand'?(v.observed_interval_days!=null?'Beobachteter Abstand: '+v.observed_interval_days+' Tage. Orientierung: '+dateText(v.estimated_due)+'. Maßgeblich bleibt die Geräteanzeige.':'Intervall noch nicht ableitbar: '+(v.observations||0)+' dokumentierte Erledigungen.') : '';
-    const note=[r.review_note,observed,v.automatic_battery?`Die Aufgabe bleibt sichtbar, bis Home Assistant mindestens ${this.batteryThreshold().value} % meldet. ${this.batteryThreshold().valid?'Schwellenwert aus '+this.batteryThreshold().entity+'.':'Schwellenwert-Helfer nicht verfügbar; Ersatzwert 20 %.'} Ein erfasster Wechsel bucht die verwendete Menge aus dem Verbrauchsmaterial ab.`:null].filter(Boolean).join('\n');
+    const note=[r.review_note,this.tr(observed),v.automatic_battery?this.tr(`Die Aufgabe bleibt sichtbar, bis Home Assistant mindestens ${this.batteryThreshold().value} % meldet. ${this.batteryThreshold().valid?'Schwellenwert aus '+this.batteryThreshold().entity+'.':'Schwellenwert-Helfer nicht verfügbar; Ersatzwert 20 %.'} Ein erfasster Wechsel bucht die verwendete Menge aus dem Verbrauchsmaterial ab.`):null].filter(Boolean).join('\n');
     const date=v.due;
     const relative=!v.automatic_battery&&this.relativeDue(date);
     const late=v.status==='overdue';
@@ -1471,7 +1950,12 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     input.disabled=!!(this.thresholdSaving||this.inlineSettingsSaving||this.pendingBatteryHelperSelection()||!threshold.valid);
     if(!this.thresholdSaving&&this.shadowRoot.activeElement!==input)input.value=String(threshold.value);
     const output=this.shadowRoot.querySelector('#battery-threshold-output');if(output)output.textContent=input.value+' %';
-    this.shadowRoot.querySelector('#battery-threshold-hint').textContent=this.batteryThresholdHint(threshold);const info=this.shadowRoot.querySelector('#battery-threshold-helper');if(info){const html=this.batteryThresholdHelperInfo(threshold);if(info.innerHTML!==html)info.innerHTML=html;}const createButton=this.shadowRoot.querySelector('[data-action="createbatteryhelper"]');if(createButton)createButton.hidden=threshold.entity!=='input_number.batterien_schwellwert'||!!this._hass?.states?.[threshold.entity];
+    this.shadowRoot.querySelector('#battery-threshold-hint').textContent=this.tr(this.batteryThresholdHint(threshold));const info=this.shadowRoot.querySelector('#battery-threshold-helper');if(info){const html=this.batteryThresholdHelperInfo(threshold);const key=this.language()+html;
+      if(info._renderedHelper!==key){
+        info.innerHTML=html;
+        this.translateTree(info);
+        info._renderedHelper=key;
+      }}const createButton=this.shadowRoot.querySelector('[data-action="createbatteryhelper"]');if(createButton)createButton.hidden=threshold.entity!=='input_number.batterien_schwellwert'||!!this._hass?.states?.[threshold.entity];
   }
   bindBatteryThresholdControl(){
     const input=this.shadowRoot.querySelector('#battery-threshold-input');if(!input)return;
@@ -1483,23 +1967,23 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     if(this.thresholdSaving||this.inlineSettingsSaving||this.pending||this.pendingBatteryHelperSelection())return;
     const status=this.shadowRoot.querySelector('#battery-threshold-status'),threshold=this.batteryThreshold(),value=Number(input.value);
     status.className='small';
-    if(!threshold.valid){status.textContent='Der Schwellenwert-Helfer ist nicht verfügbar.';return;}
-    if(input.value.trim()===''||!Number.isFinite(value)||!input.checkValidity()){status.className='small errors';status.textContent=`Bitte einen Wert zwischen ${input.min} und ${input.max} in Schritten von ${input.step} eingeben.`;return;}
+    if(!threshold.valid){status.textContent=this.tr('Der Schwellenwert-Helfer ist nicht verfügbar.');return;}
+    if(input.value.trim()===''||!Number.isFinite(value)||!input.checkValidity()){status.className='small errors';status.textContent=this.tr(`Bitte einen Wert zwischen ${input.min} und ${input.max} in Schritten von ${input.step} eingeben.`);return;}
     if(value===threshold.value){status.textContent='';return;}
-    this.thresholdSaving=true;input.disabled=true;status.textContent='Wird gespeichert …';
+    this.thresholdSaving=true;input.disabled=true;status.textContent=this.tr('Wird gespeichert …');
     try{
       await this._hass.callService('input_number','set_value',{entity_id:threshold.entity,value});
-      status.textContent=`Schwellenwert auf ${value} % gespeichert.`;
-    }catch(error){status.className='small errors';status.textContent=errorMessage(error);}
+      status.textContent=this.tr(`Schwellenwert auf ${value} % gespeichert.`);
+    }catch(error){status.className='small errors';status.textContent=this.tr(errorMessage(error));}
     finally{this.thresholdSaving=false;input.disabled=!this.batteryThreshold().valid;}
   }
   async createBatteryThresholdHelper(){
     const entity=this.batteryThresholdEntity(),id='batterien_schwellwert',status=this.shadowRoot.querySelector('#battery-threshold-status');
-    if(entity!=='input_number.batterien_schwellwert'){this.helperCheckError='Bitte wähle zuerst den Standardhelfer aus, um ihn anzulegen.';if(status)status.textContent=this.helperCheckError;return;}
-    if(this._hass?.states?.[entity]){this.helperCheckError='Der Helfer ist bereits vorhanden.';if(status)status.textContent=this.helperCheckError;return;}
+    if(entity!=='input_number.batterien_schwellwert'){this.helperCheckError='Bitte wähle zuerst den Standardhelfer aus, um ihn anzulegen.';if(status)status.textContent=this.tr(this.helperCheckError);return;}
+    if(this._hass?.states?.[entity]){this.helperCheckError='Der Helfer ist bereits vorhanden.';if(status)status.textContent=this.tr(this.helperCheckError);return;}
     if(this.helperCreationPromise)return this.helperCreationPromise;
     const button=this.shadowRoot.querySelector('[data-action="createbatteryhelper"]');if(button)button.disabled=true;
-    if(status){status.className='small';status.textContent='Helfer wird angelegt …';}
+    if(status){status.className='small';status.textContent=this.tr('Helfer wird angelegt …');}
     const create=async()=>{
       if(this._hass?.states?.[entity])return false;
       const helpers=await this._hass.callWS({type:'input_number/list'});
@@ -1514,8 +1998,8 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       if(globalThis.navigator?.locks)created=await navigator.locks.request('wartungs-manager-battery-helper',create);
       else if(globalThis.__wartungBatteryHelperCreate)created=await globalThis.__wartungBatteryHelperCreate;
       else{globalThis.__wartungBatteryHelperCreate=create();try{created=await globalThis.__wartungBatteryHelperCreate;}finally{delete globalThis.__wartungBatteryHelperCreate;}}
-      this.helperCheckError='';if(status)status.textContent=created?'Helfer angelegt. Home Assistant aktualisiert die Anzeige.':'Der Helfer ist bereits vorhanden. Home Assistant aktualisiert die Anzeige.';
-    }catch(error){this.helperCheckError='Der Batterieschwellenwert-Helfer konnte nicht angelegt werden: '+errorMessage(error);if(status){status.className='small errors';status.textContent=this.helperCheckError;}}
+      this.helperCheckError='';if(status)status.textContent=this.tr(created?'Helfer angelegt. Home Assistant aktualisiert die Anzeige.':'Der Helfer ist bereits vorhanden. Home Assistant aktualisiert die Anzeige.');
+    }catch(error){this.helperCheckError='Der Batterieschwellenwert-Helfer konnte nicht angelegt werden: '+errorMessage(error);if(status){status.className='small errors';status.textContent=this.tr(this.helperCheckError);}}
     finally{this.helperCreationPromise=null;if(button)button.disabled=false;}})();
     return this.helperCreationPromise;
   }
@@ -1707,9 +2191,9 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     if(!d.battery_type&&!d.battery_entity_id)return '';
     const state=this.batteryState(d);
     const meter=state.value===null?'':`<span class="battery-meter" style="--level:${state.value}%" data-tone="${state.low?'late':'done'}" aria-hidden="true"></span>`;
-    return '| '+meter+(state.value===null?E(state.text):'Batterie: <span'+(state.low?' class="due"':'')+'>'+E(state.value)+' %</span>');
+    return '| '+meter+(state.value===null?E(this.tr(state.text)):E(this.tr('Batterie'))+': <span'+(state.low?' class="due"':'')+'>'+E(state.value)+' %</span>');
   }
-  deviceMetadata(d){return [d.area||(d.ha_device_id?'Bereich unbekannt':null),d.battery_type?'Batterie: '+(d.battery_quantity||1)+' × '+d.battery_type:null,this.deviceMaterialText(d)].filter(Boolean).map(E).join(' / ');}
+  deviceMetadata(d){return [d.area||(d.ha_device_id?'Bereich unbekannt':null),d.battery_type?this.tr('Batterie')+': '+(d.battery_quantity||1)+' × '+d.battery_type:null,this.deviceMaterialText(d)].filter(Boolean).map(E).join(' / ');}
   categoryHue(category){
     let hash=0;
     for(const c of category||'')hash=(hash*31+c.charCodeAt(0))%360;
@@ -2216,14 +2700,14 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     if(link.kind==='battery'){const row=this.batteryInventory().find(row=>row.type===link.id);return {name:link.id,unit:'Stück',quantity:Number(this.data.devices[r.device_id]?.battery_quantity||1),stock:row?.quantity,available:!!row};}
     const m=this.data.settings?.consumables?.[link.id];return {name:m?.name||'Entferntes Material',unit:m?.unit||'Einheiten',quantity:link.quantity??1,stock:m?.quantity,available:!!m};
   }
-  materialOptions(){return [['','Kein Verbrauchsmaterial'],...this.batteryInventory().map(row=>['battery:'+row.type,'Batterie · '+row.type]),...Object.values(this.data.settings?.consumables||{}).map(m=>['material:'+m.id,m.name+' ('+m.unit+')'])];}
+  materialOptions(){return [['','Kein Verbrauchsmaterial'],...this.batteryInventory().map(row=>['battery:'+row.type,this.tr('Batterie')+' · '+row.type]),...Object.values(this.data.settings?.consumables||{}).map(m=>['material:'+m.id,m.name+' ('+m.unit+')'])];}
   ruleMaterialSearchField(name,label,key='',inherit=false){return `<section class="ha-device-assignment" data-rule-material-editor data-inherit="${inherit}"><label>${E(label)}<input type="search" data-rule-material-search placeholder="Batterietyp oder Material suchen" autocomplete="off"></label><input type="hidden" name="${E(name)}" value="${E(key)}"><div class="ha-device-selection"><span data-rule-material-selected class="small" role="status" aria-live="polite"></span><button type="button" data-rule-material-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-rule-material-results role="group" aria-label="Gefundenes Verbrauchsmaterial"></div><p class="small sub" data-rule-material-status role="status" aria-live="polite"></p></section>`;}
   bindRuleMaterialSearch(container){
     const options=this.materialOptions().slice(1).sort((a,b)=>a[1].localeCompare(b[1],'de',{sensitivity:'base',numeric:true}));
     for(const editor of container.querySelectorAll('[data-rule-material-editor]')){
       const input=editor.querySelector('[data-rule-material-search]'),selected=editor.querySelector('input[type=hidden]'),caption=editor.querySelector('[data-rule-material-selected]'),remove=editor.querySelector('[data-rule-material-remove]'),results=editor.querySelector('[data-rule-material-results]'),status=editor.querySelector('[data-rule-material-status]');let matches=[];
-      const render=()=>{const current=options.find(option=>option[0]===selected.value);caption.textContent=selected.value&&input.value!==current?.[1]?'Zugeordnet: '+(current?current[1]:'Bisheriges Material (nicht mehr verfügbar)'):editor.dataset.inherit==='true'?'Allgemeine Auswahl':selected.value?'':'Kein Verbrauchsmaterial';remove.hidden=!selected.value;
-        const query=current&&input.value===current[1]?'':input.value.trim();matches=query?options.filter(option=>this.searchWordsMatch(query,option)):[];results.innerHTML=matches.slice(0,15).map(([key,label])=>`<button type="button" data-rule-material-choice="${E(key)}" aria-pressed="${selected.value===key}"><strong>${E(label)}</strong></button>`).join('');status.textContent=!query?'':!matches.length?'Kein passendes Verbrauchsmaterial gefunden.':matches.length>15?'15 von '+matches.length+' Artikeln. Suche eingrenzen.':'Bitte das passende Verbrauchsmaterial auswählen.';
+      const render=()=>{const current=options.find(option=>option[0]===selected.value);caption.textContent=this.tr(selected.value&&input.value!==current?.[1]?'Zugeordnet: '+(current?current[1]:this.tr('Bisheriges Material (nicht mehr verfügbar)')):editor.dataset.inherit==='true'?'Allgemeine Auswahl':selected.value?'':'Kein Verbrauchsmaterial');remove.hidden=!selected.value;
+        const query=current&&input.value===current[1]?'':input.value.trim();matches=query?options.filter(option=>this.searchWordsMatch(query,option)):[];results.innerHTML=matches.slice(0,15).map(([key,label])=>`<button type="button" data-rule-material-choice="${E(key)}" aria-pressed="${selected.value===key}"><strong>${E(label)}</strong></button>`).join('');status.textContent=this.tr(!query?'':!matches.length?'Kein passendes Verbrauchsmaterial gefunden.':matches.length>15?'15 von '+matches.length+' Artikeln. Suche eingrenzen.':'Bitte das passende Verbrauchsmaterial auswählen.');
       };
       const choose=key=>{if(key&&!options.some(option=>option[0]===key))return;selected.value=key;input.value=options.find(option=>option[0]===key)?.[1]||'';render();selected.dispatchEvent(new Event('change',{bubbles:true}));};
       input.onfocus=()=>{const current=options.find(option=>option[0]===selected.value);if(current&&input.value===current[1]){input.value='';render();}};
@@ -2256,7 +2740,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     ['on_demand','Nach Geräteanzeige','Keine automatisch berechnete Fälligkeit. Die Regel bleibt für weitere Geräteaufforderungen bestehen; ein beobachteter Abstand dient nur als Orientierung.','Entkalken, wenn die Kaffeemaschine es meldet.']
   ];}
   ruleKindHelp(){return '<section id="rule-kind-help" class="rule-kind-help" data-rule-kind-help role="region" aria-label="Fälligkeitsregeln erklärt" hidden><dl>'+this.ruleKindDefinitions().map(([,label,text,example])=>'<dt>'+E(label)+'</dt><dd>'+E(text)+'<br><span class="sub">Beispiel: '+E(example)+'</span></dd>').join('')+'</dl></section>';}
-  ruleFields(r={},deviceId){const device=this.data.devices?.[deviceId],defaultName=!r.id&&String(device?.battery_type||'').trim()?'Batterie ersetzen':'';return `${this.field('name','Aufgabe',r.name??defaultName)}<div class="fields rule-schedule-fields">${this.ruleKindField(r.kind||(r.id?'date':'none'))}<div data-kind="date">${this.field('due_date','Plantermin',r.due_date,'date')}</div></div><p class="small sub rule-measurement-help" data-kind="measurement">Verwendet den von Home Assistant gemeldeten Sensorwert. Unbekannte oder nicht verfügbare Werte erscheinen als «Messwert ausstehend». Ein neuer Sensorbericht am Zielwert erledigt die zuvor fällige Aufgabe automatisch.</p>${this.ruleKindHelp()}<div data-kind="none"><p class="small sub">Kein Termin und keine Wiederholung. Nach dem Erledigen ist die Aufgabe abgeschlossen.</p></div><div data-kind="interval" class="fields">${this.field('months','Monate (0 = offen)',r.months||0,'number')}${this.field('days','Zusätzliche Tage',r.days||0,'number')}${this.field('first_due','Erster / einmaliger Plantermin',r.first_due,'date')}${this.field('first_due_period','Alternativ nur erster Planmonat',r.first_due_period,'month')}</div><div data-kind="rotation">${this.field('rotation_steps','Reihenfolge (ein Arbeitsschritt pro Zeile)',(r.steps||[]).join('\n'),'textarea')}${this.field('rotation_months','Monate zwischen den Arbeiten',r.months||2,'number')}${this.field('rotation_first_due','Erster Plantermin',r.first_due,'date')}</div><div data-kind="season" class="fields">${this.field('month','Kalendermonat',r.month||11,'number')}${this.field('day','Kalendertag',r.day||1,'number')}${this.field('first_cycle','Erster Saisonzyklus (Jahr)',r.first_cycle||Number(this.data.today.slice(0,4)),'number')}${this.field('weekday','Termin am nächstgelegenen Wochentag zum Kalendertag',r.weekday??'','text',[['','Genau am Kalendertag'],[0,'Montag'],[1,'Dienstag'],[2,'Mittwoch'],[3,'Donnerstag'],[4,'Freitag'],[5,'Samstag'],[6,'Sonntag']])}</div><div data-kind="measurement">${this.ruleSensorFields(r,deviceId)}<div class="fields">${this.field('threshold','Fällig unter',r.threshold??20,'number')}${this.field('target_value','Zielwert für Erledigung (≥)',r.target_value??r.threshold??20,'number')}</div><p class="small sub">Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.</p></div>${this.field('review_note','Hinweis / offene Frage',r.review_note,'textarea')}${this.ruleMaterialFields(r,deviceId)}`;}
+  ruleFields(r={},deviceId){const device=this.data.devices?.[deviceId],defaultName=!r.id&&String(device?.battery_type||'').trim()?this.tr('Batterie ersetzen'):'';return `${this.field('name','Aufgabe',r.name??defaultName)}<div class="fields rule-schedule-fields">${this.ruleKindField(r.kind||(r.id?'date':'none'))}<div data-kind="date">${this.field('due_date','Plantermin',r.due_date,'date')}</div></div><p class="small sub rule-measurement-help" data-kind="measurement">Verwendet den von Home Assistant gemeldeten Sensorwert. Unbekannte oder nicht verfügbare Werte erscheinen als «Messwert ausstehend». Ein neuer Sensorbericht am Zielwert erledigt die zuvor fällige Aufgabe automatisch.</p>${this.ruleKindHelp()}<div data-kind="none"><p class="small sub">Kein Termin und keine Wiederholung. Nach dem Erledigen ist die Aufgabe abgeschlossen.</p></div><div data-kind="interval" class="fields">${this.field('months','Monate (0 = offen)',r.months||0,'number')}${this.field('days','Zusätzliche Tage',r.days||0,'number')}${this.field('first_due','Erster / einmaliger Plantermin',r.first_due,'date')}${this.field('first_due_period','Alternativ nur erster Planmonat',r.first_due_period,'month')}</div><div data-kind="rotation">${this.field('rotation_steps','Reihenfolge (ein Arbeitsschritt pro Zeile)',(r.steps||[]).join('\n'),'textarea')}${this.field('rotation_months','Monate zwischen den Arbeiten',r.months||2,'number')}${this.field('rotation_first_due','Erster Plantermin',r.first_due,'date')}</div><div data-kind="season" class="fields">${this.field('month','Kalendermonat',r.month||11,'number')}${this.field('day','Kalendertag',r.day||1,'number')}${this.field('first_cycle','Erster Saisonzyklus (Jahr)',r.first_cycle||Number(this.data.today.slice(0,4)),'number')}${this.field('weekday','Termin am nächstgelegenen Wochentag zum Kalendertag',r.weekday??'','text',[['','Genau am Kalendertag'],[0,'Montag'],[1,'Dienstag'],[2,'Mittwoch'],[3,'Donnerstag'],[4,'Freitag'],[5,'Samstag'],[6,'Sonntag']])}</div><div data-kind="measurement">${this.ruleSensorFields(r,deviceId)}<div class="fields">${this.field('threshold','Fällig unter',r.threshold??20,'number')}${this.field('target_value','Zielwert für Erledigung (≥)',r.target_value??r.threshold??20,'number')}</div><p class="small sub">Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.</p></div>${this.field('review_note','Hinweis / offene Frage',r.review_note,'textarea')}${this.ruleMaterialFields(r,deviceId)}`;}
   ruleKindField(value='date'){
     const definitions=this.ruleKindDefinitions();
     return '<div class="rule-kind-field"><div class="rule-kind-heading"><label for="rule-kind-select">Fälligkeitsregel</label><button type="button" class="rule-kind-help-button" data-rule-kind-help-toggle aria-label="Hilfe zu den Fälligkeitsregeln" title="Fälligkeitsregeln erklären" aria-expanded="false" aria-controls="rule-kind-help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></button></div><select id="rule-kind-select" name="kind">'+definitions.map(([id,label])=>'<option value="'+id+'" '+(id===value?'selected':'')+'>'+E(label)+'</option>').join('')+'</select><p class="small sub" data-kind="date">Einmalige Aufgabe an diesem Datum.</p><p class="small sub" data-kind="rotation">Nach Erledigung folgt der nächste Schritt ab dem tatsächlichen Datum. Am Ende beginnt die Reihenfolge erneut.</p></div>';
@@ -2306,7 +2790,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     d.classList.remove('walkthrough-task-preview');
     d.innerHTML=this.modalForm(title,html,save,footer,topActions);
     this.translateTree(d);this.dialogOpen=true;d.showModal();d.scrollTop=0;
-    this.prepareNumberInputs(d);this.bindRelatedDeviceEditor(d);this.bindTaskDeviceSearch(d);this.bindHaDeviceSearch(d);this.bindRuleSensorSearch(d);this.bindCompletionDate(d);this.bindDeviceStatusHint(d);this.bindPhotoField(d);this.bindBatteryFields(d);this.bindRuleMaterial(d);this.bindRuleKindHelp(d);d.oncancel=event=>{if(this.closeRuleKindHelp(d)){event.preventDefault();return;}this.dialogOpen=false;this.scheduleBackgroundFlush();};d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('[type=submit]');if(!b||b.disabled)return;b.disabled=true;try{this.normalizeNumberInputs(e.target);const values=new FormData(e.target);for(const input of e.target.querySelectorAll('[data-date-format]'))values.set(input.name,dateInputValue(input.value,input.dataset.dateFormat));await onSave(values);}catch(error){d.querySelector('.errors').textContent=this.tr(errorMessage(error));}finally{b.disabled=false;}};d.onclick=event=>{const button=event.target.closest('[data-stock-step]');if(button){const input=d.querySelector('[name=quantity]');const value=Number(input.value);input.value=String(Math.max(Number(input.min||-100000),Math.min(Number(input.max||100000),(Number.isFinite(value)?value:0)+Number(button.dataset.stockStep))));input.dispatchEvent(new Event('input',{bubbles:true}));}};d.oninput=event=>{const input=event.target;if(input.hasAttribute('data-bulk-filter')){const words=searchText(input.value).split(' ');for(const row of d.querySelectorAll('[data-bulk-search]'))row.hidden=!words.every(word=>searchText(row.dataset.bulkSearch).includes(word));}if(input.dataset.datePicker){const text=d.querySelector('[name="'+CSS.escape(input.dataset.datePicker)+'"]');if(text)text.value=dateText(input.value);}};const kind=d.querySelector('[name=kind]');if(kind){const update=()=>d.querySelectorAll('[data-kind]').forEach(el=>el.hidden=el.dataset.kind!==kind.value);kind.onchange=update;update();}}
+    this.prepareNumberInputs(d);this.bindRelatedDeviceEditor(d);this.bindTaskDeviceSearch(d);this.bindHaDeviceSearch(d);this.bindRuleSensorSearch(d);this.bindCompletionDate(d);this.bindDeviceStatusHint(d);this.bindPhotoField(d);this.bindBatteryFields(d);this.bindRuleMaterial(d);this.bindRuleKindHelp(d);this.translateTree(d);d.oncancel=event=>{if(this.closeRuleKindHelp(d)){event.preventDefault();return;}this.dialogOpen=false;this.scheduleBackgroundFlush();};d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('[type=submit]');if(!b||b.disabled)return;b.disabled=true;try{this.normalizeNumberInputs(e.target);const values=new FormData(e.target);for(const input of e.target.querySelectorAll('[data-date-format]'))values.set(input.name,dateInputValue(input.value,input.dataset.dateFormat));await onSave(values);}catch(error){d.querySelector('.errors').textContent=this.tr(errorMessage(error));}finally{b.disabled=false;}};d.onclick=event=>{const button=event.target.closest('[data-stock-step]');if(button){const input=d.querySelector('[name=quantity]');const value=Number(input.value);input.value=String(Math.max(Number(input.min||-100000),Math.min(Number(input.max||100000),(Number.isFinite(value)?value:0)+Number(button.dataset.stockStep))));input.dispatchEvent(new Event('input',{bubbles:true}));}};d.oninput=event=>{const input=event.target;if(input.hasAttribute('data-bulk-filter')){const words=searchText(input.value).split(' ');for(const row of d.querySelectorAll('[data-bulk-search]'))row.hidden=!words.every(word=>searchText(row.dataset.bulkSearch).includes(word));}if(input.dataset.datePicker){const text=d.querySelector('[name="'+CSS.escape(input.dataset.datePicker)+'"]');if(text)text.value=dateText(input.value);}};const kind=d.querySelector('[name=kind]');if(kind){const update=()=>d.querySelectorAll('[data-kind]').forEach(el=>el.hidden=el.dataset.kind!==kind.value);kind.onchange=update;update();}}
   close(){this.dialogOpen=false;const dialog=this.shadowRoot.querySelector('dialog');dialog?.classList.remove('walkthrough-task-preview');dialog?.close();this.scheduleBackgroundFlush();}
   haDeviceAssignmentFields(d){return `<section class="ha-device-assignment"><label>Gerät in Home Assistant<input type="search" data-ha-device-search placeholder="Gerätename, Hersteller, Modell oder Bereich suchen" autocomplete="off"></label><input type="hidden" name="ha_device_id" value="${E(d.ha_device_id||'')}"><div class="ha-device-selection"><span data-ha-device-selected class="small" role="status" aria-live="polite"></span><button type="button" data-ha-device-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-ha-device-results role="group" aria-label="Gefundene Home Assistant Geräte"></div><p class="small sub" data-ha-device-status role="status" aria-live="polite"></p></section>`;}
   ruleSensorFields(r,deviceId){return `<section class="ha-device-assignment" data-rule-sensor-editor data-device-id="${E(deviceId)}"><label>${E(this.tr('Sensor (zu diesem Gerät)'))}<select name="sensor_registry_id" data-rule-sensor-select data-selected-id="${E(r.sensor_registry_id||'')}"><option value="">${E(this.tr('Sensor auswählen'))}</option></select></label><div class="ha-device-selection"><span data-rule-sensor-selected class="small" role="status" aria-live="polite"><span>${E(this.tr('Zugeordnet:'))}</span> <strong data-rule-sensor-selected-value class="sensor-highlight"></strong></span><button type="button" data-rule-sensor-remove>${E(this.tr('Zuordnung entfernen'))}</button></div><output data-rule-sensor-value class="small" role="status" aria-live="polite" hidden><span>${E(this.tr('Aktueller Wert:'))}</span> <strong data-rule-sensor-value-text class="sensor-highlight"></strong></output><p class="small sub" data-rule-sensor-status role="status" aria-live="polite"></p></section>`;}
@@ -2325,13 +2809,13 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const device=this.data.devices[editor.dataset.deviceId]||{},all=this.reg.sensors||[],deviceId=device.ha_device_id,sensors=all.filter(sensor=>!sensor.disabled&&deviceId&&sensor.device_id===deviceId).sort((a,b)=>(a.name||a.entity_id).localeCompare(b.name||b.entity_id,'de',{sensitivity:'base',numeric:true}));
     const initialId=selected.dataset.selectedId||'',initialUnavailable=Boolean(initialId&&!sensors.some(sensor=>sensor.id===initialId));selected.innerHTML=`<option value="">${E(this.tr('Sensor auswählen'))}</option>`+sensors.map(sensor=>`<option value="${E(sensor.id)}">${E(sensor.name||sensor.entity_id)}${sensor.entity_id&&sensor.name!==sensor.entity_id?' · '+E(sensor.entity_id):''}</option>`).join('');selected.value=sensors.some(sensor=>sensor.id===initialId)?initialId:'';
     const render=()=>{const current=sensors.find(sensor=>sensor.id===selected.value);caption.hidden=!current;captionValue.textContent=current?`${current.name||current.entity_id}${current.entity_id&&current.name!==current.entity_id?' · '+current.entity_id:''}`:'';selected.classList.toggle('sensor-assigned',Boolean(current));remove.hidden=!current;this.updateRuleSensorValue(dialog);
-      status.textContent=!deviceId?'Das Gerät ist keinem Home-Assistant-Gerät zugeordnet.':!sensors.length?'Für dieses Gerät sind keine Sensoren verfügbar.':initialUnavailable?'Der bisherige Sensor ist diesem Gerät nicht zugeordnet.':'';
+      status.textContent=this.tr(!deviceId?'Das Gerät ist keinem Home-Assistant-Gerät zugeordnet.':!sensors.length?'Für dieses Gerät sind keine Sensoren verfügbar.':initialUnavailable?'Der bisherige Sensor ist diesem Gerät nicht zugeordnet.':'');
     };
     selected.onchange=render;remove.onclick=()=>{selected.value='';render();};render();
   }
-  completionDateLabel(value){if(value===this.data.today)return 'Heute';const yesterday=new Date(this.data.today+'T12:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);if(value===yesterday.toISOString().slice(0,10))return 'Gestern';const day=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(value+'T12:00:00Z').getUTCDay()];return day+', '+dateText(value);}
+  completionDateLabel(value){if(value===this.data.today)return 'Heute';const yesterday=new Date(this.data.today+'T12:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);if(value===yesterday.toISOString().slice(0,10))return 'Gestern';if(this.language()!=='de')return new Intl.DateTimeFormat(this.language(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));const day=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(value+'T12:00:00Z').getUTCDay()];return day+', '+dateText(value);}
   completionDateFields(){return `<div class="completion-date-stepper" role="group" aria-label="Erledigungsdatum"><button type="button" data-completion-step="-1" aria-label="Einen Tag früher">−</button><span class="completion-date-picker"><output data-completion-date aria-live="polite">Heute</output><input type="date" data-completion-picker aria-label="Erledigungsdatum im Kalender auswählen" title="Datum im Kalender auswählen" min="1900-01-01" max="${E(this.data.today)}" value="${E(this.data.today)}"></span><button type="button" data-completion-step="1" aria-label="Einen Tag später" disabled>+</button><input type="hidden" name="event_date" value="${E(this.data.today)}"></div>`;}
-  bindCompletionDate(dialog){const group=dialog.querySelector('.completion-date-stepper');if(!group)return;const input=group.querySelector('[name=event_date]'),output=group.querySelector('[data-completion-date]'),picker=group.querySelector('[data-completion-picker]'),plus=group.querySelector('[data-completion-step="1"]'),minus=group.querySelector('[data-completion-step="-1"]');const update=value=>{if(!value||value>this.data.today||value<'1900-01-01'){picker.value=input.value;return;}input.value=picker.value=value;output.textContent=this.completionDateLabel(value);plus.disabled=value>=this.data.today;minus.disabled=value<='1900-01-01';};picker.oninput=picker.onchange=()=>update(picker.value);for(const button of group.querySelectorAll('[data-completion-step]'))button.onclick=()=>{const date=new Date(input.value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+Number(button.dataset.completionStep));update(date.toISOString().slice(0,10));};}
+  bindCompletionDate(dialog){const group=dialog.querySelector('.completion-date-stepper');if(!group)return;const input=group.querySelector('[name=event_date]'),output=group.querySelector('[data-completion-date]'),picker=group.querySelector('[data-completion-picker]'),plus=group.querySelector('[data-completion-step="1"]'),minus=group.querySelector('[data-completion-step="-1"]');const update=value=>{if(!value||value>this.data.today||value<'1900-01-01'){picker.value=input.value;return;}input.value=picker.value=value;output.textContent=this.tr(this.completionDateLabel(value));plus.disabled=value>=this.data.today;minus.disabled=value<='1900-01-01';};picker.oninput=picker.onchange=()=>update(picker.value);for(const button of group.querySelectorAll('[data-completion-step]'))button.onclick=()=>{const date=new Date(input.value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+Number(button.dataset.completionStep));update(date.toISOString().slice(0,10));};}
   bindHaDeviceSearch(dialog){
     const input=dialog.querySelector('[data-ha-device-search]');if(!input)return;
     const selected=dialog.querySelector('[name=ha_device_id]'),caption=dialog.querySelector('[data-ha-device-selected]'),remove=dialog.querySelector('[data-ha-device-remove]'),results=dialog.querySelector('[data-ha-device-results]'),status=dialog.querySelector('[data-ha-device-status]');
@@ -2346,8 +2830,8 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
         linkedArea.closest('label').hidden=!area.disabled;
         linkedArea.value=current?(current.area||this.tr('Kein Bereich')):this.tr('Bereich nicht verfügbar');
       }
-      caption.textContent=selected.value?'Zugeordnet: '+(current?.name||'Bisheriges Gerät (in Home Assistant nicht gefunden)'):'Keine Zuordnung · Manuelles Gerät';remove.hidden=!selected.value;
-      const query=input.value.trim();matches=query?devices.filter(device=>this.searchWordsMatch(query,[device.name,device.manufacturer,device.model,device.area])):[];results.innerHTML=matches.slice(0,15).map(device=>`<button type="button" data-ha-device-choice="${E(device.id)}" aria-pressed="${selected.value===device.id}"><strong>${E(device.name)}</strong>${[device.manufacturer,device.model,device.area].filter(Boolean).length?`<span class="small sub">${[device.manufacturer,device.model,device.area].filter(Boolean).map(E).join(' / ')}</span>`:''}</button>`).join('');status.textContent=!query?'':!matches.length?'Keine passenden Home Assistant Geräte gefunden.':matches.length>15?'15 von '+matches.length+' Geräten. Suche eingrenzen.':'Bitte das passende Gerät auswählen.';
+      caption.textContent=this.tr(selected.value?'Zugeordnet: '+(current?.name||this.tr('Bisheriges Gerät (in Home Assistant nicht gefunden)')):'Keine Zuordnung · Manuelles Gerät');remove.hidden=!selected.value;
+      const query=input.value.trim();matches=query?devices.filter(device=>this.searchWordsMatch(query,[device.name,device.manufacturer,device.model,device.area])):[];results.innerHTML=matches.slice(0,15).map(device=>`<button type="button" data-ha-device-choice="${E(device.id)}" aria-pressed="${selected.value===device.id}"><strong>${E(device.name)}</strong>${[device.manufacturer,device.model,device.area].filter(Boolean).length?`<span class="small sub">${[device.manufacturer,device.model,device.area].filter(Boolean).map(E).join(' / ')}</span>`:''}</button>`).join('');status.textContent=this.tr(!query?'':!matches.length?'Keine passenden Home Assistant Geräte gefunden.':matches.length>15?'15 von '+matches.length+' Geräten. Suche eingrenzen.':'Bitte das passende Gerät auswählen.');
     };
     const choose=id=>{
       const device=devices.find(device=>device.id===id);if(!device)return;
@@ -2365,14 +2849,14 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const input=dialog.querySelector('[data-task-device-search]');if(!input)return;
     const results=dialog.querySelector('[data-task-device-results]'),selected=dialog.querySelector('[name=device_id]'),status=dialog.querySelector('[data-task-device-status]');
     const devices=Object.values(this.data.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device)).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}));let matches=[];
-    const render=()=>{matches=devices.filter(device=>this.searchWordsMatch(input.value,[device.name,device.area,device.manufacturer,device.model]));results.innerHTML=matches.slice(0,15).map(device=>`<button type="button" data-task-device-choice="${E(device.id)}" aria-pressed="${selected.value===device.id}"><strong>${E(device.name)}</strong>${[device.area,device.model].filter(Boolean).length?`<span class="small sub">${[device.area,device.model].filter(Boolean).map(E).join(' / ')}</span>`:''}</button>`).join('');status.textContent=selected.value?'Ausgewählt: '+devices.find(device=>device.id===selected.value).name:!matches.length?'Keine passenden Geräte gefunden.':matches.length>15?'15 von '+matches.length+' Geräten. Suche eingrenzen.':'Bitte ein Gerät auswählen.';};
+    const render=()=>{matches=devices.filter(device=>this.searchWordsMatch(input.value,[device.name,device.area,device.manufacturer,device.model]));results.innerHTML=matches.slice(0,15).map(device=>`<button type="button" data-task-device-choice="${E(device.id)}" aria-pressed="${selected.value===device.id}"><strong>${E(device.name)}</strong>${[device.area,device.model].filter(Boolean).length?`<span class="small sub">${[device.area,device.model].filter(Boolean).map(E).join(' / ')}</span>`:''}</button>`).join('');status.textContent=this.tr(selected.value?'Ausgewählt: '+devices.find(device=>device.id===selected.value).name:!matches.length?'Keine passenden Geräte gefunden.':matches.length>15?'15 von '+matches.length+' Geräten. Suche eingrenzen.':'Bitte ein Gerät auswählen.');};
     const choose=id=>{const device=devices.find(device=>device.id===id);if(!device)return;selected.value=id;input.value=device.name;render();};
     results.onclick=event=>{const button=event.target.closest('[data-task-device-choice]');if(button)choose(button.dataset.taskDeviceChoice);};
     input.oninput=()=>{selected.value='';render();};input.onkeydown=event=>{if(event.key==='ArrowDown'){event.preventDefault();results.querySelector('button')?.focus();}else if(event.key==='Enter'&&!selected.value&&matches.length===1){event.preventDefault();choose(matches[0].id);}};render();
   }
   deviceModeHint(status){return status==='trash'?'Geräte im Papierkorb erscheinen nicht in Aufgaben oder Meldungen. Ihre Historie bleibt wiederherstellbar. Beim Leeren des Papierkorbs werden die Geräte samt Aufgaben und Historie endgültig entfernt.':this.deviceStatusHint(status);}
   deviceStatusHint(status){return status==='trash'?'Beim Speichern wird das Gerät samt Aufgaben und Historie in den Papierkorb verschoben. Es erscheint nicht mehr in Aufgaben oder Meldungen und kann unter Geräte → Papierkorb wiederhergestellt werden.':status==='storage'?'Lagergeräte sind noch vorhanden, aber aktuell nicht im Einsatz. Sie können später wieder aktiviert werden. Automatische Aufgaben und Meldungen sind ausgesetzt.':status==='archive'?'Archivierte Geräte sind dauerhaft ausser Betrieb, zum Beispiel verkauft, entsorgt oder ersetzt. Geräteakte und Historie bleiben erhalten; automatische Aufgaben und Meldungen entfallen.':'';}
-  bindDeviceStatusHint(dialog){const select=dialog.querySelector('[name=device_status]'),hint=dialog.querySelector('[data-device-status-hint]');if(!select||!hint)return;const update=()=>{hint.textContent=this.deviceStatusHint(select.value);hint.hidden=!hint.textContent;};select.oninput=select.onchange=update;update();}
+  bindDeviceStatusHint(dialog){const select=dialog.querySelector('[name=device_status]'),hint=dialog.querySelector('[data-device-status-hint]');if(!select||!hint)return;const update=()=>{hint.textContent=this.tr(this.deviceStatusHint(select.value));hint.hidden=!hint.textContent;};select.oninput=select.onchange=update;update();}
   readDevice(f){
     const status=f.get('device_status')||'active';
     if(!['active','storage','archive','trash'].includes(status))throw Error('Bitte einen gültigen Gerätestatus auswählen.');
@@ -2493,7 +2977,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       const operation_id=operationId();const inventory=this.batteryInventory();
       const type=String(device.battery_type||'').replace(/^\d+\s*[×x]\s*/,'').replace(/^CR123A.*$/i,'CR123A');
       const quantity=device.battery_quantity||Number(String(device.battery_type||'').match(/^(\d+)\s*[×x]/)?.[1]||1);
-      this.modal('Batteriewechsel erfassen',this.completionDateFields()+this.field('battery_type','Verwendeter Batterietyp',type,'text',[['','Batterietyp auswählen'],...inventory.map(row=>[row.type,`${row.type} (Bestand: ${row.quantity})`])])+this.field('battery_quantity','Verwendete Anzahl',quantity,'number')+this.field('note','Beschreibung','Batterien gewechselt','textarea')+this.field('cost','Kosten in '+this.currency()+' (optional)','','number')+'<p class="small">Die verwendete Anzahl wird beim Speichern vom Bestand abgezogen. Negative Bestände zeigen fehlende Mengen an.</p>',
+      this.modal('Batteriewechsel erfassen',this.completionDateFields()+this.field('battery_type','Verwendeter Batterietyp',type,'text',[['','Batterietyp auswählen'],...inventory.map(row=>[row.type,`${row.type} (Bestand: ${row.quantity})`])])+this.field('battery_quantity','Verwendete Anzahl',quantity,'number')+this.field('note','Beschreibung',this.tr('Batterien gewechselt'),'textarea')+this.field('cost','Kosten in '+this.currency()+' (optional)','','number')+'<p class="small">Die verwendete Anzahl wird beim Speichern vom Bestand abgezogen. Negative Bestände zeigen fehlende Mengen an.</p>',
         f=>{const quantity=Number(f.get('battery_quantity'));if(!f.get('battery_type'))throw Error('Bitte den Batterietyp auswählen.');if(!Number.isInteger(quantity)||quantity<1||quantity>1000)throw Error('Bitte eine ganze Anzahl zwischen 1 und 1000 angeben.');return this.change('battery_replacement',{operation_id,value:{device_id:id,event_date:f.get('event_date'),battery_type:f.get('battery_type'),battery_quantity:quantity,note:f.get('note'),cost:f.get('cost')===''?null:Number(f.get('cost'))}});});return;
     }
     if(action==='deletelog'){
@@ -2521,7 +3005,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       const apply=async archive=>{await this.change(archive?'archive_device':'delete_device',archive?{id,date:data.today}:{id,confirmed:true});this.selected=null;this.deviceMode=archive?'archive':'trash';this.body();};
       if(this.archived(device)){this.modal('Gerät entfernen','<p><strong>'+E(device.name)+'</strong></p><p>Das archivierte Gerät in den Papierkorb legen? Beim Leeren des Papierkorbs werden Geräteakte, Aufgaben und Historie endgültig gelöscht.</p>',()=>apply(false),'Entfernen');return;}
       this.modal('In den Papierkorb legen oder archivieren?','<p><strong>'+E(device.name)+'</strong></p><p>Im Archiv bleibt die Geräteakte mit Historie für dauerhaft ausser Betrieb genommene Geräte erhalten. Im Papierkorb wird sie beim Leeren endgültig gelöscht.</p><p class="small sub">Das Gerät erscheint in beiden Fällen nicht mehr in der aktiven Aufgabenliste.</p>',()=>apply(false),'In den Papierkorb legen');
-      const dialog=this.shadowRoot.querySelector('dialog'),archive=document.createElement('button');archive.type='button';archive.textContent='Archivieren';archive.onclick=async()=>{if(this.pending)return;archive.disabled=true;try{await apply(true);}catch(error){dialog.querySelector('.errors').textContent=errorMessage(error);}finally{archive.disabled=false;}};dialog.querySelector('.footer').insertBefore(archive,dialog.querySelector('[type=submit]'));return;
+      const dialog=this.shadowRoot.querySelector('dialog'),archive=document.createElement('button');archive.type='button';archive.textContent=this.tr('Archivieren');archive.onclick=async()=>{if(this.pending)return;archive.disabled=true;try{await apply(true);}catch(error){dialog.querySelector('.errors').textContent=this.tr(errorMessage(error));}finally{archive.disabled=false;}};dialog.querySelector('.footer').insertBefore(archive,dialog.querySelector('[type=submit]'));return;
     }
     if(action==='addeventtype'||action==='editeventtype'){this.modal(action==='addeventtype'?'Ereignisart hinzufügen':'Ereignisart umbenennen',this.field('name','Bezeichnung',id?this.eventTypeLabel(id):''),form=>this.change('save_event_type',{...(id?{id}:{}),name:form.get('name')}));return;}
     if(action==='deleteeventtype'){const count=Object.values(data.logs).filter(log=>log.kind===id&&!log.deleted_at).length;this.modal('Ereignisart entfernen','<p>«'+E(this.eventTypeLabel(id))+'» aus der Auswahl entfernen?</p><p>'+count+' bestehende Einträge behalten diese Ereignisart.</p>',()=>this.change('delete_event_type',{id,confirmed:true}),'Entfernen');return;}

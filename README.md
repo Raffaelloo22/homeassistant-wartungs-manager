@@ -164,7 +164,7 @@ Auf Desktop und Smartphone bleiben dieselben Funktionen verfügbar. Auf dem Smar
 - Ein Administratorenkonto in Home Assistant. Oberfläche und Schnittstelle sind nur für Administratoren zugänglich.
 - Keine Cloud-Anmeldung und kein Abonnement. Auch Geräte ohne Home-Assistant-Zuordnung können erfasst werden.
 
-Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardmässig folgt die Sprache Home Assistant oder dem System; in den regionalen Einstellungen lässt sie sich festlegen. Datumsformat: `dd.mm.yy`; Dezimalzeichen: Punkt. Die Währung für Kosten ist einstellbar. Vorhandene Installationen behalten CHF; eine neue Einrichtung verwendet die Home-Assistant-Währung, sofern vorhanden.
+Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardmässig folgt die Sprache Home Assistant oder dem System; in den regionalen Einstellungen lässt sie sich festlegen. Die Sprachwahl gilt auch für die Bestandsliste als PDF und die Benachrichtigungen. Ohne eigene Sprachwahl verwenden Benachrichtigungen die in Home Assistant konfigurierte Sprache. Datumsformat: `dd.mm.yy`; Dezimalzeichen: Punkt. Die Währung für Kosten ist einstellbar. Vorhandene Installationen behalten CHF; eine neue Einrichtung verwendet die Home-Assistant-Währung, sofern vorhanden.
 
 ## Installation
 

@@ -1,6 +1,6 @@
-# Wartungs-Manager · Qualitätsprüfung vom 12.12.2026
+# Wartungs-Manager · Qualitätsprüfung vom 26.12.2026
 
-Diese Selbstprüfung folgt den [Regeln der Home Assistant Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/rules/). Sie bewertet den lokalen Entwicklungsstand auf Basis von 1.2.26. Die benutzerdefinierte Integration hat dadurch keine offizielle Core-Einstufung. «Entfällt» gilt für den aktuellen Funktionsumfang. Bei eigenen Entitäten, Diensten oder neuen Verbindungen müssen die betreffenden Regeln neu geprüft werden.
+Diese Selbstprüfung folgt den [Regeln der Home Assistant Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/rules/). Sie bewertet den lokalen Entwicklungsstand auf Basis von 1.3.2. Die benutzerdefinierte Integration hat dadurch keine offizielle Core-Einstufung. «Entfällt» gilt für den aktuellen Funktionsumfang. Bei eigenen Entitäten, Diensten oder neuen Verbindungen müssen die betreffenden Regeln neu geprüft werden.
 
 ## Bronze
 
@@ -30,7 +30,7 @@ Diese Selbstprüfung folgt den [Regeln der Home Assistant Integration Quality Sc
 | entity-unavailable, parallel-updates | Entfällt | Keine eigenen Entitätsplattformen. |
 | integration-owner | Erfüllt | manifest.json führt @Raffaelloo22 als Verantwortlichen. |
 | log-when-unavailable, reauthentication-flow | Entfällt | Kein erreichbarkeitsabhängiger Dienst oder Konto. |
-| test-coverage | Lokal erfüllt | Alle neun Module liegen bei der gemessenen Anweisungsabdeckung über 95 %. Die isolierten Tests ersetzen keine offizielle Core-Prüfung. |
+| test-coverage | Lokal gemessen | Jedes Modul liegt lokal über der [Schwelle von 95 %](https://contributors.home-assistant.io/core/quality-scale/test-coverage/), insgesamt 96,45 %. Kein Nachweis für eine vollständige Prüfung im Core-Testsystem. Die isolierten Tests ersetzen keine offizielle Core-Prüfung. |
 
 ## Gold
 
@@ -43,7 +43,7 @@ Diese Selbstprüfung folgt den [Regeln der Home Assistant Integration Quality Sc
 | docs-known-limitations, docs-supported-devices, docs-supported-functions | Erfüllt | README beschreibt manuelle Akten, HA-Verknüpfungen, Sensoren, Berechtigungen und Grenzen. |
 | docs-troubleshooting, docs-use-cases | Erfüllt | README enthält Anwendungsfälle, Diagnose, Wiederherstellung und Support. |
 | entity-category, entity-device-class, entity-disabled-by-default, entity-translations, icon-translations | Entfällt | Keine eigenen Entitäten, Aktionen oder Statistikplattformen. |
-| exception-translations | Teilweise | Beide Speicherfehler beim Start verwenden Übersetzungsschlüssel in DE, EN und FR. Freitextfehler der eigenen WebSocket-Schnittstelle sind separat zu lokalisieren. |
+| exception-translations | Teilweise | Beide Speicherfehler beim Start verwenden Übersetzungsschlüssel in DE, EN und FR. Das Panel übersetzt bekannte WebSocket-Fehler. Für dynamische Ausnahmen und unbekannte Fehler fehlt ein lückenloser Nachweis über HA-Übersetzungsschlüssel. |
 | reconfiguration-flow | Entfällt | Keine konfigurierbaren Verbindungsparameter. |
 | repair-issues | Erfüllt | invalid_storage meldet fehlende oder ungültige Rückfallkopien bei ungültigen Hauptdaten. Der Test prüft Meldung und Aufhebung mit nachgebildeter Issue Registry. |
 
@@ -57,7 +57,7 @@ Diese Selbstprüfung folgt den [Regeln der Home Assistant Integration Quality Sc
 
 ## Nachweise und nächste Arbeiten
 
-- 301 Python-Tests mit `python3 -m coverage run --source=custom_components/ha_wartung -m unittest discover -s tests`. Die lokale Anweisungsabdeckung beträgt gerundet 98 %. __init__.py und engine.py erreichen je 97 %, die übrigen sieben Module 98–100 %. Die Tests laden teilweise einzelne Funktionen per AST. Die Messung umfasst die getrennten Containerläufe nicht.
-- 23 Frontend-Testskripte erfolgreich. Die gemeinsame Weboberfläche wurde mit lokalen Beispieldaten in Chrome bei 320, 390, 760 und 1280 Pixeln in DE, EN und FR geprüft. Die Filter wurden auf den beiden schmalen Breiten ein- und ausgeklappt. Separate native Clients für macOS und iOS liegen hier nicht vor. Keine Gerätetests oder Installation im Haushalt.
-- `scripts/test_ha_lifecycle.py` lief in isolierten HA-Containern mit 2026.11.0 und 2026.11.2. Geprüft wurden unter anderem Einrichtung, Berechtigungen, Reload, Neustart, erneute Einrichtung und der Diagnoseabruf.
-- Die strikte lokale Prüfung ist bei device_copy.py und onboarding.py erfolgreich. Im Gesamtlauf bleiben 386 Meldungen in sieben Modulen einschliesslich fehlender Importinformationen. Als Nächstes Typen für die Datensätze definieren und die strikte Prüfung mit vollständigen HA-Abhängigkeiten wiederholen. Abhängigkeit und Branding vor einer Core-Einreichung belegen.
+- 322 Python-Tests erfolgreich. `coverage run --source=custom_components/ha_wartung -m unittest discover -s tests` erfasst 2774 von 2876 Anweisungen in zehn Modulen. Config Flow 100 %, Bildverarbeitung 100 %, engine.py 95,44 % (941/986). Keine Zweigabdeckung. Einzelne Tests isolieren Funktionen über den Syntaxbaum.
+- 31 Frontend-Testskripte und separater Chromium-Sprachtest mit 49 Szenarien je Sprache und Beispieldaten. Die Weboberfläche ist plattformübergreifend. Separate native Clients für macOS und iOS liegen hier nicht vor.
+- Frühere Lifecycle-Tests mit HA 2026.11.0 und 2026.11.2 sind kein aktueller Nachweis für diesen Stand.
+- `mypy --strict custom_components/ha_wartung` meldet 476 Fehler in acht Dateien einschliesslich fehlender Importinformationen. Prüfung mit vollständiger HA-Typumgebung wiederholen. Abhängigkeit und Branding vor einer Core-Einreichung belegen.

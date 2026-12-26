@@ -36,11 +36,20 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.3.1'
+VERSION = '1.3.2'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
           'measurement_pending':'Messwert ausstehend','ok':'In Ordnung','archived':'Archiviert','on_demand':'Nach Geräteanzeige'}
+
+
+def notification_language(data, hass):
+    saved = data.get('settings', {}).get('language')
+    if saved in ('de', 'en', 'fr'):
+        return saved
+    locale = getattr(getattr(hass, 'config', None), 'language', 'de')
+    lang = str(locale).lower().replace('_', '-').split('-')[0]
+    return lang if lang in ('de', 'en', 'fr') else 'de'
 
 
 def purge_device_image_files(folder):
@@ -256,7 +265,11 @@ class Directory:
                 await self.store.async_save(engine.storage_data(self.data))
                 persistent_notification.async_create(
                     self.hass,
-                    'Daten aus Sicherung wiederhergestellt. Bitte prüfe Geräte und Aufgaben.',
+                    {
+                        'de': 'Daten aus Sicherung wiederhergestellt. Bitte prüfe Geräte und Aufgaben.',
+                        'en': 'Data restored from backup. Check your devices and tasks.',
+                        'fr': 'Données restaurées depuis la sauvegarde. Vérifiez vos appareils et tâches.',
+                    }[notification_language(self.data, self.hass)],
                     title='Wartungs-Manager', notification_id=DOMAIN + '_recovery'
                 )
         self.data.setdefault('settings', {'enabled':False, 'weekday':0, 'time':'09:00'})
@@ -333,7 +346,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='25.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='26.12.26')
         return result
 
     async def commit(self, new):
@@ -374,14 +387,27 @@ class Directory:
     async def digest(self):
         snap = self.snapshot()
         rows = [v for v in snap['views'] if v['status'] in ('planning','overdue','due','soon','measurement_pending')]
-        lines = [f"- **{v['device_name']} – {v['name']}**: {v['label']}"
-                 + (f" (fällig {v['due']})" if v['due'] else '') for v in rows]
+        lang = notification_language(self.data, self.hass)
+        title, due, buy, empty = {
+            'de': ('Wartungsverzeichnis', 'fällig', 'Nachkaufen', 'Keine offenen Wartungsaufgaben.'),
+            'en': ('Maintenance Manager', 'due', 'To buy', 'No open maintenance tasks.'),
+            'fr': ('Gestionnaire de maintenance', 'échéance', 'À acheter', 'Aucune tâche de maintenance en attente.'),
+        }[lang]
+        labels = {
+            'de': STATUS,
+            'en': dict(planning='Schedule', overdue='Overdue', due='Due', soon='Due soon',
+                       measurement_pending='Awaiting reading'),
+            'fr': dict(planning='À planifier', overdue='En retard', due='À faire', soon='Bientôt',
+                       measurement_pending='En attente de mesure'),
+        }[lang]
+        lines = [f"- **{v['device_name']} – {v['name']}**: {labels[v['status']]}"
+                 + (f" ({due} {v['due']})" if v['due'] else '') for v in rows]
         shopping = [s['name'] for s in snap['shopping'].values() if not s.get('done')]
         if shopping:
-            lines += ['', '**Nachkaufen:** ' + ', '.join(shopping)]
+            lines += ['', f'**{buy}:** ' + ', '.join(shopping)]
         persistent_notification.async_create(self.hass,
-            '\n'.join(lines) if lines else 'Keine offenen Wartungsaufgaben.',
-            title='Wartungsverzeichnis', notification_id=DOMAIN + '_weekly')
+            '\n'.join(lines) if lines else empty,
+            title=title, notification_id=DOMAIN + '_weekly')
         return {'tasks':len(rows),'shopping':len(shopping)}
 
     async def tick(self, _now):

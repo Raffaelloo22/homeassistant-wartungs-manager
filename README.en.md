@@ -111,7 +111,7 @@ All screenshots show a fictional household. A new installation starts without de
 
 The **Log** view combines text search with an immediate year filter based on the event date or period. Settings are split into three cards: **Battery warning**, **Home Assistant notification**, and **Regional settings** for currency and language. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
 
-The dashboard has **Tasks**, **Devices**, **Device models**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
+The dashboard has **Tasks**, **Devices**, **Device models**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. Your choice also applies to inventory PDFs and notifications. By default, notifications use the language configured in Home Assistant. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
 
 ## Requirements
 
