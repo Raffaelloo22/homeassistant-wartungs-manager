@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   domain-and-frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -32,6 +32,11 @@ jobs:
           set -euo pipefail
           node --check custom_components/ha_wartung/frontend/panel.js
           for testfile in tests/test_frontend_*.cjs; do node "$testfile"; done
+      - name: Language regression (DE, EN, FR)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/language" --no-save --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/language/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/language/node_modules" node scripts/check_languages.cjs
       - name: Verify Marketplace ZIP
         run: python scripts/package_release.py
       - name: Check whitespace

@@ -68,6 +68,16 @@ class DailyPlan(unittest.IsolatedAsyncioTestCase):
                 await self.obj.process_measurement_targets(self.now)
         self.obj.store.async_save.assert_not_awaited()
 
+    async def test_notification_language(self):
+        self.hass.config.language = 'fr-CH'
+        self.obj.data['shopping']['s'] = dict(name='Filter', done=False)
+        for language, label in (('auto', 'À acheter'), ('en', 'To buy'), ('de', 'Nachkaufen')):
+            self.obj.data.setdefault('settings', {})['language'] = language
+            await self.obj.digest()
+            body = self.wm.persistent_notification.async_create.call_args.args[1]
+            self.assertIn(label, body)
+            self.assertIn('Schloss', body)
+
     async def test_snapshot_and_summary(self):
         self.obj.data['shopping']['s'] = dict(name='Filter', done=False)
         self.assertEqual(await self.obj.digest(), dict(tasks=1, shopping=1))

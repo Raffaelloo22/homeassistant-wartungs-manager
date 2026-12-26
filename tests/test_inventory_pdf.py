@@ -396,3 +396,20 @@ class InventoryPdfEndpoint(DirectoryTestCase):
             with self.assertRaises(ValueError):
                 await ns['execute'](obj, 'inventory_pdf', payload([item(quantity=True)]))
         self.assertEqual(obj.data, before)
+
+
+class InventoryLanguages(unittest.TestCase):
+    def test_localised_headers_counts_and_empty_inventory(self):
+        for lang, title, heading, noun, empty in (
+            ('en', 'Consumables', 'Batteries', 'devices', 'No items'),
+            ('fr', 'Consommables', 'Piles', 'appareils', 'Aucun article'),
+        ):
+            row = item(name='AAA', devices=['Test ' + str(i) for i in range(100)])
+            result = build_inventory_pdf(payload([row], language=lang), WHEN)
+            page = read_pdf(result).pages[0].extract_text()
+            for expected in (title, heading, noun, 'Page 1'):
+                self.assertIn(expected, page)
+            self.assertTrue(result['filename'].startswith(title))
+            self.assertNotIn('Geräte', page)
+            blank = build_inventory_pdf(payload([], language=lang), WHEN)
+            self.assertIn(empty, read_pdf(blank).pages[0].extract_text())
