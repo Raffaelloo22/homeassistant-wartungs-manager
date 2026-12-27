@@ -1,5 +1,12 @@
 # Änderungsverlauf
 
+## 1.4.0
+
+- Die Analyse zeigt verschiebbare Kennzahlen und Diagramme für erledigte Aufgaben und Kosten. Einzelne Jahre zeigen Monatsbalken, «Alle» zeigt den Jahresverlauf als Linien. Beträge werden nur für die Anzeige gerundet.
+- Das Geräteinventar gruppiert nach Kategorie, Hersteller oder Bereich. Kaufpreise und weitere Kosten werden getrennt ausgewiesen. Einzelne Geräte lassen sich ausblenden.
+- Beide Inventare unterstützen verschiebbare Spalten und PDF-Ausgabe. Verbrauchsmaterial zeigt kompaktere Kacheln.
+- Geräte erhalten eine eigene Info-Seite. Filter, Historie, Datenprüfung und Übernahme von Modellangaben wurden überarbeitet.
+
 ## 1.3.2
 
 - Englische und französische Übersetzungen in Ansichten, Formularen, Hinweisen und Fehlermeldungen ergänzt. Batteriehinweise behalten ihre Sprache auch bei Sensoraktualisierungen.

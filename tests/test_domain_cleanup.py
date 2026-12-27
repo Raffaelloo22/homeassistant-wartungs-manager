@@ -21,6 +21,7 @@ class DomainCleanup(unittest.TestCase):
     with self.assertRaisesRegex(ValueError,'Verbrauchsmenge'):validate({'kind':'material','id':'salt','quantity':quantity})
  def test_directory_sanitizer_matches_previous_pipeline(self):
   data={'devices':{'d':{'id':'d','name':'Gerät','notes':'Erhalten','incoming_devices':[{'id':'b'}],'related_devices':[{'id':'b','type':'Steuerung'}],'image_id':'a'*32,'source_ref':'evernote-note:11111111-2222-3333-4444-555555555555'}},'logs':{'l':{'note':'Wartung','source_ref':'alt'}},'settings':{'relationship_types':['Steuerung'],'device_categories':['Licht'],'event_types':{'custom':'Prüfung'}}}
+  data['devices']['b']={'id':'b','name':'B'}
   expected=deepcopy(data);expected['settings'].pop('relationship_types');expected['devices']['d'].pop('incoming_devices');expected['devices']['d']['related_devices']=[{'id':'b'}];expected=engine.remove_evernote_sources(engine.remove_device_images(engine.remove_log_sources(expected)))
   self.assertEqual(engine.sanitize_directory(deepcopy(data)),expected);self.assertEqual(engine.sanitize_directory(deepcopy(expected)),expected)
  def test_backend_default_categories_and_version_are_consistent(self):

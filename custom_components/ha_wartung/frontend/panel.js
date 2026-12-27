@@ -49,8 +49,8 @@ const UI_TRANSLATIONS={
     "Käufe anzeigen":"Show purchases", "Käufe ausblenden":"Hide purchases", "Batteriewarnungen": "Battery warnings", "Anschaffungswert": "Purchase value", "Wartungskosten": "Maintenance costs", "Keine passenden Einträge.": "No matching entries.", "Erfasste Käufe aktiver Geräte": "Recorded purchases of active devices", "Wartungen mit Kosten": "Maintenance entries with costs", "Details schliessen": "Close details",
     "Aktive Geräte": "Active devices", "Jetzt fällige Aufgaben": "Tasks due now", "Nächste 14 Tage": "Next 14 days", "Offene Nachkäufe": "Open purchases",
     "Erledigt heute": "Completed", "Ausreichend": "Sufficient", "Knapp": "Low", "Aufgebraucht": "Out of stock", "Wartungsverzeichnis ist nicht geladen.": "Maintenance directory is not loaded.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Invalid request. Refresh the view.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Could not save the change. Refresh the view.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Data changed. Refresh the view.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "The day has changed. Refresh today’s tasks.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "The selection contains a task that is no longer available.", "Ungültiger Tagesfortschritt.": "Invalid daily progress.", "Nächster Termin": "Next due",
-    'Wartungs-Manager':'Maintenance Manager','Aufgaben':'Tasks','Geräte':'Devices','Verbrauchsmaterial':'Consumables','Log':'Log','Einstellungen':'Settings','Zu erledigen':'To do','Heute erledigen':'Do today','Für heute erledigen':'Mark for today','Heute-Aufgaben auswählen':'Select tasks for today','Noch keine Aufgaben für heute ausgewählt. Wähle unten Aufgaben aus.':'No tasks selected for today. Select tasks below.','Bald fällig':'Due soon','Geplant':'Planned','Nach Geräteanzeige':'When prompted by device','Nachkaufen':'To buy','Aufgabe hinzufügen':'Add task','Erste Schritte':'Getting started','Einführung':'Introduction','Weiter':'Next','Zurück':'Back','Einführung beenden':'Finish introduction','Einführung schliessen':'Close introduction','Import von Home Assistant':'Import from Home Assistant','Home-Assistant-Geräte importieren':'Import Home Assistant devices','Gerät erfassen':'Add a device','Wartungsaufgabe erfassen':'Create a maintenance task','Aufgaben verwalten':'Manage tasks','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'This short guide covers importing devices, adding a device, and creating a maintenance task.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choose device groups, then review the devices to import. Missing device models are created automatically.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Not every device is available in Home Assistant or relevant to the app. Add missing devices here manually.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choose a device and create a task with a suitable due rule. Measurement tasks can complete automatically from new sensor reports.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Here you can see due, upcoming, and planned tasks. Mark tasks for today and record their completion when finished.','Zielwert für Erledigung (≥)':'Completion target (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'A new Home Assistant sensor report at or above the target completes the task automatically.','Nachkauf hinzufügen':'Add purchase request','Gerät oder Aufgabe suchen':'Search device or task','Jetzt':'Now','Bald':'Soon','Alle':'All','Heute':'Today','Gestern':'Yesterday','letzte Woche':'Last week','letzten Monat':'Last month','Anpassungen von':'Changes since','Alle Kategorien':'All categories','Alle Bereiche':'All areas','Kategorie filtern':'Filter category','Bereich':'Area','Kein Bereich':'No area','Bereich nicht verfügbar':'Area unavailable','Jahr filtern':'Filter year','Darstellung':'View','Kacheln':'Cards','Galerie':'Gallery','Geräteansicht':'Device view','Liste':'List','PDF':'PDF','Gerätezuordnung:':'Device assignment:','mit':'with','ohne':'without','Batterien':'Batteries','Weitere Verbrauchsmaterialien':'Other consumables','Batterietyp hinzufügen':'Add battery type','Weiteres Verbrauchsmaterial hinzufügen':'Add consumable','Benötigt für':'Needed by','Geräte anzeigen':'Show devices','Kein aktives Gerät zugeordnet':'No active device assigned','Batterie':'Battery','Stück':'pieces','Bestand ändern':'Change stock','Bearbeiten':'Edit','Entfernen':'Remove','Eingekauft':'Purchased','Speichern':'Save','Abbrechen':'Cancel','Zurück zur Geräteübersicht':'Back to device list','Daten bearbeiten':'Edit details','Neue Aufgabe':'New task','Aufgabe nachtragen':'Record task','Batteriewechsel erfassen':'Record battery change','Duplizieren':'Duplicate','Manuelle Geräteakte':'Manual device record','Kategorie:':'Category:','Historie':'History','Erledigte Aufgaben':'Completed tasks','Keine offenen Aufgaben.':'No open tasks.','Noch keine Einträge.':'No entries yet.','Gerätebestand':'Device status','Aktiv':'Active','Lager':'Storage','Archiv':'Archive','Papierkorb':'Trash','Neues Gerät':'New device','Sammelerfassung von Home Assistant Geräten':'Bulk add Home Assistant devices','Aufgaben':'Tasks','Erledigt':'Complete','Planen':'Plan','Prüfen':'Check','Erfassen':'Record','Überfällig seit':'Overdue since','Fällig':'Due','Status':'Status','Nach Geräteanzeige':'When prompted by device','Keine passenden Aufgaben.':'No matching tasks.','Keine offenen Einkäufe.':'No open purchases.','Keine Aufgaben für diese Auswahl.':'No tasks for this selection.','Vorrat:':'Stock:','Noch kein Verbrauchsmaterial erfasst.':'No consumables added yet.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'No matching items. Adjust the search or assignment filter.','Gerät suchen':'Search device','Gerätename, Bereich oder Modell':'Device name, area, or model','Gerätenamen oder Bereich eingeben.':'Enter a device name or area.','Keine weiteren passenden Geräte gefunden.':'No more matching devices.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Select a category name to view its devices.','Kategorien bearbeiten':'Edit categories','Umbenennen':'Rename','Kategorie hinzufügen':'Add category','Allgemeine Einstellungen':'General settings','Batteriewarnung':'Battery warning','Meldung innerhalb Home Assistant':'Home Assistant notification','Meldung in Home Assistant anzeigen':'Show notification in Home Assistant','Häufigkeit':'Frequency','Täglich':'Daily','Wöchentlich':'Weekly','Monatlich':'Monthly','Lokale Uhrzeit':'Local time','Zeitzone:':'Time zone:','Währung':'Currency','Währung (z. B. CHF, EUR, USD)':'Currency (e.g. CHF, EUR, USD)','Daten exportieren und importieren':'Export and import data','Daten exportieren':'Export data','Daten importieren':'Import data','Daten zurücksetzen':'Reset data','Version':'Version','Erledigung gespeichert.':'Completion saved.','Rückgängig':'Undo','Meldung schliessen':'Dismiss message','Aufgabe':'Task','Termin':'Date','Ohne':'None','Ohne Fälligkeit':'No due date','Fälligkeitsregel':'Due rule','Monate (0 = offen)':'Months (0 = open)','Zusätzliche Tage':'Additional days','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Hinweis / offene Frage':'Note / open question','Verbrauchsmaterial':'Consumables','Notizen':'Notes','Gerätename':'Device name','Hersteller':'Manufacturer','Modell':'Model','Seriennummer':'Serial number','Batterietyp':'Battery type','Anzahl Batterien im Gerät':'Number of batteries in device','Status':'Status','Ereignisart':'Event type','Datum':'Date','Zeitraum':'Period','Menge':'Quantity','Notiz':'Note','Shop-Link':'Shop link','Geräte verknüpfen':'Link devices','Verknüpfte Geräte':'Linked devices','Gerät suchen':'Search devices','Gerät oder Material suchen':'Search device or material','Keine passenden Einträge.':'No matching entries.','Noch keine erledigten Aufträge erfasst.':'No completed tasks recorded yet.','Daten prüfen':'Check data','Prüfung starten':'Run check','Datenprüfung':'Data check','Keine Auffälligkeiten gefunden.':'No issues found.','Keine Wartungsaufgabe':'No maintenance task','Gerät':'Device','Alle Jahre':'All years','Unbekannt':'Unknown','Suchbegriff löschen':'Clear search','Gefilterte Lagerliste als PDF herunterladen':'Download filtered stock list as PDF'
-,'Gerätedossier ansehen':'View device record','Wähle unter «Neues Gerät» ein vorhandenes Modell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».':'If a device is missing from the Home Assistant import, add it manually with “New device.” The form lets you enter its details, category, battery type, and notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'This device record shows its details, tasks, and history. Next, return to the task overview.','Aufgabenübersicht':'Task overview','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'This overview lists due, upcoming, and planned tasks. In the next step, open a task to view its details.','Aufgabe öffnen':'Open a task','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'A sample task is open. Its details are read-only here; select “Next” to return to the guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Tasks for your devices appear here. If there are no tasks yet, you can add one from a device record.'  },
+    'Wartungs-Manager':'Maintenance Manager','Aufgaben':'Tasks','Geräte':'Devices','Verbrauchsmaterial':'Consumables','Log':'Log','Einstellungen':'Settings','Zu erledigen':'To do','Heute erledigen':'Do today','Für heute erledigen':'Mark for today','Heute-Aufgaben auswählen':'Select tasks for today','Noch keine Aufgaben für heute ausgewählt. Wähle unten Aufgaben aus.':'No tasks selected for today. Select tasks below.','Bald fällig':'Due soon','Geplant':'Planned','Nach Geräteanzeige':'When prompted by device','Nachkaufen':'To buy','Aufgabe hinzufügen':'Add task','Erste Schritte':'Getting started','Einführung':'Introduction','Weiter':'Next','Zurück':'Back','Einführung beenden':'Finish introduction','Einführung schliessen':'Close introduction','Import von Home Assistant':'Import from Home Assistant','Home-Assistant-Geräte importieren':'Import Home Assistant devices','Gerät erfassen':'Add a device','Wartungsaufgabe erfassen':'Create a maintenance task','Aufgaben verwalten':'Manage tasks','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'This short guide covers importing devices, adding a device, and creating a maintenance task.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choose device groups, then review the devices to import. Missing device models are created automatically.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Not every device is available in Home Assistant or relevant to the app. Add missing devices here manually.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choose a device and create a task with a suitable due rule. Measurement tasks can complete automatically from new sensor reports.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Here you can see due, upcoming, and planned tasks. Mark tasks for today and record their completion when finished.','Zielwert für Erledigung (≥)':'Completion target (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'A new Home Assistant sensor report at or above the target completes the task automatically.','Nachkauf hinzufügen':'Add purchase request','Gerät oder Aufgabe suchen':'Search device or task','Jetzt':'Now','Bald':'Soon','Alle':'All','Heute':'Today','Gestern':'Yesterday','letzte Woche':'Last week','letzten Monat':'Last month','Anpassungen von':'Changes since','Alle Kategorien':'All categories','Alle Bereiche':'All areas','Kategorie filtern':'Filter category','Bereich':'Area','Kein Bereich':'No area','Bereich nicht verfügbar':'Area unavailable','Jahr filtern':'Filter year','Darstellung':'View','Kacheln':'Cards','Galerie':'Gallery','Geräteansicht':'Device view','Liste':'List','PDF':'PDF','Gerätezuordnung:':'Device assignment:','mit':'with','ohne':'without','Batterien':'Batteries','Weitere Verbrauchsmaterialien':'Other consumables','Batterietyp hinzufügen':'Add battery type','Weiteres Verbrauchsmaterial hinzufügen':'Add consumable','Benötigt für':'Needed by','Geräte anzeigen':'Show devices','Kein aktives Gerät zugeordnet':'No active device assigned','Batterie':'Battery','Stück':'pieces','Bestand ändern':'Change stock','Bearbeiten':'Edit','Entfernen':'Remove','Eingekauft':'Purchased','Speichern':'Save','Abbrechen':'Cancel','Zurück zur Geräteübersicht':'Back to device list','Daten bearbeiten':'Edit details','Neue Aufgabe':'New task','Aufgabe nachtragen':'Record task','Batteriewechsel erfassen':'Record battery change','Duplizieren':'Duplicate','Manuelle Geräteakte':'Manual device record','Kategorie:':'Category:','Historie':'History','Erledigte Aufgaben':'Completed tasks','Keine offenen Aufgaben.':'No open tasks.','Noch keine Einträge.':'No entries yet.','Gerätebestand':'Device status','Aktiv':'Active','Lager':'Storage','Archiv':'Archive','Papierkorb':'Trash','Neues Gerät':'New device','Sammelerfassung von Home Assistant Geräten':'Bulk add Home Assistant devices','Aufgaben':'Tasks','Erledigt':'Complete','Planen':'Plan','Prüfen':'Check','Erfassen':'Record','Überfällig seit':'Overdue since','Fällig':'Due','Status':'Status','Nach Geräteanzeige':'When prompted by device','Keine passenden Aufgaben.':'No matching tasks.','Keine offenen Einkäufe.':'No open purchases.','Keine Aufgaben für diese Auswahl.':'No tasks for this selection.','Vorrat:':'Stock:','Noch kein Verbrauchsmaterial erfasst.':'No consumables added yet.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'No matching items. Adjust the search or assignment filter.','Gerät suchen':'Search device','Gerätename, Bereich oder Typ':'Device name, area, or type','Gerätenamen oder Bereich eingeben.':'Enter a device name or area.','Keine weiteren passenden Geräte gefunden.':'No more matching devices.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Select a category name to view its devices.','Kategorien bearbeiten':'Edit categories','Umbenennen':'Rename','Kategorie hinzufügen':'Add category','Allgemeine Einstellungen':'General settings','Batteriewarnung':'Battery warning','Meldung innerhalb Home Assistant':'Home Assistant notification','Meldung in Home Assistant anzeigen':'Show notification in Home Assistant','Häufigkeit':'Frequency','Täglich':'Daily','Wöchentlich':'Weekly','Monatlich':'Monthly','Lokale Uhrzeit':'Local time','Zeitzone:':'Time zone:','Währung':'Currency','Währung (z. B. CHF, EUR, USD)':'Currency (e.g. CHF, EUR, USD)','Daten exportieren und importieren':'Export and import data','Daten exportieren':'Export data','Daten importieren':'Import data','Daten zurücksetzen':'Reset data','Version':'Version','Erledigung gespeichert.':'Completion saved.','Rückgängig':'Undo','Meldung schliessen':'Dismiss message','Aufgabe':'Task','Termin':'Date','Ohne':'None','Ohne Fälligkeit':'No due date','Fälligkeitsregel':'Due rule','Monate (0 = offen)':'Months (0 = open)','Zusätzliche Tage':'Additional days','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Hinweis / offene Frage':'Note / open question','Verbrauchsmaterial':'Consumables','Notizen':'Notes','Gerätename':'Device name','Hersteller':'Manufacturer','Seriennummer':'Serial number','Batterietyp':'Battery type','Anzahl Batterien im Gerät':'Number of batteries in device','Status':'Status','Ereignisart':'Event type','Datum':'Date','Zeitraum':'Period','Menge':'Quantity','Notiz':'Note','Shop-Link':'Shop link','Geräte verknüpfen':'Link devices','Verknüpfte Geräte':'Linked devices','Gerät suchen':'Search devices','Gerät oder Material suchen':'Search device or material','Keine passenden Einträge.':'No matching entries.','Noch keine erledigten Aufträge erfasst.':'No completed tasks recorded yet.','Daten prüfen':'Check data','Prüfung starten':'Run check','Datenprüfung':'Data check','Keine Auffälligkeiten gefunden.':'No issues found.','Keine Wartungsaufgabe':'No maintenance task','Gerät':'Device','Alle Jahre':'All years','Unbekannt':'Unknown','Suchbegriff löschen':'Clear search','Gefilterte Lagerliste als PDF herunterladen':'Download filtered stock list as PDF'
+,'Gerätedossier ansehen':'View device record','Wähle unter «Neues Gerät» ein vorhandenes Gerätemodell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».':'If a device is missing from the Home Assistant import, add it manually with “New device.” The form lets you enter its details, category, battery type, and notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'This device record shows its details, tasks, and history. Next, return to the task overview.','Aufgabenübersicht':'Task overview','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'This overview lists due, upcoming, and planned tasks. In the next step, open a task to view its details.','Aufgabe öffnen':'Open a task','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'A sample task is open. Its details are read-only here; select “Next” to return to the guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Tasks for your devices appear here. If there are no tasks yet, you can add one from a device record.'  },
   fr:{
     "Daten wurden geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.",
     "Die Daten wurden zwischenzeitlich geändert. Deine Eingaben bleiben erhalten. Verlasse das Feld erneut, um es nochmals zu speichern.": "Les données ont changé. Vos saisies sont conservées. Quittez à nouveau le champ pour enregistrer.",
@@ -59,57 +59,55 @@ const UI_TRANSLATIONS={
     "Käufe anzeigen":"Afficher les achats", "Käufe ausblenden":"Masquer les achats", "Batteriewarnungen": "Alertes de batterie", "Anschaffungswert": "Valeur d’achat", "Wartungskosten": "Frais d’entretien", "Keine passenden Einträge.": "Aucune entrée correspondante.", "Erfasste Käufe aktiver Geräte": "Achats enregistrés des appareils actifs", "Wartungen mit Kosten": "Entretiens avec frais", "Details schliessen": "Fermer les détails",
     "Aktive Geräte": "Appareils actifs", "Jetzt fällige Aufgaben": "Tâches à échéance", "Nächste 14 Tage": "14 prochains jours", "Offene Nachkäufe": "Achats en attente",
     "Erledigt heute": "Terminé", "Ausreichend": "Suffisant", "Knapp": "Stock faible", "Aufgebraucht": "Épuisé", "Wartungsverzeichnis ist nicht geladen.": "Le répertoire de maintenance n’est pas chargé.", "Ungültige Anfrage. Bitte Ansicht aktualisieren.": "Requête incorrecte. Actualisez la vue.", "Änderung konnte nicht gespeichert werden. Bitte aktualisieren.": "Enregistrement impossible. Actualisez la vue.", "Zwischenzeitlich geändert. Bitte Ansicht aktualisieren.": "Les données ont changé. Actualisez la vue.", "Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.": "Le jour a changé. Actualisez la sélection du jour.", "Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.": "La sélection contient une tâche qui n’est plus disponible.", "Ungültiger Tagesfortschritt.": "Progression du jour non valide.", "Nächster Termin": "Prochaine échéance",
-    'Wartungs-Manager':'Gestionnaire de maintenance','Aufgaben':'Tâches','Geräte':'Appareils','Verbrauchsmaterial':'Consommables','Log':'Journal','Einstellungen':'Paramètres','Zu erledigen':'À faire','Bald fällig':'À venir','Geplant':'Prévu','Nach Geräteanzeige':'À la demande de l’appareil','Nachkaufen':'À acheter','Aufgabe hinzufügen':'Ajouter une tâche','Erste Schritte':'Premiers pas','Einführung':'Guide de démarrage','Weiter':'Suivant','Zurück':'Retour','Einführung beenden':'Terminer le guide','Einführung schliessen':'Fermer le guide','Import von Home Assistant':'Importer depuis Home Assistant','Home-Assistant-Geräte importieren':'Importer des appareils Home Assistant','Gerät erfassen':'Ajouter un appareil','Wartungsaufgabe erfassen':'Créer une tâche d’entretien','Aufgaben verwalten':'Gérer les tâches','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'Ce guide présente l’importation, l’ajout d’un appareil et la création d’une tâche d’entretien.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choisissez les groupes, puis vérifiez les appareils à importer. Les modèles manquants sont créés automatiquement.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Tous les appareils ne sont pas disponibles dans Home Assistant ou utiles dans l’application. Ajoutez manuellement les appareils manquants ici.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choisissez un appareil et créez une tâche avec une règle adaptée. Les tâches basées sur une mesure peuvent se terminer automatiquement à partir de nouveaux relevés du capteur.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Vous trouverez ici les tâches échues, à venir et planifiées. Vous pouvez sélectionner les tâches du jour et enregistrer leur réalisation ensuite.','Zielwert für Erledigung (≥)':'Valeur cible de fin (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'Un nouveau relevé Home Assistant atteignant la valeur cible termine automatiquement la tâche.','Nachkauf hinzufügen':'Ajouter une demande d’achat','Gerät oder Aufgabe suchen':'Rechercher un appareil ou une tâche','Jetzt':'Maintenant','Bald':'Bientôt','Alle':'Tout','Heute':'Aujourd’hui','Gestern':'Hier','letzte Woche':'La semaine dernière','letzten Monat':'Le mois dernier','Anpassungen von':'Modifications depuis','Alle Kategorien':'Toutes les catégories','Alle Bereiche':'Toutes les zones','Kategorie filtern':'Filtrer par catégorie','Bereich':'Zone','Kein Bereich':'Aucune zone','Bereich nicht verfügbar':'Zone indisponible','Jahr filtern':'Filtrer par année','Darstellung':'Affichage','Kacheln':'Cartes','Galerie':'Galerie','Geräteansicht':'Vue des appareils','Liste':'Liste','PDF':'PDF','Gerätezuordnung:':'Appareils associés :','mit':'avec','ohne':'sans','Batterien':'Piles','Weitere Verbrauchsmaterialien':'Autres consommables','Batterietyp hinzufügen':'Ajouter un type de pile','Weiteres Verbrauchsmaterial hinzufügen':'Ajouter un consommable','Benötigt für':'Nécessaire pour','Geräte anzeigen':'Afficher les appareils','Kein aktives Gerät zugeordnet':'Aucun appareil actif associé','Batterie':'Pile','Stück':'pièces','Bestand ändern':'Modifier le stock','Bearbeiten':'Modifier','Entfernen':'Retirer','Eingekauft':'Acheté','Speichern':'Enregistrer','Abbrechen':'Annuler','Zurück zur Geräteübersicht':'Retour à la liste des appareils','Daten bearbeiten':'Modifier les détails','Neue Aufgabe':'Nouvelle tâche','Aufgabe nachtragen':'Ajouter une tâche passée','Batteriewechsel erfassen':'Enregistrer le remplacement des piles','Duplizieren':'Dupliquer','Manuelle Geräteakte':'Fiche d’appareil manuelle','Kategorie:':'Catégorie :','Historie':'Historique','Erledigte Aufgaben':'Tâches terminées','Keine offenen Aufgaben.':'Aucune tâche en cours.','Noch keine Einträge.':'Aucune entrée pour le moment.','Gerätebestand':'État des appareils','Aktiv':'Actif','Lager':'Stockage','Archiv':'Archives','Papierkorb':'Corbeille','Neues Gerät':'Nouvel appareil','Sammelerfassung von Home Assistant Geräten':'Ajout groupé d’appareils Home Assistant','Import von Home Assistant':'Importer depuis Home Assistant','Erledigt':'Terminé','Planen':'Planifier','Prüfen':'Vérifier','Erfassen':'Enregistrer','Überfällig seit':'En retard depuis','Fällig':'Échéance','Status':'État','Keine passenden Aufgaben.':'Aucune tâche correspondante.','Keine offenen Einkäufe.':'Aucun achat en attente.','Keine Aufgaben für diese Auswahl.':'Aucune tâche pour cette sélection.','Vorrat:':'Stock :','Noch kein Verbrauchsmaterial erfasst.':'Aucun consommable enregistré.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'Aucun article correspondant. Modifiez la recherche ou le filtre d’association.','Gerät suchen':'Rechercher un appareil','Gerätename, Bereich oder Modell':'Nom, zone ou modèle de l’appareil','Gerätenamen oder Bereich eingeben.':'Saisissez un nom d’appareil ou une zone.','Keine weiteren passenden Geräte gefunden.':'Aucun autre appareil correspondant.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Sélectionnez une catégorie pour afficher ses appareils.','Kategorien bearbeiten':'Modifier les catégories','Umbenennen':'Renommer','Kategorie hinzufügen':'Ajouter une catégorie','Allgemeine Einstellungen':'Paramètres généraux','Batteriewarnung':'Alerte de pile','Meldung innerhalb Home Assistant':'Notification Home Assistant','Meldung in Home Assistant anzeigen':'Afficher une notification dans Home Assistant','Häufigkeit':'Fréquence','Täglich':'Chaque jour','Wöchentlich':'Chaque semaine','Monatlich':'Chaque mois','Lokale Uhrzeit':'Heure locale','Zeitzone:':'Fuseau horaire :','Währung':'Devise','Währung (z. B. CHF, EUR, USD)':'Devise (p. ex. CHF, EUR, USD)','Daten exportieren und importieren':'Exporter et importer les données','Daten exportieren':'Exporter les données','Daten importieren':'Importer les données','Daten zurücksetzen':'Réinitialiser les données','Version':'Version','Erledigung gespeichert.':'Tâche terminée.','Rückgängig':'Annuler','Meldung schliessen':'Fermer le message','Aufgabe':'Tâche','Termin':'Date','Ohne':'Aucune','Ohne Fälligkeit':'Sans échéance','Fälligkeitsregel':'Règle d’échéance','Monate (0 = offen)':'Mois (0 = ouvert)','Zusätzliche Tage':'Jours supplémentaires','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Hinweis / offene Frage':'Note / question ouverte','Notizen':'Notes','Gerätename':'Nom de l’appareil','Hersteller':'Fabricant','Modell':'Modèle','Seriennummer':'Numéro de série','Batterietyp':'Type de pile','Anzahl Batterien im Gerät':'Nombre de piles dans l’appareil','Ereignisart':'Type d’événement','Datum':'Date','Zeitraum':'Période','Menge':'Quantité','Notiz':'Note','Shop-Link':'Lien vers la boutique','Verknüpfte Geräte':'Appareils associés','Keine passenden Einträge.':'Aucune entrée correspondante.','Noch keine erledigten Aufträge erfasst.':'Aucune tâche terminée enregistrée.','Daten prüfen':'Vérifier les données','Prüfung starten':'Lancer la vérification','Datenprüfung':'Contrôle des données','Keine Auffälligkeiten gefunden.':'Aucune anomalie détectée.','Keine Wartungsaufgabe':'Aucune tâche de maintenance','Gerät':'Appareil','Alle Jahre':'Toutes les années','Unbekannt':'Inconnu','Suchbegriff löschen':'Effacer la recherche','Gefilterte Lagerliste als PDF herunterladen':'Télécharger la liste filtrée au format PDF','Gerätedossier ansehen':'Consulter la fiche de l’appareil','Wähle unter «Neues Gerät» ein vorhandenes Modell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».':'Si un appareil manque dans l’import Home Assistant, ajoutez-le manuellement avec « Nouvel appareil ». Le formulaire permet de saisir ses informations, sa catégorie, son type de pile et des notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'Cette fiche présente les informations, les tâches et l’historique de l’appareil. À l’étape suivante, retournez à la liste des tâches.','Aufgabenübersicht':'Liste des tâches','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'Cette liste présente les tâches à faire, à venir et planifiées. À l’étape suivante, ouvrez une tâche pour consulter ses détails.','Aufgabe öffnen':'Ouvrir une tâche','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'Un exemple de tâche est ouvert. Ses informations sont affichées en lecture seule ; sélectionnez « Suivant » pour revenir au guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Les tâches de vos appareils apparaissent ici. Si aucune tâche n’existe encore, vous pouvez en ajouter une depuis la fiche d’un appareil.'
+    'Wartungs-Manager':'Gestionnaire de maintenance','Aufgaben':'Tâches','Geräte':'Appareils','Verbrauchsmaterial':'Consommables','Log':'Journal','Einstellungen':'Paramètres','Zu erledigen':'À faire','Bald fällig':'À venir','Geplant':'Prévu','Nach Geräteanzeige':'À la demande de l’appareil','Nachkaufen':'À acheter','Aufgabe hinzufügen':'Ajouter une tâche','Erste Schritte':'Premiers pas','Einführung':'Guide de démarrage','Weiter':'Suivant','Zurück':'Retour','Einführung beenden':'Terminer le guide','Einführung schliessen':'Fermer le guide','Import von Home Assistant':'Importer depuis Home Assistant','Home-Assistant-Geräte importieren':'Importer des appareils Home Assistant','Gerät erfassen':'Ajouter un appareil','Wartungsaufgabe erfassen':'Créer une tâche d’entretien','Aufgaben verwalten':'Gérer les tâches','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'Ce guide présente l’importation, l’ajout d’un appareil et la création d’une tâche d’entretien.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choisissez les groupes, puis vérifiez les appareils à importer. Les modèles manquants sont créés automatiquement.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Tous les appareils ne sont pas disponibles dans Home Assistant ou utiles dans l’application. Ajoutez manuellement les appareils manquants ici.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choisissez un appareil et créez une tâche avec une règle adaptée. Les tâches basées sur une mesure peuvent se terminer automatiquement à partir de nouveaux relevés du capteur.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Vous trouverez ici les tâches échues, à venir et planifiées. Vous pouvez sélectionner les tâches du jour et enregistrer leur réalisation ensuite.','Zielwert für Erledigung (≥)':'Valeur cible de fin (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'Un nouveau relevé Home Assistant atteignant la valeur cible termine automatiquement la tâche.','Nachkauf hinzufügen':'Ajouter une demande d’achat','Gerät oder Aufgabe suchen':'Rechercher un appareil ou une tâche','Jetzt':'Maintenant','Bald':'Bientôt','Alle':'Tout','Heute':'Aujourd’hui','Gestern':'Hier','letzte Woche':'La semaine dernière','letzten Monat':'Le mois dernier','Anpassungen von':'Modifications depuis','Alle Kategorien':'Toutes les catégories','Alle Bereiche':'Toutes les zones','Kategorie filtern':'Filtrer par catégorie','Bereich':'Zone','Kein Bereich':'Aucune zone','Bereich nicht verfügbar':'Zone indisponible','Jahr filtern':'Filtrer par année','Darstellung':'Affichage','Kacheln':'Cartes','Galerie':'Galerie','Geräteansicht':'Vue des appareils','Liste':'Liste','PDF':'PDF','Gerätezuordnung:':'Appareils associés :','mit':'avec','ohne':'sans','Batterien':'Piles','Weitere Verbrauchsmaterialien':'Autres consommables','Batterietyp hinzufügen':'Ajouter un type de pile','Weiteres Verbrauchsmaterial hinzufügen':'Ajouter un consommable','Benötigt für':'Nécessaire pour','Geräte anzeigen':'Afficher les appareils','Kein aktives Gerät zugeordnet':'Aucun appareil actif associé','Batterie':'Pile','Stück':'pièces','Bestand ändern':'Modifier le stock','Bearbeiten':'Modifier','Entfernen':'Retirer','Eingekauft':'Acheté','Speichern':'Enregistrer','Abbrechen':'Annuler','Zurück zur Geräteübersicht':'Retour à la liste des appareils','Daten bearbeiten':'Modifier les détails','Neue Aufgabe':'Nouvelle tâche','Aufgabe nachtragen':'Ajouter une tâche passée','Batteriewechsel erfassen':'Enregistrer le remplacement des piles','Duplizieren':'Dupliquer','Manuelle Geräteakte':'Fiche d’appareil manuelle','Kategorie:':'Catégorie :','Historie':'Historique','Erledigte Aufgaben':'Tâches terminées','Keine offenen Aufgaben.':'Aucune tâche en cours.','Noch keine Einträge.':'Aucune entrée pour le moment.','Gerätebestand':'État des appareils','Aktiv':'Actif','Lager':'Stockage','Archiv':'Archives','Papierkorb':'Corbeille','Neues Gerät':'Nouvel appareil','Sammelerfassung von Home Assistant Geräten':'Ajout groupé d’appareils Home Assistant','Import von Home Assistant':'Importer depuis Home Assistant','Erledigt':'Terminé','Planen':'Planifier','Prüfen':'Vérifier','Erfassen':'Enregistrer','Überfällig seit':'En retard depuis','Fällig':'Échéance','Status':'État','Keine passenden Aufgaben.':'Aucune tâche correspondante.','Keine offenen Einkäufe.':'Aucun achat en attente.','Keine Aufgaben für diese Auswahl.':'Aucune tâche pour cette sélection.','Vorrat:':'Stock :','Noch kein Verbrauchsmaterial erfasst.':'Aucun consommable enregistré.','Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'Aucun article correspondant. Modifiez la recherche ou le filtre d’association.','Gerät suchen':'Rechercher un appareil','Gerätename, Bereich oder Typ':'Nom, zone ou type de l’appareil','Gerätenamen oder Bereich eingeben.':'Saisissez un nom d’appareil ou une zone.','Keine weiteren passenden Geräte gefunden.':'Aucun autre appareil correspondant.','Auf einen Kategorienamen klicken, um die zugeordneten Geräte anzuzeigen.':'Sélectionnez une catégorie pour afficher ses appareils.','Kategorien bearbeiten':'Modifier les catégories','Umbenennen':'Renommer','Kategorie hinzufügen':'Ajouter une catégorie','Allgemeine Einstellungen':'Paramètres généraux','Batteriewarnung':'Alerte de pile','Meldung innerhalb Home Assistant':'Notification Home Assistant','Meldung in Home Assistant anzeigen':'Afficher une notification dans Home Assistant','Häufigkeit':'Fréquence','Täglich':'Chaque jour','Wöchentlich':'Chaque semaine','Monatlich':'Chaque mois','Lokale Uhrzeit':'Heure locale','Zeitzone:':'Fuseau horaire :','Währung':'Devise','Währung (z. B. CHF, EUR, USD)':'Devise (p. ex. CHF, EUR, USD)','Daten exportieren und importieren':'Exporter et importer les données','Daten exportieren':'Exporter les données','Daten importieren':'Importer les données','Daten zurücksetzen':'Réinitialiser les données','Version':'Version','Erledigung gespeichert.':'Tâche terminée.','Rückgängig':'Annuler','Meldung schliessen':'Fermer le message','Aufgabe':'Tâche','Termin':'Date','Ohne':'Aucune','Ohne Fälligkeit':'Sans échéance','Fälligkeitsregel':'Règle d’échéance','Monate (0 = offen)':'Mois (0 = ouvert)','Zusätzliche Tage':'Jours supplémentaires','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Hinweis / offene Frage':'Note / question ouverte','Notizen':'Notes','Gerätename':'Nom de l’appareil','Hersteller':'Fabricant','Seriennummer':'Numéro de série','Batterietyp':'Type de pile','Anzahl Batterien im Gerät':'Nombre de piles dans l’appareil','Ereignisart':'Type d’événement','Datum':'Date','Zeitraum':'Période','Menge':'Quantité','Notiz':'Note','Shop-Link':'Lien vers la boutique','Verknüpfte Geräte':'Appareils associés','Keine passenden Einträge.':'Aucune entrée correspondante.','Noch keine erledigten Aufträge erfasst.':'Aucune tâche terminée enregistrée.','Daten prüfen':'Vérifier les données','Prüfung starten':'Lancer la vérification','Datenprüfung':'Contrôle des données','Keine Auffälligkeiten gefunden.':'Aucune anomalie détectée.','Keine Wartungsaufgabe':'Aucune tâche de maintenance','Gerät':'Appareil','Alle Jahre':'Toutes les années','Unbekannt':'Inconnu','Suchbegriff löschen':'Effacer la recherche','Gefilterte Lagerliste als PDF herunterladen':'Télécharger la liste filtrée au format PDF','Gerätedossier ansehen':'Consulter la fiche de l’appareil','Wähle unter «Neues Gerät» ein vorhandenes Gerätemodell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».':'Si un appareil manque dans l’import Home Assistant, ajoutez-le manuellement avec « Nouvel appareil ». Le formulaire permet de saisir ses informations, sa catégorie, son type de pile et des notes.','Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'Cette fiche présente les informations, les tâches et l’historique de l’appareil. À l’étape suivante, retournez à la liste des tâches.','Aufgabenübersicht':'Liste des tâches','In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.':'Cette liste présente les tâches à faire, à venir et planifiées. À l’étape suivante, ouvrez une tâche pour consulter ses détails.','Aufgabe öffnen':'Ouvrir une tâche','Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'Un exemple de tâche est ouvert. Ses informations sont affichées en lecture seule ; sélectionnez « Suivant » pour revenir au guide.','Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.':'Les tâches de vos appareils apparaissent ici. Si aucune tâche n’existe encore, vous pouvez en ajouter une depuis la fiche d’un appareil.'
   }
 };
 Object.assign(UI_TRANSLATIONS.en, {
   "Hier findest du deine einzelnen Geräte mit ihren Bereichen, Aufgaben und ihrer Wartungshistorie.": "Find individual devices, their areas, tasks and maintenance history here.",
-  "Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Modell gelten für alle verknüpften Geräte.": "Manage shared details such as photos, categories and battery types. Changes to a model apply to all linked devices.",
+  "Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Gerätemodell gelten für alle verknüpften Geräte.": "Manage shared details such as photos, categories and battery types. Changes to a model apply to all linked devices.",
   "Mein Gerät": "My device",
-  "Modell auswählen": "Select model",
-  "Modellnummer": "Model number",
-  "Wähle ein vorhandenes Modell aus oder lege ein neues an.": "Choose an existing model or create a new one.",
-  "Änderungen an diesem Modell betreffen ein Gerät.": "Changes to this model affect one device.",
-  "Änderungen an diesem Modell betreffen {n} Geräte.": "Changes to this model affect {n} devices.",
-  "Diesem Modell ist noch kein Gerät zugeordnet.": "No devices are linked to this model yet.",
+  "Gerätemodell auswählen": "Select model",
+  "Wähle ein vorhandenes Gerätemodell aus oder lege ein neues an.": "Choose an existing model or create a new one.",
+  "Änderungen an diesem Gerätemodell betreffen ein Gerät.": "Changes to this model affect one device.",
+  "Änderungen an diesem Gerätemodell betreffen {n} Geräte.": "Changes to this model affect {n} devices.",
+  "Diesem Gerätemodell ist noch kein Gerät zugeordnet.": "No devices are linked to this model yet.",
   "Wähle die Gerätegruppen für die Vorschau. Beim Import werden fehlende Gerätemodelle automatisch angelegt.": "Choose device groups to preview. Missing models are created automatically during import.",
   "Bitte mindestens eine Gerätegruppe auswählen.": "Select at least one device group.",
-  "Ungültige Modellzuordnung.": "Invalid model assignment.",
+  "Ungültige Zuordnung zum Gerätemodell.": "Invalid model assignment.",
   "Ungültiges Gerätemodell oder fehlende Bestätigung.": "Invalid device model or missing confirmation.",
   "Ungültige Gerätemodelle.": "Invalid device models.",
   "Kategorie und Batterie werden am Gerätemodell gepflegt.": "Manage the category and battery on the device model."
 });
 Object.assign(UI_TRANSLATIONS.fr, {
   "Hier findest du deine einzelnen Geräte mit ihren Bereichen, Aufgaben und ihrer Wartungshistorie.": "Retrouvez ici vos appareils, leurs zones, leurs tâches et leur historique d’entretien.",
-  "Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Modell gelten für alle verknüpften Geräte.": "Gérez la photo, la catégorie et le type de pile du modèle. Les modifications concernent tous les appareils associés.",
+  "Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Gerätemodell gelten für alle verknüpften Geräte.": "Gérez la photo, la catégorie et le type de pile du modèle. Les modifications concernent tous les appareils associés.",
   "Mein Gerät": "Mon appareil",
-  "Modell auswählen": "Choisir un modèle",
-  "Modellnummer": "Numéro de modèle",
-  "Wähle ein vorhandenes Modell aus oder lege ein neues an.": "Choisissez un modèle existant ou créez-en un.",
-  "Änderungen an diesem Modell betreffen ein Gerät.": "Les modifications de ce modèle concernent un appareil.",
-  "Änderungen an diesem Modell betreffen {n} Geräte.": "Les modifications de ce modèle concernent {n} appareils.",
-  "Diesem Modell ist noch kein Gerät zugeordnet.": "Aucun appareil n’est encore associé à ce modèle.",
+  "Gerätemodell auswählen": "Choisir un modèle",
+  "Wähle ein vorhandenes Gerätemodell aus oder lege ein neues an.": "Choisissez un modèle existant ou créez-en un.",
+  "Änderungen an diesem Gerätemodell betreffen ein Gerät.": "Les modifications de ce modèle concernent un appareil.",
+  "Änderungen an diesem Gerätemodell betreffen {n} Geräte.": "Les modifications de ce modèle concernent {n} appareils.",
+  "Diesem Gerätemodell ist noch kein Gerät zugeordnet.": "Aucun appareil n’est encore associé à ce modèle.",
   "Wähle die Gerätegruppen für die Vorschau. Beim Import werden fehlende Gerätemodelle automatisch angelegt.": "Sélectionnez les groupes à prévisualiser. Les modèles manquants sont créés lors de l’import.",
   "Bitte mindestens eine Gerätegruppe auswählen.": "Sélectionnez au moins un groupe d’appareils.",
-  "Ungültige Modellzuordnung.": "Association de modèle non valide.",
+  "Ungültige Zuordnung zum Gerätemodell.": "Association de modèle non valide.",
   "Ungültiges Gerätemodell oder fehlende Bestätigung.": "Modèle non valide ou confirmation manquante.",
   "Ungültige Gerätemodelle.": "Modèles non valides.",
   "Kategorie und Batterie werden am Gerätemodell gepflegt.": "Modifiez la catégorie et la pile dans le modèle d’appareil."
 });
-Object.assign(UI_TRANSLATIONS.en,{'Gerätemodelle':'Device models','Gerätemodell':'Device model','Neues Gerätemodell':'New device model','Gerätemodell bearbeiten':'Edit device model','Modellname':'Model name','Neu zugeordnete Geräte wechseln zu diesem Modell.':'Newly linked devices switch to this model.','Ungültiger oder doppelter Modellname.':'Invalid or duplicate model name.','Keine Gerätemodelle.':'No device models.'});
-Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodelle':"Modèles d’appareils",'Gerätemodell':"Modèle d’appareil",'Neues Gerätemodell':"Nouveau modèle d’appareil",'Gerätemodell bearbeiten':"Modifier le modèle d’appareil",'Modellname':'Nom du modèle','Neu zugeordnete Geräte wechseln zu diesem Modell.':'Les nouveaux appareils associés passent à ce modèle.','Ungültiger oder doppelter Modellname.':'Nom de modèle invalide ou déjà utilisé.','Keine Gerätemodelle.':'Aucun modèle d’appareil.'});
+Object.assign(UI_TRANSLATIONS.en,{'Gerätemodelle':'Device models','Gerätemodell':'Device model','Neues Gerätemodell':'New device model','Gerätemodell bearbeiten':'Edit device model','Name des Gerätemodells':'Model name','Neu zugeordnete Geräte wechseln zu diesem Gerätemodell.':'Newly linked devices switch to this model.','Der Name des Gerätemodells ist ungültig oder bereits vergeben.':'Invalid or duplicate model name.','Keine Gerätemodelle.':'No device models.'});
+Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodelle':"Modèles d’appareils",'Gerätemodell':"Modèle d’appareil",'Neues Gerätemodell':"Nouveau modèle d’appareil",'Gerätemodell bearbeiten':"Modifier le modèle d’appareil",'Name des Gerätemodells':'Nom du modèle','Neu zugeordnete Geräte wechseln zu diesem Gerätemodell.':'Les nouveaux appareils associés passent à ce modèle.','Der Name des Gerätemodells ist ungültig oder bereits vergeben.':'Nom de modèle invalide ou déjà utilisé.','Keine Gerätemodelle.':'Aucun modèle d’appareil.'});
 Object.assign(UI_TRANSLATIONS.en,{'Bitte das Datum als d.m.yy oder d.m.yyyy eingeben.':'Please enter a date as d.m.yy or d.m.yyyy.','Dieses Datum ist ungültig.':'This date is invalid.'});
 Object.assign(UI_TRANSLATIONS.fr,{'Bitte das Datum als d.m.yy oder d.m.yyyy eingeben.':'Saisissez une date au format j.m.aa ou j.m.aaaa.','Dieses Datum ist ungültig.':'Cette date est invalide.'});
 Object.assign(UI_TRANSLATIONS.en,{
-  'Keine Fälligkeit':'No due date','In Ordnung':'OK','Messwert ausstehend':'Measurement pending','Einplanen':'Plan','Wartungsaufgabe':'Maintenance task','Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen':'Automatically show a battery task below the central threshold (${E(this.batteryThreshold().value)}%)','Helfer für den Batterieschwellenwert':'Battery threshold helper','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Battery tasks appear below 20 percent. Synced with Home Assistant.','Standard: Sprache von Home Assistant oder System.':'Default: follows Home Assistant or system language.','Verwerfe sie':'Discard changes','Währung (z. B. CHF, EUR, USD)':'Currency (e.g. CHF, EUR, USD)','Zuletzt geändert':'Last changed','Bereich unbekannt':'Area unknown','Ohne Kategorie':'Uncategorized','Gerät wurde gespeichert.':'Device saved.','Keine passenden Geräte gefunden.':'No matching devices found.','Alle offenen Aufgaben.':'All open tasks.','Ereignisdatum':'Event date','Ereignisdatum (optional)':'Event date (optional)','Zeitraum (optional)':'Period (optional)','Ereignisart':'Event type','Kosten (optional)':'Cost (optional)','Kosten in':'Cost in','Beschreibung':'Description','Notiz (optional)':'Note (optional)','Quelle (optional)':'Source (optional)','Wartung':'Maintenance','Reparatur':'Repair','Prüfung':'Inspection','Kauf':'Purchase','Installation':'Installation','Batteriewechsel':'Battery replacement','Aufgabe bearbeiten':'Edit task','Aufgabe entfernen':'Remove task','Gerät entfernen':'Remove device','Gerät anlegen':'Add device','Gerätedaten':'Device details','Daten speichern':'Save details','Benötigt für':'Needed by','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less','Nicht nachkaufen':'Do not restock','Nachkaufauftrag erfassen':'Create purchase request','Gewünschte Menge in Stück':'Requested quantity','Notiz':'Note','Material hinzufügen':'Add material','Verbrauchsmaterial hinzufügen':'Add consumable','Shop-Link für Nachkauf':'Purchase shop link','Gerätezuordnung bearbeiten':'Edit device assignments','Änderungen werden beim Verlassen eines Feldes gespeichert.':'Changes save when you leave a field.','Wochentag':'Weekday','Tag im Monat':'Day of month','Benachrichtigung innerhalb von Home Assistant.':'Home Assistant notification.','Löschen':'Delete','Wiederherstellen':'Restore','Endgültig entfernen':'Permanently remove','Im Papierkorb':'In trash','Bestand':'Stock','Verbrauchsmaterial:':'Consumables:','PDF wurde erstellt.':'PDF created.','Gefilterte Lagerliste als PDF herunterladen':'Download filtered stock list as PDF','Gerätenotizen':'Device notes','Verknüpfte Geräte bearbeiten':'Edit linked devices','Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.':'Select devices to link. Changes are applied when you save.','Gerätenamen oder Bereich eingeben.':'Enter a device name or area.','10 von':'10 of','Treffer. Bitte die Suche eingrenzen.':'matches. Refine your search.','Datum unbekannt':'Date unknown','Uhrzeit unbekannt':'Time unknown','Erfasst am':'Recorded on','Weitere Aktionen':'More actions','Hinweise':'Notes','Nächster Termin:':'Next date:','Wird gespeichert …':'Saving …','Gespeichert.':'Saved.','Verwerfen':'Discard','Testmeldung anzeigen':'Show test notification','Sprache':'Language','Deutsch (DE)':'German (DE)','English (EN)':'English (EN)','Français (FR)':'French (FR)','Meldung':'Notification','Allgemeine Einstellungen':'General settings','Die Sprache folgt Home Assistant.':'Language follows Home Assistant.','Automatisch zuordnen':'Assign automatically','Aktuelle Messwerte':'Current readings','Sensor suchen':'Search sensors','Verbrauchsmaterial suchen':'Search consumables','Filter':'Filter','Keine passenden Artikel.':'No matching items.','Material ohne Gerätezuordnung ausblenden':'Hide materials without device assignments','Alle Bereiche':'All areas','Alle Jahre':'All years','Datenprüfung':'Data check','Prüfung starten':'Start check','Noch keine Prüfung durchgeführt.':'No check performed yet.','Daten werden geprüft …':'Checking data …','Geräte und Aufgaben geprüft':'Devices and tasks checked','Wird mit Home Assistant synchronisiert.':'Synced with Home Assistant.'
+  'Keine Fälligkeit':'No due date','In Ordnung':'OK','Messwert ausstehend':'Measurement pending','Einplanen':'Plan','Wartungsaufgabe':'Maintenance task','Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen':'Automatically show a battery task below the central threshold (${E(this.batteryThreshold().value)}%)','Helfer für den Batterieschwellenwert':'Battery threshold helper','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Battery tasks appear below 20 percent. Synced with Home Assistant.','Standard: Sprache von Home Assistant oder System.':'Default: follows Home Assistant or system language.','Verwerfe sie':'Discard changes','Währung (z. B. CHF, EUR, USD)':'Currency (e.g. CHF, EUR, USD)','Zuletzt geändert':'Last changed','Bereich unbekannt':'Area unknown','Ohne Kategorie':'Uncategorized','Gerät wurde gespeichert.':'Device saved.','Keine passenden Geräte gefunden.':'No matching devices found.','Alle offenen Aufgaben.':'All open tasks.','Ereignisdatum':'Event date','Ereignisdatum (optional)':'Event date (optional)','Zeitraum (optional)':'Period (optional)','Ereignisart':'Event type','Kosten (optional)':'Cost (optional)','Kosten in':'Cost in','Beschreibung':'Description','Notiz (optional)':'Note (optional)','Quelle (optional)':'Source (optional)','Wartung':'Maintenance','Reparatur':'Repair','Prüfung':'Inspection','Kauf':'Purchase','Installation':'Installation','Batteriewechsel':'Battery replacement','Aufgabe bearbeiten':'Edit task','Aufgabe entfernen':'Remove task','Gerät entfernen':'Remove device','Gerät anlegen':'Add device','Gerätedaten':'Device details','Daten speichern':'Save details','Benötigt für':'Needed by','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less','Nicht nachkaufen':'Do not restock','Nachkaufauftrag erfassen':'Create purchase request','Gewünschte Menge in Stück':'Requested quantity','Notiz':'Note','Material hinzufügen':'Add material','Verbrauchsmaterial hinzufügen':'Add consumable','Shop-Link für Nachkauf':'Purchase shop link','Gerätezuordnung bearbeiten':'Edit device assignments','Änderungen werden beim Verlassen eines Feldes gespeichert.':'Changes save when you leave a field.','Wochentag':'Weekday','Tag im Monat':'Day of month','Benachrichtigung innerhalb von Home Assistant.':'Home Assistant notification.','Löschen':'Delete','Wiederherstellen':'Restore','Endgültig entfernen':'Permanently remove','Im Papierkorb':'In trash','Bestand':'Stock','Verbrauchsmaterial:':'Consumables:','diese Ansicht als PDF ausgeben':'Export this view as PDF','PDF wurde erstellt.':'PDF created.','Gefilterte Lagerliste als PDF herunterladen':'Download filtered stock list as PDF','Gerätenotizen':'Device notes','Verknüpfte Geräte bearbeiten':'Edit linked devices','Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.':'Select devices to link. Changes are applied when you save.','Gerätenamen oder Bereich eingeben.':'Enter a device name or area.','10 von':'10 of','Treffer. Bitte die Suche eingrenzen.':'matches. Refine your search.','Datum unbekannt':'Date unknown','Uhrzeit unbekannt':'Time unknown','Erfasst am':'Recorded on','Weitere Aktionen':'More actions','Hinweise':'Notes','Nächster Termin:':'Next date:','Wird gespeichert …':'Saving …','Gespeichert.':'Saved.','Verwerfen':'Discard','Testmeldung anzeigen':'Show test notification','Sprache':'Language','Deutsch (DE)':'German (DE)','English (EN)':'English (EN)','Français (FR)':'French (FR)','Meldung':'Notification','Allgemeine Einstellungen':'General settings','Die Sprache folgt Home Assistant.':'Language follows Home Assistant.','Automatisch zuordnen':'Assign automatically','Aktuelle Messwerte':'Current readings','Sensor suchen':'Search sensors','Verbrauchsmaterial suchen':'Search consumables','Filter':'Filter','Keine passenden Artikel.':'No matching items.','Material ohne Gerätezuordnung ausblenden':'Hide materials without device assignments','Alle Bereiche':'All areas','Alle Jahre':'All years','Datenprüfung':'Data check','Prüfung starten':'Start check','Noch keine Prüfung durchgeführt.':'No check performed yet.','Daten werden geprüft …':'Checking data …','Geräte und Aufgaben geprüft':'Devices and tasks checked','Wird mit Home Assistant synchronisiert.':'Synced with Home Assistant.'
 });
 Object.assign(UI_TRANSLATIONS.fr,{
-  'Keine Fälligkeit':'Sans échéance','In Ordnung':'OK','Messwert ausstehend':'Mesure en attente','Einplanen':'Planifier','Wartungsaufgabe':'Tâche de maintenance','Heute erledigen':'À faire aujourd’hui','Für heute erledigen':'Déplacer vers « À faire aujourd’hui »','Heute-Aufgaben auswählen':'Sélectionner les tâches du jour','Noch keine Aufgaben für heute ausgewählt. Wähle unten Aufgaben aus.':'Aucune tâche sélectionnée pour aujourd’hui. Choisissez des tâches ci-dessous.','Helfer für den Batterieschwellenwert':'Assistant du seuil de pile','Standard: Sprache von Home Assistant oder System.':'Par défaut : langue de Home Assistant ou du système.','Bereich unbekannt':'Zone inconnue','Ohne Kategorie':'Sans catégorie','Gerät wurde gespeichert.':'Appareil enregistré.','Keine passenden Geräte gefunden.':'Aucun appareil correspondant.','Ereignisdatum':'Date de l’événement','Ereignisdatum (optional)':'Date de l’événement (facultatif)','Zeitraum (optional)':'Période (facultative)','Ereignisart':'Type d’événement','Kosten (optional)':'Coût (facultatif)','Kosten in':'Coût en','Beschreibung':'Description','Notiz (optional)':'Note (facultative)','Wartung':'Maintenance','Reparatur':'Réparation','Prüfung':'Inspection','Kauf':'Achat','Installation':'Installation','Batteriewechsel':'Remplacement des piles','Aufgabe bearbeiten':'Modifier la tâche','Aufgabe entfernen':'Retirer la tâche','Gerät entfernen':'Retirer l’appareil','Gerät anlegen':'Ajouter un appareil','Gerätedaten':'Détails de l’appareil','Daten speichern':'Enregistrer','Benötigt für':'Nécessaire pour','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité','Nicht nachkaufen':'Ne pas racheter','Nachkaufauftrag erfassen':'Créer une demande d’achat','Gewünschte Menge in Stück':'Quantité souhaitée','Material hinzufügen':'Ajouter un consommable','Verbrauchsmaterial hinzufügen':'Ajouter un consommable','Shop-Link für Nachkauf':'Lien d’achat','Gerätezuordnung bearbeiten':'Modifier les appareils associés','Wochentag':'Jour de la semaine','Tag im Monat':'Jour du mois','Löschen':'Supprimer','Wiederherstellen':'Restaurer','Endgültig entfernen':'Retirer définitivement','Bestand':'Stock','PDF wurde erstellt.':'PDF créé.','Gerätenotizen':'Notes de l’appareil','Verknüpfte Geräte bearbeiten':'Modifier les appareils associés','Datum unbekannt':'Date inconnue','Uhrzeit unbekannt':'Heure inconnue','Erfasst am':'Enregistré le','Weitere Aktionen':'Autres actions','Hinweise':'Notes','Nächster Termin:':'Prochaine date :','Wird gespeichert …':'Enregistrement…','Gespeichert.':'Enregistré.','Verwerfen':'Annuler','Testmeldung anzeigen':'Afficher une notification de test','Sprache':'Langue','Deutsch (DE)':'Allemand (DE)','English (EN)':'Anglais (EN)','Français (FR)':'Français (FR)','Meldung':'Notification','Noch keine Prüfung durchgeführt.':'Aucune vérification effectuée.','Daten werden geprüft …':'Vérification des données…','Wird mit Home Assistant synchronisiert.':'Synchronisé avec Home Assistant.'
+  'Keine Fälligkeit':'Sans échéance','In Ordnung':'OK','Messwert ausstehend':'Mesure en attente','Einplanen':'Planifier','Wartungsaufgabe':'Tâche de maintenance','Heute erledigen':'À faire aujourd’hui','Für heute erledigen':'Déplacer vers « À faire aujourd’hui »','Heute-Aufgaben auswählen':'Sélectionner les tâches du jour','Noch keine Aufgaben für heute ausgewählt. Wähle unten Aufgaben aus.':'Aucune tâche sélectionnée pour aujourd’hui. Choisissez des tâches ci-dessous.','Helfer für den Batterieschwellenwert':'Assistant du seuil de pile','Standard: Sprache von Home Assistant oder System.':'Par défaut : langue de Home Assistant ou du système.','Bereich unbekannt':'Zone inconnue','Ohne Kategorie':'Sans catégorie','Gerät wurde gespeichert.':'Appareil enregistré.','Keine passenden Geräte gefunden.':'Aucun appareil correspondant.','Ereignisdatum':'Date de l’événement','Ereignisdatum (optional)':'Date de l’événement (facultatif)','Zeitraum (optional)':'Période (facultative)','Ereignisart':'Type d’événement','Kosten (optional)':'Coût (facultatif)','Kosten in':'Coût en','Beschreibung':'Description','Notiz (optional)':'Note (facultative)','Wartung':'Maintenance','Reparatur':'Réparation','Prüfung':'Inspection','Kauf':'Achat','Installation':'Installation','Batteriewechsel':'Remplacement des piles','Aufgabe bearbeiten':'Modifier la tâche','Aufgabe entfernen':'Retirer la tâche','Gerät entfernen':'Retirer l’appareil','Gerät anlegen':'Ajouter un appareil','Gerätedaten':'Détails de l’appareil','Daten speichern':'Enregistrer','Benötigt für':'Nécessaire pour','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité','Nicht nachkaufen':'Ne pas racheter','Nachkaufauftrag erfassen':'Créer une demande d’achat','Gewünschte Menge in Stück':'Quantité souhaitée','Material hinzufügen':'Ajouter un consommable','Verbrauchsmaterial hinzufügen':'Ajouter un consommable','Shop-Link für Nachkauf':'Lien d’achat','Gerätezuordnung bearbeiten':'Modifier les appareils associés','Wochentag':'Jour de la semaine','Tag im Monat':'Jour du mois','Löschen':'Supprimer','Wiederherstellen':'Restaurer','Endgültig entfernen':'Retirer définitivement','Bestand':'Stock','diese Ansicht als PDF ausgeben':'Exporter cette vue en PDF','PDF wurde erstellt.':'PDF créé.','Gerätenotizen':'Notes de l’appareil','Verknüpfte Geräte bearbeiten':'Modifier les appareils associés','Datum unbekannt':'Date inconnue','Uhrzeit unbekannt':'Heure inconnue','Erfasst am':'Enregistré le','Weitere Aktionen':'Autres actions','Hinweise':'Notes','Nächster Termin:':'Prochaine date :','Wird gespeichert …':'Enregistrement…','Gespeichert.':'Enregistré.','Verwerfen':'Annuler','Testmeldung anzeigen':'Afficher une notification de test','Sprache':'Langue','Deutsch (DE)':'Allemand (DE)','English (EN)':'Anglais (EN)','Français (FR)':'Français (FR)','Meldung':'Notification','Noch keine Prüfung durchgeführt.':'Aucune vérification effectuée.','Daten werden geprüft …':'Vérification des données…','Wird mit Home Assistant synchronisiert.':'Synchronisé avec Home Assistant.'
 });
 Object.assign(UI_TRANSLATIONS.en,{'Batterie: kein Sensor':'Battery: no sensor','Batterie: unbekannt':'Battery: unknown','Unbekannt':'Unknown','Standard: Sprache von Home Assistant oder System.':'Default: follows Home Assistant or system language.','Geräte dieser Kategorie anzeigen':'Show devices in this category','Keine passende Kategorie':'No matching category','Haushalt':'Household','Heizung':'Heating','Garten':'Garden','Sicherheit':'Security','Zutritt':'Access','Beschattung':'Shading','Licht':'Lighting','Audio und Medien':'Audio and media','Temperatursensoren':'Temperature sensors','Kameras':'Cameras','Buttons':'Buttons','Smart Home':'Smart home'});
 Object.assign(UI_TRANSLATIONS.fr,{'Batterie: kein Sensor':'Pile : aucun capteur','Batterie: unbekannt':'Pile : inconnue','Unbekannt':'Inconnu','Haushalt':'Maison','Heizung':'Chauffage','Garten':'Jardin','Sicherheit':'Sécurité','Zutritt':'Accès','Beschattung':'Stores','Licht':'Éclairage','Audio und Medien':'Audio et médias','Temperatursensoren':'Capteurs de température','Kameras':'Caméras','Buttons':'Boutons','Smart Home':'Maison connectée'});
-Object.assign(UI_TRANSLATIONS.en,{'Internet und WLAN':'Internet and Wi-Fi','Netzwerk & Büro':'Network and office','Fahrzeuge':'Vehicles','Gefahrenmelder':'Safety sensors','Tür- und Fenstermelder':'Door and window sensors','Bewegungsmelder':'Motion sensors','Sensoren':'Sensors','Ohne Kategorie':'Uncategorized','Keine Geräte.':'No devices.','Geräte erfasst.':'devices added.','Aufgaben bearbeiten':'Edit tasks','Aufgabe hinzufügen':'Add task','Erste Schritte':'Getting started','Einführung':'Introduction','Weiter':'Next','Zurück':'Back','Einführung beenden':'Finish introduction','Einführung schliessen':'Close introduction','Import von Home Assistant':'Import from Home Assistant','Home-Assistant-Geräte importieren':'Import Home Assistant devices','Gerät erfassen':'Add a device','Wartungsaufgabe erfassen':'Create a maintenance task','Aufgaben verwalten':'Manage tasks','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'This short guide covers importing devices, adding a device, and creating a maintenance task.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choose device groups, then review the devices to import. Missing device models are created automatically.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Not every device is available in Home Assistant or relevant to the app. Add missing devices here manually.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choose a device and create a task with a suitable due rule. Measurement tasks can complete automatically from new sensor reports.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Here you can see due, upcoming, and planned tasks. Mark tasks for today and record their completion when finished.','Zielwert für Erledigung (≥)':'Completion target (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'A new Home Assistant sensor report at or above the target completes the task automatically.','Verbrauch:':'Usage:','Vorrat:':'Stock:','Keine offenen Aufgaben.':'No open tasks.','Keine offenen Einkäufe.':'No open purchases.','Im Archiv':'In archive','Nach Geräteanzeige':'When prompted by device','Hilfe zu den Fälligkeitsregeln':'Help with due rules','Fälligkeitsregeln erklären':'Explain due rules','Wartungsrotation':'Maintenance rotation','Jährliche Saison':'Annual season','Messwert':'Measurement','Planen':'Plan','Erfassen':'Record','Abbrechen':'Cancel','Wiederholen':'Repeat','Keine Wartungsaufgabe':'No maintenance task','Gerät nicht verknüpft':'Device not linked','Gerät in Home Assistant':'Device in Home Assistant','Zuordnung entfernen':'Remove assignment','Gerätename, Hersteller, Modell oder Bereich suchen':'Search device name, manufacturer, model, or area','Home Assistant Geräte':'Home Assistant devices','Daten exportieren und importieren':'Export and import data','Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.':'Save all maintenance data as a JSON file or restore it from a file: devices including archive and trash, tasks, history, consumables, and settings.','Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.':'Reset devices, tasks, history, and consumables. Categories, event types, and general settings are kept.','Kategorien':'Categories','Ereignisarten':'Event types','Entfernen':'Remove','Umbenennen':'Rename','Kategorien bearbeiten':'Edit categories','Ereignisarten bearbeiten':'Edit event types','Daten werden geprüft …':'Checking data …','Noch keine Prüfung durchgeführt.':'No check performed yet.','Daten seit der Prüfung geändert. Bitte erneut prüfen.':'Data has changed since the check. Please run it again.','Batterietyp noch offen':'Battery type needed','Bitte die Suche eingrenzen.':'Please refine the search.','Verknüpfte Geräte':'Linked devices','Manuelle Geräteakte':'Manual device record','Aktiv':'Active','Lager':'Storage','Archiv':'Archive','Papierkorb':'Trash','Keine passenden Geräte im Papierkorb.':'No matching devices in trash.','Der Papierkorb ist leer.':'The trash is empty.'});
-Object.assign(UI_TRANSLATIONS.fr,{'Internet und WLAN':'Internet et Wi-Fi','Netzwerk & Büro':'Réseau et bureau','Fahrzeuge':'Véhicules','Gefahrenmelder':'Détecteurs de danger','Tür- und Fenstermelder':'Détecteurs de portes et fenêtres','Bewegungsmelder':'Détecteurs de mouvement','Sensoren':'Capteurs','Keine Geräte.':'Aucun appareil.','Geräte erfasst.':'appareils ajoutés.','Aufgabe hinzufügen':'Ajouter une tâche','Erste Schritte':'Premiers pas','Einführung':'Guide de démarrage','Weiter':'Suivant','Zurück':'Retour','Einführung beenden':'Terminer le guide','Einführung schliessen':'Fermer le guide','Import von Home Assistant':'Importer depuis Home Assistant','Home-Assistant-Geräte importieren':'Importer des appareils Home Assistant','Gerät erfassen':'Ajouter un appareil','Wartungsaufgabe erfassen':'Créer une tâche d’entretien','Aufgaben verwalten':'Gérer les tâches','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'Ce guide présente l’importation, l’ajout d’un appareil et la création d’une tâche d’entretien.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choisissez les groupes, puis vérifiez les appareils à importer. Les modèles manquants sont créés automatiquement.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Tous les appareils ne sont pas disponibles dans Home Assistant ou utiles dans l’application. Ajoutez manuellement les appareils manquants ici.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choisissez un appareil et créez une tâche avec une règle adaptée. Les tâches basées sur une mesure peuvent se terminer automatiquement à partir de nouveaux relevés du capteur.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Vous trouverez ici les tâches échues, à venir et planifiées. Vous pouvez sélectionner les tâches du jour et enregistrer leur réalisation ensuite.','Zielwert für Erledigung (≥)':'Valeur cible de fin (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'Un nouveau relevé Home Assistant atteignant la valeur cible termine automatiquement la tâche.','Verbrauch:':'Utilisation :','Vorrat:':'Stock :','Keine offenen Aufgaben.':'Aucune tâche en cours.','Keine offenen Einkäufe.':'Aucun achat en attente.','Hilfe zu den Fälligkeitsregeln':'Aide sur les règles d’échéance','Fälligkeitsregeln erklären':'Expliquer les règles d’échéance','Wartungsrotation':'Rotation de maintenance','Jährliche Saison':'Saison annuelle','Messwert':'Mesure','Erfassen':'Enregistrer','Abbrechen':'Annuler','Keine Wartungsaufgabe':'Aucune tâche de maintenance','Gerät in Home Assistant':'Appareil dans Home Assistant','Zuordnung entfernen':'Retirer l’association','Gerätename, Hersteller, Modell oder Bereich suchen':'Rechercher un nom, fabricant, modèle ou une zone','Kategorien':'Catégories','Ereignisarten':'Types d’événement','Kategorien bearbeiten':'Modifier les catégories','Ereignisarten bearbeiten':'Modifier les types d’événement','Daten werden geprüft …':'Vérification des données…','Noch keine Prüfung durchgeführt.':'Aucune vérification effectuée.','Batterietyp noch offen':'Type de pile à définir','Bitte die Suche eingrenzen.':'Veuillez préciser la recherche.','Manuelle Geräteakte':'Fiche manuelle','Keine passenden Geräte im Papierkorb.':'Aucun appareil correspondant dans la corbeille.','Der Papierkorb ist leer.':'La corbeille est vide.'});
+Object.assign(UI_TRANSLATIONS.en,{'Internet und WLAN':'Internet and Wi-Fi','Netzwerk & Büro':'Network and office','Fahrzeuge':'Vehicles','Gefahrenmelder':'Safety sensors','Tür- und Fenstermelder':'Door and window sensors','Bewegungsmelder':'Motion sensors','Sensoren':'Sensors','Ohne Kategorie':'Uncategorized','Keine Geräte.':'No devices.','Geräte erfasst.':'devices added.','Aufgaben bearbeiten':'Edit tasks','Aufgabe hinzufügen':'Add task','Erste Schritte':'Getting started','Einführung':'Introduction','Weiter':'Next','Zurück':'Back','Einführung beenden':'Finish introduction','Einführung schliessen':'Close introduction','Import von Home Assistant':'Import from Home Assistant','Home-Assistant-Geräte importieren':'Import Home Assistant devices','Gerät erfassen':'Add a device','Wartungsaufgabe erfassen':'Create a maintenance task','Aufgaben verwalten':'Manage tasks','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'This short guide covers importing devices, adding a device, and creating a maintenance task.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choose device groups, then review the devices to import. Missing device models are created automatically.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Not every device is available in Home Assistant or relevant to the app. Add missing devices here manually.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choose a device and create a task with a suitable due rule. Measurement tasks can complete automatically from new sensor reports.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Here you can see due, upcoming, and planned tasks. Mark tasks for today and record their completion when finished.','Zielwert für Erledigung (≥)':'Completion target (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'A new Home Assistant sensor report at or above the target completes the task automatically.','Verbrauch:':'Usage:','Vorrat:':'Stock:','Keine offenen Aufgaben.':'No open tasks.','Keine offenen Einkäufe.':'No open purchases.','Im Archiv':'In archive','Nach Geräteanzeige':'When prompted by device','Hilfe zu den Fälligkeitsregeln':'Help with due rules','Fälligkeitsregeln erklären':'Explain due rules','Wartungsrotation':'Maintenance rotation','Jährliche Saison':'Annual season','Messwert':'Measurement','Planen':'Plan','Erfassen':'Record','Abbrechen':'Cancel','Wiederholen':'Repeat','Keine Wartungsaufgabe':'No maintenance task','Gerät nicht verknüpft':'Device not linked','Gerät in Home Assistant':'Device in Home Assistant','Zuordnung entfernen':'Remove assignment','Gerätename, Hersteller, Typ oder Bereich suchen':'Search device name, manufacturer, type, or area','Home Assistant Geräte':'Home Assistant devices','Daten exportieren und importieren':'Export and import data','Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.':'Save all maintenance data as a JSON file or restore it from a file: devices including archive and trash, tasks, history, consumables, and settings.','Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.':'Reset devices, tasks, history, and consumables. Categories, event types, and general settings are kept.','Kategorien':'Categories','Ereignisarten':'Event types','Entfernen':'Remove','Umbenennen':'Rename','Kategorien bearbeiten':'Edit categories','Ereignisarten bearbeiten':'Edit event types','Daten werden geprüft …':'Checking data …','Noch keine Prüfung durchgeführt.':'No check performed yet.','Daten seit der Prüfung geändert. Bitte erneut prüfen.':'Data has changed since the check. Please run it again.','Batterietyp noch offen':'Battery type needed','Bitte die Suche eingrenzen.':'Please refine the search.','Verknüpfte Geräte':'Linked devices','Manuelle Geräteakte':'Manual device record','Aktiv':'Active','Lager':'Storage','Archiv':'Archive','Papierkorb':'Trash','Keine passenden Geräte im Papierkorb.':'No matching devices in trash.','Der Papierkorb ist leer.':'The trash is empty.'});
+Object.assign(UI_TRANSLATIONS.fr,{'Internet und WLAN':'Internet et Wi-Fi','Netzwerk & Büro':'Réseau et bureau','Fahrzeuge':'Véhicules','Gefahrenmelder':'Détecteurs de danger','Tür- und Fenstermelder':'Détecteurs de portes et fenêtres','Bewegungsmelder':'Détecteurs de mouvement','Sensoren':'Capteurs','Keine Geräte.':'Aucun appareil.','Geräte erfasst.':'appareils ajoutés.','Aufgabe hinzufügen':'Ajouter une tâche','Erste Schritte':'Premiers pas','Einführung':'Guide de démarrage','Weiter':'Suivant','Zurück':'Retour','Einführung beenden':'Terminer le guide','Einführung schliessen':'Fermer le guide','Import von Home Assistant':'Importer depuis Home Assistant','Home-Assistant-Geräte importieren':'Importer des appareils Home Assistant','Gerät erfassen':'Ajouter un appareil','Wartungsaufgabe erfassen':'Créer une tâche d’entretien','Aufgaben verwalten':'Gérer les tâches','Die kurze Einführung zeigt Import, Geräteerfassung und das Anlegen einer Wartungsaufgabe.':'Ce guide présente l’importation, l’ajout d’un appareil et la création d’une tâche d’entretien.',"Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.":"Choisissez les groupes, puis vérifiez les appareils à importer. Les modèles manquants sont créés automatiquement.",'Nicht jedes Gerät ist in Home Assistant vorhanden oder für die App geeignet. Ergänze fehlende Geräte hier manuell.':'Tous les appareils ne sont pas disponibles dans Home Assistant ou utiles dans l’application. Ajoutez manuellement les appareils manquants ici.','Wähle ein Gerät und lege eine Aufgabe mit passender Fälligkeitsregel an. Messwert-Aufgaben können sich anhand neuer Sensorberichte automatisch erledigen.':'Choisissez un appareil et créez une tâche avec une règle adaptée. Les tâches basées sur une mesure peuvent se terminer automatiquement à partir de nouveaux relevés du capteur.','Hier findest du fällige, bald fällige und geplante Aufgaben. Du kannst Aufgaben für heute vormerken und ihre Erledigung später dokumentieren.':'Vous trouverez ici les tâches échues, à venir et planifiées. Vous pouvez sélectionner les tâches du jour et enregistrer leur réalisation ensuite.','Zielwert für Erledigung (≥)':'Valeur cible de fin (≥)','Ein neuer Home-Assistant-Messwert am Zielwert erledigt die Aufgabe automatisch.':'Un nouveau relevé Home Assistant atteignant la valeur cible termine automatiquement la tâche.','Verbrauch:':'Utilisation :','Vorrat:':'Stock :','Keine offenen Aufgaben.':'Aucune tâche en cours.','Keine offenen Einkäufe.':'Aucun achat en attente.','Hilfe zu den Fälligkeitsregeln':'Aide sur les règles d’échéance','Fälligkeitsregeln erklären':'Expliquer les règles d’échéance','Wartungsrotation':'Rotation de maintenance','Jährliche Saison':'Saison annuelle','Messwert':'Mesure','Erfassen':'Enregistrer','Abbrechen':'Annuler','Keine Wartungsaufgabe':'Aucune tâche de maintenance','Gerät in Home Assistant':'Appareil dans Home Assistant','Zuordnung entfernen':'Retirer l’association','Gerätename, Hersteller, Typ oder Bereich suchen':'Rechercher un nom, fabricant, type ou une zone','Kategorien':'Catégories','Ereignisarten':'Types d’événement','Kategorien bearbeiten':'Modifier les catégories','Ereignisarten bearbeiten':'Modifier les types d’événement','Daten werden geprüft …':'Vérification des données…','Noch keine Prüfung durchgeführt.':'Aucune vérification effectuée.','Batterietyp noch offen':'Type de pile à définir','Bitte die Suche eingrenzen.':'Veuillez préciser la recherche.','Manuelle Geräteakte':'Fiche manuelle','Keine passenden Geräte im Papierkorb.':'Aucun appareil correspondant dans la corbeille.','Der Papierkorb ist leer.':'La corbeille est vide.'});
 Object.assign(UI_TRANSLATIONS.en,{'Akku-Batterie':'Rechargeable battery','Info-Seite (optional)':'Info page (optional)','Info-Seite öffnen':'Open info page','Plantermin':'Planned date','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Nach Erledigung folgt der nächste Schritt ab dem tatsächlichen Datum. Am Ende beginnt die Reihenfolge erneut.':'After completion, the next step is scheduled from the actual completion date. The sequence restarts after the final step.','Verwendet den von Home Assistant gemeldeten Sensorwert. Unbekannte oder nicht verfügbare Werte erscheinen als «Messwert ausstehend». Ein neuer Sensorbericht am Zielwert erledigt die zuvor fällige Aufgabe automatisch.':'Uses the sensor value reported by Home Assistant. Unknown or unavailable values appear as “measurement pending.” A new sensor report at the target automatically completes the task once it is due.'});
 Object.assign(UI_TRANSLATIONS.fr,{'Akku-Batterie':'Pile rechargeable','Info-Seite (optional)':'Page d’information (facultatif)','Info-Seite öffnen':'Ouvrir la page d’information','Plantermin':'Date prévue','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Nach Erledigung folgt der nächste Schritt ab dem tatsächlichen Datum. Am Ende beginnt die Reihenfolge erneut.':'Après la réalisation, l’étape suivante est planifiée à partir de la date effective. La séquence recommence après la dernière étape.','Verwendet den von Home Assistant gemeldeten Sensorwert. Unbekannte oder nicht verfügbare Werte erscheinen als «Messwert ausstehend». Ein neuer Sensorbericht am Zielwert erledigt die zuvor fällige Aufgabe automatisch.':'Utilise la valeur du capteur transmise par Home Assistant. Les valeurs inconnues ou indisponibles apparaissent comme « mesure en attente ». Une nouvelle mesure atteignant la valeur cible termine automatiquement la tâche une fois celle-ci échue.'});
 Object.assign(UI_TRANSLATIONS.en,{'Schwellenwert-Helfer anlegen':'Create threshold helper','Der Helfer wird nur angelegt, wenn du die Schaltfläche unten betätigst.':'The helper is created only when you press the button below.','Der vorhandene Wert bleibt erhalten.':'The existing value is preserved.','Helfer angelegt. Home Assistant aktualisiert die Anzeige.':'Helper created. Home Assistant is updating the display.','Der Helfer ist bereits vorhanden. Home Assistant aktualisiert die Anzeige.':'The helper already exists. Home Assistant is updating the display.','Helfer wird angelegt …':'Creating helper …','Bitte wähle zuerst den Standardhelfer aus, um ihn anzulegen.':'Select the default helper first to create it.'});
@@ -149,15 +147,15 @@ Object.assign(UI_TRANSLATIONS.fr,{
   'Die Einführung führt vom Home-Assistant-Import über die Gerätemodelle, das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.':'Le guide présente l’importation Home Assistant, les modèles d’appareils, la fiche d’un appareil, la création d’une tâche d’entretien pour une pile, puis les consommables, le journal et les paramètres. Il se termine sur la liste des appareils.'
 });
 Object.assign(UI_TRANSLATIONS.en,{
-  'Regionale Einstellungen':'Regional settings','Sprache & Währung':'Language & currency','Helfer für den Batterieschwellenwert':'Battery threshold helper','Standard: Batterien Schwellwert':'Default: battery threshold','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less','Akku-Batterie':'Rechargeable battery','Nicht nachkaufen':'Do not restock','Bestand in Stück':'Stock quantity','Batterietyp':'Battery type','Batterietyp (z. B. CR2025)':'Battery type (e.g. CR2025)','Notizen':'Notes','Shop-Link (optional)':'Shop link (optional)','Benötigt für':'Needed by','Gerät suchen':'Search devices','Gerätename, Bereich oder Modell':'Device name, area, or model','Keine weiteren passenden Geräte gefunden.':'No more matching devices found.','Keine passenden Geräte gefunden.':'No matching devices found.','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Battery tasks appear below 20 percent. Synced with Home Assistant.','Schwellenwert-Helfer nicht verfügbar. Ersatzwert: 20 %. Bearbeiten ist erst wieder möglich, wenn der Helfer verfügbar ist.':'Battery threshold helper unavailable. Using 20% as a fallback. Editing will be available again when the helper is available.','Verlasse das Feld, um die geänderte Helfer-Auswahl zu speichern, oder verwirf sie. Der Schieberegler bleibt bis dahin gesperrt.':'Leave the field to save the helper selection, or discard the change. The slider stays locked until then.','Währungsänderungen ändern die Anzeige, rechnen vorhandene Beträge aber nicht um.':'Changing the currency changes how amounts are displayed; existing amounts are not converted.','Ein vorhandener Helfer behält seinen Wert; der Standardhelfer wird nur nach deiner Bestätigung angelegt.':'An existing helper keeps its value. The default helper is created only after you confirm.','Standard: Sprache von Home Assistant oder System.':'Default: follows the Home Assistant or system language.','Wochentag':'Weekday','Tag im Monat':'Day of month','Montag':'Monday','Dienstag':'Tuesday','Mittwoch':'Wednesday','Donnerstag':'Thursday','Freitag':'Friday','Samstag':'Saturday','Sonntag':'Sunday','In kürzeren Monaten wird die Meldung am letzten Tag des Monats angezeigt.':'In shorter months, the notification is sent on the last day of the month.','Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.':'The notification appears in Home Assistant.','Zeitzone:':'Time zone:','Fälligkeitsregel':'Due rule','Plantermin':'Planned date','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Aufgabe':'Task','Hinweis / offene Frage':'Note / open question','Verbrauchsmaterial':'Consumables','Bei Erledigung Bestand reduzieren':'Reduce stock when completed','Batterietyp oder Material suchen':'Search battery type or material','Kein Verbrauchsmaterial':'No consumable','Bitte einen Batterietyp angeben.':'Enter a battery type.','Bitte einen gültigen Anfangsbestand angeben.':'Enter a valid initial stock quantity.','Bitte einen ganzzahligen Bestand angeben.':'Enter a whole-number stock quantity.','Bitte eine gültige Nachkauf-Schwelle eingeben.':'Enter a valid restock threshold.','Dieser Batterietyp existiert bereits. Bitte den Bestand ändern.':'This battery type already exists. Change its stock instead.','Bitte einen gültigen Shop-Link mit http:// oder https:// ohne Zugangsdaten eingeben.':'Enter a valid shop link starting with http:// or https:// and without credentials.'
+  'Regionale Einstellungen':'Regional settings','Sprache & Währung':'Language & currency','Helfer für den Batterieschwellenwert':'Battery threshold helper','Standard: Batterien Schwellwert':'Default: battery threshold','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less','Akku-Batterie':'Rechargeable battery','Nicht nachkaufen':'Do not restock','Bestand in Stück':'Stock quantity','Batterietyp':'Battery type','Batterietyp (z. B. CR2025)':'Battery type (e.g. CR2025)','Notizen':'Notes','Shop-Link (optional)':'Shop link (optional)','Benötigt für':'Needed by','Gerät suchen':'Search devices','Gerätename, Bereich oder Typ':'Device name, area, or type','Keine weiteren passenden Geräte gefunden.':'No more matching devices found.','Keine passenden Geräte gefunden.':'No matching devices found.','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Battery tasks appear below 20 percent. Synced with Home Assistant.','Schwellenwert-Helfer nicht verfügbar. Ersatzwert: 20 %. Bearbeiten ist erst wieder möglich, wenn der Helfer verfügbar ist.':'Battery threshold helper unavailable. Using 20% as a fallback. Editing will be available again when the helper is available.','Verlasse das Feld, um die geänderte Helfer-Auswahl zu speichern, oder verwirf sie. Der Schieberegler bleibt bis dahin gesperrt.':'Leave the field to save the helper selection, or discard the change. The slider stays locked until then.','Währungsänderungen ändern die Anzeige, rechnen vorhandene Beträge aber nicht um.':'Changing the currency changes how amounts are displayed; existing amounts are not converted.','Ein vorhandener Helfer behält seinen Wert; der Standardhelfer wird nur nach deiner Bestätigung angelegt.':'An existing helper keeps its value. The default helper is created only after you confirm.','Standard: Sprache von Home Assistant oder System.':'Default: follows the Home Assistant or system language.','Wochentag':'Weekday','Tag im Monat':'Day of month','Montag':'Monday','Dienstag':'Tuesday','Mittwoch':'Wednesday','Donnerstag':'Thursday','Freitag':'Friday','Samstag':'Saturday','Sonntag':'Sunday','In kürzeren Monaten wird die Meldung am letzten Tag des Monats angezeigt.':'In shorter months, the notification is sent on the last day of the month.','Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.':'The notification appears in Home Assistant.','Zeitzone:':'Time zone:','Fälligkeitsregel':'Due rule','Plantermin':'Planned date','Einmalige Aufgabe an diesem Datum.':'One-off task on this date.','Aufgabe':'Task','Hinweis / offene Frage':'Note / open question','Verbrauchsmaterial':'Consumables','Bei Erledigung Bestand reduzieren':'Reduce stock when completed','Batterietyp oder Material suchen':'Search battery type or material','Kein Verbrauchsmaterial':'No consumable','Bitte einen Batterietyp angeben.':'Enter a battery type.','Bitte einen gültigen Anfangsbestand angeben.':'Enter a valid initial stock quantity.','Bitte einen ganzzahligen Bestand angeben.':'Enter a whole-number stock quantity.','Bitte eine gültige Nachkauf-Schwelle eingeben.':'Enter a valid restock threshold.','Dieser Batterietyp existiert bereits. Bitte den Bestand ändern.':'This battery type already exists. Change its stock instead.','Bitte einen gültigen Shop-Link mit http:// oder https:// ohne Zugangsdaten eingeben.':'Enter a valid shop link starting with http:// or https:// and without credentials.'
 });
 Object.assign(UI_TRANSLATIONS.fr,{
-  'Regionale Einstellungen':'Paramètres régionaux','Sprache & Währung':'Langue et devise','Helfer für den Batterieschwellenwert':'Curseur du seuil de pile','Standard: Batterien Schwellwert':'Valeur par défaut : seuil des piles','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité','Akku-Batterie':'Pile rechargeable','Nicht nachkaufen':'Ne pas racheter','Bestand in Stück':'Stock en unités','Batterietyp':'Type de pile','Batterietyp (z. B. CR2025)':'Type de pile (p. ex. CR2025)','Notizen':'Notes','Shop-Link (optional)':'Lien vers la boutique (facultatif)','Benötigt für':'Nécessaire pour','Gerät suchen':'Rechercher des appareils','Gerätename, Bereich oder Modell':'Nom, zone ou modèle de l’appareil','Keine weiteren passenden Geräte gefunden.':'Aucun autre appareil correspondant.','Keine passenden Geräte gefunden.':'Aucun appareil correspondant.','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Les tâches de pile apparaissent sous 20 %. Synchronisé avec Home Assistant.','Schwellenwert-Helfer nicht verfügbar. Ersatzwert: 20 %. Bearbeiten ist erst wieder möglich, wenn der Helfer verfügbar ist.':'Curseur de seuil indisponible. Valeur de remplacement : 20 %. La modification sera possible lorsque le curseur sera disponible.','Verlasse das Feld, um die geänderte Helfer-Auswahl zu speichern, oder verwirf sie. Der Schieberegler bleibt bis dahin gesperrt.':'Quittez le champ pour enregistrer le curseur sélectionné ou annulez la modification. Le curseur reste verrouillé jusque-là.','Währungsänderungen ändern die Anzeige, rechnen vorhandene Beträge aber nicht um.':'Le changement de devise modifie l’affichage, mais ne convertit pas les montants existants.','Ein vorhandener Helfer behält seinen Wert; der Standardhelfer wird nur nach deiner Bestätigung angelegt.':'Un curseur existant conserve sa valeur. Le curseur par défaut est créé uniquement après confirmation.','Standard: Sprache von Home Assistant oder System.':'Par défaut : suit la langue de Home Assistant ou du système.','Wochentag':'Jour de la semaine','Tag im Monat':'Jour du mois','Montag':'Lundi','Dienstag':'Mardi','Mittwoch':'Mercredi','Donnerstag':'Jeudi','Freitag':'Vendredi','Samstag':'Samedi','Sonntag':'Dimanche','In kürzeren Monaten wird die Meldung am letzten Tag des Monats angezeigt.':'Lors des mois plus courts, la notification est envoyée le dernier jour du mois.','Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.':'La notification apparaît dans Home Assistant.','Zeitzone:':'Fuseau horaire :','Fälligkeitsregel':'Règle d’échéance','Plantermin':'Date prévue','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Aufgabe':'Tâche','Hinweis / offene Frage':'Note / question ouverte','Verbrauchsmaterial':'Consommables','Bei Erledigung Bestand reduzieren':'Réduire le stock à la fin de la tâche','Batterietyp oder Material suchen':'Rechercher un type de pile ou un consommable','Kein Verbrauchsmaterial':'Aucun consommable','Bitte einen Batterietyp angeben.':'Saisissez un type de pile.','Bitte einen gültigen Anfangsbestand angeben.':'Saisissez un stock initial valide.','Bitte einen ganzzahligen Bestand angeben.':'Saisissez un stock entier.','Bitte eine gültige Nachkauf-Schwelle eingeben.':'Saisissez un seuil de réapprovisionnement valide.','Dieser Batterietyp existiert bereits. Bitte den Bestand ändern.':'Ce type de pile existe déjà. Modifiez plutôt son stock.','Bitte einen gültigen Shop-Link mit http:// oder https:// ohne Zugangsdaten eingeben.':'Saisissez un lien de boutique valide commençant par http:// ou https:// et sans identifiants.'
+  'Regionale Einstellungen':'Paramètres régionaux','Sprache & Währung':'Langue et devise','Helfer für den Batterieschwellenwert':'Curseur du seuil de pile','Standard: Batterien Schwellwert':'Valeur par défaut : seuil des piles','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité','Akku-Batterie':'Pile rechargeable','Nicht nachkaufen':'Ne pas racheter','Bestand in Stück':'Stock en unités','Batterietyp':'Type de pile','Batterietyp (z. B. CR2025)':'Type de pile (p. ex. CR2025)','Notizen':'Notes','Shop-Link (optional)':'Lien vers la boutique (facultatif)','Benötigt für':'Nécessaire pour','Gerät suchen':'Rechercher des appareils','Gerätename, Bereich oder Typ':'Nom, zone ou type de l’appareil','Keine weiteren passenden Geräte gefunden.':'Aucun autre appareil correspondant.','Keine passenden Geräte gefunden.':'Aucun appareil correspondant.','Batterieaufgaben erscheinen unter 20 Prozent. Wird mit Home Assistant synchronisiert.':'Les tâches de pile apparaissent sous 20 %. Synchronisé avec Home Assistant.','Schwellenwert-Helfer nicht verfügbar. Ersatzwert: 20 %. Bearbeiten ist erst wieder möglich, wenn der Helfer verfügbar ist.':'Curseur de seuil indisponible. Valeur de remplacement : 20 %. La modification sera possible lorsque le curseur sera disponible.','Verlasse das Feld, um die geänderte Helfer-Auswahl zu speichern, oder verwirf sie. Der Schieberegler bleibt bis dahin gesperrt.':'Quittez le champ pour enregistrer le curseur sélectionné ou annulez la modification. Le curseur reste verrouillé jusque-là.','Währungsänderungen ändern die Anzeige, rechnen vorhandene Beträge aber nicht um.':'Le changement de devise modifie l’affichage, mais ne convertit pas les montants existants.','Ein vorhandener Helfer behält seinen Wert; der Standardhelfer wird nur nach deiner Bestätigung angelegt.':'Un curseur existant conserve sa valeur. Le curseur par défaut est créé uniquement après confirmation.','Standard: Sprache von Home Assistant oder System.':'Par défaut : suit la langue de Home Assistant ou du système.','Wochentag':'Jour de la semaine','Tag im Monat':'Jour du mois','Montag':'Lundi','Dienstag':'Mardi','Mittwoch':'Mercredi','Donnerstag':'Jeudi','Freitag':'Vendredi','Samstag':'Samedi','Sonntag':'Dimanche','In kürzeren Monaten wird die Meldung am letzten Tag des Monats angezeigt.':'Lors des mois plus courts, la notification est envoyée le dernier jour du mois.','Die Meldung erscheint als Benachrichtigung innerhalb von Home Assistant.':'La notification apparaît dans Home Assistant.','Zeitzone:':'Fuseau horaire :','Fälligkeitsregel':'Règle d’échéance','Plantermin':'Date prévue','Einmalige Aufgabe an diesem Datum.':'Tâche ponctuelle à cette date.','Aufgabe':'Tâche','Hinweis / offene Frage':'Note / question ouverte','Verbrauchsmaterial':'Consommables','Bei Erledigung Bestand reduzieren':'Réduire le stock à la fin de la tâche','Batterietyp oder Material suchen':'Rechercher un type de pile ou un consommable','Kein Verbrauchsmaterial':'Aucun consommable','Bitte einen Batterietyp angeben.':'Saisissez un type de pile.','Bitte einen gültigen Anfangsbestand angeben.':'Saisissez un stock initial valide.','Bitte einen ganzzahligen Bestand angeben.':'Saisissez un stock entier.','Bitte eine gültige Nachkauf-Schwelle eingeben.':'Saisissez un seuil de réapprovisionnement valide.','Dieser Batterietyp existiert bereits. Bitte den Bestand ändern.':'Ce type de pile existe déjà. Modifiez plutôt son stock.','Bitte einen gültigen Shop-Link mit http:// oder https:// ohne Zugangsdaten eingeben.':'Saisissez un lien de boutique valide commençant par http:// ou https:// et sans identifiants.'
 });
 Object.assign(UI_TRANSLATIONS.en,{'Batteriestand':'Battery level','Bild vergrössern':'Enlarge photo','letzter Woche':'Last week','letztem Monat':'Last month','Gerät bearbeiten':'Edit device'});
 Object.assign(UI_TRANSLATIONS.fr,{'Batteriestand':'Niveau de batterie','Bild vergrössern':'Agrandir la photo','letzter Woche':'La semaine dernière','letztem Monat':'Le mois dernier','Gerät bearbeiten':'Modifier l’appareil'});
-Object.assign(UI_TRANSLATIONS.en,{'Kategorie':'Category','Info-Seite (optional)':'Info page (optional)','Menge (Batterien: Anzahl aus Gerät)':'Quantity (batteries: amount from device)','Verbrauchsmenge pro Erledigung':'Amount used per completion','Erster / einmaliger Plantermin':'First or one-off planned date','Alternativ nur erster Planmonat':'Alternatively, first month only','Reihenfolge (ein Arbeitsschritt pro Zeile)':'Order (one step per line)','Monate zwischen den Arbeiten':'Months between steps','Erster Plantermin':'First planned date','Kalendermonat':'Calendar month','Kalendertag':'Calendar day','Erster Saisonzyklus (Jahr)':'First seasonal cycle (year)','Termin am nächstgelegenen Wochentag zum Kalendertag':'Nearest weekday to the calendar day','Fällig unter':'Due below','Zuordnung zum Saisonzyklus':'Seasonal cycle','Neue Messung bestätigen (optional)':'Confirm new measurement (optional)','Bezeichnung':'Name','Einheit (z. B. Säcke, kg, Stück)':'Unit (e.g. bags, kg, pieces)','Aktueller Bestand (leer = unbekannt)':'Current stock (leave blank if unknown)','Verwendeter Batterietyp':'Battery type used','Verwendete Anzahl':'Quantity used','Beschreibung':'Description','Ereignisdatum (optional)':'Event date (optional)','Zeitraum, falls genaues Datum unbekannt':'Period, if the exact date is unknown','Ereignis':'Event','Ereignisdatum':'Event date','Name':'Name','Gewünschte Menge':'Requested quantity','Einheit':'Unit','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Type DATEN ZURÜCKSETZEN to confirm','Gerätename':'Device name','Hersteller':'Manufacturer','Modell':'Model','Seriennummer':'Serial number','Status':'Status','Anzahl Batterien im Gerät':'Number of batteries in device','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less'});
-Object.assign(UI_TRANSLATIONS.fr,{'Kategorie':'Catégorie','Info-Seite (optional)':'Page d’information (facultatif)','Menge (Batterien: Anzahl aus Gerät)':'Quantité (piles : nombre indiqué pour l’appareil)','Verbrauchsmenge pro Erledigung':'Quantité consommée par réalisation','Erster / einmaliger Plantermin':'Première date prévue ou date unique','Alternativ nur erster Planmonat':'Autre possibilité : premier mois uniquement','Reihenfolge (ein Arbeitsschritt pro Zeile)':'Ordre (une étape par ligne)','Monate zwischen den Arbeiten':'Mois entre les étapes','Erster Plantermin':'Première date prévue','Kalendermonat':'Mois du calendrier','Kalendertag':'Jour du calendrier','Erster Saisonzyklus (Jahr)':'Premier cycle saisonnier (année)','Termin am nächstgelegenen Wochentag zum Kalendertag':'Jour de semaine le plus proche de la date choisie','Fällig unter':'Échéance sous','Zuordnung zum Saisonzyklus':'Cycle saisonnier','Neue Messung bestätigen (optional)':'Confirmer une nouvelle mesure (facultatif)','Bezeichnung':'Nom','Einheit (z. B. Säcke, kg, Stück)':'Unité (p. ex. sacs, kg, unités)','Aktueller Bestand (leer = unbekannt)':'Stock actuel (laisser vide s’il est inconnu)','Verwendeter Batterietyp':'Type de pile utilisé','Verwendete Anzahl':'Quantité utilisée','Beschreibung':'Description','Ereignisdatum (optional)':'Date de l’événement (facultatif)','Zeitraum, falls genaues Datum unbekannt':'Période si la date exacte est inconnue','Ereignis':'Événement','Ereignisdatum':'Date de l’événement','Name':'Nom','Gewünschte Menge':'Quantité souhaitée','Einheit':'Unité','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Saisissez DATEN ZURÜCKSETZEN pour confirmer','Gerätename':'Nom de l’appareil','Hersteller':'Fabricant','Modell':'Modèle','Seriennummer':'Numéro de série','Status':'État','Anzahl Batterien im Gerät':'Nombre de piles dans l’appareil','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité'});
+Object.assign(UI_TRANSLATIONS.en,{'Kategorie':'Category','Info-Seite (optional)':'Info page (optional)','Menge (Batterien: Anzahl aus Gerät)':'Quantity (batteries: amount from device)','Verbrauchsmenge pro Erledigung':'Amount used per completion','Erster / einmaliger Plantermin':'First or one-off planned date','Alternativ nur erster Planmonat':'Alternatively, first month only','Reihenfolge (ein Arbeitsschritt pro Zeile)':'Order (one step per line)','Monate zwischen den Arbeiten':'Months between steps','Erster Plantermin':'First planned date','Kalendermonat':'Calendar month','Kalendertag':'Calendar day','Erster Saisonzyklus (Jahr)':'First seasonal cycle (year)','Termin am nächstgelegenen Wochentag zum Kalendertag':'Nearest weekday to the calendar day','Fällig unter':'Due below','Zuordnung zum Saisonzyklus':'Seasonal cycle','Neue Messung bestätigen (optional)':'Confirm new measurement (optional)','Bezeichnung':'Name','Einheit (z. B. Säcke, kg, Stück)':'Unit (e.g. bags, kg, pieces)','Aktueller Bestand (leer = unbekannt)':'Current stock (leave blank if unknown)','Verwendeter Batterietyp':'Battery type used','Verwendete Anzahl':'Quantity used','Beschreibung':'Description','Ereignisdatum (optional)':'Event date (optional)','Zeitraum, falls genaues Datum unbekannt':'Period, if the exact date is unknown','Ereignis':'Event','Ereignisdatum':'Event date','Name':'Name','Gewünschte Menge':'Requested quantity','Einheit':'Unit','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Type DATEN ZURÜCKSETZEN to confirm','Gerätename':'Device name','Hersteller':'Manufacturer','Seriennummer':'Serial number','Status':'Status','Anzahl Batterien im Gerät':'Number of batteries in device','Nachkaufen bei diesem Bestand oder weniger':'Restock at this quantity or less'});
+Object.assign(UI_TRANSLATIONS.fr,{'Kategorie':'Catégorie','Info-Seite (optional)':'Page d’information (facultatif)','Menge (Batterien: Anzahl aus Gerät)':'Quantité (piles : nombre indiqué pour l’appareil)','Verbrauchsmenge pro Erledigung':'Quantité consommée par réalisation','Erster / einmaliger Plantermin':'Première date prévue ou date unique','Alternativ nur erster Planmonat':'Autre possibilité : premier mois uniquement','Reihenfolge (ein Arbeitsschritt pro Zeile)':'Ordre (une étape par ligne)','Monate zwischen den Arbeiten':'Mois entre les étapes','Erster Plantermin':'Première date prévue','Kalendermonat':'Mois du calendrier','Kalendertag':'Jour du calendrier','Erster Saisonzyklus (Jahr)':'Premier cycle saisonnier (année)','Termin am nächstgelegenen Wochentag zum Kalendertag':'Jour de semaine le plus proche de la date choisie','Fällig unter':'Échéance sous','Zuordnung zum Saisonzyklus':'Cycle saisonnier','Neue Messung bestätigen (optional)':'Confirmer une nouvelle mesure (facultatif)','Bezeichnung':'Nom','Einheit (z. B. Säcke, kg, Stück)':'Unité (p. ex. sacs, kg, unités)','Aktueller Bestand (leer = unbekannt)':'Stock actuel (laisser vide s’il est inconnu)','Verwendeter Batterietyp':'Type de pile utilisé','Verwendete Anzahl':'Quantité utilisée','Beschreibung':'Description','Ereignisdatum (optional)':'Date de l’événement (facultatif)','Zeitraum, falls genaues Datum unbekannt':'Période si la date exacte est inconnue','Ereignis':'Événement','Ereignisdatum':'Date de l’événement','Name':'Nom','Gewünschte Menge':'Quantité souhaitée','Einheit':'Unité','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Saisissez DATEN ZURÜCKSETZEN pour confirmer','Gerätename':'Nom de l’appareil','Hersteller':'Fabricant','Seriennummer':'Numéro de série','Status':'État','Anzahl Batterien im Gerät':'Nombre de piles dans l’appareil','Nachkaufen bei diesem Bestand oder weniger':'Racheter à partir de cette quantité'});
 Object.assign(UI_TRANSLATIONS.en,{'Sammelerfassung · Gerätegruppen':'Bulk capture · device groups','Sammelerfassung · Vorschau':'Bulk capture · preview','Gerät duplizieren':'Duplicate device','Erledigung erfassen':'Record completion','Batterieaufgabe entfernen':'Remove battery task','Verbrauchsmaterial entfernen':'Remove consumable','Batterietyp entfernen':'Remove battery type','Batteriebestand ändern':'Change battery stock','Historieneintrag entfernen':'Remove history entry','Historieneintrag bearbeiten':'Edit history entry','In den Papierkorb legen oder archivieren?':'Move to trash or archive?','Ereignisart entfernen':'Remove event type','Kategorie entfernen':'Remove category','Kategorie umbenennen':'Rename category','Papierkorb endgültig leeren':'Empty trash permanently','Gerät endgültig entfernen':'Permanently remove device','Nachkaufauftrag entfernen':'Remove purchase request','Nachkaufauftrag bearbeiten':'Edit purchase request','Einkauf erfassen':'Record purchase','Datenimport bestätigen':'Confirm data import','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Type DATEN ZURÜCKSETZEN to confirm','Alle Geräte-, Aufgaben- und Verbrauchsmaterialdaten werden endgültig gelöscht. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.':'All device, task, and consumable data will be permanently deleted. Categories, event types, and general settings will be kept.','Gelöscht werden alle Geräte inklusive Lager, Archiv und Papierkorb, Aufgaben, Historie, Nachkaufaufträge, Batterietypen und weiteres Verbrauchsmaterial mit Beständen, Nachkaufgrenzen und Notizen. Auch Geräteverknüpfungen, Materialzuordnungen, Importzuordnungen, Buchungsdaten und die interne Rückfallkopie werden entfernt.':'This deletes every device, including storage, archive, and trash; tasks, history, purchase requests, battery types, and other consumables with their stock, restock thresholds, and notes. Device links, material assignments, import mappings, stock transactions, and the internal recovery copy are also removed.','Erhalten bleiben Kategorien und Ereignisarten mit Bezeichnungen und Reihenfolge sowie übrige Einstellungen wie Wochenmeldung und Batterieschwellenwert. Die Integration mit Design und Symbol, alle Home-Assistant-Geräte, Helfer, Entitäten und Automationen, Originalnotizen in Evernote und bereits heruntergeladene Exportdateien bleiben unverändert.':'Categories and event types, including their names and order, remain, as do other settings such as the weekly notification and battery threshold. The integration, its design and icon, all Home Assistant devices, helpers, entities and automations, original Evernote notes, and downloaded exports remain unchanged.','Diese Aktion kann in der App nicht rückgängig gemacht werden. Exportiere vorher deine Daten, wenn du sie wiederherstellen möchtest.':'This action cannot be undone in the app. Export your data first if you may need to restore it.','Ich möchte die genannten Geräte-, Aufgaben- und Verbrauchsmaterialdaten endgültig löschen':'I want to permanently delete the listed device, task, and consumable data','Bitte die Warnung bestätigen und DATEN ZURÜCKSETZEN exakt eingeben.':'Confirm the warning and enter DATEN ZURÜCKSETZEN exactly.'});
 Object.assign(UI_TRANSLATIONS.fr,{'Sammelerfassung · Gerätegruppen':'Ajout groupé · groupes d’appareils','Sammelerfassung · Vorschau':'Ajout groupé · aperçu','Gerät duplizieren':'Dupliquer l’appareil','Erledigung erfassen':'Enregistrer la réalisation','Batterieaufgabe entfernen':'Retirer la tâche de pile','Verbrauchsmaterial entfernen':'Retirer le consommable','Batterietyp entfernen':'Retirer le type de pile','Batteriebestand ändern':'Modifier le stock de piles','Historieneintrag entfernen':'Retirer l’entrée d’historique','Historieneintrag bearbeiten':'Modifier l’entrée d’historique','In den Papierkorb legen oder archivieren?':'Mettre à la corbeille ou archiver ?','Ereignisart entfernen':'Retirer le type d’événement','Kategorie entfernen':'Retirer la catégorie','Kategorie umbenennen':'Renommer la catégorie','Papierkorb endgültig leeren':'Vider définitivement la corbeille','Gerät endgültig entfernen':'Retirer définitivement l’appareil','Nachkaufauftrag entfernen':'Retirer la demande d’achat','Nachkaufauftrag bearbeiten':'Modifier la demande d’achat','Einkauf erfassen':'Enregistrer un achat','Datenimport bestätigen':'Confirmer l’importation des données','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben':'Saisissez DATEN ZURÜCKSETZEN pour confirmer','Alle Geräte-, Aufgaben- und Verbrauchsmaterialdaten werden endgültig gelöscht. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.':'Toutes les données des appareils, des tâches et des consommables seront définitivement supprimées. Les catégories, les types d’événements et les paramètres généraux seront conservés.','Gelöscht werden alle Geräte inklusive Lager, Archiv und Papierkorb, Aufgaben, Historie, Nachkaufaufträge, Batterietypen und weiteres Verbrauchsmaterial mit Beständen, Nachkaufgrenzen und Notizen. Auch Geräteverknüpfungen, Materialzuordnungen, Importzuordnungen, Buchungsdaten und die interne Rückfallkopie werden entfernt.':'Cette action supprime tous les appareils, y compris ceux du stock, des archives et de la corbeille, ainsi que les tâches, l’historique, les demandes d’achat, les types de piles et les autres consommables avec leur stock, leurs seuils et leurs notes. Les liens entre appareils, les associations de consommables, les correspondances d’importation, les mouvements de stock et la copie de récupération interne seront aussi supprimés.','Erhalten bleiben Kategorien und Ereignisarten mit Bezeichnungen und Reihenfolge sowie übrige Einstellungen wie Wochenmeldung und Batterieschwellenwert. Die Integration mit Design und Symbol, alle Home-Assistant-Geräte, Helfer, Entitäten und Automationen, Originalnotizen in Evernote und bereits heruntergeladene Exportdateien bleiben unverändert.':'Les catégories et les types d’événements, avec leurs noms et leur ordre, seront conservés, ainsi que les autres paramètres comme la notification hebdomadaire et le seuil des piles. L’intégration, son design et son icône, tous les appareils, assistants, entités et automatisations Home Assistant, les notes Evernote originales et les exports déjà téléchargés resteront inchangés.','Diese Aktion kann in der App nicht rückgängig gemacht werden. Exportiere vorher deine Daten, wenn du sie wiederherstellen möchtest.':'Cette action ne peut pas être annulée dans l’application. Exportez vos données avant de continuer si vous souhaitez pouvoir les restaurer.','Ich möchte die genannten Geräte-, Aufgaben- und Verbrauchsmaterialdaten endgültig löschen':'Je souhaite supprimer définitivement les données indiquées des appareils, des tâches et des consommables','Bitte die Warnung bestätigen und DATEN ZURÜCKSETZEN exakt eingeben.':'Confirmez l’avertissement et saisissez exactement DATEN ZURÜCKSETZEN.'});
 Object.assign(UI_TRANSLATIONS.en,{
@@ -203,10 +201,10 @@ Object.assign(UI_TRANSLATIONS.fr,{"Bild entfernen": "Retirer l’image", "Schlie
 Object.assign(UI_TRANSLATIONS.fr,{'vorhandene Gerätefotos':'Photos d’appareils existantes','Bildbibliothek':'Bibliothèque d’images','Bilder importieren':'Importer des images','Kein Bild':'Aucune image','Aktuelles Foto behalten':'Conserver la photo actuelle','Ungültige Bildbibliothek.':'Bibliothèque d’images incorrecte.','Ungültige Bildzuordnung.':'Association d’image incorrecte.','Das Bild wird einmal gespeichert und kann mehreren Geräten zugeordnet werden.':'Chaque image est enregistrée une seule fois et peut servir à plusieurs appareils.','Nur die enthaltenen Bildzuordnungen werden ersetzt. Alle weiteren Gerätedaten bleiben erhalten.':'Seules les associations d’images incluses seront remplacées. Les autres données des appareils seront conservées.'});
 Object.assign(UI_TRANSLATIONS.en,{'Bild überall entfernen':'Remove image everywhere','Bilder ohne Zuordnung':'Unassigned images','Alle Bilder sind zugeordnet.':'All images are assigned.','Nur einzelnen Geräten zugeordnete Bilder':'Images linked only to individual devices'});
 Object.assign(UI_TRANSLATIONS.fr,{'Bild überall entfernen':'Supprimer l’image partout','Bilder ohne Zuordnung':'Images non attribuées','Alle Bilder sind zugeordnet.':'Toutes les images sont attribuées.','Nur einzelnen Geräten zugeordnete Bilder':'Images attribuées uniquement à des appareils individuels'});
-Object.assign(UI_TRANSLATIONS.en,{'Gerätemodell suchen':'Search device models','Modellansicht':'Device model view','Zurück zu den Gerätemodellen':'Back to device models','Verknüpfte Geräte im Wartungs-Manager':'Linked devices in Maintenance Manager'});
-Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodell suchen':'Rechercher un modèle d’appareil','Modellansicht':'Vue des modèles d’appareils','Zurück zu den Gerätemodellen':'Retour aux modèles d’appareils','Verknüpfte Geräte im Wartungs-Manager':'Appareils liés dans le gestionnaire de maintenance'});
-Object.assign(UI_TRANSLATIONS.en,{'Gerätemodell entfernen':'Remove device model','Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Modellbild. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Modell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.':'Permanently remove this device model? Devices will lose the model photo. The photo will be deleted if no other device or model uses it. Devices, other details, tasks and history will be kept.'});
-Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodell entfernen':'Supprimer le modèle d’appareil','Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Modellbild. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Modell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.':'Supprimer définitivement ce modèle d’appareil ? Les appareils perdront la photo du modèle. Elle sera supprimée si aucun autre appareil ou modèle ne l’utilise. Les appareils, les autres données, les tâches et l’historique seront conservés.'});
+Object.assign(UI_TRANSLATIONS.en,{'Gerätemodell suchen':'Search device models','Ansicht der Gerätemodelle':'Device model view','Zurück zu den Gerätemodellen':'Back to device models','Verknüpfte Geräte im Wartungs-Manager':'Linked devices in Maintenance Manager'});
+Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodell suchen':'Rechercher un modèle d’appareil','Ansicht der Gerätemodelle':'Vue des modèles d’appareils','Zurück zu den Gerätemodellen':'Retour aux modèles d’appareils','Verknüpfte Geräte im Wartungs-Manager':'Appareils liés dans le gestionnaire de maintenance'});
+Object.assign(UI_TRANSLATIONS.en,{'Gerätemodell entfernen':'Remove device model','Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Bild des Gerätemodells. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Gerätemodell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.':'Permanently remove this device model? Devices will lose the model photo. The photo will be deleted if no other device or model uses it. Devices, other details, tasks and history will be kept.'});
+Object.assign(UI_TRANSLATIONS.fr,{'Gerätemodell entfernen':'Supprimer le modèle d’appareil','Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Bild des Gerätemodells. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Gerätemodell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.':'Supprimer définitivement ce modèle d’appareil ? Les appareils perdront la photo du modèle. Elle sera supprimée si aucun autre appareil ou modèle ne l’utilise. Les appareils, les autres données, les tâches et l’historique seront conservés.'});
 Object.assign(UI_TRANSLATIONS.en,{"ohne Bereich": "No area assigned", "Gerätemodelle verstehen": "Understanding device models", "Zwei gleiche Fenstersensoren in Küche und Bad teilen sich ein Gerätemodell mit Foto, Kategorie und Batterietyp. Jedes Gerät hat seinen eigenen Bereich, eigene Aufgaben und eine eigene Historie.":"Identical window sensors in the kitchen and bathroom share one device model with a photo, category and battery type. Each device has its own area, tasks and history."});
 Object.assign(UI_TRANSLATIONS.fr,{"ohne Bereich": "Sans zone", "Gerätemodelle verstehen": "Comprendre les modèles d’appareils", "Zwei gleiche Fenstersensoren in Küche und Bad teilen sich ein Gerätemodell mit Foto, Kategorie und Batterietyp. Jedes Gerät hat seinen eigenen Bereich, eigene Aufgaben und eine eigene Historie.":"Deux capteurs de fenêtre identiques dans la cuisine et la salle de bains partagent un modèle avec sa photo, sa catégorie et son type de pile. Chaque appareil a sa zone, ses tâches et son historique."});
 Object.assign(UI_TRANSLATIONS.en,{'Gerätemodelle filtern':'Filter device models','ohne Gerät':'Without a device','ohne Bild':'Without an image','ohne Link':'Without a link'});
@@ -367,6 +365,35 @@ for(const [key,en,fr] of [
   ["Dies betrifft Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen. Home-Assistant-Geräte und deren Konfiguration werden nicht verändert.","This affects all devices including the archive and trash, tasks, history, consumables and settings. Home Assistant devices and their configuration are unaffected.","Cela concerne tous les appareils, archives et corbeille comprises, les tâches, l’historique, les consommables et les paramètres. Les appareils Home Assistant et leur configuration restent inchangés."],
   ["Ich bestätige, dass alle bestehenden Wartungsdaten gelöscht und durch die Daten aus der Datei ersetzt werden","I confirm that all existing maintenance data will be deleted and replaced with the file contents","Je confirme la suppression de toutes les données de maintenance et leur remplacement par le contenu du fichier"],
   ["Bitte das Ersetzen der Daten bestätigen.","Confirm data replacement.","Confirmez le remplacement des données."],
+  ["Bitte eine gültige HTTP- oder HTTPS-Adresse ohne Zugangsdaten eingeben.","Enter a valid HTTP or HTTPS address without credentials.","Saisissez une adresse HTTP ou HTTPS valide sans identifiants."],
+  ["Inventar","Inventory","Inventaire"],
+  ["Ohne Bereich","No area assigned","Sans zone"],
+  ["Gruppierung","Group by","Regrouper par"],
+  ["Keine","None","Aucune"],
+  ["Alle Hersteller","All manufacturers","Tous les fabricants"],
+  ["Alle Anpassungen","All changes","Toutes les modifications"],
+  ["Anpassungen von heute","Today's changes","Modifications du jour"],
+  ["Anpassungen von gestern","Yesterday's changes","Modifications d’hier"],
+  ["Anpassungen von letzter Woche","Changes in the last 7 days","Modifications des 7 derniers jours"],
+  ["Anpassungen von letztem Monat","Changes in the last 30 days","Modifications des 30 derniers jours"],
+  ["Ohne Hersteller","Unknown manufacturer","Fabricant inconnu"],
+  ["Kaufdatum","Purchase date","Date d’achat"],
+  ["Kosten von Geräten mit der Markierung «Im Inventar ausblenden» sind nicht enthalten.","Costs for devices marked “Hide from inventory” are excluded.","Les coûts des appareils marqués « Masquer dans l’inventaire » sont exclus."],
+  ["Im Inventar ausblenden","Hide from inventory","Masquer dans l’inventaire"],
+  ["Analyse","Analytics","Analyse"],
+  ["Kostenübersicht","Cost overview","Vue d’ensemble des coûts"],
+  ["Kachel ziehen oder mit Alt und Pfeiltasten verschieben","Drag tile or use Alt and the arrow keys to move it","Faites glisser la tuile ou utilisez Alt et les touches fléchées pour la déplacer"],
+  ["Empfehlung: Falls eine KI an Deine Home Assistant Instanz angeschlossen ist, lass dir die Gerätedaten aus Rechnungen oder anderen Informationsquellen durch die KI anreichern. Sie kann auch Gerätebilder suchen und freistellen.","Tip: If you have connected AI to Home Assistant, you can use it to fill in device details from invoices or other sources. It can also find device photos and remove their backgrounds.","Conseil : si une IA est connectée à votre instance Home Assistant, elle peut compléter les données des appareils à partir de factures ou d’autres sources. Elle peut aussi rechercher et détourer des photos des appareils."],
+  ["Anschaffungskosten","Acquisition costs","Frais d’acquisition"],
+  ["Ungültige Inventarauswahl.","Invalid inventory selection.","Sélection d’inventaire non valide."],
+  ["Weitere Kosten","Other costs","Autres frais"],
+  ["Kaufpreis","Purchase price","Prix d’achat"],
+  ["Ohne Kaufpreis","Missing purchase price","Sans prix d’achat"],
+  ["Zwischensumme","Subtotal","Sous-total"],
+  ["Gesamtsumme","Grand total","Total général"],
+  ["Typ","Type","Type"],
+  ["Name, Bereich oder Typ","Name, area or type","Nom, zone ou type"],
+  ["Anzahl","Quantity","Quantité"],
   ["Datei prüfen","Check file","Vérifier le fichier"],
   ["Gefundene Geräte","Matching devices","Appareils trouvés"],
   ["Bestand erhöhen","Increase stock","Augmenter le stock"],
@@ -579,7 +606,15 @@ for(const [key,en,fr] of [
   ["Mehrere Akten für dasselbe Home-Assistant-Gerät", "Multiple records for one Home Assistant device", "Plusieurs fiches pour le même appareil Home Assistant"],
   ["Möglicherweise doppelt erfasst", "Possible duplicate", "Doublon possible"],
   ["Diese Geräteakten verwenden dieselbe Home-Assistant-Zuordnung. Bitte prüfen, ob beide benötigt werden.", "These records refer to the same Home Assistant device. Check whether both are needed.", "Ces fiches désignent le même appareil Home Assistant. Vérifiez si les deux sont nécessaires."],
-  ["Name sowie Hersteller/Modell stimmen überein. Dies ist nur ein Prüfhinweis; es wird nichts zusammengeführt.", "Name and make/model match. No records will be merged.", "Le nom et la marque ou le modèle correspondent. Aucune fusion ne sera effectuée."]
+  ["Abweichendes Kaufdatum prüfen", "Review conflicting purchase date", "Vérifier la date d’achat divergente"],
+  ["Alte Geräteverknüpfungen prüfen", "Review old device links", "Vérifier les anciens liens entre appareils"],
+  ["Lager und Archiv gleichzeitig gesetzt – Archiv verwendet", "Both stored and archived – treated as archived", "En stock et archivé – classé dans les archives"],
+  ["Batterieanzahl ohne Batterietyp", "Battery count without a battery type", "Nombre de piles sans type de pile"],
+  ["Hersteller oder Typ weicht vom Gerätemodell ab", "Manufacturer or type differs from the device model", "Le fabricant ou le type diffère du modèle"],
+  ["Ungültige Kosten aus der Summe ausgeschlossen", "Invalid costs excluded from total", "Frais non valides exclus du total"],
+  ["Batterieanzahl erfordert einen Batterietyp.", "A battery count requires a battery type.", "Indiquez le type de pile pour préciser la quantité."],
+  ["Ein Gerät kann nicht gleichzeitig im Lager und im Archiv sein.", "A device cannot be in storage and archived at the same time.", "Un appareil ne peut pas être à la fois en stock et archivé."],
+  ["Name sowie Hersteller/Typ stimmen überein. Dies ist nur ein Prüfhinweis; es wird nichts zusammengeführt.", "Name and manufacturer/type match. No records will be merged.", "Le nom et les informations sur le fabricant et le type correspondent. Aucune fusion ne sera effectuée."]
 ]){UI_TRANSLATIONS.en[key]=en;UI_TRANSLATIONS.fr[key]=fr;}
 Object.assign(UI_TRANSLATIONS.fr,{
   "Geräte verknüpfen": "Associer des appareils",
@@ -706,7 +741,7 @@ class WartungPanel extends HTMLElement {
     const button=this.shadowRoot?.querySelector?.('.sidebar-toggle');
     if(button)button.hidden=!this.needsSidebarToggle();
   }
-  set hass(value){const previous=this.uiLanguage,previousUser=this.activeTabUserId;this._hass=value;this.syncSidebarToggle();const userId=value?.user?.id||'';if(userId&&userId!==previousUser){this.activeTabUserId=userId;try{const saved=localStorage.getItem('ha_wartung.active_tab:'+userId);if(['tasks','devices','types','batteries','log','settings'].includes(saved))this.tab=saved;}catch{}}if(this.isConnected&&!this.data&&!this.loading)this.boot();else if(this.data){if(previous&&previous!==this.language()){this.uiLanguage=this.language();this.draw();return;}this.uiLanguage=this.language();this.syncBatteryThresholdControl();this.updateBatteryBadges();this.updateBatteryWarnings();this.updateDeviceStatuses();this.updateBatteryTaskStructure();this.updateRuleSensorValue();}}
+  set hass(value){const previous=this.uiLanguage,previousUser=this.activeTabUserId;this._hass=value;this.syncSidebarToggle();const userId=value?.user?.id||'';if(userId&&userId!==previousUser){this.activeTabUserId=userId;this.metricOrder=null;this.chartOrder=null;this.stockColumnOrder=null;this.columnOrder=null;this.assetSort=null;this.groupBy='category';try{const saved=localStorage.getItem('ha_wartung.active_tab:'+userId);if(['tasks','devices','types','batteries','analysis','log','settings'].includes(saved))this.tab=saved;}catch{}}if(this.isConnected&&!this.data&&!this.loading)this.boot();else if(this.data){if(previous&&previous!==this.language()){this.uiLanguage=this.language();this.draw();return;}this.uiLanguage=this.language();this.syncBatteryThresholdControl();this.updateBatteryBadges();this.updateBatteryWarnings();this.updateDeviceStatuses();this.updateBatteryTaskStructure();this.updateRuleSensorValue();}}
   persistActiveTab(){try{if(this.activeTabUserId)localStorage.setItem('ha_wartung.active_tab:'+this.activeTabUserId,this.tab);}catch{}}
   connectedCallback(){if(this._hass&&!this.data)this.boot();this.timer=setInterval(()=>this.refresh(),60000);}
   disconnectedCallback(){clearInterval(this.timer);clearTimeout(this.backgroundTimer);clearTimeout(this.undoTimer);this.undoEntry=null;}
@@ -753,28 +788,60 @@ class WartungPanel extends HTMLElement {
     const areas=[...new Set(Object.values(this.data.devices).map(d=>d.area).filter(a=>a?.trim()))].sort();
     return [['__unassigned__','ohne Bereich'],...areas.map(a=>[a,a])];
   }
+  manufacturerOf(item){
+    return this.data.device_types?.[item.device_type_id]?.manufacturer?.trim()||item.manufacturer?.trim()||'';
+  }
+  manufacturerOptions(){
+    const types=this.tab==='types',key=types?'typeManufacturer':'deviceManufacturer';
+    const items=types?Object.values(this.data.device_types||{}):[...Object.values(this.data.devices),...(this.data.trash||[])];
+    const names=new Map();
+    for(const item of items){
+      const name=this.manufacturerOf(item);
+      if(name)names.set(name.toLowerCase(),name);
+    }
+    const options=[...names].sort((a,b)=>a[1].localeCompare(b[1],this.localeTag(),{numeric:true}));
+    options.unshift(['__unassigned__',this.filterLabel('Ohne Hersteller')]);
+    options.unshift(['',this.tr('Alle Hersteller')]);
+    if(!options.some(([value])=>value===this[key]))this[key]='';
+    return options.map(([value,label])=>`<option translate="no" value="${E(value)}"${value===this[key]?' selected':''}>${E(label)}</option>`).join('');
+  }
+  manufacturerFilter(){
+    return `<select id="manufacturerfilter" aria-label="${E(this.tr('Hersteller'))}">${this.manufacturerOptions()}</select>`;
+  }
+  matchesManufacturer(item,filter){
+    return !filter||(this.manufacturerOf(item).toLowerCase()||'__unassigned__')===filter;
+  }
   typeMissingFilter(){
     const options=[['','Alle'],['device','ohne Gerät'],['image','ohne Bild'],['link','ohne Link']];
     return `<select id="typemissing" aria-label="${E(this.tr('Gerätemodelle filtern'))}">${options.map(([value,label])=>
       `<option value="${value}"${value===(this.typeMissing||'')?' selected':''}>${E(this.tr(label))}</option>`).join('')}</select>`;
   }
+  filterLabel(label){
+    return this.language()==='de'?label.replace(/^Ohne /,'ohne '):this.tr(label);
+  }
+  filterCategories(items){
+    const used=new Set(items.filter(item=>!item.deleted_at).map(item=>this.category(item)));
+    return ['Ohne Kategorie',...this.categories().filter(c=>c!=='Ohne Kategorie'&&used.has(c))];
+  }
   typeFilterOptions(){
-    const used=new Set(Object.values(this.data.device_types||{}).map(type=>this.category(type)));
-    if(!used.has(this.typeCategory))this.typeCategory='';
-    return [['','Alle Kategorien'],...this.displayedCategories().filter(c=>used.has(c)).map(c=>[c,c])]
-      .map(([value,label])=>`<option value="${E(value)}" ${value===this.typeCategory?'selected':''}>${E(this.tr(label))}</option>`).join('');
+    const categories=this.filterCategories(Object.values(this.data.device_types||{}));
+    if(!categories.includes(this.typeCategory))this.typeCategory='';
+    return [['','Alle Kategorien'],...categories.map(c=>[c,c])]
+      .map(([value,label])=>`<option value="${E(value)}" ${value===this.typeCategory?'selected':''}>${E(this.filterLabel(label))}</option>`).join('');
   }
   syncFilterOptions(){
+    const maker=this.shadowRoot.querySelector('#manufacturerfilter');
+    if(maker)maker.innerHTML=this.manufacturerOptions();
     if(this.tab==='types'){
       const select=this.shadowRoot.querySelector('#typecategory');
       if(select)select.innerHTML=this.typeFilterOptions();
       return;
     }
     const devices=Object.values(this.data.devices),resolved=this.resolveCategory(this.categoryFilter);
-    const categories=this.displayedCategories().filter(category=>devices.some(d=>!d.deleted_at&&this.category(d)===category));
+    const categories=this.filterCategories(devices);
     this.categoryFilter=categories.includes(resolved)?resolved:'';
     const areas=this.areaOptions();if(!areas.some(([value])=>value===this.area))this.area='';
-    for(const [id,values,label,value] of [['categoryfilter',categories.map(c=>[c,c]),'Alle Kategorien',this.categoryFilter],['area',areas,'Alle Bereiche',this.area]]){
+    for(const [id,values,label,value] of [['categoryfilter',categories.map(c=>[c,this.filterLabel(c)]),'Alle Kategorien',this.categoryFilter],['area',areas,'Alle Bereiche',this.area]]){
       const select=this.shadowRoot.querySelector('#'+id);if(!select)continue;
       const html=[['',label],...values].map(([v,text])=>`<option value="${E(v)}" ${v===value?'selected':''}>${E(text)}</option>`).join('');
       if(select.innerHTML!==html)select.innerHTML=html;select.value=value;this.translateTree(select);
@@ -891,14 +958,64 @@ class WartungPanel extends HTMLElement {
       ${this.inventoryNotes(item.notes)}
     </div>`;
   }
-  inventoryListRow(item){
+  inventoryListRow(item,order=this.stockOrder()){
     const devices=item.devices.map(device=>device.name).join(', ')||'—';
-    return '<div class="row inventory-list-row" role="listitem"><div class="inventory-list-stock"><strong'+(item.quantity<0?' class="inventory-stock-low"':'')+'>'+E(item.quantity??'?')+'</strong>'+(item.kind==='battery'?'':'<span class="small sub">'+E(item.unit)+'</span>')+'</div>'+this.button(item.kind==='battery'?'editbatterytype':'material',item.name,item.id,'type="button" class="inventory-list-name" aria-label="'+E(this.language()==='de'?item.name+' bearbeiten':this.tr('Bearbeiten')+' '+this.tr(item.name))+'" aria-haspopup="dialog"')+'<span class="inventory-list-devices sub">'+E(devices)+'</span></div>';
+    const cells=['<td><div class="inventory-list-stock"><strong'+(item.quantity<0?' class="inventory-stock-low"':'')+'>'+E(item.quantity??'?')+'</strong>'+(item.kind==='battery'?'':'<span class="small sub">'+E(item.unit)+'</span>')+'</div></td>','<td>'+this.button(item.kind==='battery'?'editbatterytype':'material',item.name,item.id,'type="button" class="inventory-list-name" aria-label="'+E(this.language()==='de'?item.name+' bearbeiten':this.tr('Bearbeiten')+' '+this.tr(item.name))+'" aria-haspopup="dialog"')+'</td>','<td class="inventory-list-devices sub">'+E(devices)+'</td>'];
+    return '<tr class="inventory-list-row">'+order.map(i=>cells[i]).join('')+'</tr>';
   }
   inventoryGroups(rows){return [['battery','Batterien'],['material','Weitere Verbrauchsmaterialien']].map(([kind,label])=>({label,items:rows.filter(item=>item.kind===kind).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}))})).filter(group=>group.items.length);}
+  inventoryPdfButton(){
+    return '<div class="inventory-export">'+this.button('inventorypdf','diese Ansicht als PDF ausgeben','','type="button"'+(this.inventoryPdfPending?' disabled aria-busy="true"':''))+'</div>';
+  }
+  devicePdfFilters(){
+    const lang=this.language();
+    const parts=[];
+    const selected=id=>this.shadowRoot.querySelector('#'+id)?.selectedOptions[0];
+    const mode=this.shadowRoot.querySelector('[data-action="devicemode"][aria-pressed="true"]');
+    if(mode){
+      const scope=this.deviceMode==='all'?' ('+this.tr('Aktiv')+' + '+this.tr('Lager')+')':'';
+      parts.push(this.tr('Status')+': '+mode.textContent.trim()+scope);
+    }
+    const search=this.searchQuery().trim();
+    if(search)parts.push(this.tr('Suchen')+': «'+search+'»');
+    for(const [id,key] of [['categoryfilter','Kategorie'],['area','Bereich'],['manufacturerfilter','Hersteller']]){
+      const option=selected(id);
+      if(option?.value)parts.push(this.tr(key)+': '+option.textContent.trim());
+    }
+    const changes=selected('devicechanges');
+    if(changes?.value&&changes.value!=='all')parts.push(changes.textContent.trim());
+    const group=selected('group-by');
+    if(group)parts.push(this.tr('Gruppierung')+': '+group.textContent.trim());
+    return (lang==='fr'?'Filtres':lang==='en'?'Filters':'Filter')+': '+parts.join(' · ');
+  }
+  devicePdfPayload(){
+    // Read the rendered projection, excluding the expandable device details.
+    const root=this.shadowRoot.querySelector('.asset-inventory');
+    const tables=[...root.querySelectorAll('table')];
+    const text=node=>node.textContent.replace(/\s+/g,' ').trim();
+    const totals=node=>({
+      label:node.dataset.countLabel+(Number(node.dataset.missing)
+        ?' · '+node.dataset.missing+' '+this.tr('Ohne Kaufpreis').replace(/^./,c=>c.toLowerCase()):''),
+      amounts:[...node.querySelectorAll('[data-amount]')].map(el=>el.dataset.amount)
+    });
+    const groups=tables.map(table=>{
+      const toggle=table.closest('.device-category')?.querySelector('.inventory-toggle');
+      const collapsed=toggle?.getAttribute('aria-expanded')==='false';
+      const subtotal=table.parentElement.nextElementSibling;
+      return {
+        title:toggle?.firstChild?.textContent.trim()||'',collapsed,
+        rows:collapsed?[]:[...table.tBodies[0].rows].map(row=>[...row.cells].map(cell=>
+          cell.querySelector('summary')?.textContent??[...cell.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join(''))),
+        subtotal:subtotal?.matches('.asset-total')?totals(subtotal):''
+      };
+    });
+    const headers=[...tables[0].querySelectorAll('th')];
+    return {view:'devices',filters:this.devicePdfFilters(),language:this.language(),order:headers.map(h=>Number(h.dataset.column)),
+      headings:headers.map(h=>text(h.querySelector('.asset-sort'))),groups,total:totals(root.querySelector(':scope > .asset-total'))};
+  }
   inventoryPdfPayload(){
     const rows=this.inventoryItems().filter(item=>this.inventoryMatches(item));
-    return {language:this.language(),items:this.inventoryGroups(rows).flatMap(group=>group.items.map(item=>({kind:item.kind,name:item.kind==='battery'?this.tr(item.name):item.name,quantity:item.quantity??null,unit:item.unit==='Stück'?this.tr(item.unit):item.unit,devices:item.devices.map(device=>device.name),...(item.kind==='battery'?{usage:this.tr(this.inventoryBatteryUsageText(item.devices,item.id))}:{})}))),query:this.inventoryQuery||'',assignment_filter:this.inventoryAssignment||'all'};
+    return {order:this.stockOrder(),language:this.language(),items:this.inventoryGroups(rows).flatMap(group=>group.items.map(item=>({kind:item.kind,name:item.kind==='battery'?this.tr(item.name):item.name,quantity:item.quantity??null,unit:item.unit==='Stück'?this.tr(item.unit):item.unit,devices:item.devices.map(device=>device.name),...(item.kind==='battery'?{usage:this.tr(this.inventoryBatteryUsageText(item.devices,item.id))}:{})}))),query:this.inventoryQuery||'',assignment_filter:this.inventoryAssignment||'all'};
   }
   saveInventoryPdf(result){
     if(result.content_type!=='application/pdf'||typeof result.data!=='string')throw Error('Die PDF-Datei konnte nicht erstellt werden.');
@@ -908,7 +1025,7 @@ class WartungPanel extends HTMLElement {
   async downloadInventoryPdf(){
     if(this.inventoryPdfPending)return;
     this.inventoryPdfPending=true;const button=this.shadowRoot.querySelector('[data-action=inventorypdf]');if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
-    try{this.saveInventoryPdf(await this.api('inventory_pdf',this.inventoryPdfPayload()));this.notice('PDF wurde erstellt.');}
+    try{this.saveInventoryPdf(await this.api('inventory_pdf',this.tab==='devices'?this.devicePdfPayload():this.inventoryPdfPayload()));this.notice('PDF wurde erstellt.');}
     finally{this.inventoryPdfPending=false;const current=this.shadowRoot.querySelector('[data-action=inventorypdf]');if(current){current.disabled=false;current.removeAttribute('aria-busy');}}
   }
   syncInventoryToolbar(count,list){
@@ -922,11 +1039,19 @@ class WartungPanel extends HTMLElement {
     this.syncInventoryToolbar(count,list);
     let html='';
     if(list){
-      for(const {label,items:group} of this.inventoryGroups(rows)){html+='<section class="inventory-list-group"><h3>'+label+'<span class="tag count-tag">'+group.length+'</span></h3><div class="inventory-list" role="list" aria-label="'+label+'">'+group.map(item=>this.inventoryListRow(item)).join('')+'</div></section>';}
+      const order=this.stockOrder(),titles=['Bestand','Bezeichnung','Geräte'],widths=[12,28,60];
+      const headers=order.map(i=>this.inventoryHeading(this.tr(titles[i]),'',i,true)).join('');
+      for(const {label,items:group} of this.inventoryGroups(rows)){
+        html+=`<section class="inventory-list-group"><h3>${label}<span class="tag count-tag">${group.length}</span></h3>
+          <div class="asset-scroll inventory-list"><table aria-label="${E(label)}">
+          <colgroup>${order.map(i=>`<col style="width:${widths[i]}%">`).join('')}</colgroup>
+          <thead><tr>${headers}</tr></thead><tbody>${group.map(item=>this.inventoryListRow(item,order)).join('')}</tbody></table></div></section>`;
+      }
     }else{
       html+='<div class="inventory-add-actions">'+this.button('addbatterytype','Batterietyp hinzufügen')+'</div><div class="device-grid">'+rows.filter(item=>item.kind==='battery').map(item=>this.inventoryCard(item)).join('')+'</div>';
       html+='<div class="inventory-add-actions">'+this.button('material','Weiteres Verbrauchsmaterial hinzufügen')+'</div><div class="device-grid">'+rows.filter(item=>item.kind==='material').map(item=>this.inventoryCard(item)).join('')+'</div>';
     }
+    if(list&&rows.length)html+=this.inventoryPdfButton();
     if(!rows.length)html+='<p class="inventory-empty" role="status">'+(filtered?'Keine passenden Artikel. Passe die Suche oder den Zuordnungsfilter an.':'Noch kein Verbrauchsmaterial erfasst.')+'</p>';
     const missing=Object.values(this.data.devices).filter(device=>!device.deleted_at&&!this.archived(device)&&device.battery_type&&/nicht dokumentiert|zu klären|unbekannt/i.test(device.battery_type)&&this.searchWordsMatch(this.inventoryQuery||'',[device.name,device.battery_type]));
     if(!list&&missing.length)html+='<h3>Batterietyp noch offen</h3><p class="small">'+missing.map(device=>this.button('record',device.name,device.id)).join(' ')+'</p>';
@@ -961,6 +1086,7 @@ class WartungPanel extends HTMLElement {
       types:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
       batteries:'<path d="m3 7 9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4m-9 4v10M7.5 5l9 4"/>',
       log:'<path d="M3 11a9 9 0 1 1 2.7 7M3 4v7h7m2-4v5l3 2"/>',
+      analysis:'<path d="M3 3v18h18M7 17v-5m5 5V5m5 12V9"/>',
       settings:'<path d="m9.5 3-.5 2.2-1.5.9-2.2-.6-2 3.5L5 10.6v2.8L3.3 15l2 3.5 2.2-.6 1.5.9.5 2.2h5l.5-2.2 1.5-.9 2.2.6 2-3.5-1.7-1.6v-2.8L20.7 9l-2-3.5-2.2.6-1.5-.9-.5-2.2Z"/><circle cx="12" cy="12" r="3.2"/>'
     };
     return `<svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[id]||''}</svg>`;
@@ -987,8 +1113,8 @@ class WartungPanel extends HTMLElement {
       .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}.task-grid>.task-tile{margin:0}.task-tile{display:flex;flex-direction:row;gap:7px;align-items:center;padding:9px 10px}.task-heading{display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;flex:1 0 100%;min-width:0}.task-device-name{font-weight:600;overflow-wrap:anywhere}.task-separator{color:var(--muted)}.task-action{overflow-wrap:anywhere}.task-heading .task-due{display:inline-flex;gap:5px;align-items:baseline}.task-tile>.actions{margin-left:0;justify-content:flex-start;flex-wrap:wrap}.task-details{margin-left:auto}.task-details[open]{margin-left:0}.history-actions{display:flex;gap:4px;align-items:center}.history-actions button{min-height:26px;padding:3px 7px;font-size:12px}
       @media(max-width:850px){.task-grid{grid-template-columns:1fr}}
       @media(max-width:600px){.history-actions{grid-column:3;grid-row:1;flex-wrap:wrap;justify-content:flex-end}.history-actions button{min-height:28px}.task-heading{gap:5px}.history-row{grid-template-columns:85px minmax(0,1fr) auto}}
-      .index-switch{display:inline-flex;margin:12px 0 4px;border:1px solid var(--divider-color,#b9cbd4);border-radius:6px;overflow:hidden}.index-switch button{border:0;border-radius:0;padding:6px 12px}.index-switch button+button{border-left:1px solid var(--divider-color,#b9cbd4)}.index-switch button[aria-pressed="true"]{background:var(--primary-color,#24788c);color:var(--text-primary-color,#fff)}.device-grid{column-count:2;column-fill:balance}.device-grid .row{break-inside:avoid;page-break-inside:avoid;margin:0 0 8px;align-items:center}.device-inline-status{font-size:12px;color:var(--muted);line-height:1.5}.device-status{display:inline-flex;gap:4px;flex-wrap:wrap}.device-grid .device-status{flex:1 0 100%}.device-grid .row>div{min-width:0}.stock-quantity{display:inline-block;min-width:2ch;text-align:center;font-size:26px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;border-radius:4px;padding:2px 5px}.battery-level{flex:none;white-space:nowrap;align-self:center}.battery-low{background:#fae3e3;color:#9e2929}.device-summary .battery-level{font-size:11px}
-      @media(max-width:760px){.device-grid{column-count:1}.device-grid .row{flex-wrap:nowrap}.device-grid .row>div{flex:1}.battery-level{font-size:11px}}
+      .index-switch{display:inline-flex;margin:12px 0 4px;border:1px solid var(--divider-color,#b9cbd4);border-radius:6px;overflow:hidden}.index-switch button{border:0;border-radius:0;padding:6px 12px}.index-switch button+button{border-left:1px solid var(--divider-color,#b9cbd4)}.index-switch button[aria-pressed="true"]{background:var(--primary-color,#24788c);color:var(--text-primary-color,#fff)}.device-grid .row{break-inside:avoid;page-break-inside:avoid;margin:0 0 8px;align-items:center}.device-inline-status{font-size:12px;color:var(--muted);line-height:1.5}.device-status{display:inline-flex;gap:4px;flex-wrap:wrap}.device-grid .device-status{flex:1 0 100%}.device-grid .row>div{min-width:0}.stock-quantity{display:inline-block;min-width:2ch;text-align:center;font-size:26px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;border-radius:4px;padding:2px 5px}.battery-level{flex:none;white-space:nowrap;align-self:center}.battery-low{background:#fae3e3;color:#9e2929}.device-summary .battery-level{font-size:11px}
+      @media(max-width:760px){.device-grid .row{flex-wrap:nowrap}.device-grid .row>div{flex:1}.battery-level{font-size:11px}}
       @media(max-width:1000px){.record-layout{grid-template-columns:1fr}.row>.actions{max-width:50%}.history-row{grid-template-columns:100px max-content minmax(0,1fr) auto}}
       @media(max-width:600px){.task-tile{gap:6px 8px}.task-name{flex-basis:100%}.task-device{flex-basis:50%}.task-tile>.actions{justify-content:flex-start;margin-left:0;flex-wrap:wrap}header{padding:10px 12px 0}.toolbar{padding:8px 12px}#body{padding:0 12px 18px}.split,.fields{grid-template-columns:1fr;gap:12px}.row{align-items:flex-start;flex-wrap:wrap;gap:6px}.row>.actions{max-width:none}.row .info{flex-basis:100%}.actions{gap:5px}h1{font-size:20px}nav{gap:0}nav button{font-size:12px;padding:7px 8px}.history-row{grid-template-columns:88px minmax(0,1fr) auto;gap:5px 7px}.history-row>.tag{justify-self:start}.history-text{grid-column:1/-1;grid-row:2}.history-row>button{grid-column:3;grid-row:1}.bulkrow{grid-template-columns:auto 1fr}.bulkrow select{grid-column:2}}
       @media(pointer:coarse){button,.history-row>button{min-height:36px}input,select{min-height:36px}}
@@ -1038,17 +1164,17 @@ class WartungPanel extends HTMLElement {
   font-family:var(--primary-font-family,system-ui,sans-serif);
   color:var(--ink);background:var(--canvas);font-size:14px;line-height:1.45
 }
-*{box-sizing:border-box}header{background:var(--tile-surface);backdrop-filter:blur(18px);padding:16px max(24px,calc((100% - 1280px)/2));padding-bottom:0;border:0;box-shadow:0 5px 18px #10181c18;z-index:10}.header-title{gap:12px}h1{font-size:24px;letter-spacing:-.8px;font-weight:650}.sidebar-toggle{width:36px;flex-basis:36px;min-height:36px;height:36px;padding:6px}.header-brand{width:32px;height:32px;border-radius:9px;margin-right:1px}
+*{box-sizing:border-box}header{background:var(--tile-surface);backdrop-filter:blur(18px);padding:16px 24px 0;border:0;box-shadow:0 5px 18px #10181c18;z-index:10}.header-title{gap:12px}h1{font-size:24px;letter-spacing:-.8px;font-weight:650}.sidebar-toggle{width:36px;flex-basis:36px;min-height:36px;height:36px;padding:6px}.header-brand{width:32px;height:32px;border-radius:9px;margin-right:1px}
 nav{gap:24px;margin-top:14px}nav button{border-radius:0;padding:11px 0 13px;background:transparent;border:0;border-bottom:2px solid transparent;font-size:13px;font-weight:500;opacity:.72}nav button:hover{background:transparent;opacity:1}nav button[aria-current=page]{background:transparent;color:var(--accent);border-bottom-color:var(--accent);opacity:1}
-.main{background:var(--canvas);padding:24px max(24px,calc((100% - 1280px)/2));scrollbar-color:#728087 transparent}#body{padding:0 0 24px}.toolbar{padding:0;margin-bottom:20px;background:transparent;gap:10px}.toolbar .searchbox{max-width:450px}.searchbox{position:relative}input,select,textarea{background:var(--field);border:1px solid var(--edge);border-radius:8px;min-height:36px;font-size:13px;padding:8px 10px}input::placeholder{color:var(--muted)}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}.searchbox input{padding-right:36px}.searchbox #clearsearch{position:absolute;right:4px;background:transparent}
+.main{background:var(--canvas);padding:24px;scrollbar-color:#728087 transparent}#body{padding:0 0 24px}.toolbar{padding:0;margin-bottom:20px;background:transparent;gap:10px}.toolbar .searchbox{max-width:450px}.searchbox{position:relative}input,select,textarea{background:var(--field);border:1px solid var(--edge);border-radius:8px;min-height:36px;font-size:13px;padding:8px 10px}input::placeholder{color:var(--muted)}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}.searchbox input{padding-right:36px}.searchbox #clearsearch{position:absolute;right:4px;background:transparent}
 h2{font-size:15px;font-weight:650;letter-spacing:-.15px;margin:24px 0 12px}h3{font-size:13px;font-weight:650;margin:20px 0 10px}.task-stand{margin:0 0 18px;font-size:11px;opacity:.85}.task-section{margin:0 0 24px}.task-section h2{margin:0 0 12px}.task-count{font-size:11px;font-weight:500;margin-left:9px;opacity:.7}.small,.sub,.meta{font-size:11px;line-height:1.5}.task-grid{gap:12px;align-items:stretch}.task-tile,.task-grid>.task-tile{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;grid-template-areas:'content deadline controls';min-width:0;gap:12px;padding:13px 14px;min-height:76px;margin:0;border:0;border-radius:10px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a}.task-content{grid-area:content;min-width:0}.task-title{font-size:13px;line-height:1.55}.task-title .device-name{color:var(--ink);font-size:13px;font-weight:650}.task-deadline{grid-area:deadline;font-size:10px;gap:3px;text-align:right;flex-direction:column;white-space:normal}.task-deadline strong{font-size:12px;font-weight:600}.task-controls{grid-area:controls;gap:4px}.task-menu-actions{background:var(--tile-surface);box-shadow:0 10px 24px #0004;border:1px solid var(--wash)}.task-primary{background:var(--tint);color:var(--accent);font-weight:600;white-space:nowrap}.task-primary:hover{background:var(--tint)}.task-menu>summary{color:var(--muted)}.task-empty{font-size:12px;color:var(--muted)}
 button{font-family:inherit;font-size:12px;line-height:1.4;min-height:30px;padding:6px 10px;border:0;border-radius:7px;background:var(--wash);color:var(--ink);cursor:pointer;box-shadow:none}button:hover{background:var(--wash)}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.device-name{color:var(--accent);font-weight:600;padding:0;background:transparent;border-radius:2px}.device-name:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.task-controls .task-primary{background:var(--tint);color:var(--accent)}.task-menu>summary{width:26px;min-height:30px}.actions{gap:6px;align-items:center}.device-inline-status{font-size:11px;color:var(--muted)}.device-inline-status .due{color:var(--danger);background:transparent;font-weight:700}.device-grid>.row,.row,.history-row,.log-list>.row{border:0;border-radius:10px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a;padding:13px 14px;margin:0 0 12px;gap:12px;min-width:0}.row .info{min-width:0}.row .meta{margin-top:5px}.device-grid .row{margin-bottom:12px}.device-category{break-inside:avoid}.index-switch{margin:18px 0 4px;padding:3px;gap:2px;border:0;border-radius:8px;background:var(--field)}.index-switch button{font-size:12px;padding:6px 12px;border:0!important;border-radius:6px!important;background:transparent}.index-switch button[aria-pressed=true]{background:var(--tile-surface);color:var(--ink)}.inventory-add-actions{margin:12px 0 18px}.inventory-add-actions button,.actions>[data-action=device]:not([data-id]),[data-action=addcategory]{background:var(--tint);color:var(--accent)}.stock-edit{font-size:30px!important;min-width:48px!important;min-height:44px;font-weight:650!important;color:var(--ink);background:transparent!important;letter-spacing:-1px}.stock-edit:hover{background:var(--wash)!important}.stock-quantity.due{color:var(--danger)}.device-grid .row>.actions{flex-wrap:nowrap;justify-content:flex-end;max-width:none}.device-grid .row>.actions .stock-edit{margin-right:3px}.tag{background:var(--wash);border:0;border-radius:4px;color:var(--muted);font-size:10px;padding:3px 6px}.log-entry{gap:18px;align-items:baseline}.log-date{font-size:11px;flex-basis:80px;color:var(--muted)}.log-entry .info>strong{font-size:13px;font-weight:500}.log-entry .small{margin-top:5px;max-width:80ch}.log-list>.row{padding:13px 16px}.settings-sheet{margin:0;border:0;border-radius:12px;padding:6px 22px 22px;background:var(--tile-surface);box-shadow:0 1px 3px #0000000a}.settings-sheet>h2:not(:first-child){border-top:1px solid var(--wash);padding-top:22px;margin-top:24px}.category-order-row{padding:9px 0;border-bottom:1px solid var(--wash);gap:12px;grid-template-columns:16px minmax(0,1fr) auto}.category-order-row strong{font-size:12px;font-weight:500}.category-order-row .small{font-size:11px;color:var(--muted)}.category-drag{color:var(--muted)}.category-order-row button{font-size:11px;min-height:28px;padding:5px 9px}.category-order{margin-bottom:14px}.category-order-row [data-action=deletecategory]{background:transparent;color:var(--muted)}.category-order-row [data-action=deletecategory]:hover{background:#8d423c40;color:var(--danger)}.device-summary{border:0;background:var(--tile-surface);padding:16px;border-radius:10px;line-height:1.8}.record-layout{gap:24px}.record-layout h2{margin-top:22px}.history-row{box-shadow:none;background:var(--tile-surface)}.history-actions button{font-size:10px}.history-date{font-size:11px}.history-note{font-size:12px}.history-text{line-height:1.55}.history-detail{font-size:12px}
 dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:22px;box-shadow:0 24px 70px #0007;width:min(600px,calc(100vw - 32px))}dialog::backdrop{background:#111b2266;backdrop-filter:blur(4px)}dialog h2{font-size:19px;margin:0 0 16px}dialog .footer{gap:8px;margin-top:22px}dialog .primary{background:#82cfcd;color:#14343a;font-weight:650}.errors{color:var(--danger)}.stock-stepper>input{font-size:52px}.stock-stepper>button{background:var(--wash);border-radius:50%;width:44px;min-height:44px}.settings-sheet p{max-width:78ch}.settings-sheet>[data-action=digest]{margin-left:8px}.settings-card form[data-settings-form=currency] .currency-label{white-space:nowrap}.category-order{max-width:none}.category-order-row .category-name-link{display:inline-flex;align-items:baseline;justify-content:flex-start;gap:5px;flex:1;min-width:0;min-height:0;padding:0;background:transparent;color:var(--accent);text-align:left;font-size:12px;font-weight:550;white-space:nowrap}.category-order-row .category-name-link:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.category-name-link .small{font-size:11px;color:var(--muted);font-weight:400}.record-layout{display:grid;grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr)}.device-status .tag{background:transparent;padding:0;color:var(--muted)}.device-summary .device-status{gap:12px;align-self:flex-end;align-items:flex-end}.inventory-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0}dialog .footer .inventory-remove{margin-right:auto;background:transparent;border:0;box-shadow:none;color:var(--muted)}dialog .footer .inventory-remove:hover{text-decoration:underline;text-underline-offset:3px;color:var(--danger)}@container(max-width:700px){dialog .footer .inventory-remove{min-height:44px}}@container(max-width:700px){.inventory-actions>button{min-height:44px}}#notice:empty{display:none}#notice:not(:empty){padding:10px 12px;margin-bottom:14px;background:var(--tint);border-radius:7px;font-size:12px}
 @container(max-width:1150px){.task-tile,.task-grid>.task-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content controls' 'deadline controls';gap:5px 10px}.task-deadline{flex-direction:row;text-align:left;gap:6px}.task-deadline strong{font-size:11px}}
-@container(max-width:700px){header{padding:12px 14px 0}h1{font-size:22px}.header-brand{width:29px;height:29px}nav{gap:19px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-top:12px}nav button{flex:none;font-size:12px;padding-top:8px;padding-bottom:12px}.main{padding:18px 14px}.task-grid{grid-template-columns:minmax(0,1fr)}.task-tile,.task-grid>.task-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content content' 'deadline controls';padding:12px 13px;gap:8px}.task-controls{justify-content:flex-end}.task-deadline{align-items:center;flex-wrap:wrap}.task-title .device-name,.task-title{font-size:13px}.task-primary{min-height:36px}.task-menu>summary{width:32px;min-height:36px}.device-grid{column-count:1}.device-grid .row>.actions{max-width:none}.device-grid .row>.info{flex:1 1 auto}.row{flex-wrap:wrap}.row .info{flex-basis:auto}.settings-sheet{padding:4px 14px 18px}.category-order-row{gap:8px;grid-template-columns:14px minmax(0,1fr) auto}.category-order-row .actions{gap:4px}.category-order-row button{padding:5px 6px}.category-order-row .small{display:block}.log-entry{gap:7px}.log-entry .info{flex:1;min-width:0}.log-date{flex:0 0 65px}.toolbar{gap:8px}.toolbar .searchbox{flex-basis:100%;max-width:none}.toolbar select{flex:1;min-width:0}.history-row{padding:10px}.sidebar-toggle{width:44px;flex-basis:44px;min-height:44px;height:44px}.record-layout{grid-template-columns:1fr}.index-switch button{padding:6px 9px}button{touch-action:manipulation}}
+@container(max-width:700px){header{padding:12px 14px 0}h1{font-size:22px}.header-brand{width:29px;height:29px}nav{gap:19px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-top:12px}nav button{flex:none;font-size:12px;padding-top:8px;padding-bottom:12px}.main{padding:18px 14px}.task-grid{grid-template-columns:minmax(0,1fr)}.task-tile,.task-grid>.task-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content content' 'deadline controls';padding:12px 13px;gap:8px}.task-controls{justify-content:flex-end}.task-deadline{align-items:center;flex-wrap:wrap}.task-title .device-name,.task-title{font-size:13px}.task-primary{min-height:36px}.task-menu>summary{width:32px;min-height:36px}.device-grid .row>.actions{max-width:none}.device-grid .row>.info{flex:1 1 auto}.row{flex-wrap:wrap}.row .info{flex-basis:auto}.settings-sheet{padding:4px 14px 18px}.category-order-row{gap:8px;grid-template-columns:14px minmax(0,1fr) auto}.category-order-row .actions{gap:4px}.category-order-row button{padding:5px 6px}.category-order-row .small{display:block}.log-entry{gap:7px}.log-entry .info{flex:1;min-width:0}.log-date{flex:0 0 65px}.toolbar{gap:8px}.toolbar .searchbox{flex-basis:100%;max-width:none}.toolbar select{flex:1;min-width:0}.history-row{padding:10px}.sidebar-toggle{width:44px;flex-basis:44px;min-height:44px;height:44px}.record-layout{grid-template-columns:1fr}.index-switch button{padding:6px 9px}button{touch-action:manipulation}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
       nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.tab-icon{flex:none}.header-title h1{min-width:0;overflow-wrap:anywhere}@container(max-width:420px){.header-title{gap:8px}.header-title h1{font-size:20px}.header-brand{width:26px;height:26px}nav{gap:16px}nav button{gap:6px}}
-      @container(max-width:900px){nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}nav button{min-width:0;min-height:44px;padding:10px 0;gap:0}nav button>span{display:none}nav .tab-icon{width:21px;height:21px}}
+      @container(max-width:900px){nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible}nav button{min-width:0;min-height:44px;padding:10px 0;gap:0}nav button>span{display:none}nav .tab-icon{width:21px;height:21px}}
       .battery-threshold-setting{margin:10px 0 8px;gap:7px;font-size:12px}.battery-threshold-value{display:flex;align-items:center;gap:8px}.battery-threshold-value input{width:110px;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}#battery-threshold-status:empty{display:none}
       .related-editor{margin-top:20px;padding-top:4px;border-top:1px solid var(--edge)}.related-edit-row{padding:10px 12px;margin:10px 0;background:var(--wash);border-radius:8px}.related-edit-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.related-edit-title strong{font-size:12px;overflow-wrap:anywhere}.related-edit-title button{flex:none}.related-edit-row label{margin-bottom:0;font-size:12px}.related-search-results{max-height:220px;overflow:auto}.related-search-results>button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;width:100%;margin:4px 0;padding:9px 10px}.related-search-results strong{font-size:12px}.related-editor input[type=search]{width:100%}.device-relations{margin:16px 0}.device-relations p{margin:8px 0}
       .usage-editor .related-edit-row>label{display:none}.material-devices{margin-top:8px}.material-devices[open]>button{display:block;width:100%;text-align:left;margin-top:5px}.device-grid .row>.actions{flex-wrap:wrap}
@@ -1085,9 +1211,15 @@ dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--ed
 .data-check-list{list-style:none;padding:0;margin:12px 0 0}.data-check-list>li{padding:12px 0;border-top:1px solid var(--edge)}.data-check-list>li>strong{font-size:13px}.data-check-list .actions{margin-top:8px}
 #completion-undo{position:fixed;z-index:50;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 14px;background:var(--tile-surface);color:var(--ink);border-radius:10px;box-shadow:0 8px 28px #0005;font-size:13px}#completion-undo>span{min-width:0}#completion-undo [data-action=undocomplete]{background:var(--tint);color:var(--accent);font-weight:600;white-space:nowrap}#completion-undo [data-action=dismissundo]{background:transparent;font-size:20px;padding:2px 7px}
 
-.device-grid>.row.inventory-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}
-.inventory-item>.inventory-controls{flex-wrap:nowrap}
-.inventory-item .inventory-actions{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:6px 0}
+.device-grid>.row.inventory-item{container:stock-card / inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:10px 12px}
+.inventory-item>.inventory-controls{grid-column:2/-1;flex-wrap:nowrap;gap:6px}
+.inventory-item .inventory-actions>:is(button,.shop-link){min-height:30px;padding:4px 9px;font-size:13px;line-height:1.25;border-radius:6px;box-sizing:border-box}
+.inventory-item .inventory-usage>summary{display:list-item;line-height:1.4;padding:4px 0;min-height:26px;overflow-wrap:anywhere}
+@media(any-pointer:coarse){
+  .inventory-item .inventory-actions>:is(button,.shop-link),.inventory-item .inventory-usage>summary{min-height:44px}
+  .inventory-item .inventory-usage>summary{padding:12px 0}
+}
+.inventory-item .inventory-actions{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:4px 0}
 .inventory-actions>button{grid-column:2}
 .inventory-actions>.shop-link{grid-area:2/1;margin-right:8px;justify-content:center}
 .inventory-actions>.shop-link:last-child{grid-column:2;margin-right:0}
@@ -1098,15 +1230,22 @@ dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--ed
 .inventory-item .usage-device-tags>button{text-align:left;white-space:normal;overflow-wrap:anywhere}
 .inventory-usage-mobile{display:none}
 @container(max-width:700px){
-  .device-grid>.row.inventory-item{padding:12px;column-gap:8px}
+  .device-grid>.row.inventory-item{padding:9px 10px;column-gap:8px}
+}
+@container stock-card (max-width:510px){
   .inventory-item>.inventory-controls{display:contents}
-  .inventory-item .stock-edit{grid-column:2;grid-row:1;justify-self:end;padding:0 2px}
+  .inventory-item>.info{grid-column:1/3}
+  .inventory-item .stock-edit{grid-column:3;grid-row:1;justify-self:end;padding:0 2px}
   .inventory-item .inventory-actions{grid-column:1/-1;justify-self:end}
   .inventory-item>.info>strong{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
   .inventory-item>.info>.inventory-device-count,.inventory-usage-desktop{display:none}
   .inventory-usage-mobile{display:inline}
-  .inventory-item .inventory-usage>summary{min-height:44px;line-height:1.4;padding:12px 0;font-size:13px}
+  .inventory-item .inventory-usage>summary{font-size:13px}
   .inventory-item .usage-device-tags>button{min-height:44px;font-size:13px}
+}
+@container stock-card (min-width:300px) and (max-width:510px){
+  .inventory-item:has(>.inventory-usage:not([open])) .inventory-actions{grid-column:2/-1;grid-row:2}
+  .inventory-item>.inventory-usage:not([open]){grid-column:1;grid-row:2}
 }
 .rule-kind-help{display:block;width:100%;max-width:none;box-sizing:border-box;grid-column:1/-1}
 
@@ -1114,13 +1253,17 @@ dialog{background:var(--tile-surface);color:var(--ink);border:1px solid var(--ed
 .rule-schedule-fields{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}.rule-schedule-fields>div{min-width:0}.rule-schedule-fields .rule-kind-field{min-width:0}.rule-kind-field>[data-kind]{margin:6px 0 0}.rule-schedule-fields>div[data-kind=date]>label,.rule-schedule-fields>label{min-height:calc(2.8em + 40px);justify-content:space-between}.rule-schedule-fields .rule-kind-heading{min-height:2.8em;align-items:flex-start}.rule-schedule-fields select{height:40px}.rule-schedule-fields .rule-kind-field>select{margin-top:0}.tall-textarea{min-height:144px}@container(max-width:700px){.rule-schedule-fields{grid-template-columns:minmax(0,1fr)}.rule-schedule-fields>div[data-kind=date]>label,.rule-schedule-fields>label{min-height:0;justify-content:flex-start}.rule-schedule-fields .rule-kind-heading{min-height:0}}
 .battery-type-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;margin-top:0}.battery-type-fields>label:not(.check){min-width:0;margin:8px 0}.battery-type-fields>label.check,.battery-restock-fields>label.check{flex-direction:row;justify-content:flex-start;align-items:center;align-self:end;min-height:36px;margin:8px 0;gap:8px;white-space:nowrap}.battery-type-fields>label.check>input,.battery-restock-fields>label.check>input{width:16px;min-width:16px;min-height:0;height:16px;flex:none}.battery-restock-fields{align-items:end}.battery-restock-fields>label:not(.check){font-family:inherit;font-size:inherit;line-height:inherit;white-space:normal;justify-content:flex-end}@container(max-width:700px){.battery-type-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.battery-type-fields>label.check{font-size:11px;min-height:44px}}
 .inventory-assignment-filter{display:flex;align-items:center;flex:none;gap:8px;font-size:12px;color:var(--muted)}.inventory-assignment-filter .index-switch{margin:0;flex:none}.inventory-assignment-filter>span{white-space:nowrap}@container(max-width:700px){.inventory-assignment-filter button{min-height:44px}}
-.toolbar.inventory-toolbar{flex-wrap:wrap}.toolbar.inventory-toolbar .searchbox{flex:1 1 220px;min-width:160px}#inventory-count{flex:none;white-space:nowrap}.inventory-assignment-filter{flex:0 0 auto;margin-left:auto}#inventory-layout{flex:none;margin-left:0}.inventory-view-switch{margin:0}.inventory-add-actions{gap:8px}.shop-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 9px;border-radius:6px;background:var(--wash);color:var(--accent);font-size:13px;line-height:1.25;text-decoration:none;white-space:nowrap}.shop-link:hover{background:var(--edge);text-decoration:underline;text-underline-offset:3px}.shopping-controls{flex-wrap:wrap}
-@container(max-width:520px){.toolbar.inventory-toolbar{gap:8px}.toolbar.inventory-toolbar .searchbox{flex:1 1 100%;min-width:0;max-width:none}.inventory-assignment-filter{flex:0 0 auto;flex-wrap:wrap;row-gap:0;margin-left:auto}#inventory-layout{margin-left:0}}
-.inventory-list-group+.inventory-list-group{margin-top:20px}.inventory-list-group>h3{margin:0 0 10px}.inventory-list{display:grid;grid-template-columns:max-content fit-content(280px) minmax(0,1fr);column-gap:12px;background:var(--tile-surface);border-radius:12px}.inventory-list>.row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;gap:12px;align-items:baseline;min-width:0;margin:0;padding:10px 14px;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;background:transparent}.inventory-list>.row:first-child{border-radius:12px 12px 0 0}.inventory-list>.row:last-child{border-bottom:0;border-radius:0 0 12px 12px}.inventory-list>.row:only-child{border-radius:12px}.inventory-list-stock{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.inventory-list-stock>strong{font-size:16px}.inventory-stock-low{color:var(--danger)}.inventory-list-name{font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;min-width:0;min-height:28px;padding:0;background:transparent;border:0;box-shadow:none;text-align:left;color:var(--accent);justify-self:start;border-radius:2px}.inventory-list-name:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.inventory-list-devices{font-size:12px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
-@container(max-width:700px){.shop-link{min-height:44px}.inventory-list{grid-template-columns:max-content minmax(85px,.9fr) minmax(0,1.1fr);column-gap:8px}.inventory-list>.row{gap:8px;padding:9px 10px}.inventory-list-name{min-height:44px}.inventory-list-stock{flex-direction:column;gap:0;align-items:flex-end;white-space:normal;max-width:70px}.inventory-list-stock .small{font-size:10px;text-align:right}.inventory-view-switch button{min-height:44px;padding:6px 8px}}
+.toolbar.inventory-toolbar{flex-wrap:wrap}.toolbar.inventory-toolbar .searchbox{flex:0 1 450px;min-width:160px}#inventory-count{flex:none;white-space:nowrap} .inventory-assignment-filter{flex:0 0 auto;margin-left:0}#inventory-layout{flex:none;margin-left:14px}.inventory-view-switch{margin:0}.inventory-add-actions{gap:8px}.shop-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 9px;border-radius:6px;background:var(--wash);color:var(--accent);font-size:13px;line-height:1.25;text-decoration:none;white-space:nowrap}.shop-link:hover{background:var(--edge);text-decoration:underline;text-underline-offset:3px}.shopping-controls{flex-wrap:wrap}
+@container(max-width:520px){.toolbar.inventory-toolbar{gap:8px}.toolbar.inventory-toolbar .searchbox{flex:1 1 100%;min-width:0;max-width:none}.inventory-assignment-filter{flex:0 0 auto;flex-wrap:wrap;row-gap:0;margin-left:0}#inventory-layout{margin-left:0}}
+.inventory-list-group+.inventory-list-group{margin-top:20px}.inventory-list-group>h3{margin:0 0 10px}.asset-scroll.inventory-list table{min-width:540px}
+.inventory-export{margin-top:16px}
+.asset-scroll.inventory-list td{padding:6px 8px;vertical-align:middle}
+.asset-scroll.inventory-list :is(td,th):first-child{text-align:left}
+.inventory-list-stock{flex-wrap:wrap;overflow-wrap:anywhere;display:flex;align-items:baseline;justify-content:flex-start;gap:5px;font-variant-numeric:tabular-nums}.inventory-list-stock>strong{font-size:16px}.inventory-stock-low{color:var(--danger)}.inventory-list-name{font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;min-width:0;min-height:28px;padding:0;background:transparent;border:0;box-shadow:none;text-align:left;color:var(--accent);justify-self:start;border-radius:2px}.inventory-list-name:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.inventory-list-devices{font-size:12px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+@container(max-width:700px){.shop-link{min-height:44px}.inventory-list-name{min-height:44px}.inventory-list-stock{flex-direction:column;gap:0;align-items:flex-start;white-space:normal;max-width:70px}.inventory-list-stock .small{font-size:10px;text-align:left}.inventory-view-switch button{min-height:44px;padding:6px 8px}}
 
 
-.device-change-filter{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.device-change-filter>span{white-space:nowrap}.device-change-filter select{min-width:130px}@container(max-width:700px){.toolbar>#categoryfilter,.toolbar>#area{flex:1 1 calc(50% - 4px)}.device-change-filter{flex:1 1 100%;min-width:0}.device-change-filter select{flex:1;min-width:0}}
+.device-change-filter{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;color:var(--muted)}#manufacturerfilter{min-width:0;max-width:min(100%,240px);text-overflow:ellipsis}.device-change-filter select{min-width:130px}@container(max-width:700px){.toolbar>#categoryfilter,.toolbar>#area,.toolbar>#manufacturerfilter{max-width:100%;flex:1 1 calc(50% - 4px)}.device-change-filter{flex:1 1 100%;min-width:0}.device-change-filter select{flex:1;min-width:0}}
 .header-title{gap:0}.header-title .sidebar-toggle{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:10px;box-sizing:border-box}.header-title .header-brand{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-right:12px}.header-title .header-brand>svg{display:block;flex:none;width:100%;height:100%}
 .walkthrough-target{position:relative!important;z-index:5!important;outline:3px solid var(--primary-color,#24788c)!important;outline-offset:4px!important;box-shadow:0 0 0 8px color-mix(in srgb,var(--primary-color,#24788c) 18%,transparent)!important}.walkthrough-card{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);width:min(600px,calc(100vw - 24px));padding:20px 22px;border:1px solid color-mix(in srgb,var(--primary-color,#24788c) 65%,var(--divider-color,#d7e0e5));border-left:6px solid var(--primary-color,#24788c);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--primary-color,#24788c) 12%,var(--card-background-color,#fff)),var(--card-background-color,#fff) 60%);color:var(--primary-text-color,#203646);box-shadow:0 16px 44px #0009}.walkthrough-card h2{margin:8px 0;font-size:20px}.walkthrough-card p{max-width:none;font-size:15px;line-height:1.55}.walkthrough-progress{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--primary-color,#24788c);color:var(--text-primary-color,#fff);font-size:12px;font-weight:650}.walkthrough-card .actions{justify-content:flex-end;margin-top:16px}.walkthrough-task-preview .footer{display:none}.walkthrough-task-preview .walkthrough-card{position:static;transform:none;width:100%;margin:18px 0 0}
 header{border-bottom:1px solid var(--edge);box-shadow:none}
@@ -1131,9 +1274,9 @@ header{border-bottom:1px solid var(--edge);box-shadow:none}
 @container(max-width:700px){
   #mobile-filters ha-icon{--mdc-icon-size:18px}
   .toolbar #mobile-filters:not([hidden]){display:inline-flex;align-items:center;gap:6px}
-  #mobile-filters[aria-expanded=false]~:is(#categoryfilter,#area,.device-change-filter,.inventory-assignment-filter){display:none}
+  #mobile-filters:not([hidden])[aria-expanded=false]~:is(#categoryfilter,#area,#manufacturerfilter,.device-change-filter,.inventory-assignment-filter){display:none}
   .toolbar .searchbox:has(+ #mobile-filters:not([hidden])){flex:1 1 150px}
-  .toolbar.inventory-toolbar #inventory-layout{margin-inline-start:auto}
+  .toolbar.inventory-toolbar #inventory-layout{margin-inline-start:0}
 }
 header h1{font-size:22px;letter-spacing:-.45px}
 h2,.task-section h2,dialog h2{font-size:17px}
@@ -1178,6 +1321,13 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
   padding:16px 18px;gap:6px;border:1px solid var(--edge);border-radius:13px;
   background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--tone) 8%,transparent)),var(--tile-surface)
 }
+.settings-metrics>button{cursor:grab;user-select:none;-webkit-user-select:none}
+.year-chart{position:relative}
+.settings-metrics>button .metric-handle,.year-chart>button.metric-handle{position:absolute;left:50%;top:0;transform:translateX(-50%);width:78px;height:24px;min-height:24px;padding:0;background:transparent;touch-action:none;display:grid;place-items:center;cursor:grab;color:var(--muted)}
+.metric-handle::after{content:"";width:35px;height:5px;background:currentColor;border-radius:5px;opacity:.68}
+.metric-handle:is(:hover,:focus-visible)::after,.settings-metrics>button:hover .metric-handle::after{opacity:1;background:var(--accent)}
+.settings-metrics>button.moving,.year-chart.moving{opacity:.55;cursor:grabbing}
+.settings-metrics>button.drop-target,.year-chart.drop-target{outline:2px dashed var(--accent);outline-offset:2px}
 .metric-label{font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
 .metric-value{margin:0 42px 0 0;font-size:30px;font-weight:650;line-height:36px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .settings-metrics svg{position:absolute;top:16px;right:16px;width:36px;height:36px;padding:8px;border-radius:11px;color:var(--tone);background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -1278,24 +1428,64 @@ button,input,select,textarea,dialog label,nav button{font-size:14px;font-family:
 .category-title::after{content:'';flex:1;border-top:1px solid color-mix(in srgb,var(--symbol-color) 52%,transparent)}
 .device-grid .row[data-overdue]{border-left:3px solid var(--danger)}
 .device-card-content{position:relative;padding-inline-start:47px}
-.device-switches{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-.device-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px;margin-top:16px}
+.asset-inventory{min-width:0;max-width:100%}
+.asset-inventory .category-title{padding:0}
+.asset-inventory .category-title::after{display:none}
+.asset-inventory .inventory-toggle{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:44px;padding:9px 12px;background:transparent;border:0;box-shadow:none;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere}
+.inventory-toggle::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.inventory-toggle[aria-expanded=true]::before{transform:rotate(45deg) translate(-2px,-2px)}
+.inventory-toggle::after{content:"";flex:1;border-top:1px solid color-mix(in srgb,var(--symbol-color) 52%,transparent)}
+.asset-inventory .inventory-toggle:hover{background:color-mix(in srgb,var(--symbol-color) 9%,transparent)}
+.category-title:has(.inventory-toggle[aria-expanded=false])+.asset-scroll{display:none}
+.asset-scroll{overflow-x:auto;background:var(--card-background-color,var(--wash));border-radius:10px 10px 0 0}
+.asset-scroll table{width:100%;min-width:850px;border-collapse:collapse;font-size:inherit;table-layout:fixed}
+.asset-scroll th,.asset-scroll td{box-sizing:border-box;text-align:left;vertical-align:top;padding:10px 8px;overflow-wrap:anywhere;border-bottom:1px solid var(--divider-color)}
+.asset-scroll th{position:relative;color:var(--muted);font-weight:600;padding-right:14px}
+.group-selector{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;color:var(--muted)}
+.group-selector select{width:auto;max-width:100%}
+.asset-scroll .asset-sort{background:transparent;border:0;box-shadow:none;font:inherit;color:inherit;min-height:24px;padding:0;text-align:inherit;white-space:normal;cursor:grab;touch-action:pan-y;user-select:none}
+.asset-sort:hover,.asset-sort:focus-visible{color:var(--primary-color)}
+.asset-scroll th.drop-target{box-shadow:inset 0 -3px var(--primary-color)}
+.asset-scroll th[aria-sort=ascending] .asset-sort::after{content:" ↑"}
+.asset-scroll th[aria-sort=descending] .asset-sort::after{content:" ↓"}
+.asset-scroll .asset-count{text-align:center}
+.asset-scroll .asset-money{text-align:right;font-variant-numeric:tabular-nums}
+.asset-grip{position:absolute;right:0;top:0;height:100%;width:14px;cursor:col-resize;touch-action:none;user-select:none}
+.asset-grip::after{content:'';position:absolute;inset:20% 5px 20% auto;width:2px;background:var(--divider-color);border-radius:2px}
+.asset-grip:is(:hover,:focus-visible,.dragging)::after{background:var(--primary-color);width:3px}
+.asset-scroll summary{cursor:pointer;font-weight:600;color:var(--primary-color)}
+.asset-scroll details div{margin-top:8px}
+.asset-scroll details button{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.asset-scroll details span,.asset-total span{font-size:.92em;color:var(--muted)}
+.asset-total{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:12px;background:var(--wash);border-radius:0 0 10px 10px}
+.asset-total strong:nth-of-type(2){margin-left:auto}.asset-total strong{font-variant-numeric:tabular-nums}
+.asset-inventory>.asset-total{margin-top:20px;border:1px solid var(--primary-color);border-radius:10px;font-size:1.1em}
+.device-switches{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 8px}
+.device-switches>:is(.actions,.index-switch,.group-selector){margin:0}
+.device-switches .group-selector{flex-direction:row}
+.device-switches button,.toolbar :is(#logyear,[data-action=logpurchases]){box-sizing:border-box;min-height:38px;line-height:18px;padding-block:6px}
+@container(max-width:700px){.device-switches button,.toolbar :is(#logyear,[data-action=logpurchases]){min-height:44px}}
+.device-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:16px}
 .device-gallery .gallery-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:16px;min-width:0;border:1px solid var(--edge);border-radius:16px;background:var(--tile-surface);color:var(--ink);text-align:left;font-size:14px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;hyphens:auto;box-shadow:0 2px 4px #1232}
 .device-gallery .gallery-card:is(:hover,:focus-visible){border-color:var(--accent);box-shadow:0 3px 10px #1233}
-.type-list{display:grid;gap:8px}
-.type-list .type-card{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(135px,24%) auto;grid-template-rows:auto auto;align-items:center;gap:2px 16px;padding:12px 16px;background:var(--tile-surface);border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere}
+/* Keep category grids aligned, including groups with just one item.
+   At 2160px, at most five 390px cards or ten 200px photos fit. */
+.main > :is(#body,.toolbar,#notice){max-width:var(--panel-width,1280px)}
+.main:has(:is(.task-section,.device-grid,.type-list,.device-gallery)){--panel-width:2160px}
+.task-section .task-grid,.device-grid,.type-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));
+  gap:var(--tile-gap);align-items:start
+}
+.task-section[data-tour-target="tasks-list"] .task-grid{grid-auto-rows:1fr;align-items:stretch}
+.device-grid>.row,.task-section .task-grid>.row{margin:0;min-width:0;overflow-wrap:anywhere}
+.task-section .task-grid>.row:has(.shopping-controls){flex-wrap:wrap}
+.type-list .type-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:10px;background:var(--tile-surface);border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere;min-width:0}
 .type-list .gallery-image{grid-area:1/1/3/2;height:54px;padding:4px}
 .type-list .gallery-image .record-photo{height:46px;min-width:0}
-.type-list .type-card strong{margin:0;align-self:end}
-.type-list .type-card .sub{grid-column:2;align-self:start}
-.type-list details{grid-area:1/3/3/4}
-.type-list .type-card>button[data-action="edittype"]{grid-area:1/4/3/5;margin:0}
-@container(max-width:650px){
-  .type-list .type-card{grid-template-columns:54px minmax(0,1fr) auto;gap:4px 10px;padding:10px}
-  .type-list .type-card strong,.type-list .type-card .sub{grid-column:2/-1}
-  .type-list details{grid-area:3/1/4/3}
-  .type-list .type-card>button[data-action="edittype"]{grid-area:3/3/4/4}
-}
+.type-list .type-card strong{grid-column:2/-1;margin:0;align-self:end}
+.type-list .type-card .sub{grid-column:2/-1;align-self:start}
+.type-list details{grid-area:3/1/4/3;min-width:0}
+.type-list .type-card>button[data-action="edittype"]{grid-area:3/3/4/4;margin:0}
 .type-card details{margin:6px 0}
 .type-card summary{color:var(--accent);cursor:pointer;font-weight:600;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,transparent);width:fit-content}
 dialog:has(.edit-heading){padding-top:0}
@@ -1305,8 +1495,13 @@ dialog .edit-heading h2{margin:0;min-width:0}
 .edit-heading .errors:empty{display:none}
 .edit-controls{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
 dialog:has(.edit-heading) :is(input,select,textarea,button){scroll-margin-top:110px}
-.directory-intro{max-width:none;margin:0 0 16px;color:var(--muted);line-height:1.5}
+.directory-intro,.device-mode-hint{max-width:none}
+.directory-intro{margin:0 0 16px;color:var(--muted);line-height:1.5}
 .device-form-section{border:1px solid var(--edge);border-radius:14px;padding:14px;margin:16px 0;min-width:0}
+.device-options{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0}
+.device-options label.check{align-items:flex-start;gap:8px;margin:0;min-width:0}
+.device-options label.check:first-child{flex:1 1 240px}
+.device-options input[type="checkbox"]{flex:none;font:inherit;width:1em;height:1em;min-height:0;padding:0;margin:calc((1lh - 1em)/2) 0 0}
 .device-form-section legend{padding:0 6px;font-size:16px;font-weight:600}
 .device-form-section p{margin:4px 0 10px}
 .device-form-section [data-type-info]:empty{display:none}
@@ -1329,7 +1524,7 @@ button.gallery-image:is(:hover,:focus-visible){outline:2px solid var(--accent)}
 :is(.gallery-image,.record-image,.photo-preview,.list-image)[data-tone="light"]{background:#fff}
 .gallery-status{color:var(--muted);margin-top:auto;padding-top:8px}
 @container(max-width:540px){
-  .device-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:10px}
+  .device-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:10px}
   .device-gallery .gallery-card{padding:10px;font-size:13px}
   .gallery-card strong{font-size:15px}
   .gallery-image{height:120px}
@@ -1366,10 +1561,32 @@ dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
 .log-list>.log-entry:has(+.log-entry):before{content:'';position:absolute;left:-29px;top:30px;height:calc(100% + var(--tile-gap) + 2px);width:2px;background:var(--edge)}
 .event-symbol{position:absolute;left:-44px;top:12px}
 .log-cost{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.year-chart{min-width:0}
+.annual-scroll{overflow-x:auto;padding-bottom:6px}
+.annual-lines{position:relative;height:136px;margin:8px 0;background:repeating-linear-gradient(to bottom,transparent 0 29px,var(--edge) 29px 30px) 0 9px}
+.annual-lines::before{content:"";position:absolute;inset:var(--zero) 0 auto;border-top:1px solid var(--muted)}
+.annual-lines>div{color:var(--series,var(--accent))}
+.annual-lines svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.annual-lines i{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:currentColor}
+.annual-lines .series-1 polyline{stroke-dasharray:6 4}
+.annual-lines .series-1 i{border-radius:1px;width:6px;height:6px}
+.year-chart .annual-scroll ol{gap:0}
+.year-chart .annual-scroll li{justify-content:start;font-variant-numeric:tabular-nums}
+.year-chart .metric-heading{margin-bottom:14px;flex-wrap:wrap}
+.year-chart h2{font-size:15px;margin:0}
+.year-chart select{width:auto;min-width:94px;margin-left:auto}
+.cost-legend{display:flex;gap:8px 24px;flex-wrap:wrap;margin-bottom:18px;font-size:13px}
+.cost-chart .series-0{--series:var(--accent)}
+.cost-chart .series-1{--series:#a67cdf}
+.cost-legend span::before,.cost-chart b::before{content:'';display:inline-block;width:.62em;height:.62em;margin-right:.34em;border-radius:2px;background:var(--series)}
+.cost-chart .cost-bars{display:flex;align-items:end;justify-content:center;gap:3px;height:90px;width:100%}
+.cost-bars i{background:var(--series);width:min(36%,24px);border-radius:4px 4px 0 0}
+.cost-chart b{font-variant-numeric:tabular-nums}
 .year-chart ol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0}
 .year-chart li{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;font-size:12px;color:var(--muted)}
 .year-chart b{font-weight:550;color:var(--ink)}
 .year-chart li span{background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));width:min(75%,36px);border-radius:5px 5px 1px 1px}
+@container(max-width:1050px){.cost-chart ol{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}}
 @container(max-width:700px){
   .log-list>.log-entry{grid-template-columns:minmax(0,1fr) auto;padding:11px;gap:5px 8px}
   .log-entry .info{grid-row:2;grid-column:1/-1}
@@ -1378,9 +1595,10 @@ dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
   .device-card-heading{gap:5px}
   .device-card-content{padding-inline-start:39px}
   .device-card-title :is(.device-symbol,.list-image){width:32px;height:32px;top:0;transform:none}
-  .inventory-item>.info>strong{padding-bottom:5px}
+  .inventory-item>.info>strong{padding-bottom:0}
   .year-chart ol{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}
 }
+@container(max-width:580px){.cost-chart ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .main:has(.device-summary) .toolbar{display:none}
 .main .record-back{display:flex;align-items:center;gap:10px;color:var(--accent);background:transparent;padding-inline:0;margin-bottom:12px;font-size:14px}
 .record-back:before{content:'‹';font-size:21px}
@@ -1421,11 +1639,16 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
 .timeline .history-row:has(.record-menu[open]){z-index:24;overflow:visible}
 .split.record-layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}
 .record-layout h2{font-size:18px;margin:26px 0 12px}
+.record-layout .history-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;margin:26px 0 12px}
+.record-layout .history-heading h2{margin:0;margin-inline-end:auto}
+.history-heading span{font-size:13px;color:var(--muted);white-space:nowrap}
+.history-heading strong{color:var(--ink);font-variant-numeric:tabular-nums}
 .record-layout .history-row{grid-template-columns:75px minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:12px 14px}
 .record-layout .history-date{grid-column:1;grid-row:1/3;color:var(--muted);font-size:13px}
-.record-layout .history-text{grid-column:2;grid-row:1;font-size:14px}
+.record-layout .history-text{grid-column:2;grid-row:2;font-size:14px}
 .record-layout :is(.history-note,.history-detail){font-size:14px}
-.record-layout .history-row>.tag{grid-column:2;grid-row:2;justify-self:start;padding:0;background:none;font-size:12px}
+.record-layout .history-row>.tag{grid-column:2;grid-row:1;justify-self:start;padding:0;background:none;font-size:12px}
+.record-layout .history-text.history-single{grid-row:1/3;font-size:13px;line-height:1.5;color:var(--muted)}
 .history-row>.record-menu{grid-column:3;grid-row:1/3}
 .record-task-list>.task-tile:not(.completed-task){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'content controls' 'deadline controls';gap:4px 9px}
 .record-task-list .task-action-text{font-size:15px;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
@@ -1458,12 +1681,12 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
  <path d="m166 85-38-33-64 55v86h128v-46" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="m192 94 14 8v16l-14 8-14-8v-16Z" fill="#fff"/>
 </svg>
-</span><h1>Wartungs-Manager</h1></div><nav>${[['tasks','Aufgaben'],['devices','Geräte'],['types','Gerätemodelle'],['batteries','Verbrauchsmaterial'],['log','Log'],['settings','Einstellungen']].map(([id,label])=>this.tabButton(id,label)).join('')}</nav></header><div class="main"><div id="notice" role="status" aria-live="polite"></div><div class="toolbar${this.tab==='batteries'?' inventory-toolbar':''}" ${['tasks','devices','types','batteries','log'].includes(this.tab)?'':'hidden'}><div class="searchbox"><input id="search" type="search" aria-label="Suchen" placeholder="${this.tab==='types'?'Gerätemodell suchen':this.tab==='batteries'?'Verbrauchsmaterial suchen':this.tab==='log'?'Log durchsuchen':'Gerät oder Aufgabe suchen'}" value="${E(this.searchQuery())}"><button data-action="clearsearch" id="clearsearch" type="button" aria-label="Suchbegriff löschen" title="Suchbegriff löschen" ${(this.searchQuery())?'':'hidden'}>×</button></div><button id="mobile-filters" type="button" ${['devices','batteries'].includes(this.tab)?'':'hidden'} aria-expanded="${!!(this.tab==='devices'?(this.categoryFilter||this.area||this.deviceChangePeriod!=='all'):this.inventoryAssignment!=='all')}" aria-controls="${this.tab==='devices'?'categoryfilter area devicechanges':'inventory-assignment'}"><ha-icon icon="mdi:filter-variant" aria-hidden="true"></ha-icon>${this.language()==='fr'?'Filtres':this.language()==='en'?'Filters':'Filter'}</button><span id="inventory-count" class="small sub" role="status" aria-live="polite" ${this.tab==='batteries'?'':'hidden'}></span><div class="inventory-assignment-filter" ${this.tab==='batteries'?'':'hidden'}><span id="inventory-assignment-label">Gerätezuordnung:</span><div id="inventory-assignment" class="index-switch" role="group" aria-labelledby="inventory-assignment-label">${[['all','Alle'],['with','mit'],['without','ohne']].map(([mode,label])=>this.button('inventoryassignment',label,mode,'type="button" aria-pressed="'+((this.inventoryAssignment||'all')===mode)+'"')).join('')}</div></div><div id="inventory-layout" class="index-switch inventory-view-switch" role="group" aria-label="Darstellung" ${this.tab==='batteries'?'':'hidden'}>${this.button('inventorylayout','Kacheln','cards','aria-pressed="'+(this.inventoryLayout!=='list')+'"')}${this.button('inventorylayout','Liste','list','aria-pressed="'+(this.inventoryLayout==='list')+'"')}${this.button('inventorypdf','PDF','','title="Gefilterte Lagerliste als PDF herunterladen"'+(this.inventoryPdfPending?' disabled aria-busy="true"':''))}</div><select id="logyear" aria-label="Jahr filtern" ${this.tab==='log'?'':'hidden'}>${this.logYearOptions().map(([year,label])=>`<option value="${E(year)}" ${year===(this.logYearFilter||'')?'selected':''}>${E(label)}</option>`).join('')}</select><select id="taskperiod" aria-label="Zeitraum" title="Jetzt: fällige Aufgaben bis heute · Bald: morgen bis einschließlich in 14 Tagen · Ohne: Aufgaben ohne Fälligkeitsdatum · Alle: alle offenen Aufgaben" ${this.tab==='tasks'?'':'hidden'}>${[['now','Jetzt'],['soon','Bald'],['without','Ohne Fälligkeit'],['all','Alle']].map(([value,label])=>`<option value="${value}" ${this.taskPeriod===value?'selected':''}>${label}</option>`).join('')}</select>${this.tab==='types'?`<select id="typecategory" aria-label="Kategorie filtern">${this.typeFilterOptions()}</select>${this.typeMissingFilter()}`:''}<select id="categoryfilter" aria-label="Kategorie filtern" ${this.tab==='devices'?'':'hidden'}><option value="">Alle Kategorien</option>${this.displayedCategories().filter(category=>Object.values(this.data.devices).some(d=>!d.deleted_at&&this.category(d)===category)).map(category=>`<option value="${E(category)}" ${this.categoryFilter===category?'selected':''}>${E(category)}</option>`).join('')}</select><select id="area" aria-label="Bereich" ${this.tab==='devices'?'':'hidden'}><option value="">Alle Bereiche</option>${this.areaOptions().map(([value,label])=>`<option value="${E(value)}" ${value===this.area?'selected':''}>${E(label)}</option>`).join('')}</select><label class="device-change-filter" ${this.tab==='devices'?'':'hidden'}><span>Anpassungen von</span><select id="devicechanges" aria-label="Änderungen am Gerät" title="Erfassungen oder Änderungen an Gerätedaten, keine Aufgaben oder Historie. Woche: vergangene 7 Tage, Monat: vergangene 30 Tage einschliesslich heute.">${[['all','Alle'],['today','Heute'],['yesterday','Gestern'],['week','letzter Woche'],['month','letztem Monat']].map(([value,label])=>`<option value="${value}" ${(this.deviceChangePeriod||'all')===value?'selected':''}>${label}</option>`).join('')}</select></label></div><div id="body"></div></div><div id="completion-undo" role="status" aria-live="polite" hidden></div><dialog aria-label="Bearbeiten"></dialog>`;
+</span><h1>Wartungs-Manager</h1></div><nav>${[['tasks','Aufgaben'],['devices','Geräte'],['types','Gerätemodelle'],['batteries','Verbrauchsmaterial'],['analysis','Analyse'],['log','Log'],['settings','Einstellungen']].map(([id,label])=>this.tabButton(id,label)).join('')}</nav></header><div class="main"><div id="notice" role="status" aria-live="polite"></div><div class="toolbar${this.tab==='batteries'?' inventory-toolbar':''}" ${['tasks','devices','types','batteries','log'].includes(this.tab)?'':'hidden'}><div class="searchbox"><input id="search" type="search" aria-label="Suchen" placeholder="${this.tab==='types'?'Gerätemodell suchen':this.tab==='batteries'?'Verbrauchsmaterial suchen':this.tab==='log'?'Log durchsuchen':'Gerät oder Aufgabe suchen'}" value="${E(this.searchQuery())}"><button data-action="clearsearch" id="clearsearch" type="button" aria-label="Suchbegriff löschen" title="Suchbegriff löschen" ${(this.searchQuery())?'':'hidden'}>×</button></div><button id="mobile-filters" type="button" ${['devices','batteries'].includes(this.tab)?'':'hidden'} aria-expanded="${!!(this.tab==='devices'?(this.categoryFilter||this.area||this.deviceManufacturer||this.deviceChangePeriod!=='all'):this.inventoryAssignment!=='all')}" aria-controls="${this.tab==='devices'?'categoryfilter area devicechanges':'inventory-assignment'}"><ha-icon icon="mdi:filter-variant" aria-hidden="true"></ha-icon>${this.language()==='fr'?'Filtres':this.language()==='en'?'Filters':'Filter'}</button><span id="inventory-count" class="small sub" role="status" aria-live="polite" ${this.tab==='batteries'?'':'hidden'}></span><div class="inventory-assignment-filter" ${this.tab==='batteries'?'':'hidden'}><span id="inventory-assignment-label">Gerätezuordnung:</span><div id="inventory-assignment" class="index-switch" role="group" aria-labelledby="inventory-assignment-label">${[['all','Alle'],['with','mit'],['without','ohne']].map(([mode,label])=>this.button('inventoryassignment',label,mode,'type="button" aria-pressed="'+((this.inventoryAssignment||'all')===mode)+'"')).join('')}</div></div><div id="inventory-layout" class="index-switch inventory-view-switch" role="group" aria-label="Darstellung" ${this.tab==='batteries'?'':'hidden'}>${this.button('inventorylayout','Kacheln','cards','aria-pressed="'+(this.inventoryLayout!=='list')+'"')}${this.button('inventorylayout','Inventar','list','aria-pressed="'+(this.inventoryLayout==='list')+'"')}</div><select id="logyear" aria-label="Jahr filtern" ${this.tab==='log'?'':'hidden'}>${this.logYearOptions().map(([year,label])=>`<option value="${E(year)}" ${year===(this.logYearFilter||'')?'selected':''}>${E(label)}</option>`).join('')}</select>${this.tab==='log'?this.button('logpurchases',this.includePurchases?'Käufe ausblenden':'Käufe anzeigen','',`aria-pressed="${!!this.includePurchases}"`):''}<select id="taskperiod" aria-label="Zeitraum" title="Jetzt: fällige Aufgaben bis heute · Bald: morgen bis einschließlich in 14 Tagen · Ohne: Aufgaben ohne Fälligkeitsdatum · Alle: alle offenen Aufgaben" ${this.tab==='tasks'?'':'hidden'}>${[['now','Jetzt'],['soon','Bald'],['without','Ohne Fälligkeit'],['all','Alle']].map(([value,label])=>`<option value="${value}" ${this.taskPeriod===value?'selected':''}>${E(this.filterLabel(label))}</option>`).join('')}</select>${this.tab==='types'?`<select id="typecategory" aria-label="Kategorie filtern">${this.typeFilterOptions()}</select>${this.manufacturerFilter()}${this.typeMissingFilter()}`:''}<select id="categoryfilter" aria-label="Kategorie filtern" ${this.tab==='devices'?'':'hidden'}><option value="">Alle Kategorien</option>${this.filterCategories(Object.values(this.data.devices)).map(category=>`<option value="${E(category)}" ${this.categoryFilter===category?'selected':''}>${E(this.filterLabel(category))}</option>`).join('')}</select><select id="area" aria-label="Bereich" ${this.tab==='devices'?'':'hidden'}><option value="">Alle Bereiche</option>${this.areaOptions().map(([value,label])=>`<option value="${E(value)}" ${value===this.area?'selected':''}>${E(label)}</option>`).join('')}</select>${this.tab==='devices'?this.manufacturerFilter():''}<label class="device-change-filter" ${this.tab==='devices'?'':'hidden'}><select id="devicechanges" aria-label="Änderungen am Gerät" title="Erfassungen oder Änderungen an Gerätedaten, keine Aufgaben oder Historie. Woche: vergangene 7 Tage, Monat: vergangene 30 Tage einschliesslich heute.">${[['all','Alle Anpassungen'],['today','Anpassungen von heute'],['yesterday','Anpassungen von gestern'],['week','Anpassungen von letzter Woche'],['month','Anpassungen von letztem Monat']].map(([value,label])=>`<option value="${value}" ${(this.deviceChangePeriod||'all')===value?'selected':''}>${label}</option>`).join('')}</select></label></div><div id="body"></div></div><div id="completion-undo" role="status" aria-live="polite" hidden></div><dialog aria-label="Bearbeiten"></dialog>`;
     root.addEventListener('click',this.onClick ||= event=>{const b=event.target.closest('button[data-action]');for(const menu of root.querySelectorAll('.task-menu[open]'))if(b||!menu.contains(event.target))menu.open=false;if(b)this.act(b.dataset.action,b.dataset.id).catch(e=>this.notice(errorMessage(e),true));});root.addEventListener('keydown',this.onMenuKey ||= event=>{if(event.key==='Escape'){const menu=root.querySelector('.task-menu[open]');if(menu){menu.open=false;menu.querySelector('summary').focus();event.preventDefault();}}});
     root.addEventListener('click',this.onTodayTaskClick ||= event=>{const tile=event.target.closest('[data-today-task-toggle]');if(!tile||event.target.closest('button,a,input,select,textarea,summary,details'))return;this.toggleTodayTask(tile.dataset.todayTaskToggle);});root.addEventListener('keydown',this.onTodayTaskKey ||= event=>{if(!['Enter',' '].includes(event.key))return;const tile=event.target.closest('[data-today-task-toggle]');if(!tile||event.target!==tile)return;event.preventDefault();this.toggleTodayTask(tile.dataset.todayTaskToggle);});
     const filters=root.querySelector('#mobile-filters');
     if(filters)filters.onclick=()=>filters.setAttribute('aria-expanded',String(filters.getAttribute('aria-expanded')!=='true'));
-    root.querySelector('#search').oninput=e=>this.filterChanged(this.searchKey(),e.target.value);for(const [id,key] of [['typecategory','typeCategory'],['typemissing','typeMissing'],['categoryfilter','categoryFilter'],['area','area'],['devicechanges','deviceChangePeriod'],['taskperiod','taskPeriod'],['logyear','logYearFilter']]){const select=root.querySelector('#'+id);if(select)select.oninput=select.onchange=e=>this.filterChanged(key,e.target.value);}this.body();this.renderCompletionUndo();this.renderWalkthrough();this.translateTree(root);this.uiLanguage=this.language();root.addEventListener('focusout',this.onBackgroundFocusOut ||= ()=>this.scheduleBackgroundFlush());
+    root.querySelector('#search').oninput=e=>this.filterChanged(this.searchKey(),e.target.value);for(const [id,key] of [['manufacturerfilter',this.tab==='types'?'typeManufacturer':'deviceManufacturer'],['typecategory','typeCategory'],['typemissing','typeMissing'],['categoryfilter','categoryFilter'],['area','area'],['devicechanges','deviceChangePeriod'],['taskperiod','taskPeriod'],['logyear','logYearFilter']]){const select=root.querySelector('#'+id);if(select)select.oninput=select.onchange=e=>this.filterChanged(key,e.target.value);}this.body();this.renderCompletionUndo();this.renderWalkthrough();this.translateTree(root);this.uiLanguage=this.language();root.addEventListener('focusout',this.onBackgroundFocusOut ||= ()=>this.scheduleBackgroundFlush());
   }
   searchKey(){return this.tab==='types'?'typeQuery':this.tab==='tasks'?'taskQuery':this.tab==='log'?'logQuery':this.tab==='batteries'?'inventoryQuery':'query';}
   searchQuery(){return this[this.searchKey()]||'';}
@@ -1526,7 +1749,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return this.searchWordsMatch(this.taskQuery,[item.name,item.battery_type,...devices.map(device=>device.name)]);
   }
   filterChanged(key,value){if(this[key]===value)return;this[key]=value;if(this.tab==='devices')this.selected=null;const clear=this.shadowRoot.querySelector('#clearsearch');if(clear)clear.hidden=!(this.searchQuery());this.body();}
-  matches(d,text=''){const haystack=searchText(`${d.name} ${text} ${this.data.device_types?.[d.device_type_id]?.name||''} ${d.manufacturer||''} ${d.model||''} ${d.battery_type||''}`);if(this.tab!=='devices')return true;return (this.tab!=='devices'||!this.categoryFilter||this.category(d)===this.categoryFilter)&&(!this.area||(this.area==='__unassigned__'?!d.area?.trim():searchText(d.area)===searchText(this.area)))&&searchText(this.query).split(' ').every(word=>haystack.includes(word))&&this.deviceChangeMatches(d);}
+  matches(d,text=''){const model=this.data.device_types?.[d.device_type_id];const haystack=searchText(`${d.name} ${text} ${this.data.device_types?.[d.device_type_id]?.name||''} ${model?.manufacturer||d.manufacturer||''} ${model?.model||d.model||''} ${d.battery_type||''}`);if(this.tab!=='devices')return true;return (this.matchesManufacturer(d,this.deviceManufacturer)&&(!this.categoryFilter||this.category(d)===this.categoryFilter))&&(!this.area||(this.area==='__unassigned__'?!d.area?.trim():searchText(d.area)===searchText(this.area)))&&searchText(this.query).split(' ').every(word=>haystack.includes(word))&&this.deviceChangeMatches(d);}
   ruleMaterialLink(r){const step=r.kind==='rotation'&&r.steps?.length?r.steps[(r.rotation_step||0)%r.steps.length]:null;return step&&Object.hasOwn(r.consumables_by_step||{},step)?r.consumables_by_step[step]:r.consumable;}
   taskBatteryDetail(v){
     const r=this.data.rules[v.rule_id]||{},d=this.data.devices[v.device_id]||{};
@@ -1546,7 +1769,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return {text:`${state.value} % · ${this.batteryThresholdLabel(threshold)}`,title:threshold.valid?`Warnschwelle aus ${threshold.entity}. Die Warnung gilt strikt unter diesem Wert.`:`${threshold.entity} ist nicht verfügbar oder ungültig; Ersatzschwelle 20 %.`};
   }
   updateBatteryWarnings(){
-    if(this.tab==='settings'&&this.data){
+    if(this.tab==='analysis'&&this.data){
       const tile=this.shadowRoot.querySelector('.settings-metrics [data-id="warnings"]');
       if(tile){
         const warnings=this.lowBatteryDevices(this.data);
@@ -1622,8 +1845,9 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const kind=l.battery_stock_movement?'Batteriewechsel':this.eventTypeLabel(l.kind);
     const date=dateText(l.event_date||l.event_period)||'Datum unbekannt';
     const note=datesInText(l.note||'');
-    const text=note.length>240?`<details class="history-detail" data-preserve-key="history:${E(l.id)}"><summary><span class="history-preview">${E(note.slice(0,180).replace(/\s+/g,' ').trim())}…</span></summary><p>${E(datesInText(note))}</p></details>`:`<span class="history-note">${E(note)}</span>`;
-    return `<div class="history-row"><time class="history-date" ${l.event_date?`datetime="${E(l.event_date)}"`:''}>${E(date)}</time><span class="tag">${E(kind)}</span><div class="history-text">${text}${l.battery_stock_movement?`<span class="small"> · ${E(l.battery_stock_movement.quantity)} × ${E(l.battery_stock_movement.type)}</span>`:''}${l.material_stock_movement?`<span class="small"> · Verbrauch: ${E(l.material_stock_movement.quantity)} ${E(l.material_stock_movement.unit)} ${E(l.material_stock_movement.name)}</span>`:''}${l.cost!=null?`<span class="history-cost">${E(this.currency())} ${Number(l.cost).toFixed(2)}</span>`:''}</div>${this.recordMenu(this.button('editlog','Bearbeiten',l.id,`aria-label="${E('Historieneintrag vom '+date+' bearbeiten')}"`)+this.button('deletelog','Entfernen',l.id,`aria-label="${E('Historieneintrag vom '+date+' entfernen')}"`))}</div>`;
+    const hasNote=!!note.trim();
+    const text=!hasNote?E(kind):note.length>240?`<details class="history-detail" data-preserve-key="history:${E(l.id)}"><summary><span class="history-preview">${E(note.slice(0,180).replace(/\s+/g,' ').trim())}…</span></summary><p>${E(datesInText(note))}</p></details>`:`<span class="history-note">${E(note)}</span>`;
+    return `<div class="history-row"><time class="history-date" ${l.event_date?`datetime="${E(l.event_date)}"`:''}>${E(date)}</time>${hasNote?`<span class="tag">${E(kind)}</span>`:''}<div class="history-text${hasNote?'':' history-single'}">${text}${l.battery_stock_movement?`<span class="small"> · ${E(l.battery_stock_movement.quantity)} × ${E(l.battery_stock_movement.type)}</span>`:''}${l.material_stock_movement?`<span class="small"> · Verbrauch: ${E(l.material_stock_movement.quantity)} ${E(l.material_stock_movement.unit)} ${E(l.material_stock_movement.name)}</span>`:''}${l.cost!=null?`<span class="history-cost">${E(this.currency())} ${Number(l.cost).toFixed(2)}</span>`:''}</div>${this.recordMenu(this.button('editlog','Bearbeiten',l.id,`aria-label="${E('Historieneintrag vom '+date+' bearbeiten')}"`)+this.button('deletelog','Entfernen',l.id,`aria-label="${E('Historieneintrag vom '+date+' entfernen')}"`))}</div>`;
   }
   body(){const el=this.shadowRoot.querySelector('#body');if(!el)return;const d=this.data;let html='';
     if(this.tab==='tasks'){
@@ -1644,21 +1868,31 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       if(shopping.length||(!this.taskQuery&&this.taskPeriod!=='soon'))html+=`<section class="task-section"><h2>Nachkaufen<span class="tag count-tag">${shopping.length}</span></h2><div class="task-grid">${shopping.map(x=>this.shoppingRow(x)).join('')}</div>${shopping.length?'':'<p class="task-empty">Keine offenen Einkäufe.</p>'}${this.button('shopping','Nachkauf hinzufügen')}</section>`;
       if(!rows.length&&!shopping.length&&!today.length)html+='<p class="task-empty">Keine Aufgaben für diese Auswahl.</p>';
     }
-    if(this.tab==='types'){html=`<p class="directory-intro">Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Modell gelten für alle verknüpften Geräte.</p><div class="device-switches"><div class="actions">${this.button('edittype','Neues Gerätemodell')}${this.button('importphotos','Bilder importieren')}</div>${this.deviceLayoutSwitch(true)}</div>${this.typePhotoGroups()}${this.typeGallery()}`;}
-    if(this.tab==='devices'){if(this.selected&&d.devices[this.selected]){const a=d.devices[this.selected];const allViews=[...d.views,...this.batteryTasks()].filter(v=>v.device_id===a.id),views=allViews.filter(v=>!this.completedOneOff(v)&&!this.completedForNow(v)),completed=allViews.filter(v=>this.completedForNow(v));const logs=Object.values(d.logs).filter(l=>l.device_id===a.id).sort(compareHistory);html=`${this.button('back',this.recordFromTypes?'Zurück zu den Gerätemodellen':'Zurück zur Geräteübersicht','','class="record-back"')}${this.deviceSummary(a)}<div class="split record-layout"><section><h2><span>Aufgaben</span> <span class="tag count-tag">${views.length}</span></h2><div class="record-task-list">${views.map(v=>this.task(v)).join('')||'<p>Keine offenen Aufgaben.</p>'}</div>${completed.length?`<details class="completed-tasks" data-preserve-key="completed-tasks:${E(a.id)}"><summary>Erledigte Aufgaben <span class="tag count-tag">${completed.length}</span></summary><div class="record-task-list">${completed.map(v=>this.completedTask(v)).join('')}</div></details>`:''}</section><section class="timeline"><h2>Historie</h2>${logs.map(l=>this.history(l)).join('')||'<p>Noch keine Einträge.</p>'}</section></div>`; }else{html=`<p class="directory-intro">Hier findest du deine einzelnen Geräte mit ihren Bereichen, Aufgaben und ihrer Wartungshistorie.</p><div class="actions">${this.button('device','Neues Gerät','','data-tour-target="device-create"')}${this.button('initialcapture','Import von Home Assistant','','data-tour-target="device-import"')}</div><div class="device-switches"><div class="index-switch" role="group" aria-label="Gerätebestand">${this.button('devicemode','Aktiv','active',`aria-pressed="${this.deviceMode==='active'}"`)}${this.button('devicemode','Lager','storage',`aria-pressed="${this.deviceMode==='storage'}"`)}${this.button('devicemode','Archiv','archive',`aria-pressed="${this.deviceMode==='archive'}"`)}${this.button('devicemode','Papierkorb','trash',`aria-pressed="${this.deviceMode==='trash'}"`)}</div>${this.deviceMode==='trash'?'':this.deviceLayoutSwitch()}</div>${['storage','archive','trash'].includes(this.deviceMode)?`<p class="small sub device-mode-hint">${E(this.deviceModeHint(this.deviceMode))}</p>`:''}<div>${this.deviceMode==='trash'?this.trashView(d):this.deviceList(this.deviceMode==='archive')}</div>`;}}
+    if(this.tab==='types'){html=`<p class="directory-intro">Hier verwaltest du gemeinsame Angaben wie Foto, Kategorie und Batterietyp. Änderungen am Gerätemodell gelten für alle verknüpften Geräte.</p><div class="device-switches"><div class="actions">${this.button('edittype','Neues Gerätemodell')}${this.button('importphotos','Bilder importieren')}</div>${this.deviceLayoutSwitch(true)}${this.groupSelector()}</div>${this.typePhotoGroups()}${this.typeGallery()}`;}
+    if(this.tab==='devices'){if(this.selected&&d.devices[this.selected]){const a=d.devices[this.selected];const allViews=[...d.views,...this.batteryTasks()].filter(v=>v.device_id===a.id),views=allViews.filter(v=>!this.completedOneOff(v)&&!this.completedForNow(v)),completed=allViews.filter(v=>this.completedForNow(v));const logs=Object.values(d.logs).filter(l=>l.device_id===a.id).sort(compareHistory);html=`${this.button('back',this.recordFromTypes?'Zurück zu den Gerätemodellen':'Zurück zur Geräteübersicht','','class="record-back"')}${this.deviceSummary(a)}<div class="split record-layout"><section><h2><span>Aufgaben</span> <span class="tag count-tag">${views.length}</span></h2><div class="record-task-list">${views.map(v=>this.task(v)).join('')||'<p>Keine offenen Aufgaben.</p>'}</div>${completed.length?`<details class="completed-tasks" data-preserve-key="completed-tasks:${E(a.id)}"><summary>Erledigte Aufgaben <span class="tag count-tag">${completed.length}</span></summary><div class="record-task-list">${completed.map(v=>this.completedTask(v)).join('')}</div></details>`:''}</section><section class="timeline">${this.historyHeading(logs)}${logs.map(l=>this.history(l)).join('')||'<p>Noch keine Einträge.</p>'}</section></div>`; }else{html=`<p class="directory-intro">Hier findest du deine einzelnen Geräte mit ihren Bereichen, Aufgaben und ihrer Wartungshistorie.</p><div class="device-switches"><div class="actions">${this.button('device','Neues Gerät','','data-tour-target="device-create"')}${this.button('initialcapture','Import von Home Assistant','','data-tour-target="device-import"')}</div><div class="index-switch" role="group" aria-label="Gerätebestand">${this.button('devicemode','Alle','all',`aria-pressed="${this.deviceMode==='all'}"`)}${this.button('devicemode','Aktiv','active',`aria-pressed="${this.deviceMode==='active'}"`)}${this.button('devicemode','Lager','storage',`aria-pressed="${this.deviceMode==='storage'}"`)}${this.button('devicemode','Archiv','archive',`aria-pressed="${this.deviceMode==='archive'}"`)}${this.button('devicemode','Papierkorb','trash',`aria-pressed="${this.deviceMode==='trash'}"`)}</div>${this.deviceMode==='trash'?'':this.deviceLayoutSwitch()+this.groupSelector()}</div>${['storage','archive','trash'].includes(this.deviceMode)?`<p class="small sub device-mode-hint">${E(this.deviceModeHint(this.deviceMode))}</p>`:''}<div>${this.deviceMode==='trash'?this.trashView(d):this.deviceList(this.deviceMode==='archive')}</div>`;}}
     if(this.tab==='batteries')html=this.inventoryView();
+    if(this.tab==='analysis')html=this.settingsMetrics(d);
     if(this.tab==='settings')html=this.settingsView(d);
     if(this.tab==='log'){
       const logs=this.logEntries().filter(l=>!this.logYearFilter||this.logEventYear(l)===this.logYearFilter).filter(l=>{const device=d.devices[l.device_id],title=d.rules[l.rule_id]?.name||'';const text=searchText([device.name,device.area,title,l.note,l.kind,l.battery_stock_movement?'Batterien gewechselt':'',l.battery_stock_movement?.type,l.event_date,l.event_period,dateText(l.event_date||l.event_period)].filter(Boolean).join(' '));return searchText(this.logQuery).split(' ').every(word=>text.includes(word));}).sort(compareHistory);
       let month='';
-      html=this.button('logpurchases',this.includePurchases?'Käufe ausblenden':'Käufe anzeigen','',`aria-pressed="${!!this.includePurchases}"`)+`<div class="log-list">${logs.map(l=>{
+      html=`<div class="log-list">${logs.map(l=>{
         const current=this.logMonth(l),heading=current===month?'':`<h3>${E(current)}</h3>`;
         month=current;
         const device=d.devices[l.device_id],title=l.battery_stock_movement?'Batterien gewechselt':d.rules[l.rule_id]?.name||this.eventTypeLabel(l.kind);return `${heading}<div class="row log-entry">${this.eventSymbol(l)}<div class="log-date"><span>${E(dateText(l.event_date||l.event_period||'unbekannt'))}</span>${this.logRecordedTime(l)}</div><div class="info">${this.button('record',device.name,device.id,'class="device-name"')} · <strong>${E(title)}</strong>${l.note?`<div class="small sub">${E(datesInText(l.note))}</div>`:''}${l.material_stock_movement?`<div class="small sub">Verbrauch: ${E(l.material_stock_movement.quantity)} ${E(l.material_stock_movement.unit)} ${E(l.material_stock_movement.name)}</div>`:''}${l.battery_stock_movement?`<div class="small sub">${E(l.battery_stock_movement.quantity)} × ${E(l.battery_stock_movement.type)}</div>`:''}</div>${l.cost!=null?`<strong class="log-cost">${E(this.currency())} ${E(this.metricMoney([l]))}</strong>`:''}</div>`;}).join('')||(this.logQuery?'<p>Keine passenden Einträge.</p>':'<p>Noch keine erledigten Aufträge erfasst.</p>')}</div>`;
     }
-    if(this.tab==='settings')html='<section class="settings-sheet">'+html+'</section>';
+    if(['analysis','settings'].includes(this.tab))html='<section class="settings-sheet">'+html+'</section>';
     this.batteryTaskKey=JSON.stringify(this.batteryTasks().map(v=>v.device_id));
-    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyPhotoBackgrounds(el);this.loadDetailPhoto(el,this.selected&&this.data.devices[this.selected]?.photo_id);this.translateTree(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
+    if(el._wartungHTML===html){this.translateTree(this.shadowRoot);return;}const state=this.captureBodyState();el.innerHTML=html;el._wartungHTML=html;this.applyPhotoBackgrounds(el);this.loadDetailPhoto(el,this.selected&&this.data.devices[this.selected]?.photo_id);this.translateTree(el);const grouping=this.shadowRoot.querySelector('#group-by');if(grouping)grouping.onchange=()=>{this.groupBy=grouping.value;this.body();};this.bindAssetWidths(el);
+    for(const select of el.querySelectorAll('[data-chart-year]')){
+      select.onchange=()=>{
+        const key=select.dataset.chartYear;
+        this.chartYears={...this.chartYears,[key]:select.value};
+        this.body();
+        el.querySelector(`[data-chart-year="${key}"]`)?.focus({preventScroll:true});
+      };
+    }
+    this.bindMetricDrag(el);this.bindCategoryDrag();this.bindEventTypeDrag();this.bindBatteryThresholdControl();this.bindInlineSettingsForms();for(const menu of el.querySelectorAll('.task-menu'))menu.ontoggle=()=>{if(menu.open)for(const other of el.querySelectorAll('.task-menu[open]'))if(other!==menu)other.open=false;if(!menu.open)this.scheduleBackgroundFlush();};this.restoreBodyState(state);
   }
   updateDeviceStatuses(){const elements=this.shadowRoot.querySelectorAll?.('[data-task-count-device]')||[],counts=elements.length?this.deviceTaskCounts():null;for(const el of elements){const device=this.data.devices[el.dataset.taskCountDevice];if(device){const text=this.tr(this.deviceTaskCount(device,counts));if(el.textContent!==text)el.textContent=text;el.hidden=!text;}}for(const el of this.shadowRoot.querySelectorAll?.('[data-inline-status-device]')||[]){const d=this.data.devices[el.dataset.inlineStatusDevice];if(d){const html=this.inlineStatus(d);if(el.innerHTML!==html)el.innerHTML=html;this.translateTree(el);}}}
   batteryUsageQuantity(device,type){
@@ -1810,7 +2044,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return [
       {tab:'devices',target:'device-import',title:'Home-Assistant-Geräte importieren',text:'Wähle zuerst die Gerätegruppen für den Import. Prüfe dann in der Vorschau, welche Geräte du übernehmen möchtest. Fehlende Gerätemodelle werden automatisch angelegt.'},
       {tab:'types',target:'tab-types',title:'Gerätemodelle verstehen',text:'Zwei gleiche Fenstersensoren in Küche und Bad teilen sich ein Gerätemodell mit Foto, Kategorie und Batterietyp. Jedes Gerät hat seinen eigenen Bereich, eigene Aufgaben und eine eigene Historie.'},
-      {tab:'devices',target:'device-create',title:'Gerät erfassen',text:'Wähle unter «Neues Gerät» ein vorhandenes Modell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».'},
+      {tab:'devices',target:'device-create',title:'Gerät erfassen',text:'Wähle unter «Neues Gerät» ein vorhandenes Gerätemodell oder lege einmalig ein neues an. Unter «Mein Gerät» erfasst du zum Beispiel den Namen «Fenstersensor Küche» und den Bereich «Küche».'},
       {tab:'devices',deviceId:device?.id||null,target:hasDevice?'device-summary':'device-create',title:'Gerätedossier ansehen',text:hasDevice?'Hier siehst du das Gerätedossier mit Stammdaten, Aufgaben und Historie. Im nächsten Schritt geht es zurück zur Aufgabenübersicht.':'Nach dem Anlegen öffnest du ein Gerät, um sein Dossier mit Stammdaten, Aufgaben und Historie anzusehen.'},
       {tab:'tasks',target:'tasks-list',title:'Aufgabenübersicht',text:'In dieser Übersicht findest du fällige, bald fällige und geplante Aufgaben. Öffne im nächsten Schritt eine Aufgabe, um ihre Angaben anzusehen.'},
       {tab:'tasks',target:'tasks-list',title:'Aufgabe öffnen',text:task?'Ein Beispiel aus der Aufgabenliste ist geöffnet. Die Angaben werden hier nur angezeigt; mit «Weiter» kehrst du zur Einführung zurück.':'Hier erscheinen Aufgaben zu deinen Geräten. Wenn noch keine Aufgabe vorhanden ist, kannst du sie in einem Gerätedossier anlegen.',openRule:task?.rule_id||null},
@@ -1822,7 +2056,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   }
   walkthroughStorageKey(){return 'ha_wartung.walkthrough:'+String(this.activeTabUserId||'local');}
   maybeStartWalkthrough(){if(this.walkthroughAutoStarted||!this.data)return;this.walkthroughAutoStarted=true;const empty=!Object.values(this.data.devices||{}).some(device=>!device.deleted_at)&&!Object.values(this.data.rules||{}).some(rule=>!rule.deleted_at);if(!empty)return;try{if(localStorage.getItem(this.walkthroughStorageKey()))return;}catch{}this.startWalkthrough();}
-  startWalkthrough(){this.typeQuery='';this.typeCategory='';this.typeMissing='';this.recordFromTypes=false;this.deviceLayout='cards';this.tourStep=0;this.tab='devices';this.selected=null;this.deviceMode='active';this.categoryFilter='';this.area='';this.query='';this.taskPeriod='now';this.taskQuery='';this.persistActiveTab();this.draw();}
+  startWalkthrough(){this.typeManufacturer=this.deviceManufacturer=this.typeQuery='';this.typeCategory='';this.typeMissing='';this.recordFromTypes=false;this.deviceLayout='cards';this.tourStep=0;this.tab='devices';this.selected=null;this.deviceMode='active';this.categoryFilter='';this.area='';this.query='';this.taskPeriod='now';this.taskQuery='';this.persistActiveTab();this.draw();}
   finishWalkthrough(){if(this.dialogOpen)this.close();this.tourStep=null;try{localStorage.setItem(this.walkthroughStorageKey(),'done');}catch{}this.draw();}
   renderWalkthrough(){this.shadowRoot.querySelectorAll('.walkthrough-target').forEach(element=>element.classList.remove('walkthrough-target'));if(!Number.isInteger(this.tourStep))return;const steps=this.walkthroughSteps(),step=steps[this.tourStep];if(!step)return;const target=this.shadowRoot.querySelector(`[data-tour-target="${step.target}"]`);target?.classList.add('walkthrough-target');target?.scrollIntoView({block:'center',behavior:'smooth'});const card=document.createElement('section');card.className='walkthrough-card';card.setAttribute('role','region');card.setAttribute('aria-live','polite');card.setAttribute('aria-label',this.tr('Einführung'));card.innerHTML=`<div class="walkthrough-progress">${this.tourStep+1} / ${steps.length}</div><h2>${E(this.tr(step.title))}</h2><p>${E(this.tr(step.text))}</p><div class="actions">${this.tourStep?`<button type="button" data-action="tour-prev">${E(this.tr('Zurück'))}</button>`:''}${this.tourStep<steps.length-1?`<button type="button" data-action="tour-close">${E(this.tr('Einführung schliessen'))}</button>`:''}<button type="button" class="primary" data-action="tour-next">${E(this.tr(this.tourStep===steps.length-1?'Einführung beenden':'Weiter'))}</button></div>`;if(step.openRule){const dialog=this.shadowRoot.querySelector('dialog');if(dialog?.open){dialog.classList.add('walkthrough-task-preview');dialog.querySelectorAll('input,select,textarea').forEach(field=>field.disabled=true);const submit=dialog.querySelector('button[type=submit]');if(submit)submit.hidden=true;dialog.querySelector('form')?.append(card);return;}}this.shadowRoot.append(card);}
   lowBatteryDevices(d){
@@ -1832,31 +2066,102 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   metricRows(d){
     const devices=Object.values(d.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device));
     const ids=new Set(devices.map(device=>device.id));
-    const rows={devices,due:[],soon:[],shopping:Object.values(d.shopping||{}).filter(item=>!item.done),
-      warnings:this.lowBatteryDevices(d),completed:[],purchases:[],costs:[]};
+    const rows={devices,due:[],shopping:Object.values(d.shopping||{}).filter(item=>!item.done),
+      warnings:this.lowBatteryDevices(d),completed:[],purchases:[],previousCosts:[],costs:[]};
     for(const view of d.views||[]){
       if(!ids.has(view.device_id)||!view.due||['ok','archived'].includes(view.status)||this.completedOneOff(view))continue;
-      const group=this.taskGroup(view);
-      if(group==='now')rows.due.push(view);
-      if(group==='soon')rows.soon.push(view);
+      if(this.taskGroup(view)==='now')rows.due.push(view);
     }
     const year=d.today.slice(0,4);
     for(const log of Object.values(d.logs||{})){
       const device=d.devices[log.device_id];
       if(log.deleted_at||!device||device.deleted_at)continue;
-      const priced=log.cost!=null&&log.cost!==''&&Number.isFinite(Number(log.cost));
+      const priced=!device.hide_from_inventory&&this.hasCost(log);
       if(priced&&log.kind==='purchase'&&ids.has(log.device_id))rows.purchases.push(log);
-      if(this.logEventYear(log)!==year)continue;
+      const eventYear=this.logEventYear(log);
+      if(priced&&log.kind!=='purchase'){
+        if(eventYear===year)rows.costs.push(log);
+        else if(eventYear===String(Number(year)-1))rows.previousCosts.push(log);
+      }
+      if(eventYear!==year||log.undone_at)continue;
       if(log.rule_id||log.battery_stock_movement)rows.completed.push(log);
-      if(priced&&log.kind==='maintenance')rows.costs.push(log);
     }
     return rows;
   }
-  metricMoney(entries){
-    const cents=entries.reduce((sum,entry)=>sum+Math.round(Number(entry.cost)*100),0);
-    return (cents/100).toLocaleString(this.localeTag(),{minimumFractionDigits:2,maximumFractionDigits:2});
+  metricMoney(entries,digits=2){
+    const cents=this.costCents(entries);
+    return (cents/100).toLocaleString(this.localeTag(),{minimumFractionDigits:digits,maximumFractionDigits:digits});
   }
-  yearlyChart(logs,year){
+  chartHeading(kind,title,year,years){
+    const name=E(this.tr(title));
+    const hint=E(this.tr('Kachel ziehen oder mit Alt und Pfeiltasten verschieben'));
+    return `<button type="button" class="metric-handle" title="${hint}" aria-label="${name} · ${hint}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"></button><div class="metric-heading"><h2>${name}</h2><select data-chart-year="${kind}" aria-label="${name}"><option value="all"${year==='all'?' selected':''}>${E(this.tr('Alle'))}</option>${years.map(y=>`<option value="${y}"${y===year?' selected':''}>${y}</option>`).join('')}</select></div>`;
+  }
+  monthlyCharts(d){
+    const current=d.today.slice(0,4);
+    const logs=Object.values(d.logs||{}).filter(l=>!l.deleted_at&&!l.undone_at&&d.devices[l.device_id]&&!d.devices[l.device_id].deleted_at);
+    const years=[...new Set([current,String(Number(current)-1),...logs.map(l=>this.logEventYear(l)).filter(y=>/^\d{4}$/.test(y)&&y<=current)])].sort().reverse();
+    const yearFor=key=>this.chartYears?.[key]==='all'||years.includes(this.chartYears?.[key])?this.chartYears[key]:current;
+    const tasks=yearFor('tasks'),costs=yearFor('costs');
+    const matches=(log,year)=>year==='all'?years.includes(this.logEventYear(log)):this.logEventYear(log)===year;
+    const completed=logs.filter(l=>matches(l,tasks)&&(l.rule_id||l.battery_stock_movement));
+    const priced=logs.filter(l=>!d.devices[l.device_id].hide_from_inventory&&matches(l,costs)&&this.hasCost(l));
+    return this.orderedMetrics([
+      ['task-chart',this.yearlyChart(completed,tasks,years)],
+      ['cost-chart',this.costChart(priced,costs,years)]
+    ],'chartOrder').map(([,html])=>html).join('');
+  }
+  annualTrend(logs,years,costs){
+    const first=Number(years[years.length-1]),last=Number(years[0]);
+    const buckets=Array.from({length:last-first+1},()=>costs?[[],[]]:[[]]);
+    for(const log of logs){
+      const bucket=buckets[Number(this.logEventYear(log))-first];
+      if(bucket)bucket[costs&&log.kind!=='purchase'?1:0].push(log);
+    }
+    const keys=costs?['Anschaffungskosten','Weitere Kosten']:['Erledigte Aufgaben'];
+    const points=buckets.map(pair=>pair.map(entries=>costs?this.costCents(entries):entries.length));
+    const min=Math.min(0,...points.flat()),max=Math.max(0,...points.flat());
+    const y=value=>max===min?128:8+120*(max-value)/(max-min);
+    const x=i=>100*(i+.5)/points.length;
+    const lines=keys.map((_,j)=>{
+      const coords=points.map((values,i)=>x(i)+','+y(values[j])).join(' ');
+      const dots=points.map((values,i)=>`<i style="left:${x(i)}%;top:${y(values[j])}px"></i>`).join('');
+      return `<div class="series-${j}"><svg viewBox="0 0 100 136" preserveAspectRatio="none"><polyline points="${coords}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${dots}</div>`;
+    }).join('');
+    const labels=buckets.map((pair,i)=>{
+      const values=pair.map((entries,j)=>`<b class="series-${j}" title="${E(this.tr(keys[j]))}">${costs?E(this.metricMoney(entries,0)):entries.length}</b>`).join('');
+      return `<li><strong>${first+i}</strong>${values}</li>`;
+    }).join('');
+    return `<div class="annual-scroll" tabindex="0"><div style="min-width:${points.length*(costs?70:50)}px">
+      <div class="annual-lines" aria-hidden="true" style="--zero:${y(0)}px">${lines}</div>
+      <ol style="grid-template-columns:repeat(${points.length},minmax(0,1fr))">${labels}</ol>
+    </div></div>`;
+  }
+  costCents(entries){return entries.reduce((sum,entry)=>sum+Math.round(Number(entry.cost)*100),0);}
+  costChart(logs,year,years){
+    const buckets=Array.from({length:13},()=>[[],[]]);
+    for(const log of logs){
+      const m=Math.floor(historySortKey(log)/100)%100;
+      buckets[m>0&&m<=12&&this.logMonth(log)!==year?m:0][log.kind==='purchase'?0:1].push(log);
+    }
+    const cents=entries=>this.costCents(entries);
+    const peak=Math.max(1,...buckets.slice(1).flatMap(pair=>pair.map(entries=>Math.abs(cents(entries)))));
+    const keys=['Anschaffungskosten','Weitere Kosten'];
+    const legend=keys.map((key,i)=>`<span class="series-${i}">${E(this.tr(key))} · ${E(this.currency())} ${E(this.metricMoney(buckets.flatMap(pair=>pair[i]),0))}</span>`).join('');
+    const header=`<section class="settings-card year-chart cost-chart" data-id="cost-chart">${this.chartHeading('costs','Kostenübersicht',year,years)}<div class="cost-legend">${legend}</div>`;
+    const note=`<p class="small sub">${E(this.tr('Kosten von Geräten mit der Markierung «Im Inventar ausblenden» sind nicht enthalten.'))}</p>`;
+    if(year==='all')return `${header}${this.annualTrend(logs,years,true)}${note}</section>`;
+    const bars=buckets.slice(1).map((pair,i)=>{
+      const month=new Date(Number(year),i,1).toLocaleDateString(this.localeTag(),{month:'short'}).replace('.','');
+      const values=pair.map((entries,j)=>`<b class="series-${j}" title="${E(this.tr(keys[j]))}">${entries.length?E(this.metricMoney(entries,0)):'–'}</b>`).join('');
+      const bars=pair.map((entries,j)=>`<i class="series-${j}" style="height:${Math.abs(cents(entries))/peak*100}%"></i>`).join('');
+      return `<li>${values}<div class="cost-bars" aria-hidden="true">${bars}</div>${E(month)}</li>`;
+    }).join('');
+    const unknown=buckets[0].map((entries,i)=>entries.length?E(this.tr(keys[i]))+' '+E(this.metricMoney(entries,0)):'').filter(Boolean);
+    return `${header}<ol>${bars}</ol>${unknown.length?'<p class="small sub">'+E(this.tr('Monat unbekannt'))+' · '+unknown.join(' · ')+'</p>':''}${note}</section>`;
+  }
+  yearlyChart(logs,year,years=[year]){
+    if(year==='all')return `<section class="settings-card year-chart" data-id="task-chart">${this.chartHeading('tasks','Erledigte Aufgaben',year,years)}${this.annualTrend(logs,years,false)}</section>`;
     const months=Array(12).fill(0);
     for(const log of logs){
       const month=Math.floor(historySortKey(log)/100)%100;
@@ -1867,37 +2172,142 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       const month=new Date(Number(year),index,1).toLocaleDateString(this.localeTag(),{month:'short'}).replace('.','');
       return `<li><b>${count}</b><span style="height:${count/peak*66}px"></span>${E(month)}</li>`;
     }).join('');
-    return `<section class="settings-card year-chart"><h2>${E(this.tr('Erledigte Aufgaben pro Monat'))} · ${E(year)}</h2><ol>${columns}</ol>${unknown?`<span class="small sub">${E(this.tr('Monat unbekannt'))} · ${unknown}</span>`:''}</section>`;
+    return `<section class="settings-card year-chart" data-id="task-chart">${this.chartHeading('tasks','Erledigte Aufgaben',year,years)}<ol>${columns}</ol>${unknown?`<span class="small sub">${E(this.tr('Monat unbekannt'))} · ${unknown}</span>`:''}</section>`;
+  }
+  metricOrderKey(key){return (key==='chartOrder'?'ha_wartung.chart_order:':'ha_wartung.metric_order:')+(this.activeTabUserId||'local');}
+  orderedMetrics(metrics,key='metricOrder'){
+    if(!this[key]){
+      try{this[key]=JSON.parse(localStorage.getItem(this.metricOrderKey(key)));}catch{}
+      if(!Array.isArray(this[key]))this[key]=[];
+    }
+    const byId=new Map(metrics.map(m=>[m[0],m]));
+    return [...new Set([...this[key],...byId.keys()])].filter(id=>byId.has(id)).map(id=>byId.get(id));
+  }
+  bindMetricDrag(root){
+    this.bindAnalysisOrder(root,'.settings-metrics > button','metricOrder');
+    this.bindAnalysisOrder(root,'.year-chart','chartOrder');
+  }
+  bindAnalysisOrder(root,selector,key){
+    const tiles=[...root.querySelectorAll(selector)];
+    const handle=tile=>key==='chartOrder'?tile.querySelector('.metric-handle'):tile;
+    const move=(tile,target)=>{
+      if(!target||tile===target)return;
+      const order=tiles.map(t=>t.dataset.id);
+      order.splice(tiles.indexOf(tile),1);
+      order.splice(tiles.indexOf(target),0,tile.dataset.id);
+      this[key]=order;
+      try{localStorage.setItem(this.metricOrderKey(key),JSON.stringify(order));}catch{}
+      this.body();
+      const moved=root.querySelector(`${selector}[data-id="${tile.dataset.id}"]`);
+      if(moved)handle(moved).focus({preventScroll:true});
+    };
+    let source,hover;
+    const clearDrag=()=>{
+      source?.classList.remove('moving');
+      hover?.classList.remove('drop-target');
+      source=hover=null;
+    };
+    for(const tile of tiles){
+      const grip=handle(tile);
+      grip.draggable=true;
+      if(key==='chartOrder')grip.onclick=()=>move(tile,tiles.find(t=>t!==tile));
+      tile.ondragstart=e=>{
+        if(this.pending){e.preventDefault();return;}
+        source=tile;
+        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.setData('application/x-wartung-metric',tile.dataset.id);
+        tile.classList.add('moving');
+      };
+      tile.ondragover=e=>{
+        if(!source)return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect='move';
+        hover?.classList.remove('drop-target');
+        hover=tile;
+        if(source!==tile)tile.classList.add('drop-target');
+      };
+      tile.ondrop=e=>{
+        if(!source)return;
+        e.preventDefault();
+        const from=source;
+        clearDrag();
+        move(from,tile);
+      };
+      tile.ondragend=clearDrag;
+      grip.onkeydown=e=>{
+        if(!e.altKey||!e.key.startsWith('Arrow'))return;
+        const columns=tiles.filter(t=>t.offsetTop===tiles[0].offsetTop).length;
+        const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+        e.preventDefault();
+        move(tile,tiles[tiles.indexOf(tile)+delta]);
+      };
+      grip.onpointerdown=e=>{
+        if(e.button!==0||!e.isPrimary||this.pending)return;
+        if(e.pointerType==='mouse'||!e.target.closest('.metric-handle'))return;
+        e.preventDefault();
+        // Keep the surrounding HA swipe handler from taking over a tile drag.
+        e.stopPropagation();
+        const {pointerId,clientX,clientY}=e;
+        let dragged=false,target;
+        tile.setPointerCapture(pointerId);
+        tile.onpointermove=event=>{
+          if(event.pointerId!==pointerId)return;
+          if(!dragged&&Math.hypot(event.clientX-clientX,event.clientY-clientY)<6)return;
+          dragged=true;
+          tile.classList.add('moving');
+          target?.classList.remove('drop-target');
+          target=tiles.find(t=>{
+            const r=t.getBoundingClientRect();
+            return event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;
+          });
+          if(target!==tile)target?.classList.add('drop-target');
+        };
+        tile.onpointerup=tile.onpointercancel=tile.onlostpointercapture=event=>{
+          if(event.pointerId!==pointerId)return;
+          // Chrome can coalesce pointer moves. Use the actual release position.
+          if(event.type==='pointerup')tile.onpointermove(event);
+          tile.onpointermove=tile.onpointerup=tile.onpointercancel=tile.onlostpointercapture=null;
+          tile.classList.remove('moving');
+          target?.classList.remove('drop-target');
+          if(!dragged||event.type!=='pointerup')return;
+          const suppress=click=>click.stopImmediatePropagation();
+          tile.addEventListener('click',suppress,{capture:true,once:true});
+          setTimeout(()=>tile.removeEventListener('click',suppress,true),0);
+          move(tile,target);
+        };
+      };
+    }
   }
   settingsMetrics(d){
     const rows=this.metricRows(d),year=d.today.slice(0,4);
     const metrics=[
       ['devices','Aktive Geräte','accent','devices'],
       ['due','Jetzt fällige Aufgaben',rows.due.length?'today':'done','tasks'],
-      ['soon','Nächste 14 Tage','planned','schedule'],
       ['shopping','Offene Nachkäufe','violet'],
       ['warnings','Batteriewarnungen',rows.warnings.length?'late':'done'],
       ['completed','Erledigte Aufgaben','done'],
-      ['purchases','Anschaffungswert','planned'],
-      ['costs','Wartungskosten','accent']
+      ['purchases','Anschaffungskosten','planned'],
+      ['previousCosts','Weitere Kosten','planned','costs'],
+      ['costs','Weitere Kosten','accent']
     ];
     let detail='';
-    const tiles=metrics.map(([id,label,tone,icon=id])=>{
-      const entries=rows[id],money=id==='purchases'||id==='costs',expanded=this.openMetric===id;
-      const title=this.tr(label)+(['completed','costs'].includes(id)?' '+year:'');
-      const value=money?this.metricMoney(entries):entries.length;
+    const hint=E(this.tr('Kachel ziehen oder mit Alt und Pfeiltasten verschieben'));
+    const tiles=this.orderedMetrics(metrics).map(([id,label,tone,icon=id])=>{
+      const entries=rows[id],money=['purchases','previousCosts','costs'].includes(id),expanded=this.openMetric===id;
+      const title=this.tr(label)+(id==='previousCosts'?' '+(Number(year)-1):['completed','costs'].includes(id)?' '+year:'');
+      const value=money?this.metricMoney(entries,0):entries.length;
       if(expanded)detail=this.metricDetail(id,title,entries);
-      return `<button type="button" data-action="metric" data-id="${id}" data-tone="${tone}" aria-expanded="${expanded}" aria-controls="metric-detail">
-        <span class="metric-label">${E(title)}</span>${this.panelIcon(icon)}
+      return `<button type="button" data-action="metric" title="${hint}" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown" data-id="${id}" data-tone="${tone}" aria-expanded="${expanded}" aria-controls="metric-detail">
+        <span class="metric-label">${E(title)}</span>${this.panelIcon(icon)}<span class="metric-handle" aria-hidden="true"></span>
         <strong class="metric-value${money?' money':''}">${money?'<small>'+E(this.currency())+'</small> ':''}${E(value)}</strong></button>`;
     }).join('');
-    return `<div class="settings-metrics">${tiles}</div><section id="metric-detail" class="settings-card" ${detail?'':'hidden'}>${detail}</section>${this.yearlyChart(rows.completed,year)}`;
+    return `<div class="settings-metrics">${tiles}</div><section id="metric-detail" class="settings-card" ${detail?'':'hidden'}>${detail}</section>${this.monthlyCharts(d)}`;
   }
   metricDetail(id,title,entries){
-    const heading=id==='purchases'?'Erfasste Käufe aktiver Geräte':id==='costs'?'Wartungen mit Kosten':title;
+    const heading=id==='purchases'?title+' · '+this.tr('Aktive Geräte'):title;
     const head=`<div class="metric-heading"><h2>${E(this.tr(heading))} <span class="tag count-tag">${entries.length}</span></h2>${this.button('metric','Details schliessen',id)}</div>`;
     if(!entries.length)return head+'<p>'+E(this.tr('Keine passenden Einträge.'))+'</p>';
-    if(id==='due'||id==='soon')return head+'<div class="task-grid">'+entries.sort((a,b)=>this.taskSort(a,b)).map(v=>this.task(v)).join('')+'</div>';
+    if(id==='due')return head+'<div class="task-grid">'+entries.sort((a,b)=>this.taskSort(a,b)).map(v=>this.task(v)).join('')+'</div>';
     if(id==='shopping')return head+'<div class="task-grid">'+entries.map(x=>this.shoppingRow(x)).join('')+'</div>';
     const devices=id==='devices'||id==='warnings';
     entries.sort(devices?(a,b)=>a.name.localeCompare(b.name,this.localeTag()):compareHistory);
@@ -1907,11 +2317,11 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       const info=devices?device.area:entry.note||this.data.rules[entry.rule_id]?.name||this.eventTypeLabel(entry.kind);
       const date=devices?'':dateText(entry.event_date||entry.event_period)||this.tr('Datum unbekannt');
       const amount=id==='warnings'?this.batteryState(device).value+' %':
-        id==='purchases'||id==='costs'?this.currency()+' '+this.metricMoney([entry]):'';
+        ['purchases','previousCosts','costs'].includes(id)?this.currency()+' '+this.metricMoney([entry],0):'';
       return `<div class="metric-row"><div>${name}${info?'<div class="small sub">'+E(info)+'</div>':''}</div><div>${E(date)}<strong>${E(amount)}</strong></div></div>`;
     }).join('');
   }
-  settingsView(d){return `${this.settingsMetrics(d)}<section class="settings-card"><h2>Erste Schritte</h2><p>Die Einführung führt vom Home-Assistant-Import über die Gerätemodelle, das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.</p><div class="actions settings-actions">${this.button('startwalkthrough','Einführung starten')}</div></section>${this.generalSettingsCard(d)}<details class="settings-card settings-categories"><summary>Kategorien bearbeiten <span class="tag count-tag">${this.categories().length}</span></summary>${this.categoryEditor().replace('<h2>Kategorien</h2>','')}</details>${this.eventTypesSettings()}${this.dataCheckSettings()}<section class="settings-card"><h2>Daten exportieren und importieren</h2><p>Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.</p><div class="actions settings-actions">${this.button('export','Daten exportieren')}${this.button('restore','Daten importieren')}</div></section><section class="settings-card"><h2>Daten zurücksetzen</h2><p>Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</p><div class="actions settings-actions">${this.button('resetalldata','Daten zurücksetzen')}</div></section><p class="small sub settings-version">Version ${E(d.version)} · ${E(d.version_date||'')}</p>`;}
+  settingsView(d){return `<section class="settings-card"><h2>Erste Schritte</h2><p>Die Einführung führt vom Home-Assistant-Import über die Gerätemodelle, das Gerätedossier und eine Batterie-Wartungsaufgabe zu Verbrauchsmaterial, Log und Einstellungen. Zum Schluss geht es zurück zur Geräteübersicht.</p><div class="actions settings-actions">${this.button('startwalkthrough','Einführung starten')}</div></section>${this.generalSettingsCard(d)}<details class="settings-card settings-categories"><summary>Kategorien bearbeiten <span class="tag count-tag">${this.categories().length}</span></summary>${this.categoryEditor().replace('<h2>Kategorien</h2>','')}</details>${this.eventTypesSettings()}${this.dataCheckSettings()}<section class="settings-card"><h2>Daten exportieren und importieren</h2><p>Alle Wartungsdaten als JSON-Datei speichern oder aus einer solchen Datei wiederherstellen: Geräte inklusive Archiv und Papierkorb, Aufgaben, Historie, Verbrauchsmaterial und Einstellungen.</p><div class="actions settings-actions">${this.button('export','Daten exportieren')}${this.button('restore','Daten importieren')}</div></section><section class="settings-card"><h2>Daten zurücksetzen</h2><p>Geräte, Aufgaben, Historie und Verbrauchsmaterial zurücksetzen. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</p><div class="actions settings-actions">${this.button('resetalldata','Daten zurücksetzen')}</div></section><p class="small sub settings-version">Version ${E(d.version)} · ${E(d.version_date||'')}</p>`;}
   async readDirectoryFile(file){
     if(!file||typeof file.text!=='function'||!file.size)throw Error('Bitte eine Exportdatei auswählen.');
     if(file.size>200000000)throw Error(this.tr('Ungültige Bildbibliothek.'));
@@ -1922,12 +2332,12 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   }
   async initialCapture(){
     this.reg=await this.api('registry');const overview=await this.api('initial_capture_preview');
-    this.modal('Sammelerfassung · Gerätegruppen', '<p>Wähle die Gerätegruppen für die Vorschau. Beim Import werden fehlende Gerätemodelle automatisch angelegt.</p>'+overview.types.filter(type=>type.count).map(type=>`<label class="check"><input type="checkbox" name="capture_type" value="${E(type.id)}"><span>${E(type.name)}<br><span class="small sub">${type.existing_count} bereits erfasst · ${type.new_count} neu${type.conflict_count?' · '+type.conflict_count+' mögliche Dubletten':''}</span></span></label>`).join(''),async form=>{
+    this.modal('Sammelerfassung · Gerätegruppen', '<p>Wähle die Gerätegruppen für die Vorschau. Beim Import werden fehlende Gerätemodelle automatisch angelegt.</p>'+overview.types.filter(type=>type.count).map(type=>`<label class="check"><input type="checkbox" name="capture_type" value="${E(type.id)}"><span>${E(type.name)}<br><span class="small sub">${type.existing_count} bereits erfasst · ${type.new_count} neu${type.conflict_count?' · '+type.conflict_count+' mögliche Dubletten':''}</span></span></label>`).join('')+'<p class="small sub">'+E(this.tr('Empfehlung: Falls eine KI an Deine Home Assistant Instanz angeschlossen ist, lass dir die Gerätedaten aus Rechnungen oder anderen Informationsquellen durch die KI anreichern. Sie kann auch Gerätebilder suchen und freistellen.'))+'</p>',async form=>{
       const types=form.getAll('capture_type');if(!types.length)throw Error('Bitte mindestens eine Gerätegruppe auswählen.');
       const preview=await this.api('initial_capture_preview',{types});this.close();
       if(!preview.candidates.length){this.modal('Sammelerfassung · Vorschau','<p>Keine neuen Geräte für diese Auswahl. Bereits erfasste Geräte und mögliche Dubletten werden übersprungen.</p>'+(preview.skipped.length?'<details><summary>'+preview.skipped.length+' übersprungene Geräte anzeigen</summary>'+preview.skipped.map(device=>'<p class="small"><strong>'+E(device.name)+'</strong> · '+E(device.reason)+'</p>').join('')+'</details>':''),()=>this.close(),'Schliessen');return;}
       const rows=preview.candidates.map(device=>`<label class="check" data-bulk-search="${E([device.name,device.area,device.manufacturer,device.model].filter(Boolean).join(' '))}"><input type="checkbox" name="capture_device" value="${E(device.id)}" checked><span><strong>${E(device.name)}</strong><br><span class="small sub">${E([device.area,device.manufacturer,device.model].filter(Boolean).join(' · '))}</span></span></label>`).join('');
-      this.modal('Sammelerfassung · Vorschau','<p><strong>'+preview.candidates.length+' neue Geräte</strong> · '+preview.skipped.length+' bereits erfasste oder mögliche Dubletten übersprungen.</p><p class="small sub">Prüfe die Auswahl. Anders benannte manuelle Geräteakten können nicht zuverlässig erkannt werden; wähle solche Geräte hier ab. Ein Textfilter ändert die Auswahl nicht.</p><label>Geräte filtern<input type="search" data-bulk-filter placeholder="Name, Bereich oder Modell"></label>'+rows+(preview.skipped.length?'<details><summary>Übersprungene Geräte anzeigen</summary>'+preview.skipped.map(device=>'<p class="small"><strong>'+E(device.name)+'</strong> · '+E(device.reason)+'</p>').join('')+'</details>':'')+'<label class="check"><input type="checkbox" name="capture_confirm" required>Ich habe die Auswahl geprüft.</label>',async values=>{
+      this.modal('Sammelerfassung · Vorschau','<p><strong>'+preview.candidates.length+' neue Geräte</strong> · '+preview.skipped.length+' bereits erfasste oder mögliche Dubletten übersprungen.</p><p class="small sub">Prüfe die Auswahl. Anders benannte manuelle Geräteakten können nicht zuverlässig erkannt werden; wähle solche Geräte hier ab. Ein Textfilter ändert die Auswahl nicht.</p><label>Geräte filtern<input type="search" data-bulk-filter placeholder="Name, Bereich oder Typ"></label>'+rows+(preview.skipped.length?'<details><summary>Übersprungene Geräte anzeigen</summary>'+preview.skipped.map(device=>'<p class="small"><strong>'+E(device.name)+'</strong> · '+E(device.reason)+'</p>').join('')+'</details>':'')+'<label class="check"><input type="checkbox" name="capture_confirm" required>Ich habe die Auswahl geprüft.</label>',async values=>{
         const ids=values.getAll('capture_device');if(!ids.length)throw Error('Bitte mindestens ein neues Gerät auswählen.');if(!values.has('capture_confirm'))throw Error('Bitte die Auswahl bestätigen.');
         const result=await this.change('initial_capture_commit',{types,device_ids:ids,confirmed:true});if(result)this.notice(result.created+' Geräte erfasst.');
       },'Ausgewählte Geräte erfassen');
@@ -2083,7 +2493,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   }
   relatedDeviceEditor(d,{compact=false,heading='Verknüpfte Geräte'}={}){
     const ids=this.linkedDeviceIds(d);
-    return `<section class="related-editor" data-related-compact="${compact}" aria-label="Verknüpfte Geräte bearbeiten"><h3>${E(this.tr(heading))}</h3>${compact?'':'<p class="small sub">Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.</p>'}<input type="hidden" name="related_self_id" value="${E(d.id||'')}"><div data-related-rows>${ids.map(id=>this.relatedDeviceRow(id)).join('')}</div><label>Gerät suchen<input type="search" data-related-search placeholder="Gerätename, Bereich oder Modell" autocomplete="off"></label><div data-related-results class="related-search-results" aria-live="polite">${compact?'':'<p class="small sub">Gerätenamen oder Bereich eingeben.</p>'}</div></section>`;
+    return `<section class="related-editor" data-related-compact="${compact}" aria-label="Verknüpfte Geräte bearbeiten"><h3>${E(this.tr(heading))}</h3>${compact?'':'<p class="small sub">Geräte auswählen und verknüpfen. Änderungen werden mit „Speichern“ übernommen.</p>'}<input type="hidden" name="related_self_id" value="${E(d.id||'')}"><div data-related-rows>${ids.map(id=>this.relatedDeviceRow(id)).join('')}</div><label>Gerät suchen<input type="search" data-related-search placeholder="Gerätename, Bereich oder Typ" autocomplete="off"></label><div data-related-results class="related-search-results" aria-live="polite">${compact?'':'<p class="small sub">Gerätenamen oder Bereich eingeben.</p>'}</div></section>`;
   }
   bindRelatedDeviceEditor(dialog){
     const editor=dialog.querySelector('.related-editor');if(!editor)return;
@@ -2241,14 +2651,15 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   }
   deviceLayoutSwitch(types=false){
     const gallery=types?this.typeLayout!=='cards':this.deviceLayout==='gallery';
+    const inventory=!types&&this.deviceLayout==='inventory';
     const action=types?'typelayout':'devicelayout';
-    return `<div class="index-switch" role="group" aria-label="${E(this.tr(types?'Modellansicht':'Geräteansicht'))}">${this.button(action,'Liste','cards',`aria-pressed="${!gallery}"`)}${this.button(action,'Galerie','gallery',`aria-pressed="${gallery}"`)}</div>`;
+    return `<div class="index-switch" role="group" aria-label="${E(this.tr(types?'Ansicht der Gerätemodelle':'Geräteansicht'))}">${this.button(action,'Liste','cards',`aria-pressed="${!gallery&&!inventory}"`)}${this.button(action,'Galerie','gallery',`aria-pressed="${gallery}"`)}${types?'':this.button(action,'Inventar','inventory',`aria-pressed="${inventory}"`)}</div>`;
   }
   typeEntries(){
     return Object.entries(this.data.device_types||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name,this.language(),{numeric:true}));
   }
   linkedDetails(item,details){
-    const url=this.safeShopUrl(item.info_url||this.data.device_types?.[item.device_type_id]?.info_url);
+    const url=this.safeShopUrl(item.device_info_url)||this.safeShopUrl(item.info_url||this.data.device_types?.[item.device_type_id]?.info_url);
     if(!url)return details;
     const label=this.language()==='fr'?'Lien':'Link';
     const link=`<a class="device-info-link" href="${E(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} – ${E(item.name)}">${label}</a>`;
@@ -2266,6 +2677,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const words=searchText(this.typeQuery||'').split(' ').filter(Boolean);
     const cards=this.typeEntries().map(([id,type])=>{
       if(this.typeCategory&&this.category(type)!==this.typeCategory)return '';
+      if(!this.matchesManufacturer(type,this.typeManufacturer))return '';
       const image=this.devicePhoto(type);
       const members=groups.get(id)||[];
       if(this.typeMissing==='device'&&members.length)return '';
@@ -2276,7 +2688,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
         if(!words.every(word=>text.includes(word)))return '';
       }
       const links=members.sort((a,b)=>a.name.localeCompare(b.name)).map(d=>this.button('record',d.name,d.id,'class="device-link-tag"')).join('');
-      return {category:type.category,html:`<article class="gallery-card type-card">
+      return {category:type.category,manufacturer:type.manufacturer,html:`<article class="gallery-card type-card">
         ${image?`<button type="button" class="gallery-image" data-action="previewtype" data-id="${E(id)}" aria-label="${E(type.name)}" aria-haspopup="dialog">${image}</button>`:'<span class="gallery-image"></span>'}
         <strong>${E(type.name)}</strong><span class="small sub">${this.linkedDetails(type,E(this.typeInfo(type)))}</span>
         <details data-preserve-key="type-${E(id)}"><summary>${members.length} ${E(this.tr(members.length===1?'Gerät':'Geräte'))}</summary>${links}</details>
@@ -2287,21 +2699,43 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const layout=this.typeLayout==='cards'?'type-list':'device-gallery';
     return this.deviceSections(cards,group=>`<div class="${layout}" lang="${this.language()}">${group.map(card=>card.html).join('')}</div>`);
   }
-  deviceSections(rows,render){
+  currentGrouping(){
+    if(this.tab==='types'&&this.groupBy==='area')return 'category';
+    return this.groupBy||'category';
+  }
+  groupSelector(){
+    const options=[['none','Keine'],['category','Kategorie'],['manufacturer','Hersteller']];
+    if(this.tab==='devices')options.push(['area','Bereich']);
+    return `<label class="group-selector">${E(this.tr('Gruppierung'))}<select id="group-by">${options.map(([key,text])=>`<option value="${key}"${key===this.currentGrouping()?' selected':''}>${E(this.tr(text))}</option>`).join('')}</select></label>`;
+  }
+  deviceSections(rows,render,{collapsible=false}={}){
+    if(!rows.length)return '<p>Keine Geräte.</p>';
+    if(this.groupBy==='none')return render(rows);
+    const grouping=this.currentGrouping(),byMaker=grouping==='manufacturer',byArea=grouping==='area';
     const groups=new Map();
     for(const device of rows){
-      const category=this.category(device);
+      const category=byArea?(device.area?.trim()||this.tr('Ohne Bereich')):byMaker?
+        (this.manufacturerOf(device)||this.tr('Ohne Hersteller')):
+        this.category(device);
       if(!groups.has(category))groups.set(category,[]);
       groups.get(category).push(device);
     }
-    return [...new Set([...this.displayedCategories(),...groups.keys()])].map(category=>{
+    const order=byMaker||byArea?[...groups.keys()].sort((a,b)=>a.localeCompare(b,this.localeTag(),{numeric:true})):
+      [...new Set([...this.displayedCategories(),...groups.keys()])];
+    return order.map((category,index)=>{
       const devices=groups.get(category);
       if(!devices)return '';
-      return `<section class="device-category"><h3 class="category-title" style="--hue:${this.categoryHue(category)}">${E(category)} <span class="tag count-tag">${devices.length}</span></h3>${render(devices)}</section>`;
+      const title=`${E(category)} <span class="tag count-tag">${devices.length}</span>`;
+      const key=grouping+':'+category;
+      const panelId=collapsible?'inventory-group-'+index:'';
+      const heading=collapsible
+        ?`<button type="button" class="inventory-toggle" data-group="${E(key)}" aria-expanded="${!this.collapsedInventory?.has(key)}" aria-controls="${panelId}">${title}</button>`
+        :title;
+      return `<section class="device-category"><h3 class="category-title" style="--hue:${this.categoryHue(category)}">${heading}</h3>${render(devices,panelId)}</section>`;
     }).join('')||'<p>Keine Geräte.</p>';
   }
   deviceGallery(rows){
-    const status=this.tr(this.deviceMode==='archive'?'Archiv':this.deviceMode==='storage'?'Lager':'Aktiv');
+    const status=d=>this.tr(this.archived(d)?'Archiv':d.in_storage?'Lager':'Aktiv');
     return `<div class="device-gallery" lang="${this.language()}">${rows.map(d=>{
       const photo=this.devicePhoto(d);
       const model=this.data.device_types?.[d.device_type_id]?.name||(photo&&this.data.photos?.[d.photo_id]?.name)||[d.manufacturer,d.model].filter(Boolean).join(' ');
@@ -2310,12 +2744,230 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
         ${photo?this.photoButton(d,photo,'gallery-image'):'<span class="gallery-image"></span>'}
         <strong><button data-action="record" data-id="${E(d.id)}">${E(d.name)}</button></strong>
         ${details?`<span class="gallery-details">${details}</span>`:''}
-        <span class="gallery-status">${E(status)}</span>
+        <span class="gallery-status">${E(status(d))}</span>
       </article>`;
     }).join('')}</div>`;
   }
+  stockOrder(){return this.assetOrder(true);}
+  orderKey(stock){
+    return (stock?'ha_wartung.stock_order:':'ha_wartung.inventory_order:')+(this.activeTabUserId||'local');
+  }
+  assetOrder(stock=false){
+    const initial=stock?[0,1,2]:[0,1,2,3,4,5,6];
+    const current=stock?this.stockColumnOrder:this.columnOrder;
+    if(current)return current;
+    try{
+      const order=JSON.parse(localStorage.getItem(this.orderKey(stock)));
+      if(Array.isArray(order)&&order.length===initial.length&&initial.every(i=>order.includes(i)))return order;
+    }catch{}
+    return initial;
+  }
+  inventoryHeading(title,suffix='',index=null,stock=false){
+    const sort=this.assetSort||{index:1,dir:1};
+    const state=sort.index===index?(sort.dir===1?'ascending':'descending'):'none';
+    const attrs=stock?` data-column="${index}"`:index===null?'':` data-column="${index}" aria-sort="${state}" class="${index===0?'asset-count':index>=5?'asset-money':''}"`;
+    const text=index===null?title:`<button type="button" class="asset-sort">${title}${suffix}</button>`;
+    return `<th scope="col"${attrs}>${text}<span class="asset-grip" role="separator" aria-orientation="vertical" aria-label="${title}" tabindex="0"></span></th>`;
+  }
+  bindInventoryColumns(root,order){
+    const stock=this.tab==='batteries';
+    const move=(from,to)=>{
+      if(from==null||from===to||!order.includes(from)||!order.includes(to))return;
+      const next=order.slice();
+      next.splice(order.indexOf(from),1);
+      next.splice(order.indexOf(to),0,from);
+      if(stock)this.stockColumnOrder=next;else this.columnOrder=next;
+      try{localStorage.setItem(this.orderKey(stock),JSON.stringify(next));}catch{}
+      this.body();
+    };
+    for(const th of root.querySelectorAll('.asset-scroll th[data-column]')){
+      const index=Number(th.dataset.column),button=th.querySelector('.asset-sort');
+      if(!stock)button.onclick=()=>{
+        const sort=this.assetSort||{index:1,dir:1};
+        this.assetSort={index,dir:sort.index===index?-sort.dir:1};
+        const table=[...root.querySelectorAll('.asset-inventory table')].indexOf(th.closest('table'));
+        this.body();
+        root.querySelectorAll(`th[data-column="${index}"] .asset-sort`)[table]?.focus({preventScroll:true});
+      };
+      button.onkeydown=e=>{
+        if(!e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();
+        move(index,order[order.indexOf(index)+(e.key==='ArrowLeft'?-1:1)]);
+      };
+      // Capture the pointer so a fast drag still ends on the intended column.
+      button.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0)return;
+        const start=e.clientX, pointer=e.pointerId;
+        let target=null,dragged=false;
+        button.setPointerCapture(pointer);
+        const track=event=>{
+          if(event.pointerId!==pointer)return;
+          if(!dragged&&Math.abs(event.clientX-start)<5)return;
+          dragged=true;
+          const cell=button.getRootNode().elementFromPoint(event.clientX,event.clientY)?.closest('th[data-column]');
+          target?.classList.remove('drop-target');
+          target=cell?.closest('table')===th.closest('table')&&cell!==th?cell:null;
+          target?.classList.add('drop-target');
+        };
+        button.onpointermove=track;
+        button.onpointerup=button.onpointercancel=button.onlostpointercapture=event=>{
+          if(event.pointerId!==pointer)return;
+          if(event.type==='pointerup')track(event);
+          button.onpointermove=button.onpointerup=button.onpointercancel=button.onlostpointercapture=null;
+          target?.classList.remove('drop-target');
+          if(!dragged||event.type!=='pointerup')return;
+          const suppress=click=>click.stopImmediatePropagation();
+          button.addEventListener('click',suppress,{capture:true,once:true});
+          setTimeout(()=>button.removeEventListener('click',suppress,true),0);
+          if(target)move(index,Number(target.dataset.column));
+        };
+      };
+    }
+  }
+  bindAssetWidths(root){
+    const tables=[...root.querySelectorAll('.asset-scroll table')];
+    if(!tables.length)return;
+    const key=(this.tab==='batteries'?'ha_wartung.stock_widths:':'ha_wartung.inventory_widths:')+(this.activeTabUserId||'local');
+    const order=this.tab==='batteries'?this.stockOrder():this.assetOrder();
+    this.bindInventoryColumns(root,order);
+    const columns=tables.map(table=>[...table.querySelectorAll('col')]);
+    for(const toggle of root.querySelectorAll('.inventory-toggle')){
+      toggle.onclick=()=>{
+        const key=toggle.dataset.group,collapse=toggle.getAttribute('aria-expanded')==='true';
+        const collapsed=this.collapsedInventory ||= new Set();
+        if(collapse)collapsed.add(key);else collapsed.delete(key);
+        toggle.setAttribute('aria-expanded',String(!collapse));
+      };
+    }
+    const apply=widths=>{
+      const total=widths.reduce((a,b)=>a+b,0);
+      tables.forEach((table,i)=>{
+        table.style.width=table.style.minWidth=total+'px';
+        columns[i].forEach((col,j)=>{col.style.width=widths[j]+'px';});
+      });
+    };
+    const cache=this.inventoryWidthCache ||= new Map();
+    const save=widths=>{
+      const byId=widths.map((_,i)=>widths[order.indexOf(i)]);
+      cache.set(key,byId);
+      try{localStorage.setItem(key,JSON.stringify(byId));}catch{}
+    };
+    try{
+      const widths=cache.get(key)??JSON.parse(localStorage.getItem(key));
+      if(Array.isArray(widths)&&widths.length===columns[0].length&&widths.every(w=>Number.isInteger(w)&&w>=48&&w<=4096))apply(order.map(i=>widths[i]));
+    }catch{}
+    for(const grip of root.querySelectorAll('.asset-grip')){
+      const index=grip.parentElement.cellIndex;
+      const measure=()=>[...grip.closest('table').querySelectorAll('th')].map(th=>Math.round(th.getBoundingClientRect().width));
+      let drag;
+      const change=(widths,value)=>{
+        widths[index]=Math.max(64,Math.min(4096,Math.round(value)));
+        apply(widths);
+      };
+      grip.onpointerdown=e=>{
+        if(e.button!==0||drag)return;
+        e.preventDefault();
+        const widths=measure();
+        drag={id:e.pointerId,x:e.clientX,start:widths[index],widths};
+        grip.setPointerCapture(e.pointerId);
+        grip.classList.add('dragging');
+      };
+      grip.onpointermove=e=>{
+        if(drag&&e.pointerId===drag.id)change(drag.widths,drag.start+e.clientX-drag.x);
+      };
+      grip.onlostpointercapture=e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        save(drag.widths);
+        drag=null;
+        grip.classList.remove('dragging');
+      };
+      grip.onkeydown=e=>{
+        if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();
+        const widths=measure();
+        change(widths,widths[index]+(e.key==='ArrowLeft'?-10:10));
+        save(widths);
+      };
+    }
+  }
+  hasCost(log){
+    return !log.deleted_at&&!log.undone_at&&log.cost!=null&&log.cost!==''&&Number.isFinite(Number(log.cost));
+  }
+  historyHeading(logs){
+    const entries=logs.filter(log=>this.hasCost(log));
+    const total=(title,purchase)=>{
+      const rows=entries.filter(log=>(log.kind==='purchase')===purchase);
+      return `<span>${E(this.tr(title))} <strong>${rows.length?E(this.currency())+' '+E(this.metricMoney(rows)):'–'}</strong></span>`;
+    };
+    return `<div class="history-heading"><h2>Historie</h2>${total('Anschaffungskosten',true)}${total('Weitere Kosten',false)}</div>`;
+  }
+  deviceInventory(){
+    const rows=Object.values(this.data.devices).filter(d=>{
+      if(d.deleted_at||d.hide_from_inventory)return false;
+      const mode=this.archived(d)?'archive':d.in_storage?'storage':'active';
+      return (this.deviceMode==='all'?mode!=='archive':mode===this.deviceMode)&&this.matches(d);
+    });
+    if(!rows.length)return '<p>Keine Geräte.</p>';
+    const label=s=>E(this.tr(s)), currency=E(this.currency());
+    const purchases=new Map(rows.map(d=>[d.id,[]]));
+    const extra=new Map(rows.map(d=>[d.id,[]]));
+    for(const l of Object.values(this.data.logs||{})){
+      if(l.deleted_at||l.undone_at)continue;
+      (l.kind==='purchase'?purchases:extra).get(l.device_id)?.push(l);
+    }
+    const priced=l=>this.hasCost(l);
+    const amounts=(devices,source=purchases)=>devices.flatMap(d=>source.get(d.id).filter(priced));
+    const money=entries=>entries.length?E(this.metricMoney(entries)):'–';
+    const summary=(devices,title)=>{
+      const costs=amounts(devices),other=amounts(devices,extra);
+      const missing=devices.filter(d=>!purchases.get(d.id).some(priced)).length;
+      const countLabel=devices.length+' '+label(devices.length===1?'Gerät':'Geräte');
+      return `<div class="asset-total" data-count-label="${countLabel}" data-missing="${missing}"><strong>${label(title)} · ${countLabel}</strong>
+        ${missing?`<span>${label('Ohne Kaufpreis')}: ${missing}</span>`:''}
+        <strong data-amount="${money(costs)}">${label('Kaufpreis')} · ${costs.length?currency+' '+money(costs):'–'}</strong>
+        <strong data-amount="${money(other)}">${label('Weitere Kosten')} · ${other.length?currency+' '+money(other):'–'}</strong></div>`;
+    };
+    const sections=this.deviceSections(rows,(devices,panelId)=>{
+      const models=new Map();
+      for(const d of devices){
+        const key=d.device_type_id||'device:'+d.id;
+        if(!models.has(key))models.set(key,{model:this.data.device_types?.[key]||d,items:[]});
+        models.get(key).items.push(d);
+      }
+      const headings=['Anzahl','Gerätemodell','Hersteller','Typ','Kaufdatum','Kaufpreis','Weitere Kosten'];
+      const order=this.assetOrder(),widths=[9,23,14,13,12,13,16];
+      const sort=this.assetSort||{index:1,dir:1};
+      const collator=new Intl.Collator(this.localeTag(),{numeric:true,sensitivity:'base'});
+      const cents=logs=>logs.length?logs.reduce((sum,l)=>sum+Math.round(Number(l.cost)*100),0):null;
+      const groups=[...models.values()].map(({model,items})=>{
+        const dates=[...new Set(items.flatMap(d=>purchases.get(d.id).map(l=>l.event_date).filter(Boolean)))].sort();
+        const costs=amounts(items),otherCosts=amounts(items,extra);
+        const values=[items.length,model.name,model.manufacturer,model.model,dates[0],cents(costs),cents(otherCosts)];
+        return {model,items,dates,costs,otherCosts,values};
+      }).sort((a,b)=>{
+        const x=a.values[sort.index],y=b.values[sort.index];
+        const missing=v=>v==null||v==='';
+        if(missing(x)!==missing(y))return missing(x)?1:-1;
+        const diff=typeof x==='number'?x-y:collator.compare(x??'',y??'');
+        return sort.dir*diff||collator.compare(a.model.name,b.model.name);
+      });
+      const lines=groups.map(({model,items,dates,costs,otherCosts})=>{
+        const detail=items.map(d=>{
+          const logs=purchases.get(d.id),other=extra.get(d.id).filter(priced);
+          return `<div><button data-action="record" data-id="${E(d.id)}">${E(d.name)}</button><span>${logs.map(l=>E(dateText(l.event_date||'–'))+' · '+(priced(l)?currency+' '+money([l]):'–')).join('<br>')||'–'}${other.length?'<br>'+label('Weitere Kosten')+' · '+currency+' '+money(other):''}</span></div>`;
+        }).join('');
+        const cells=[items.length,`<details><summary>${E(model.name)}</summary>${detail}</details>`,
+          E(model.manufacturer||'–'),E(model.model||'–'),dates.map(dt=>E(dateText(dt))).join('<br>')||'–',money(costs),money(otherCosts)];
+        return `<tr>${order.map(i=>`<td${i===0?' class="asset-count"':i>=5?' class="asset-money"':''}>${cells[i]}</td>`).join('')}</tr>`;
+      }).join('');
+      const subtotal=this.groupBy==='none'?'':summary(devices,'Zwischensumme');
+      return `<div class="asset-scroll"${panelId?` id="${panelId}"`: ''}><table><colgroup>${order.map(i=>`<col style="width:${widths[i]}%">`).join('')}</colgroup><thead><tr>${order.map(i=>this.inventoryHeading(label(headings[i]),i>=5?' ('+currency+')':'',i)).join('')}</tr></thead><tbody>${lines}</tbody></table></div>${subtotal}`;
+    },{collapsible:true});
+    return `<div class="asset-inventory">${sections}${summary(rows,'Gesamtsumme')}</div>${this.inventoryPdfButton()}`;
+  }
   deviceList(archived){
-    const rows=Object.values(this.data.devices).filter(d=>!d.deleted_at&&this.archived(d)===archived&&(archived||!!d.in_storage===(this.deviceMode==='storage'))&&this.matches(d)).sort((a,b)=>a.name.localeCompare(b.name));
+    if(this.deviceLayout==='inventory')return this.deviceInventory();
+    const rows=Object.values(this.data.devices).filter(d=>!d.deleted_at&&(this.deviceMode==='all'||this.archived(d)===archived&&(archived||!!d.in_storage===(this.deviceMode==='storage')))&&this.matches(d)).sort((a,b)=>a.name.localeCompare(b.name));
     if(this.deviceLayout==='gallery')return this.deviceSections(rows,devices=>this.deviceGallery(devices));
     const taskCounts=this.deviceTaskCounts(),nextDates=new Map();
     for(const view of this.data.views||[]){
@@ -2558,7 +3210,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const type=this.data.device_types?.[a.device_type_id];
     const model=type||a;
     const materials=this.deviceMaterials(a).map(m=>m.name).join(', ');
-    const fields=this.recordField('Hersteller',model.manufacturer)+this.recordField('Modell',model.model)
+    const fields=this.recordField('Hersteller',model.manufacturer)+this.recordField('Typ',model.model)
       +this.recordField('Kategorie',model.category?.trim()&&this.category(model))
       +this.recordField('Batterie',model.battery_type?.trim()&&(model.battery_quantity||1)+' × '+model.battery_type)
       +this.recordField('Verbrauchsmaterial',materials,true);
@@ -2596,7 +3248,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
           </div>
         </div>
       </div>
-      ${this.deviceNotes({notes:a.notes?.trim()?a.notes:'-'})}
+      ${this.deviceNotes({notes:a.notes?.trim()?a.notes:'-',info_url:a.device_info_url})}
       ${this.relatedDevices(a)}
       ${this.recordModel(a)}
       ${archived?'':`<div class="record-actions">
@@ -2624,8 +3276,8 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return this.field('manual_area_id','Bereich',id,'text',[['',this.tr('Kein Bereich')],...areas]);
   }
   typeFields(t={}){
-    return `${this.field('type_name','Modellname',t.name||'')}
-      <div class="fields">${this.field('manufacturer','Hersteller',t.manufacturer)}${this.field('model','Modellnummer',t.model)}
+    return `${this.field('type_name','Name des Gerätemodells',t.name||'')}
+      <div class="fields">${this.field('manufacturer','Hersteller',t.manufacturer)}${this.field('model','Typ',t.model)}
       ${this.field('category','Kategorie',this.category(t),'text',this.displayedCategories().map(category=>[category,category]))}
       ${this.field('battery_type','Batterietyp',t.battery_type,'text',this.deviceBatteryOptions(t.battery_type))}
       ${this.field('battery_quantity','Anzahl Batterien im Gerät',t.battery_quantity??(t.battery_type?1:''),'number')}</div>
@@ -2653,8 +3305,8 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     return result;
   }
   modelImpact(count){
-    if(!count)return this.tr('Diesem Modell ist noch kein Gerät zugeordnet.');
-    return this.tr(count===1?'Änderungen an diesem Modell betreffen ein Gerät.':'Änderungen an diesem Modell betreffen {n} Geräte.').replace('{n}',String(count));
+    if(!count)return this.tr('Diesem Gerätemodell ist noch kein Gerät zugeordnet.');
+    return this.tr(count===1?'Änderungen an diesem Gerätemodell betreffen ein Gerät.':'Änderungen an diesem Gerätemodell betreffen {n} Geräte.').replace('{n}',String(count));
   }
   editType(id){
     const type=this.data.device_types?.[id]||{},revision=this.data.revision;
@@ -2662,7 +3314,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const html=`<p class="model-impact" data-model-impact aria-live="polite">${E(this.modelImpact(related_devices.length))}</p>`+
       this.typeFields({...type,id:'type'})+
       (type.photo_id?'<button type="button" data-clear-type-photo>Bild entfernen</button>':'')+
-      '<p class="small sub">Neu zugeordnete Geräte wechseln zu diesem Modell.</p>'+
+      '<p class="small sub">Neu zugeordnete Geräte wechseln zu diesem Gerätemodell.</p>'+
       this.relatedDeviceEditor({related_devices},{compact:true});
     this.modal(id?'Gerätemodell bearbeiten':'Neues Gerätemodell',html,async f=>{
       const value={name:f.get('type_name').trim(),...this.readType(f),...await this.readPhoto(f)};
@@ -2674,25 +3326,28 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const type=device_types?.[id];
     if(!type)return;
     const count=this.photoDevices(this.data).filter(d=>d.device_type_id===id).length;
-    const warning=this.tr('Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Modellbild. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Modell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.');
+    const warning=this.tr('Dieses Gerätemodell endgültig entfernen? Die Geräte verlieren das Bild des Gerätemodells. Das Bild wird gelöscht, wenn kein anderes Gerät und kein anderes Gerätemodell es verwendet. Geräte, weitere Angaben, Aufgaben und Historie bleiben erhalten.');
     this.modal('Gerätemodell entfernen',`<strong>${E(type.name)}</strong><p>${E(this.tr('Zugeordnete Geräte (inkl. Papierkorb)'))} · ${count}</p><p>${E(warning)}</p>`,
       ()=>this.changeType('delete_device_type',{id,revision,confirmed:true}),'Gerätemodell entfernen');
   }
   deviceFields(d={},copy=false){
     const key=d.device_type_id||'',type=this.data.device_types?.[key];
     const choice=copy&&type?`<strong>${E(type.name)}</strong><input type="hidden" name="device_type_id" value="${E(key)}">`:
-      this.field('device_type_id','Modell auswählen',key,'text',[['','Neues Gerätemodell'],...this.typeEntries().map(([id,t])=>[id,t.name])]);
+      this.field('device_type_id','Gerätemodell auswählen',key,'text',[['','Neues Gerätemodell'],...this.typeEntries().map(([id,t])=>[id,t.name])]);
     const master=copy&&type?'':`<fieldset class="type-master" ${key?'hidden disabled':''}>${this.typeFields({...d,name:''})}</fieldset>`;
     return `<fieldset class="device-form-section"><legend>Gerätemodell</legend>
-      ${copy&&type?'':'<p class="small sub">Wähle ein vorhandenes Modell aus oder lege ein neues an.</p>'}
+      ${copy&&type?'':'<p class="small sub">Wähle ein vorhandenes Gerätemodell aus oder lege ein neues an.</p>'}
       ${choice}<p class="small sub" data-type-info aria-live="polite"></p>${master}</fieldset>
       <fieldset class="device-form-section"><legend>Mein Gerät</legend>
       <div class="fields">${this.field('name','Gerätename',d.name)}
       ${copy?'':this.field('serial','Seriennummer',d.serial)}
       ${this.manualAreaField(d)}
       ${copy?'':`<label hidden>Bereich<input data-linked-area readonly aria-describedby="area-source"><span class="small sub" id="area-source">Wird von Home Assistant übernommen</span></label>`}
-      ${copy?'':`${this.field('device_status','Status',this.archived(d)?'archive':d.in_storage?'storage':'active','text',[['active','Aktiv'],['storage','Lager'],['archive','Archiv'],...(d.id?[['trash','Papierkorb']]:[])])}<p class="small sub device-status-hint" data-device-status-hint aria-live="polite" ${this.archived(d)||d.in_storage?'':'hidden'}>${E(this.deviceStatusHint(this.archived(d)?'archive':d.in_storage?'storage':'active'))}</p><input type="hidden" name="previous_archived_at" value="${E(d.archived_at||'')}">`}<label class="check" ${d.battery_type?.trim()?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${d.battery_type?.trim()&&d.battery_alert_enabled!==false?'checked':''} ${d.battery_type?.trim()?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label></div>
+      ${copy?'':`${this.field('device_status','Status',this.archived(d)?'archive':d.in_storage?'storage':'active','text',[['active','Aktiv'],['storage','Lager'],['archive','Archiv'],...(d.id?[['trash','Papierkorb']]:[])])}<p class="small sub device-status-hint" data-device-status-hint aria-live="polite" ${this.archived(d)||d.in_storage?'':'hidden'}>${E(this.deviceStatusHint(this.archived(d)?'archive':d.in_storage?'storage':'active'))}</p><input type="hidden" name="previous_archived_at" value="${E(d.archived_at||'')}">`}</div>
+      <div class="device-options"><label class="check" ${d.battery_type?.trim()?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${d.battery_type?.trim()&&d.battery_alert_enabled!==false?'checked':''} ${d.battery_type?.trim()?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label>
+      ${copy?'':`<label class="check"><input type="checkbox" name="hide_from_inventory" ${d.hide_from_inventory?'checked':''}>${E(this.tr('Im Inventar ausblenden'))}</label>`}</div>
       ${copy?'':this.haDeviceAssignmentFields(d)}${this.field('notes','Notizen',d.notes??'','textarea').replace('<textarea name="notes"','<textarea class="tall-textarea" name="notes"')}
+      ${copy?'':this.field('device_info_url','Info-Seite (optional)',d.device_info_url??'','url').replace('type="url"','type="url" maxlength="2048" autocomplete="url"')}
       ${copy?'':this.relatedDeviceEditor(d,{compact:true,heading:d.id?undefined:'Verknüpfte Geräte im Wartungs-Manager'})}</fieldset>`;
   }
   taskMaterial(r){
@@ -2792,7 +3447,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     this.translateTree(d);this.dialogOpen=true;d.showModal();d.scrollTop=0;
     this.prepareNumberInputs(d);this.bindRelatedDeviceEditor(d);this.bindTaskDeviceSearch(d);this.bindHaDeviceSearch(d);this.bindRuleSensorSearch(d);this.bindCompletionDate(d);this.bindDeviceStatusHint(d);this.bindPhotoField(d);this.bindBatteryFields(d);this.bindRuleMaterial(d);this.bindRuleKindHelp(d);this.translateTree(d);d.oncancel=event=>{if(this.closeRuleKindHelp(d)){event.preventDefault();return;}this.dialogOpen=false;this.scheduleBackgroundFlush();};d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('[type=submit]');if(!b||b.disabled)return;b.disabled=true;try{this.normalizeNumberInputs(e.target);const values=new FormData(e.target);for(const input of e.target.querySelectorAll('[data-date-format]'))values.set(input.name,dateInputValue(input.value,input.dataset.dateFormat));await onSave(values);}catch(error){d.querySelector('.errors').textContent=this.tr(errorMessage(error));}finally{b.disabled=false;}};d.onclick=event=>{const button=event.target.closest('[data-stock-step]');if(button){const input=d.querySelector('[name=quantity]');const value=Number(input.value);input.value=String(Math.max(Number(input.min||-100000),Math.min(Number(input.max||100000),(Number.isFinite(value)?value:0)+Number(button.dataset.stockStep))));input.dispatchEvent(new Event('input',{bubbles:true}));}};d.oninput=event=>{const input=event.target;if(input.hasAttribute('data-bulk-filter')){const words=searchText(input.value).split(' ');for(const row of d.querySelectorAll('[data-bulk-search]'))row.hidden=!words.every(word=>searchText(row.dataset.bulkSearch).includes(word));}if(input.dataset.datePicker){const text=d.querySelector('[name="'+CSS.escape(input.dataset.datePicker)+'"]');if(text)text.value=dateText(input.value);}};const kind=d.querySelector('[name=kind]');if(kind){const update=()=>d.querySelectorAll('[data-kind]').forEach(el=>el.hidden=el.dataset.kind!==kind.value);kind.onchange=update;update();}}
   close(){this.dialogOpen=false;const dialog=this.shadowRoot.querySelector('dialog');dialog?.classList.remove('walkthrough-task-preview');dialog?.close();this.scheduleBackgroundFlush();}
-  haDeviceAssignmentFields(d){return `<section class="ha-device-assignment"><label>Gerät in Home Assistant<input type="search" data-ha-device-search placeholder="Gerätename, Hersteller, Modell oder Bereich suchen" autocomplete="off"></label><input type="hidden" name="ha_device_id" value="${E(d.ha_device_id||'')}"><div class="ha-device-selection"><span data-ha-device-selected class="small" role="status" aria-live="polite"></span><button type="button" data-ha-device-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-ha-device-results role="group" aria-label="Gefundene Home Assistant Geräte"></div><p class="small sub" data-ha-device-status role="status" aria-live="polite"></p></section>`;}
+  haDeviceAssignmentFields(d){return `<section class="ha-device-assignment"><label>Gerät in Home Assistant<input type="search" data-ha-device-search placeholder="Gerätename, Hersteller, Typ oder Bereich suchen" autocomplete="off"></label><input type="hidden" name="ha_device_id" value="${E(d.ha_device_id||'')}"><div class="ha-device-selection"><span data-ha-device-selected class="small" role="status" aria-live="polite"></span><button type="button" data-ha-device-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-ha-device-results role="group" aria-label="Gefundene Home Assistant Geräte"></div><p class="small sub" data-ha-device-status role="status" aria-live="polite"></p></section>`;}
   ruleSensorFields(r,deviceId){return `<section class="ha-device-assignment" data-rule-sensor-editor data-device-id="${E(deviceId)}"><label>${E(this.tr('Sensor (zu diesem Gerät)'))}<select name="sensor_registry_id" data-rule-sensor-select data-selected-id="${E(r.sensor_registry_id||'')}"><option value="">${E(this.tr('Sensor auswählen'))}</option></select></label><div class="ha-device-selection"><span data-rule-sensor-selected class="small" role="status" aria-live="polite"><span>${E(this.tr('Zugeordnet:'))}</span> <strong data-rule-sensor-selected-value class="sensor-highlight"></strong></span><button type="button" data-rule-sensor-remove>${E(this.tr('Zuordnung entfernen'))}</button></div><output data-rule-sensor-value class="small" role="status" aria-live="polite" hidden><span>${E(this.tr('Aktueller Wert:'))}</span> <strong data-rule-sensor-value-text class="sensor-highlight"></strong></output><p class="small sub" data-rule-sensor-status role="status" aria-live="polite"></p></section>`;}
   updateRuleSensorValue(dialog=this.shadowRoot?.querySelector?.('dialog')){
     const output=dialog?.querySelector('[data-rule-sensor-value]'),valueElement=dialog?.querySelector('[data-rule-sensor-value-text]');if(!output||!valueElement)return;
@@ -2865,6 +3520,11 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       notes:String(f.get('notes')??''),related_devices:this.readRelatedDevices(f),
       ...Object.fromEntries(['name','serial','ha_device_id'].map(k=>[k,f.get(k)||null])),
       battery_alert_enabled:f.get('battery_alert_enabled')==='on'};
+    result.hide_from_inventory=f.get('hide_from_inventory')==='on';
+    if(f.get('device_info_url')!=null){
+      result.device_info_url=String(f.get('device_info_url')??'').trim();
+      if(result.device_info_url&&!this.safeShopUrl(result.device_info_url))throw Error(this.tr('Bitte eine gültige HTTP- oder HTTPS-Adresse ohne Zugangsdaten eingeben.'));
+    }
     if(key)return {...result,device_type_id:key};
     const fields=this.readType(f);
     if(!fields.battery_type)result.battery_alert_enabled=false;
@@ -2889,10 +3549,16 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     if(action==='sidebarmenu'){this.dispatchEvent(new CustomEvent('hass-toggle-menu',{bubbles:true,composed:true}));return;}
     if(action==='logpurchases'){
       this.includePurchases=!this.includePurchases;
+      const toggle=this.shadowRoot.querySelector('[data-action="logpurchases"]');
+      if(toggle){
+        toggle.setAttribute('aria-pressed',String(this.includePurchases));
+        toggle.textContent=this.includePurchases?'Käufe ausblenden':'Käufe anzeigen';
+        this.translateTree(toggle);
+      }
       this.syncLogYearFilter();this.body();return;
     }
     if(action==='metric'){
-      if(!['devices','due','soon','shopping','warnings','completed','purchases','costs'].includes(id))return;
+      if(!['devices','due','shopping','warnings','completed','purchases','previousCosts','costs'].includes(id))return;
       this.openMetric=this.openMetric===id?null:id;
       this.body();
       const target=this.openMetric?this.shadowRoot.querySelector('#metric-detail'):this.shadowRoot.querySelector('.settings-metrics button[data-id="'+id+'"]');
@@ -2902,19 +3568,24 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       return;
     }
     if(action==='tab'){this.recordFromTypes=false;this.openMetric=null;this.tab=id;this.persistActiveTab();this.selected=null;this.draw();return;}
-    if(action==='showcategory'){this.recordFromTypes=false;this.tab='devices';this.persistActiveTab();this.selected=null;this.categoryFilter=this.resolveCategory(id);this.query='';this.area='';this.deviceChangePeriod='all';this.deviceMode='active';this.draw();return;}
+    if(action==='showcategory'){this.recordFromTypes=false;this.tab='devices';this.persistActiveTab();this.selected=null;this.categoryFilter=this.resolveCategory(id);this.deviceManufacturer=this.query='';this.area='';this.deviceChangePeriod='all';this.deviceMode='active';this.draw();return;}
     if(action==='inventorypdf'){await this.downloadInventoryPdf();return;}
     if(action==='inventorylayout'){this.inventoryLayout=id==='list'?'list':'cards';this.body();return;}
     if(action==='inventoryassignment'){if(['all','with','without'].includes(id))this.filterChanged('inventoryAssignment',id);return;}
     if(action==='deletetype'){this.confirmTypeRemoval(id);return;}
     if(action==='edittype'){this.editType(id);return;}
     if(action==='devicelayout'||action==='typelayout'){
-      this[action==='typelayout'?'typeLayout':'deviceLayout']=id==='gallery'?'gallery':'cards';
+      if(action==='typelayout')this.typeLayout=id==='gallery'?'gallery':'cards';
+      else{
+        if(id==='inventory'&&this.deviceLayout!=='inventory')this.deviceMode='all';
+        if(id!=='inventory'&&this.deviceMode==='all')this.deviceMode='active';
+        this.deviceLayout=['inventory','gallery'].includes(id)?id:'cards';
+      }
       this.body();
       this.shadowRoot.querySelector(`button[data-action="${action}"][aria-pressed="true"]`)?.focus({preventScroll:true});
       return;
     }
-    if(action==='devicemode'){this.deviceMode=['archive','storage','trash'].includes(id)?id:'active';this.selected=null;this.body();return;}
+    if(action==='devicemode'){this.deviceMode=['all','archive','storage','trash'].includes(id)?id:'active';this.selected=null;this.body();return;}
     if(action==='clearsearch'){this[this.searchKey()]='';const input=this.shadowRoot.querySelector('#search');input.value='';this.shadowRoot.querySelector('#clearsearch').hidden=true;this.body();input.focus();return;}
     if(action==='cancel'){this.close();return;}
     if(action==='record'){this.recordFromTypes=this.tab==='types';this.tab='devices';this.persistActiveTab();this.selected=id;this.draw();return;}
@@ -2932,7 +3603,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     if(action==='addtask'){
       const devices=Object.values(data.devices).filter(device=>!device.deleted_at&&!device.in_storage&&!this.archived(device)).sort((a,b)=>a.name.localeCompare(b.name,'de',{sensitivity:'base',numeric:true}));
       if(!devices.length)throw Error('Bitte zuerst ein Gerät anlegen.');
-      this.modal('Aufgabe hinzufügen','<label>Gerät suchen<input type="search" data-task-device-search placeholder="Gerätename, Bereich oder Modell" autocomplete="off"></label><input type="hidden" name="device_id"><div class="task-device-results" data-task-device-results role="group" aria-label="Gefundene Geräte"></div><p class="small sub" data-task-device-status role="status" aria-live="polite"></p>',async form=>{const deviceId=form.get('device_id');if(!devices.some(device=>device.id===deviceId))throw Error('Bitte ein Gerät auswählen.');this.close();await this.act('newrule',deviceId);},'Weiter');return;
+      this.modal('Aufgabe hinzufügen','<label>Gerät suchen<input type="search" data-task-device-search placeholder="Gerätename, Bereich oder Typ" autocomplete="off"></label><input type="hidden" name="device_id"><div class="task-device-results" data-task-device-results role="group" aria-label="Gefundene Geräte"></div><p class="small sub" data-task-device-status role="status" aria-live="polite"></p>',async form=>{const deviceId=form.get('device_id');if(!devices.some(device=>device.id===deviceId))throw Error('Bitte ein Gerät auswählen.');this.close();await this.act('newrule',deviceId);},'Weiter');return;
     }
     if(action==='rule'||action==='newrule'){const r=data.rules[id]||{};const deviceId=r.device_id||id;this.modal('Wartungsaufgabe',this.ruleFields(r,deviceId),f=>this.change('save_rule',{value:{...this.readRule(f),device_id:deviceId,...(r.id?{id:r.id}:{})}}));return;}
     if(action==='today'||action==='completion'){const r=data.rules[id],v=data.views.find(v=>v.rule_id===id);const operation_id=operationId();this.modal('Erledigung erfassen','<p><strong>'+E(v?.name||r.name)+'</strong></p>'+this.materialConsumptionQuestion(r)+this.completionDateFields()+(r.kind==='season'?this.field('cycle','Zuordnung zum Saisonzyklus',v.cycle,'number'):'')+this.field('note','Notiz','','textarea')+this.field('cost','Kosten in '+this.currency()+' (optional)','','number')+(r.kind==='measurement'?this.field('measurement','Neue Messung bestätigen (optional)','','number'):''),async f=>{await this.change('complete',{rule_id:id,operation_id,consume_material:f.has('consume_material'),event_date:f.get('event_date'),note:r.kind==='rotation'?f.get('note'):[r.name,f.get('note')].filter(Boolean).join(' — '),cost:f.get('cost')===''?null:Number(f.get('cost')),cycle:r.kind==='season'?Number(f.get('cycle')):r.kind==='rotation'?v.cycle:null,...(f.get('measurement')!==null&&f.get('measurement')!==''?{measurement:Number(f.get('measurement'))}:{})});},'Erledigung speichern');return;}
@@ -3056,7 +3727,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     }
     if(action==='digest'){const r=await this.api('test_digest');this.notice(`Testmeldung in Home Assistant angezeigt (${r.tasks} Aufgaben).`);return;}
     if(action==='resetalldata'){
-      this.modal('Daten zurücksetzen','<p class="error" role="alert"><strong>Alle Geräte-, Aufgaben- und Verbrauchsmaterialdaten werden endgültig gelöscht. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</strong></p><p>Gelöscht werden alle Geräte inklusive Lager, Archiv und Papierkorb, Aufgaben, Historie, Nachkaufaufträge, Batterietypen und weiteres Verbrauchsmaterial mit Beständen, Nachkaufgrenzen und Notizen. Auch Geräteverknüpfungen, Materialzuordnungen, Importzuordnungen, Buchungsdaten und die interne Rückfallkopie werden entfernt.</p><p>Erhalten bleiben Kategorien und Ereignisarten mit Bezeichnungen und Reihenfolge sowie übrige Einstellungen wie Wochenmeldung und Batterieschwellenwert. Die Integration mit Design und Symbol, alle Home-Assistant-Geräte, Helfer, Entitäten und Automationen, Originalnotizen in Evernote und bereits heruntergeladene Exportdateien bleiben unverändert.</p><p>Diese Aktion kann in der App nicht rückgängig gemacht werden. Exportiere vorher deine Daten, wenn du sie wiederherstellen möchtest.</p>'+this.field('confirmation','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben')+'<label class="check"><input type="checkbox" name="confirm" required>Ich möchte die genannten Geräte-, Aufgaben- und Verbrauchsmaterialdaten endgültig löschen</label>',async form=>{if(!form.has('confirm')||form.get('confirmation')!=='DATEN ZURÜCKSETZEN')throw Error('Bitte die Warnung bestätigen und DATEN ZURÜCKSETZEN exakt eingeben.');await this.change('reset_all_data',{confirmed:true,confirmation:form.get('confirmation')});this.selected=null;this.query=this.taskQuery=this.inventoryQuery=this.logQuery=this.logYearFilter=this.area=this.categoryFilter='';this.inventoryAssignment='all';this.deviceMode='active';this.deviceChangePeriod='all';this.draw();},'Daten endgültig zurücksetzen');return;
+      this.modal('Daten zurücksetzen','<p class="error" role="alert"><strong>Alle Geräte-, Aufgaben- und Verbrauchsmaterialdaten werden endgültig gelöscht. Kategorien, Ereignisarten und allgemeine Einstellungen bleiben erhalten.</strong></p><p>Gelöscht werden alle Geräte inklusive Lager, Archiv und Papierkorb, Aufgaben, Historie, Nachkaufaufträge, Batterietypen und weiteres Verbrauchsmaterial mit Beständen, Nachkaufgrenzen und Notizen. Auch Geräteverknüpfungen, Materialzuordnungen, Importzuordnungen, Buchungsdaten und die interne Rückfallkopie werden entfernt.</p><p>Erhalten bleiben Kategorien und Ereignisarten mit Bezeichnungen und Reihenfolge sowie übrige Einstellungen wie Wochenmeldung und Batterieschwellenwert. Die Integration mit Design und Symbol, alle Home-Assistant-Geräte, Helfer, Entitäten und Automationen, Originalnotizen in Evernote und bereits heruntergeladene Exportdateien bleiben unverändert.</p><p>Diese Aktion kann in der App nicht rückgängig gemacht werden. Exportiere vorher deine Daten, wenn du sie wiederherstellen möchtest.</p>'+this.field('confirmation','Zur Bestätigung DATEN ZURÜCKSETZEN eingeben')+'<label class="check"><input type="checkbox" name="confirm" required>Ich möchte die genannten Geräte-, Aufgaben- und Verbrauchsmaterialdaten endgültig löschen</label>',async form=>{if(!form.has('confirm')||form.get('confirmation')!=='DATEN ZURÜCKSETZEN')throw Error('Bitte die Warnung bestätigen und DATEN ZURÜCKSETZEN exakt eingeben.');await this.change('reset_all_data',{confirmed:true,confirmation:form.get('confirmation')});this.selected=null;this.query=this.taskQuery=this.inventoryQuery=this.logQuery=this.logYearFilter=this.area=this.deviceManufacturer=this.typeManufacturer=this.categoryFilter='';this.inventoryAssignment='all';this.deviceMode='active';this.deviceChangePeriod='all';this.draw();},'Daten endgültig zurücksetzen');return;
     }
     if(action==='previewthumbnail'){
       const device=data.devices[id],image=device&&this.devicePhoto(device);

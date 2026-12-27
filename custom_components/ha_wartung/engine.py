@@ -7,6 +7,7 @@ from calendar import monthrange
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from math import isfinite
+from sys import float_info
 from uuid import uuid4
 from hashlib import sha256
 from ipaddress import ip_address
@@ -85,26 +86,106 @@ def migrate_purchase_history(data):
     if not any('purchase_date' in d or 'purchase_period' in d for d in devices.values()):
         return
     logs = data['logs']
-    purchased = {event.get('device_id') for event in logs.values()
-                 if event.get('kind') == 'purchase' and not event.get('deleted_at')}
+    purchases = {}
+    for event in logs.values():
+        if event.get('kind') == 'purchase' and not event.get('deleted_at'):
+            purchases.setdefault(event.get('device_id'), []).append(event)
     for identity, device in devices.items():
         day = parse_date(device.get('purchase_date'))
         period = str(device.get('purchase_period') or '').strip()
-        if identity not in purchased and (day or period):
-            key = str(uuid4())
-            event = dict(id=key, device_id=identity, kind='purchase',
-                         recorded_at=datetime.now(timezone.utc).isoformat())
-            if day:
-                event['event_date'] = day.isoformat()
-            else:
-                event['event_period'] = period
-            logs[key] = event
+        matches = purchases.get(identity, [])
+        if day or period:
+            source = {'event_date': day.isoformat()} if day else {'event_period': period}
+            if not matches:
+                key = str(uuid4())
+                logs[key] = dict(id=key, device_id=identity, kind='purchase',
+                                 recorded_at=datetime.now(timezone.utc).isoformat(), **source)
+            elif len(matches) == 1 and not (matches[0].get('event_date') or matches[0].get('event_period')):
+                matches[0].update(source)
+            elif len(matches) != 1 or any(matches[0].get(k) != v for k, v in source.items()):
+                device['legacy_purchase'] = source
+            if day and period and period not in (day.isoformat(), day.isoformat()[:7], str(day.year)):
+                device['legacy_purchase'] = dict(source, event_period=period)
         device.pop('purchase_date', None)
         device.pop('purchase_period', None)
 
 
+def validate_cost(cost):
+    if cost is None:
+        return
+    if type(cost) not in (int, float) or not 0 <= cost <= float_info.max:
+        raise ValueError('Kosten müssen eine nicht negative Zahl sein.')
+
+
+def check_links(devices, *, recover=False):
+    """Each undirected edge is stored once, including links to trash."""
+    seen = set()
+    for key, device in devices.items():
+        if not isinstance(device, dict) or 'related_devices' not in device:
+            continue
+        links = device['related_devices']
+        valid = []
+        for link in links if isinstance(links, list) else []:
+            target = link.get('id') if isinstance(link, dict) else None
+            if not isinstance(target, str) or not target or target == key or target not in devices:
+                continue
+            edge = frozenset((key, target))
+            if edge not in seen:
+                valid.append(link)
+                seen.add(edge)
+        if valid != links:
+            if not recover:
+                raise ValueError(f"Ungültige Geräteverknüpfung. ({key}: related_devices)")
+            device['legacy_links'] = links
+            device['related_devices'] = valid
+
+
+def check_record(item, *, recover=False):
+    if item.get('battery_quantity') is not None and not str(item.get('battery_type') or '').strip():
+        if not recover:
+            raise ValueError('Batterieanzahl erfordert einen Batterietyp.')
+        item['legacy_battery_quantity'] = item.pop('battery_quantity')
+    if item.get('in_storage') and (item.get('archived') or item.get('archived_at')):
+        if not recover:
+            raise ValueError('Ein Gerät kann nicht gleichzeitig im Lager und im Archiv sein.')
+        item['legacy_in_storage'] = item.pop('in_storage')
+
+
+def prepare_stored(data):
+    """Recover only persisted legacy records. Never repair new input silently."""
+    if not isinstance(data, dict):
+        return data
+    for collection in ('devices', 'device_types', 'logs'):
+        if not isinstance(data.get(collection, {}), dict):
+            return data
+    check_links(data.get('devices', {}), recover=True)
+    for collection in ('devices', 'device_types'):
+        for item in data.get(collection, {}).values():
+            if isinstance(item, dict):
+                check_record(item, recover=True)
+    for event in data.get('logs', {}).values():
+        if not isinstance(event, dict) or event.get('cost') is None:
+            continue
+        value = event['cost']
+        try:
+            if isinstance(value, str):
+                value = float(value)
+            validate_cost(value)
+            event['cost'] = value
+        except ValueError:
+            event['legacy_cost'] = event.pop('cost')
+    return data
+
+
+def model_values(data, device):
+    model = data.get('device_types', {}).get(device.get('device_type_id'), {})
+    return {field: model.get(field) or device.get(field) for field in ('manufacturer', 'model')
+            if field in model or field in device}
+
+
 def sanitize_directory(data):
     """Compatibility cleanup at the existing load, write and rollback boundaries."""
+    check_links(data.get("devices", {}))
     migrate_purchase_history(data)
     data.get('settings', {}).pop('relationship_types', None)
     for rule in data.get('rules', {}).values():
@@ -129,7 +210,7 @@ DEVICE_CHANGE_ACTIONS = frozenset({
 })
 DEVICE_MASTER_FIELDS = (
     'name', 'manufacturer', 'model', 'category', 'serial',
-    'device_type_id', 'notes', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
+    'device_type_id', 'hide_from_inventory', 'notes', 'device_info_url', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
 )
 
 
@@ -459,8 +540,7 @@ def complete(data, rule_id, *, event_date, now, operation_id, expected_revision,
     actual = parse_date(event_date)
     if actual is None or actual > now.date():
         raise ValueError('Erledigungsdatum muss heute oder in der Vergangenheit liegen.')
-    if cost is not None and (type(cost) not in (int, float) or not isfinite(cost) or cost < 0):
-        raise ValueError('Kosten müssen eine nicht negative Zahl sein.')
+    validate_cost(cost)
     output = deepcopy(data)
     rule = output['rules'][rule_id]
     device = output['devices'][rule['device_id']]
@@ -822,9 +902,10 @@ def validate_device_types(data):
     seen = set()
     for key, item in types.items():
         if (not isinstance(key, str) or not key or not isinstance(item, dict)
-                or set(item) - {'name', *TYPE_FIELDS} or not isinstance(item.get('name'), str)
+                or set(item) - {'name', 'legacy_battery_quantity', *TYPE_FIELDS} or not isinstance(item.get('name'), str)
                 or not 1 <= len(item['name'].strip()) <= 160 or item['name'].strip().casefold() in seen):
-            raise ValueError('Ungültiger oder doppelter Modellname.')
+            raise ValueError('Der Name des Gerätemodells ist ungültig oder bereits vergeben.')
+        check_record(item)
         seen.add(item['name'].strip().casefold())
         for field in TYPE_FIELDS:
             value = item.get(field)
@@ -842,13 +923,14 @@ def validate_device_types(data):
     for device in data['devices'].values():
         if not isinstance(device, dict):
             raise ValueError('Ungültige Geräteakte.')
+        check_record(device)
         if packed and 'device_type_id' not in device:
-            raise ValueError('Ungültige Modellzuordnung.')
+            raise ValueError('Ungültige Zuordnung zum Gerätemodell.')
         key = device.get('device_type_id')
         if key is None:
             continue
         if not isinstance(key, str) or key not in types:
-            raise ValueError('Ungültige Modellzuordnung.')
+            raise ValueError('Ungültige Zuordnung zum Gerätemodell.')
         if packed:
             if any(field in device for field in TYPE_ONLY):
                 raise ValueError('Kategorie und Batterie werden am Gerätemodell gepflegt.')
@@ -862,7 +944,7 @@ def validate_device_types(data):
 
 def assign_device_type(data, device, key):
     if not isinstance(key, str) or key not in data.get('device_types', {}):
-        raise ValueError('Ungültige Modellzuordnung.')
+        raise ValueError('Ungültige Zuordnung zum Gerätemodell.')
     item = data['device_types'][key]
     device['device_type_id'] = key
     for field in TYPE_FIELDS:
@@ -880,7 +962,7 @@ def save_device_type(data, payload):
     key = payload.get('id')
     value = payload.get('value')
     if not isinstance(value, dict) or (key is not None and (not isinstance(key, str) or key not in types)):
-        raise ValueError('Ungültige Modellzuordnung.')
+        raise ValueError('Ungültige Zuordnung zum Gerätemodell.')
     previous = types.get(key, {})
     item = {**previous, **value}
     upload = item.pop('photo_upload', None)
@@ -888,6 +970,8 @@ def save_device_type(data, payload):
         if not isinstance(upload, dict):
             raise ValueError('Ungültige Bildzuordnung.')
         item['photo_id'] = register_photo(data, item.get('name'), upload.get('src'))
+    if value.get('battery_quantity') is not None:
+        check_record(item)
     if not item.get('battery_type'):
         item.pop('battery_quantity', None)
     key = key or str(uuid4())
@@ -896,7 +980,7 @@ def save_device_type(data, payload):
     if members is not None:
         if not isinstance(members, list) or any(not isinstance(k, str) or k not in data['devices']
                                                 or data['devices'][k].get('deleted_at') for k in members):
-            raise ValueError('Ungültige Modellzuordnung.')
+            raise ValueError('Ungültige Zuordnung zum Gerätemodell.')
         members = set(members)
     changed = {f for f in TYPE_FIELDS if previous.get(f) != item.get(f)}
     if changed.intersection(('battery_type','battery_quantity')):
@@ -986,9 +1070,12 @@ def validate_data(data):
                 or photo_key(item['name'], item['src']) != key):
             raise ValueError('Ungültige Bildbibliothek.')
     validate_device_types(data)
+    check_links(data['devices'])
     for identity, device in data['devices'].items():
         if not isinstance(device, dict) or device.get('id') != identity or not str(device.get('name', '')).strip():
             raise ValueError('Gerätename und ID sind erforderlich.')
+        if type(device.get('hide_from_inventory', False)) is not bool:
+            raise ValueError('Ungültige Inventarauswahl.')
         area_id = device.get('manual_area_id')
         if area_id is not None and (not isinstance(area_id, str) or not area_id.strip() or len(area_id) > 255):
             raise ValueError('Ungültiger Bereich.')
@@ -1003,6 +1090,15 @@ def validate_data(data):
             raise ValueError('Foto konnte nicht geladen werden.')
         if 'info_url' in device:
             normalize_shop_url(device['info_url'])
+        if 'device_info_url' in device:
+            try:
+                url = normalize_shop_url(device['device_info_url'])
+            except ValueError as exc:
+                raise ValueError('Bitte eine gültige HTTP- oder HTTPS-Adresse ohne Zugangsdaten eingeben.') from exc
+            if url:
+                device['device_info_url'] = url
+            else:
+                device.pop('device_info_url')
         for field in ('purchase_date', 'archived_at'):
             parse_date(device.get(field))
         for field in ('created_at', 'device_updated_at'):
@@ -1022,9 +1118,7 @@ def validate_data(data):
         if not isinstance(event, dict) or event.get('id') != identity or event.get('device_id') not in data['devices']:
             raise ValueError('Ungültiger Historieneintrag.')
         parse_date(event.get('event_date'))
-        cost = event.get('cost')
-        if cost is not None and (not isfinite(float(cost)) or float(cost) < 0):
-            raise ValueError('Ungültige Kosten.')
+        validate_cost(event.get('cost'))
     return data
 
 
@@ -1041,6 +1135,7 @@ def replace_device(data, old_id, new_device, when, rule_ids=None):
     new_device = dict(new_device, id=new_id, predecessor_id=old_id)
     new_device.pop('archived_at', None)
     new_device.pop('archived', None)
+    old.pop('in_storage', None)
     old.update(archived=True, archived_at=when, successor_id=new_id)
     output['devices'][new_id] = new_device
     for identity in rule_ids or []:
@@ -1146,8 +1241,7 @@ def edit_log(data, identity, changes, now):
         raise ValueError('Bitte Datum oder Zeitraum angeben, nicht beides.')
     cost = event.get('cost')
     if cost is not None:
-        if isinstance(cost, bool) or not isfinite(float(cost)) or float(cost) < 0:
-            raise ValueError('Kosten müssen eine nicht negative Zahl sein.')
+        validate_cost(cost)
         event['cost'] = float(cost)
     rule = output['rules'].get(original.get('rule_id'))
     if rule:

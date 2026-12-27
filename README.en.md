@@ -29,7 +29,7 @@ Configure rules and links once: Wartungs-Manager calculates due dates, displays 
 | **Purchase reminders** | Stock at or below an item's threshold creates a purchase reminder. A recorded purchase adds the entered quantity; the automatic reminder is complete once stock exceeds the threshold. |
 | **Device capture** | Confirmed bulk capture classifies selected HA devices, suggests categories and checks existing links and possible duplicates. Areas follow the linked HA device. |
 | **Purchase dates** | A dated purchase/order event fills an empty device purchase date while preserving an existing date. |
-| **Weekly summary** | An optional scheduled Home Assistant persistent notification summarizes stored maintenance tasks and open purchases, even while the dashboard is closed. |
+| **Scheduled summary** | An optional scheduled Home Assistant persistent notification summarizes stored maintenance tasks and open purchases, even while the dashboard is closed. |
 
 Completions, consumption and purchases need your confirmation. Purchase reminders do not place orders. Percentage-based battery warnings are calculated in the open dashboard and are not part of the background summary.
 
@@ -90,16 +90,21 @@ All screenshots show a fictional household. A new installation starts without de
 
 ## What it does
 
-- **Device models** share a photo, manufacturer, category and battery details across linked devices. Each device has its own area, tasks and history. Select an existing model or create one when adding a device.
+- **Device models** share a photo, manufacturer, type, category and battery details across linked devices. Each device has its own area, tasks and history. Select an existing model or create one when adding a device.
 - The device record shows individual details above the shared model details. A dash (`-`) marks empty fields in both sections.
 - Keep manual device records or link them to Home Assistant devices. Import selected Home Assistant device groups with a preview and duplicate checks.
 - Plan tasks by one-off date, interval, annual season, rotating work steps, sensor value, device indication or without a due date. A rotation can link a different material to each step. Record completion dates, costs and notes, and edit the resulting history.
 - Link tasks to batteries or other consumables. Confirm stock deductions on completion; quantities for batteries come from the device record.
+- Group the device list, gallery or inventory by category, manufacturer or area. Filter devices and models by manufacturer or find missing categories and manufacturers. Each device can have its own information URL alongside the model link.
+- Click a heading to sort the inventory. Collapse groups to show just their totals. The PDF keeps collapsed groups and lists active filters. **All** excludes archived and deleted devices from the inventory.
+- The device history separates acquisition costs from other costs. Use **Show purchases** in the log to include purchases.
+- In the **Devices** inventory, drag headers to reorder columns or drag their edges to resize them. **Export this view as PDF** below the table includes filtered devices, grouping, column order, purchase prices, other costs and totals.
 - Search batteries and other consumables instantly by name, notes, unit, shop address or linked device, with accent-insensitive matching and a clear button. Switch between cards and a compact stock list showing quantity, name and associated devices. The list groups batteries and other materials and sorts each group alphabetically; clicking an article name opens its edit dialog. Other actions remain in the card view; removal is available in the item’s edit dialog.
-- **Gerätezuordnung: Alle | mit | ohne** shows all articles, those with linked devices, or those without them. It combines with text search in cards, list view and PDF exports.
-- Download the filtered stock list as a compact PDF with one line per article. Long text is visibly shortened with an ellipsis. Group headings appear once; column headings repeat on new pages. The title has no subtitle lines. Each footer shows the logo on the left, date and time in the centre, and the page number on the right. The assignment filter also applies to PDF exports.
+- **Device assignment: All | with | without** shows all articles, those with linked devices, or those without them. It combines with text search in cards, inventory and PDF exports.
+- Drag a column heading to reorder the stock inventory. Batteries and other consumables share the same column order and widths.
+- Click **Export this view as PDF** at the bottom of the inventory to download the filtered stock list as a compact PDF with one line per article. Long text is visibly shortened with an ellipsis. Group headings appear once; column headings repeat on new pages. The title has no subtitle lines. Each footer shows the logo on the left, date and time in the centre, and the page number on the right. The assignment filter also applies to PDF exports.
 - Select the battery type in the device model. Battery cards show the summed battery demand of their associated devices.
-- Enable **Nicht nachkaufen** (do not restock) in the battery type editor to suppress linked open purchase reminders and its purchase action, for example for rechargeable batteries. The threshold is retained for re-enabling, and recorded purchases remain intact.
+- Enable **Do not restock** in the battery type editor to suppress linked open purchase reminders and its purchase action, for example for rechargeable batteries. The threshold is retained for re-enabling, and recorded purchases remain intact.
 - Add an optional shop URL to a battery type or material. Its **Shop** link opens in a new tab from the inventory or the associated purchase reminder.
 - On desktop and mobile, cards show stock and status without a bar. **Edit** appears above **To buy**, with **Shop** to the left of **To buy** when available. Expand the device list to use the full card width.
 - Track stock, individual purchase thresholds, purchase requests, notes and the devices that use each item. Battery usage lists include the required quantity per device; linked purchase notes are shared with the material.
@@ -109,9 +114,15 @@ All screenshots show a fictional household. A new installation starts without de
 - Undo a recent completion for 30 seconds, including its associated stock deduction. History corrections update linked maintenance state; removing a recorded consumption returns its quantity to current stock.
 - Export and import the directory as JSON. An optional daily, weekly or monthly summary appears as a Home Assistant persistent notification.
 
-The **Log** view combines text search with an immediate year filter based on the event date or period. Settings are split into three cards: **Battery warning**, **Home Assistant notification**, and **Regional settings** for currency and language. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
+The **Log** view combines text search with an immediate year filter based on the event date or period. Settings opens with the introductory guide followed by three cards for **Battery warning**, **Home Assistant notification**, and **Regional settings** for currency and language. Changed fields save automatically on blur. Choose a daily, weekly or monthly schedule; months without the chosen day use their last day.
 
-The dashboard has **Tasks**, **Devices**, **Device models**, **Consumables**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. Your choice also applies to inventory PDFs and notifications. By default, notifications use the language configured in Home Assistant. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
+The dashboard has **Tasks**, **Devices**, **Device models**, **Consumables**, **Analytics**, **Log** and **Settings**. Its interface is available in German, English and French. The language follows Home Assistant or the system by default and can be changed in Regional settings. Your choice also applies to inventory PDFs and notifications. By default, notifications use the language configured in Home Assistant. On phones, the tabs use icons and consumables use compact cards with a stock button and an actions menu.
+
+### Analytics
+
+Drag the grey handle at the top centre of each tile to reorder the metrics or swap the two charts. Each browser remembers the order for each user. You can also focus a tile and press Alt and the arrow keys.
+
+**Completed tasks** and **Cost overview** show monthly bars for the selected year. Choose **All** to compare annual totals as lines. The cost chart separates acquisition costs from all other costs. Only the displayed amounts are rounded to whole currency units. **Hide from inventory** also excludes the device from the cost overview while preserving its history.
 
 ## Requirements
 
@@ -150,13 +161,13 @@ Only one Wartungs-Manager directory is configured per Home Assistant instance. I
 
 ## First steps
 
-1. Open **Geräte** and add a device, or use **Import von Home Assistant** to preview selected device groups before importing them.
+1. Open **Devices** and add a device, or use **Import from Home Assistant** to preview selected device groups before importing them.
 2. Assign a category and, for replaceable batteries, enter the battery type and quantity. Areas come from the linked Home Assistant device.
-3. Open a device and choose **Neue Aufgabe**. A new task defaults to **Ohne Fälligkeit** (no due date); set a date, interval, season or rotation when needed.
-4. Add batteries and materials in **Verbrauchsmaterial**, then link them to the relevant tasks and devices.
-5. Record completions in **Aufgaben**. The completion dialog asks before reducing linked stock. A completion can be undone for 30 seconds; history remains editable later.
+3. Open a device and choose **New task**. A new task defaults to **No due date**; set a date, interval, season or rotation when needed.
+4. Add batteries and materials in **Consumables**, then link them to the relevant tasks and devices.
+5. Record completions in **Tasks**. The completion dialog asks before reducing linked stock. A completion can be undone for 30 seconds; history remains editable later.
 
-The task view puts **Heute erledigen** at the top. Click a card under **Zu erledigen** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. The progress bar counts completed tasks from the shared daily selection, independently of search filters. Undoing a completion on the same day puts the task back in the selection. Below it are **Zu erledigen**, **Bald fällig**, **Geplant**, **Nach Geräteanzeige** and purchase reminders. The **Jetzt** filter means due or requiring attention; **Bald** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
+The task view puts **Do today** at the top. Click a card under **To do** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. The progress bar counts completed tasks from the shared daily selection, independently of search filters. Undoing a completion on the same day puts the task back in the selection. Below it are **To do**, **Due soon**, **Planned**, **When prompted by device** and purchase reminders. The **Now** filter means due or requiring attention; **Soon** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
 
 ## Battery warnings and sensor tasks
 
@@ -166,7 +177,7 @@ A valid battery percentage triggers a warning only when it is **strictly below**
 
 These percentage warnings are calculated in the dashboard. They are not separate persisted maintenance rules and are currently **not included in the background summary**. Recording a battery change does not change the physical sensor's reported percentage.
 
-A **Messwert** task has a sensor, due threshold and target value. The form shows the current sensor value and unit. Unknown, unavailable, restored or non-numerical values remain pending. Once a reading makes the task due, a later new Home Assistant report at or above the target completes it automatically and records the completion in history. Linked stock is not deducted automatically.
+A **Measurement** task has a sensor, due threshold and target value. The form shows the current sensor value and unit. Unknown, unavailable, restored or non-numerical values remain pending. Once a reading makes the task due, a later new Home Assistant report at or above the target completes it automatically and records the completion in history. Linked stock is not deducted automatically.
 
 ## Updates and diagnostics
 
@@ -184,17 +195,17 @@ If the directory is invalid and there is no usable fallback, check **Settings �
 
 Device records, tasks, history, stock and settings are stored locally through Home Assistant's storage API, outside the integration's code directory. A full Home Assistant backup that includes the configuration directory includes these files. There is no telemetry or automatic upload of maintenance records.
 
-**Einstellungen → Daten exportieren und importieren** provides a separate JSON export. Exports can contain device names, serial numbers, notes and purchase information; treat them as private. Import replaces the existing directory and requires explicit confirmation. It is not a merge.
+**Settings → Export and import data** provides a separate JSON export. Exports can contain device names, serial numbers, notes and purchase information; treat them as private. Import replaces the existing directory and requires explicit confirmation. It is not a merge.
 
 Update through Marketplace, then follow Home Assistant's restart prompt. Keep a current Home Assistant backup before updating. The integration domain and storage name remain `ha_wartung`, preserving existing directories when this package replaces an earlier installation of the same integration. Do not install two repositories providing this domain at the same time.
 
-**Daten zurücksetzen** permanently clears device, task, history, purchasing and consumable data. It retains category and event-type names and order, and general settings. It does not remove Home Assistant devices, entities, automations or the threshold helper.
+**Reset data** permanently clears device, task, history, purchasing and consumable data. It retains category and event-type names and order, and general settings. It does not remove Home Assistant devices, entities, automations or the threshold helper.
 
 ## Removing the integration
 
 Remove **Wartungs-Manager** under **Settings → Devices & services**, then remove its code through Marketplace and restart when prompted. This removes the sidebar panel; it does not erase saved maintenance data or the battery threshold helper. Re-adding the integration can load the retained directory.
 
-If you want to erase the maintenance directory, export anything you need and use **Daten zurücksetzen** before removing the integration. That reset retains general settings, categories and event types. Remove an unused threshold helper separately in Home Assistant only after checking that no other automation or dashboard uses it. Do not edit `.storage` files by hand.
+If you want to erase the maintenance directory, export anything you need and use **Reset data** before removing the integration. That reset retains general settings, categories and event types. Remove an unused threshold helper separately in Home Assistant only after checking that no other automation or dashboard uses it. Do not edit `.storage` files by hand.
 
 ## Troubleshooting and limits
 
@@ -203,7 +214,7 @@ If you want to erase the maintenance directory, export anything you need and use
 - **Battery task remains after a change:** the reported battery percentage still controls the warning. The sensor may need time to report a new value.
 - **Duplicate import concern:** review the import preview. Existing Home Assistant device links and name conflicts are skipped; differently named manual records need your review.
 - **Unexpected stock:** check the linked task material and its quantity. Negative stock represents missing items; it is permitted for other consumables.
-- **Weekly summaries:** these are persistent notifications inside Home Assistant, not mobile push messages or email. Their planning horizon is seven days, while the dashboard's **Bald** filter uses 14 days.
+- **Weekly summaries:** these are persistent notifications inside Home Assistant, not mobile push messages or email. Their planning horizon is seven days, while the dashboard's **Soon** filter uses 14 days.
 
 Use [Issues](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/issues) for bugs and feature requests. Include the Home Assistant version, Wartungs-Manager version and steps to reproduce, with anonymized screenshots or logs. Do not post exports, access tokens or private household information. See [SECURITY.md](SECURITY.md) for security reports and [CONTRIBUTING.md](CONTRIBUTING.md) for development.
 

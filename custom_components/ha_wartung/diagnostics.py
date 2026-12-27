@@ -18,9 +18,9 @@ if TYPE_CHECKING:
 
 
 try:
-    from .engine import normalize_battery_type, validate_consumable_link
+    from .engine import model_values, normalize_battery_type, validate_consumable_link
 except ImportError:  # Pure-module imports in the offline test harness.
-    from engine import normalize_battery_type, validate_consumable_link
+    from engine import model_values, normalize_battery_type, validate_consumable_link
 
 
 def _text(value: object) -> str:
@@ -75,6 +75,35 @@ def inspect_directory(data, registry):
         if step is not None:
             issue['step'] = step
         issues.append(issue)
+
+    # Include dormant records and unassigned models in the migration audit.
+    for key, device in data.get('devices', {}).items():
+        name = str(device.get('name') or key)
+        if 'legacy_purchase' in device:
+            source = device['legacy_purchase']
+            dates = [str(source[k]) for k in ('event_date', 'event_period')
+                     if isinstance(source, dict) and k in source]
+            add('legacy_purchase', 'Abweichendes Kaufdatum prüfen', name + ' · ' + ' / '.join(dates), [key])
+        if 'legacy_links' in device:
+            add('legacy_links', 'Alte Geräteverknüpfungen prüfen', name, [key])
+        if 'legacy_in_storage' in device:
+            add('legacy_status', 'Lager und Archiv gleichzeitig gesetzt – Archiv verwendet', name, [key])
+        if 'legacy_battery_quantity' in device:
+            add('legacy_quantity', 'Batterieanzahl ohne Batterietyp', name, [key])
+        for field, value in model_values(data, device).items():
+            original = device.get(field)
+            if original and _text(original) != _text(value):
+                add('model_conflict', 'Hersteller oder Typ weicht vom Gerätemodell ab',
+                    f'{name} · {original} → {value}', [key])
+    for key, item in data.get('device_types', {}).items():
+        if 'legacy_battery_quantity' in item:
+            add('legacy_model_quantity', 'Batterieanzahl ohne Batterietyp', item['name'],
+                [k for k, d in data.get('devices', {}).items() if d.get('device_type_id') == key])
+    for event in data.get('logs', {}).values():
+        if 'legacy_cost' in event:
+            key = event['device_id']
+            add('legacy_cost', 'Ungültige Kosten aus der Summe ausgeschlossen',
+                str(data['devices'][key]['name']) + ' · ' + str(event.get('event_date') or event['id']), [key])
 
     def check_link(link, rule, step=None):
         device_id = rule['device_id']
@@ -164,8 +193,9 @@ def inspect_directory(data, registry):
                 add('related_device_missing', 'Verknüpftes Gerät fehlt',
                     'Bei «' + name + '» verweist eine Verknüpfung auf ein nicht mehr vorhandenes Gerät.', [identity])
         normalized_name = ' '.join(_text(name).split())
-        manufacturer = _text(device.get('manufacturer'))
-        model = _text(device.get('model'))
+        effective = model_values(data, device)
+        manufacturer = _text(effective.get('manufacturer'))
+        model = _text(effective.get('model'))
         active = not (device.get('in_storage') or device.get('archived') or device.get('archived_at'))
         if active and normalized_name and (manufacturer or model):
             name_groups[(normalized_name, manufacturer, model)].append(identity)
@@ -186,7 +216,7 @@ def inspect_directory(data, registry):
         if len(assigned) > 1 or (len(assigned) == 1 and all(devices[identity].get('ha_device_id') for identity in ids)):
             continue
         add('possible_duplicate', 'Möglicherweise doppelt erfasst',
-            'Name sowie Hersteller/Modell stimmen überein. Dies ist nur ein Prüfhinweis; es wird nichts zusammengeführt.',
+            'Name sowie Hersteller/Typ stimmen überein. Dies ist nur ein Prüfhinweis; es wird nichts zusammengeführt.',
             ids, severity='info')
 
     issues.sort(key=lambda issue: (issue['code'], tuple(issue['device_ids']),

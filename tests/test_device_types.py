@@ -48,6 +48,8 @@ class DeviceTypes(DirectoryTestCase):
         self.assertNotEqual(devices['a']['device_type_id'], devices['b']['device_type_id'])
         for key, original in old['devices'].items():
             original.pop('purchase_date')
+            if key == 'a':
+                original['legacy_purchase'] = {'event_date': '2024-02-29'}
             self.assertEqual({k:v for k,v in devices[key].items() if k != 'device_type_id'}, original)
         self.assertEqual(restored['photos'], old['photos'])
         self.assertEqual(restored['rules'], old['rules'])
@@ -198,3 +200,23 @@ class DeviceTypes(DirectoryTestCase):
             await ns['load'](obj)
             self.assertEqual(saved, obj.store.data)
             self.assertEqual(obj.data['devices']['d']['category'], 'Licht')
+
+    async def test_device_info_url_is_independent_of_model(self):
+        obj = self.obj()
+        async def save(**value):
+            return await ns['execute'](obj, 'save_device', dict(revision=obj.data['revision'], value=value))
+        model = 'https://example.org/model'
+        link = 'http://example.org/unit'
+        key = (await save(name='Room', new_type_name='Lamp', info_url=model, device_info_url=link))['id']
+        tid = obj.data['devices'][key]['device_type_id']
+        await save(id='d', device_type_id=tid)
+        restored = engine.validate_data(engine.storage_data(obj.data))
+        self.assertEqual(restored['devices'][key]['device_info_url'], link)
+        self.assertNotIn('device_info_url', restored['devices']['d'])
+        self.assertNotIn('device_info_url', restored['device_types'][tid])
+        restored['devices'][key]['device_info_url'] = 'javascript:alert(1)'
+        with self.assertRaises(ValueError):
+            engine.validate_data(restored)
+        await save(id=key, device_info_url='')
+        self.assertNotIn('device_info_url', obj.data['devices'][key])
+        self.assertEqual(obj.data['device_types'][tid]['info_url'], model)
