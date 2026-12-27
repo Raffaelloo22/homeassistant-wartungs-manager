@@ -182,7 +182,7 @@ Die Oberfläche ist auf Deutsch, Englisch und Französisch verfügbar. Standardm
 
 ## Installation
 
-[![ZIP-Downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/ha_wartung.zip?displayAssetName=false&label=ZIP-Downloads&color=16818c)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+[![ZIP-Downloads](https://raw.githubusercontent.com/Raffaelloo22/homeassistant-wartungs-manager/download-badges/downloads-de.svg)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
 
 Der Marketplace verwendet ab Version 1.3.1 das geprüfte Installationspaket `ha_wartung.zip`. Gezählt werden Downloads von `ha_wartung.zip` ab dem ersten Release mit Installationsdatei. Updates und wiederholte Downloads zählen mit. Frühere Downloads sind unbekannt.
 

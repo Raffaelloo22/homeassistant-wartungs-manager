@@ -1,0 +1,39 @@
+name: ZIP download badges
+on:
+  schedule:
+    - cron: '23 * * * *'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency: download-badges
+
+jobs:
+  update:
+    if: github.repository == 'Raffaelloo22/homeassistant-wartungs-manager' && (github.ref == 'refs/heads/main' || github.event_name == 'release')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: download-badges
+          path: badges
+      - name: Count stable ZIP downloads and publish changed badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            python3 scripts/download_badges.py badges
+          cd badges
+          git add downloads-de.svg downloads-en.svg
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh ZIP counts [skip ci]"
+            git push origin HEAD:download-badges
+          fi
