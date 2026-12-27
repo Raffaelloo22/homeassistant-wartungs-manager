@@ -179,7 +179,8 @@ def prepare_stored(data):
 
 def model_values(data, device):
     model = data.get('device_types', {}).get(device.get('device_type_id'), {})
-    return {field: model.get(field) or device.get(field) for field in ('manufacturer', 'model')}
+    return {field: model.get(field) or device.get(field) for field in ('manufacturer', 'model')
+            if field in model or field in device}
 
 
 def sanitize_directory(data):

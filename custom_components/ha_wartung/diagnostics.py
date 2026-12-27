@@ -194,8 +194,8 @@ def inspect_directory(data, registry):
                     'Bei «' + name + '» verweist eine Verknüpfung auf ein nicht mehr vorhandenes Gerät.', [identity])
         normalized_name = ' '.join(_text(name).split())
         effective = model_values(data, device)
-        manufacturer = _text(effective['manufacturer'])
-        model = _text(effective['model'])
+        manufacturer = _text(effective.get('manufacturer'))
+        model = _text(effective.get('model'))
         active = not (device.get('in_storage') or device.get('archived') or device.get('archived_at'))
         if active and normalized_name and (manufacturer or model):
             name_groups[(normalized_name, manufacturer, model)].append(identity)

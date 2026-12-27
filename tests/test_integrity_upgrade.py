@@ -60,6 +60,11 @@ class IntegrityUpgrade(DirectoryTestCase):
                 self.assertNotIn('event_period', data['logs']['0'])
             self.assertEqual(engine.sanitize_directory(deepcopy(data)), data)
 
+    def test_missing_model_fields_stay_absent_in_snapshot(self):
+        data = engine.blank()
+        data['device_types'] = {'m': {'name': 'Meter'}}
+        self.assertEqual(engine.model_values(data, {'device_type_id': 'm'}), {})
+
     def test_model_resolution_keeps_original(self):
         data = engine.blank()
         data['device_types'] = {'m':dict(name='Meter', manufacturer='New', model='T')}
