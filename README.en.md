@@ -136,7 +136,7 @@ Dates use the `dd.mm.yy` format and decimal points. The currency for costs is co
 
 ## Installation
 
-[![ZIP downloads](https://img.shields.io/github/downloads/Raffaelloo22/homeassistant-wartungs-manager/ha_wartung.zip?displayAssetName=false&label=ZIP%20downloads&color=16818c)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
+[![ZIP downloads](https://raw.githubusercontent.com/Raffaelloo22/homeassistant-wartungs-manager/download-badges/downloads-en.svg)](https://github.com/Raffaelloo22/homeassistant-wartungs-manager/releases)
 
 The counter tracks downloads of `ha_wartung.zip` starting with the first release that includes this file. Updates and repeat downloads count too. Earlier downloads are unknown.
 
