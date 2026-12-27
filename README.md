@@ -4,7 +4,7 @@
 
 Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
 
-**Neu in Version 1.4** sind die konfigurierbare **Inventaransicht für Geräte** und die Ansicht **Analyse**. Im Inventar kannst du Spalten verschieben, ihre Breite anpassen und Geräte nach Kategorie, Hersteller oder Bereich gruppieren. Die Analyse zeigt dir, wie viele Aufgaben du erledigt hast und wie sich Anschaffungskosten und weitere Kosten über Monate und Jahre entwickeln.
+**Neu in Version 1.4** · Mit der konfigurierbaren **Inventaransicht** siehst du auf einen Blick, welche Geräte du besitzt, wie viel du für sie bezahlt hast und welche weiteren Kosten seit dem Kauf angefallen sind. Die neue Ansicht **Analyse** zeigt dir, wie sich deine Kosten und die Zahl der erledigten Aufgaben über Monate und Jahre entwickeln.
 
 Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:
 
