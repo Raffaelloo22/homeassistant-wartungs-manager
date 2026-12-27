@@ -29,6 +29,10 @@ class PurchaseDate(DirectoryTestCase):
             data['logs']['buy'] = dict(id='buy', device_id='d', event_date=date, kind='purchase', cost=15)
             before = deepcopy(data['logs'])
             engine.sanitize_directory(data)
+            if date is None:
+                before['buy']['event_date'] = '2026-03-23'
+            else:
+                self.assertEqual(data['devices']['d']['legacy_purchase'], {'event_date':'2026-03-23'})
             self.assertEqual(before, data['logs'])
             self.assertNotIn('purchase_date', data['devices']['d'])
 

@@ -37,6 +37,10 @@ function setup(){const f=fixture();Object.assign(f.p,{deviceChangePeriod:'all',d
   const root={innerHTML:'',querySelector:selector=>nodes.get(selector)||null,querySelectorAll:()=>[],addEventListener(){}};p.shadowRoot=root;p.renderCompletionUndo=()=>{};
   let renders=0;const render=p.body;p.body=function(){renders++;return render.call(this);};p.draw();
   assert(root.innerHTML.includes('aria-label="Änderungen am Gerät"'));assert(!root.innerHTML.match(/<label class="device-change-filter"[^>]*>/)[0].includes('hidden'));
+  assert.match(root.innerHTML,/id="area"[^]*id="manufacturerfilter"[^]*id="devicechanges"/);
+  assert.doesNotMatch(root.innerHTML,/<span>Anpassungen von<\/span>/);
+  for(const period of ['heute','gestern','letzter Woche','letztem Monat'])
+    assert.ok(root.innerHTML.includes('>Anpassungen von '+period+'</option>'));
   const select=nodes.get('#devicechanges');select.oninput({target:{value:'today'}});assert.equal(p.deviceChangePeriod,'today');assert.equal(renders,2,'filter applies on selection');select.onchange({target:{value:'today'}});assert.equal(renders,2,'input/change does not draw twice');assert.equal(p.taskPeriod,'now');
   p.tab='tasks';p.draw();assert(root.innerHTML.match(/<label class="device-change-filter"[^>]*>/)[0].includes('hidden'),'device changes filter is limited to devices');
  }

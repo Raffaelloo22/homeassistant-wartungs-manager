@@ -413,3 +413,88 @@ class InventoryLanguages(unittest.TestCase):
             self.assertNotIn('Geräte', page)
             blank = build_inventory_pdf(payload([], language=lang), WHEN)
             self.assertIn(empty, read_pdf(blank).pages[0].extract_text())
+
+
+class InventoryViews(unittest.TestCase):
+    def test_reordered_stock(self):
+        pdf = build_inventory_pdf(payload(order=[2, 1, 0]), WHEN)
+        page = read_pdf(pdf).pages[0].extract_text()
+        self.assertLess(page.index('Geräte'), page.index('Bezeichnung'))
+        self.assertLess(page.index('Türsensor'), page.index('AA Batterie'))
+
+    def test_device_groups_dates_final_totals_and_page_breaks(self):
+        entry = ['Modell mit langem Namen ' * 2, '2', 'Marke', 'Typ', '02.02.25\n03.02.25', '120.00', '15.00']
+        data = dict(view='devices', order=[1, 0, 2, 3, 4, 5, 6],
+                    headings=['Gerätemodell', 'Anzahl', 'Hersteller', 'Typ', 'Kaufdatum', 'Kaufpreis', 'Weitere Kosten'],
+                    groups=[dict(title='Haushalt', rows=[entry] * 50, subtotal='Zwischensumme CHF 6000.00')],
+                    total='Gesamtsumme CHF 6000.00', filters='Filter: Status: Aktiv · Hersteller: Test')
+        pdf = build_inventory_pdf(data, WHEN)
+        pages = [page.extract_text() for page in read_pdf(pdf).pages]
+        self.assertGreater(len(pages), 1)
+        self.assertIn('Geräteinventar', pages[0])
+        self.assertLess(pages[0].index('Gerätemodell'), pages[0].index('Anzahl'))
+        for day in ('02.02.25', '03.02.25'):
+            self.assertEqual(''.join(pages).count(day), 50)
+        self.assertIn('Zwischensumme CHF 6000.00', pages[-1])
+        self.assertIn('Gesamtsumme CHF 6000.00', pages[-1])
+        self.assertTrue(pages[-1].strip().endswith(data['filters']))
+        self.assertEqual(''.join(pages).count('Filter:'), 1)
+        for invalid in (dict(groups=[]), dict(order=[0]*7), dict(headings=['X'])):
+            with self.assertRaises(ValueError):
+                build_inventory_pdf({**data, **invalid}, WHEN)
+
+    def test_bold_group_heading_preserves_digits_in_name(self):
+        data = dict(view='devices', headings=['Title'] * 7, total='Total',
+                    groups=[dict(title='Büro 2', subtotal=dict(label='39 Geräte', amounts=['–', '–']), rows=[['Example'] * 7])])
+        spans = {}
+        def collect(text, cm, tm, font, size):
+            if text.strip():
+                spans[text.strip()] = (size, str(font['/BaseFont']), tm[5])
+        read_pdf(build_inventory_pdf(data, WHEN)).pages[0].extract_text(visitor_text=collect)
+        title, count = spans['Büro 2'], spans['39 Geräte']
+        self.assertEqual((title[0], count[0]), (11, 8))
+        self.assertIn('Bold', title[1])
+        self.assertNotIn('Bold', count[1])
+        self.assertNotIn('(39)', spans)
+
+    def test_collapsed_group_only_prints_summary(self):
+        summary = dict(label='3 Geräte', amounts=['123.45', '67.89'])
+        group = dict(title='Büro', collapsed=True, rows=[], subtotal=summary)
+        data = dict(view='devices', headings=['Title'] * 7, groups=[group], total=summary)
+        text = read_pdf(build_inventory_pdf(data, WHEN)).pages[0].extract_text()
+        self.assertIn('Büro', text)
+        for value in ('3 Geräte', '123.45', '67.89'):
+            self.assertEqual(text.count(value), 2)
+        for change in (dict(collapsed=False), dict(rows=[['X'] * 7]), dict(subtotal='')):
+            with self.assertRaises(ValueError):
+                build_inventory_pdf({**data, 'groups': [{**group, **change}]}, WHEN)
+
+    def test_money_totals_follow_moved_columns(self):
+        for order in (list(range(7)), [6, 1, 2, 5, 4, 3, 0]):
+            summary = dict(label='Gesamtsumme · 2 Geräte', amounts=['123.45', '67.89'])
+            entry = ['2', 'Gerät', 'Marke', 'Typ', '02.02.25', '123.45', '67.89']
+            data = dict(view='devices', order=order, headings=['Title'] * 7,
+                        groups=[dict(title='Test', rows=[[entry[i] for i in order]],
+                                     subtotal=dict(summary, label='Zwischensumme'))], total=summary)
+            positions = {}
+            def collect(text, cm, tm, font, size):
+                if text.strip() in summary['amounts']:
+                    from reportlab.pdfbase import pdfmetrics
+                    bold = 'Bold' in str(font['/BaseFont'])
+                    face = 'WartungVeraBold' if bold else 'WartungVera'
+                    edge = tm[4] + pdfmetrics.stringWidth(text.strip(), face, size)
+                    positions.setdefault(text.strip(), []).append((edge, bold))
+            read_pdf(build_inventory_pdf(data, WHEN)).pages[0].extract_text(visitor_text=collect)
+            for amount in summary['amounts']:
+                self.assertEqual(len(positions[amount]), 3)
+                self.assertEqual([bold for _, bold in positions[amount]], [False, True, True])
+                for edge, _ in positions[amount]:
+                    self.assertAlmostEqual(edge, positions[amount][0][0], places=2)
+            self.assertNotEqual(positions['123.45'], positions['67.89'])
+            with self.assertRaises(ValueError):
+                build_inventory_pdf({**data, 'total': dict(summary, amounts=['1'])}, WHEN)
+
+    def test_invalid_order(self):
+        for order in ([], [1, 1, 2], [True, 0, 2], [0, -1, 2], '012'):
+            with self.assertRaises(ValueError):
+                build_inventory_pdf(payload(order=order), WHEN)

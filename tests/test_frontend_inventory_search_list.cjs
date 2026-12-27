@@ -68,16 +68,16 @@ function ids(p){return plain(p.inventoryItems().filter(item=>p.inventoryMatches(
   p.body();assert.deepEqual(toolbar.at(-1),{count:'4 Artikel',list:false});assert(body.innerHTML.includes('device-grid'));assert(!body.innerHTML.includes('inventory-intro')&&!body.innerHTML.includes('Neue Artikel starten mit Bestand 1')&&!body.innerHTML.includes('Negative Bestände zeigen fehlende Mengen an'),'cards omit the removed inventory explanation');assert(!body.innerHTML.includes('inventory-view-switch'),'the layout toolbar is not duplicated in the body');
   p.filterChanged('inventoryQuery','wasser');assert.equal(toolbar.at(-1).count,'1 von 4 Artikeln');assert(body.innerHTML.includes('Wasserfilter'));assert(!body.innerHTML.includes('Entkalkersalz'));
   await p.act('inventorylayout','list');assert.equal(p.inventoryLayout,'list');assert.equal(p.inventoryQuery,'wasser');
-  assert.deepEqual([...body.innerHTML.matchAll(/role="list" aria-label="([^"]+)"/g)].map(match=>match[1]),['Weitere Verbrauchsmaterialien'],'only the group containing the search result is shown');assert.equal((body.innerHTML.match(/role="listitem"/g)||[]).length,1);assert(body.innerHTML.includes('Weitere Verbrauchsmaterialien<span class="tag count-tag">1</span>'),'group counts follow the filtered rows');assert(!body.innerHTML.includes('inventory-intro')&&!body.innerHTML.includes('Neue Artikel starten mit Bestand 1')&&!body.innerHTML.includes('Negative Bestände zeigen fehlende Mengen an'),'the compact list also omits the removed inventory explanation');
+  assert.deepEqual([...body.innerHTML.matchAll(/<table aria-label="([^"]+)"/g)].map(match=>match[1]),['Weitere Verbrauchsmaterialien'],'only the group containing the search result is shown');assert.equal((body.innerHTML.match(/class="inventory-list-row"/g)||[]).length,1);assert(body.innerHTML.includes('Weitere Verbrauchsmaterialien<span class="tag count-tag">1</span>'),'group counts follow the filtered rows');assert(!body.innerHTML.includes('inventory-intro')&&!body.innerHTML.includes('Neue Artikel starten mit Bestand 1')&&!body.innerHTML.includes('Negative Bestände zeigen fehlende Mengen an'),'the compact list also omits the removed inventory explanation');
   assert.equal(toolbar.at(-1).list,true);
   assert(body.innerHTML.includes('?')&&body.innerHTML.includes('Stück'),'unknown stock remains visible as text');
   assert(!body.innerHTML.includes('Bestand unbekannt Stück ändern'));assert(!body.innerHTML.includes('Nachkaufen ab'));assert(!body.innerHTML.includes('Für die Küche'),'notes remain searchable without expanding the compact stock list');
-  p.filterChanged('inventoryQuery','cr2032');assert.equal(toolbar.at(-1).count,'1 von 4 Artikeln');assert.deepEqual([...body.innerHTML.matchAll(/role="list" aria-label="([^"]+)"/g)].map(match=>match[1]),['Batterien'],'battery-only searches hide the empty material group');
-  p.filterChanged('inventoryQuery','nichts');assert.equal(toolbar.at(-1).count,'0 von 4 Artikeln');assert(body.innerHTML.includes('Keine passenden Artikel'));assert(!body.innerHTML.includes('role="listitem"'));assert(!body.innerHTML.includes('role="list"'),'no empty group containers remain for a zero-result search');
+  p.filterChanged('inventoryQuery','cr2032');assert.equal(toolbar.at(-1).count,'1 von 4 Artikeln');assert.deepEqual([...body.innerHTML.matchAll(/<table aria-label="([^"]+)"/g)].map(match=>match[1]),['Batterien'],'battery-only searches hide the empty material group');
+  p.filterChanged('inventoryQuery','nichts');assert.equal(toolbar.at(-1).count,'0 von 4 Artikeln');assert(body.innerHTML.includes('Keine passenden Artikel'));assert(!body.innerHTML.includes('class="inventory-list-row"'));assert(!body.innerHTML.includes('<table'),'no empty group containers remain for a zero-result search');
   const input={value:'nichts',focus(){this.focused=true;}},clear={hidden:false};
   const old=p.shadowRoot.querySelector;p.shadowRoot.querySelector=selector=>selector==='#search'?input:selector==='#clearsearch'?clear:old(selector);
   await p.act('clearsearch');assert.equal(p.inventoryQuery,'');assert.equal(input.value,'');assert(input.focused);assert(clear.hidden);
-  assert.equal((body.innerHTML.match(/role="listitem"/g)||[]).length,4);
+  assert.equal((body.innerHTML.match(/class="inventory-list-row"/g)||[]).length,4);
   await p.act('inventorylayout','cards');assert(body.innerHTML.includes('class="row inventory-item"'));assert.equal(p.inventoryLayout,'cards');
   assert.deepEqual(plain(p.data),before,'layout switches and clear search must never write inventory data');
  }
@@ -86,8 +86,8 @@ function ids(p){return plain(p.inventoryItems().filter(item=>p.inventoryMatches(
   p.data.devices.linked.name='Mara <Türsensor> & Licht';
   p.data.settings.battery_device_links.AA=['linked','d','linked','missing'];
   const before=plain(p.data);p.body();
-  assert.deepEqual([...body.innerHTML.matchAll(/data-action="([^"]+)"/g)].map(match=>match[1]),['editbatterytype','editbatterytype','material','material'],'only article names are interactive in the list, without add or duplicate layout buttons');
-  assert.deepEqual([...body.innerHTML.matchAll(/role="list" aria-label="([^"]+)"/g)].map(match=>match[1]),['Batterien','Weitere Verbrauchsmaterialien']);assert.equal((body.innerHTML.match(/role="listitem"/g)||[]).length,4);assert(!body.innerHTML.includes('inventory-intro'));assert.equal((body.innerHTML.match(/class="tag count-tag">2<\/span>/g)||[]).length,2,'each group has the correct article count');
+  assert.deepEqual([...body.innerHTML.matchAll(/data-action="([^"]+)"/g)].map(match=>match[1]),['editbatterytype','editbatterytype','material','material','inventorypdf'],'article names and one PDF footer button');
+  assert.deepEqual([...body.innerHTML.matchAll(/<table aria-label="([^"]+)"/g)].map(match=>match[1]),['Batterien','Weitere Verbrauchsmaterialien']);assert.equal((body.innerHTML.match(/class="inventory-list-row"/g)||[]).length,4);assert(!body.innerHTML.includes('inventory-intro'));assert.equal((body.innerHTML.match(/class="tag count-tag">2<\/span>/g)||[]).length,2,'each group has the correct article count');
   for(const item of p.inventoryItems()){
    const html=p.inventoryListRow(item);
    assert(html.indexOf('inventory-list-stock')<html.indexOf('inventory-list-name')&&html.indexOf('inventory-list-name')<html.indexOf('inventory-list-devices'),'each compact row reads quantity, article, devices');
@@ -106,7 +106,7 @@ function ids(p){return plain(p.inventoryItems().filter(item=>p.inventoryMatches(
   assert(!body.innerHTML.includes('Trocken &amp; kühl lagern'));assert(!body.innerHTML.includes('Sack im Keller'));assert(!body.innerHTML.includes('example.invalid'));
   assert.deepEqual(plain(p.data),before,'the compact list does not change stored materials, notes, links or quantities');
   p.data.devices.unclear={id:'unclear',name:'Sensor ohne Batterietyp',battery_type:'unbekannt'};p.body();
-  assert.deepEqual([...body.innerHTML.matchAll(/data-action="([^"]+)"/g)].map(match=>match[1]),['editbatterytype','editbatterytype','material','material'],'unresolved battery assignments do not reintroduce device buttons into the stock list');
+  assert.deepEqual([...body.innerHTML.matchAll(/data-action="([^"]+)"/g)].map(match=>match[1]),['editbatterytype','editbatterytype','material','material','inventorypdf'],'unresolved battery assignments do not reintroduce device buttons into the stock list');
   await p.act('inventorylayout','cards');assert(body.innerHTML.includes('Batterietyp noch offen'));assert(body.innerHTML.includes('data-action="record" data-id="unclear"'),'unresolved assignments remain manageable in cards');
   const writes=[];let dialog;p.modal=(title,html,save)=>dialog={title,html,save};p.change=async(action,payload)=>writes.push({action,payload:plain(payload)});p.usageDeviceEditor=()=>'';
   const beforeOpen=plain(p.data);
@@ -139,11 +139,11 @@ function ids(p){return plain(p.inventoryItems().filter(item=>p.inventoryMatches(
   assert(!body.innerHTML.includes('CR2450 Batterie')&&!body.innerHTML.includes('Entkalkersalz')&&!body.innerHTML.includes('Verwaistes Material'),'both batteries and materials without a real device are hidden');
   const items=p.inventoryItems();assert.equal(items.find(item=>item.id==='AA').devices.length,1,'battery-type assignments count');assert.equal(items.find(item=>item.id==='CR2032').devices.length,1,'manual battery-device links count');
   assert.equal(items.find(item=>item.id==='CR2450').devices.length,0);assert.equal(items.find(item=>item.id==='orphan').devices.length,0,'missing or deleted IDs never count as an assignment');
-  await p.act('inventorylayout','list');assert.equal(p.inventoryAssignment,'with');assert.equal((body.innerHTML.match(/role="listitem"/g)||[]).length,3);assert.equal(toolbar.at(-1).count,'3 von 6 Artikeln');
+  await p.act('inventorylayout','list');assert.equal(p.inventoryAssignment,'with');assert.equal((body.innerHTML.match(/class="inventory-list-row"/g)||[]).length,3);assert.equal(toolbar.at(-1).count,'3 von 6 Artikeln');
   p.filterChanged('inventoryQuery','mara');assert.deepEqual(ids(p),['CR2032']);assert.equal(toolbar.at(-1).count,'1 von 6 Artikeln');assert(body.innerHTML.includes('CR2032 Batterie')&&!body.innerHTML.includes('Wasserfilter'),'text search and device-assignment filter combine');
-  p.filterChanged('inventoryQuery','keller');assert.deepEqual(ids(p),[]);assert.equal(toolbar.at(-1).count,'0 von 6 Artikeln');assert(body.innerHTML.includes('inventory-empty'));assert(!body.innerHTML.includes('role="listitem"'));
+  p.filterChanged('inventoryQuery','keller');assert.deepEqual(ids(p),[]);assert.equal(toolbar.at(-1).count,'0 von 6 Artikeln');assert(body.innerHTML.includes('inventory-empty'));assert(!body.innerHTML.includes('class="inventory-list-row"'));
   p.filterChanged('inventoryQuery','');await p.act('inventoryassignment','without');assert.deepEqual(ids(p),['CR2450','salt','orphan']);assert.equal(toolbar.at(-1).count,'3 von 6 Artikeln');
-  assert.equal((body.innerHTML.match(/role="listitem"/g)||[]).length,3);assert(body.innerHTML.includes('CR2450 Batterie')&&body.innerHTML.includes('Entkalkersalz')&&body.innerHTML.includes('Verwaistes Material'));
+  assert.equal((body.innerHTML.match(/class="inventory-list-row"/g)||[]).length,3);assert(body.innerHTML.includes('CR2450 Batterie')&&body.innerHTML.includes('Entkalkersalz')&&body.innerHTML.includes('Verwaistes Material'));
   assert(!body.innerHTML.includes('AA Batterie')&&!body.innerHTML.includes('Wasserfilter'),'without excludes both automatic and manual assignments in both groups');
   p.filterChanged('inventoryQuery','mara');assert.deepEqual(ids(p),[]);assert.equal(toolbar.at(-1).count,'0 von 6 Artikeln');
   p.filterChanged('inventoryQuery','keller');assert.deepEqual(ids(p),['salt']);assert.equal(toolbar.at(-1).count,'1 von 6 Artikeln');

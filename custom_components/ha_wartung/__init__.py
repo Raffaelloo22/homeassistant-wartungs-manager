@@ -36,7 +36,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.3.2'
+VERSION = '1.4.0'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -244,10 +244,13 @@ class Directory:
         self.tick_lock = asyncio.Lock()
 
     async def load(self):
+        recovered = False
         saved = await self.store.async_load()
         if saved is not None:
             try:
-                self.data = engine.validate_data(deepcopy(saved))
+                prepared = engine.prepare_stored(deepcopy(saved))
+                recovered = prepared != saved
+                self.data = engine.validate_data(prepared)
             except ValueError as primary_error:
                 _LOGGER.error('Gespeicherte Wartungsdaten sind ungültig: %s', primary_error)
                 rollback = await self.rollback.async_load()
@@ -256,7 +259,9 @@ class Directory:
                         translation_domain=DOMAIN, translation_key='missing_backup',
                     ) from primary_error
                 try:
-                    self.data = engine.validate_data(rollback)
+                    saved = rollback
+                    recovered = False
+                    self.data = engine.validate_data(engine.prepare_stored(deepcopy(rollback)))
                 except ValueError as rollback_error:
                     _LOGGER.error('Wartungsdaten und Sicherung sind ungültig: %s', rollback_error)
                     raise ConfigEntryNotReady(
@@ -280,19 +285,15 @@ class Directory:
         remove_disabled_battery_shopping(cleaned)
         today = dt_util.now().date().isoformat()
         sanitize_today_task_selection(cleaned, today)
-        if cleaned != self.data:
+        if recovered or cleaned != self.data:
             cleaned['revision'] += 1
-            if self.data.get('devices') and 'device_types' not in self.data:
+            if recovered or any('purchase_date' in d or 'purchase_period' in d for d in self.data['devices'].values()):
+                await self.rollback.async_save(saved)
+            elif self.data.get('devices') and 'device_types' not in self.data:
                 await self.rollback.async_save(engine.storage_data(engine.sanitize_directory(deepcopy(self.data))))
             engine.validate_data(cleaned)
             await self.store.async_save(engine.storage_data(cleaned))
             self.data = cleaned
-        rollback = await self.rollback.async_load()
-        if rollback is not None:
-            cleaned_rollback = engine.sanitize_directory(deepcopy(rollback))
-            if cleaned_rollback != rollback:
-                await self.rollback.async_save(cleaned_rollback)
-
         if self.data.get('photo_details'):
             await self.hass.async_add_executor_job(self.media.load_previews, self.data['photo_details'].values())
         await self.hass.async_add_executor_job(purge_device_image_files, self.hass.config.path('.storage', 'ha_wartung_images'))
@@ -331,6 +332,8 @@ class Directory:
         for collection in ('rules','logs'):
             result[collection] = {k:v for k,v in result[collection].items()
                                   if v['device_id'] in result['devices'] and not v.get('deleted_at')}
+        for device in result['devices'].values():
+            device.update(engine.model_values(result, device))
         views = []
         for rule in result['rules'].values():
             device = result['devices'][rule['device_id']]
@@ -346,7 +349,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='26.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='27.12.26')
         return result
 
     async def commit(self, new):
@@ -768,10 +771,7 @@ class Directory:
                 if actual > now.date():
                     raise ValueError('Batteriewechsel darf nicht in der Zukunft liegen.')
                 cost = value.get('cost')
-                if cost is not None:
-                    from math import isfinite
-                    if type(cost) not in (int, float) or not isfinite(cost) or cost < 0:
-                        raise ValueError('Ungültige Kosten.')
+                engine.validate_cost(cost)
                 log_id = str(uuid4())
                 before = stocks[kind]
                 stocks[kind] = before - quantity
@@ -887,6 +887,10 @@ class Directory:
                     elif 'device_type_id' in requested_value and (not existing.get('device_type_id')
                             or existing.get('device_type_id') != value['device_type_id']):
                         engine.assign_device_type(new, value, value['device_type_id'])
+                    model = new.get('device_types', {}).get(value.get('device_type_id'), {})
+                    for field in ('manufacturer', 'model'):
+                        if model.get(field) and field in requested_value and value.get(field) != existing.get(field):
+                            value[field] = model[field]
                     if 'info_url' in value:
                         value['info_url'] = engine.normalize_shop_url(value['info_url'])
                     status = value.pop('device_status', None)
@@ -919,7 +923,9 @@ class Directory:
                         for other in new['devices'].values():
                             if not other.get('deleted_at') and other['id'] != identity and any(link.get('id') == identity for link in other.get('related_devices', [])):
                                 other['related_devices'] = [link for link in other['related_devices'] if link.get('id') != identity]
-                        value['related_devices'] = [{'id':linked} for linked in ids]
+                        hidden = [link for link in existing.get('related_devices', [])
+                                  if link['id'] not in ids and new['devices'].get(link['id'], {}).get('deleted_at')]
+                        value['related_devices'] = hidden + [{'id':linked} for linked in ids]
                 elif collection == 'rules':
                     if existing.get('deleted_at'):
                         raise ValueError('Aufgabe wurde gelöscht. Bitte Ansicht aktualisieren.')
@@ -989,7 +995,7 @@ class Directory:
                 when = p.get('date') or now.date().isoformat()
                 if engine.parse_date(when) > now.date():
                     raise ValueError('Archivdatum darf nicht in der Zukunft liegen.')
-                new['devices'][p['id']].update(archived=True,archived_at=when)
+                new['devices'][p['id']].update(archived=True,archived_at=when,in_storage=False)
             elif action == 'replace_device':
                 when = p.get('date') or now.date().isoformat()
                 if engine.parse_date(when) > now.date():

@@ -20,7 +20,7 @@ class DeviceLinks(DirectoryTestCase):
    self.assertEqual(o.data,before)
  def test_migration_preserves_endpoints_and_other_data(self):
   old={'settings':{'relationship_types':['steuert'],'battery_inventory':{'AA':3}},'devices':{'a':{'id':'a','name':'A','related_devices':[{'id':'b','label':'steuert'}]},'b':{'id':'b','name':'B','related_devices':[{'id':'a','label':'versorgt'}]}}}
-  cleaned=engine.sanitize_directory(deepcopy(old));self.assertNotIn('relationship_types',cleaned['settings']);self.assertEqual(cleaned['settings']['battery_inventory'],{'AA':3});self.assertEqual(cleaned['devices']['a']['related_devices'],[{'id':'b'}]);self.assertEqual(cleaned['devices']['b']['related_devices'],[{'id':'a'}]);self.assertEqual(engine.sanitize_directory(deepcopy(cleaned)),cleaned)
+  cleaned=engine.sanitize_directory(engine.prepare_stored(deepcopy(old)));self.assertNotIn('relationship_types',cleaned['settings']);self.assertEqual(cleaned['settings']['battery_inventory'],{'AA':3});self.assertEqual(cleaned['devices']['a']['related_devices'],[{'id':'b'}]);self.assertEqual(cleaned['devices']['b']['related_devices'],[]);self.assertEqual(cleaned['devices']['b']['legacy_links'],old['devices']['b']['related_devices']);self.assertEqual(engine.sanitize_directory(deepcopy(cleaned)),cleaned)
  async def test_material_links_preserved_and_removed(self):
   o=self.obj();m={'id':'salt','name':'Salz','unit':'Säcke','quantity':2,'threshold':1,'device_ids':['d']}
   await ns['execute'](o,'save_consumable',{'revision':o.data['revision'],'value':m})
