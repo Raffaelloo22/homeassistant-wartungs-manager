@@ -4,6 +4,8 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
+**New in version 1.4** are a customisable **device inventory** and the **Analytics** view. In the inventory, you can reorder and resize columns and group devices by category, manufacturer or area. Analytics shows how many tasks you’ve completed and how acquisition costs and other costs change across months and years.
+
 As your smart home grows, practical questions keep coming up:
 
 - Which coin cell does the kitchen window sensor need?
