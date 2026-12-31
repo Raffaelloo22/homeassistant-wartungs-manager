@@ -599,6 +599,12 @@ for(const [key,en,fr] of [
   ["Home-Assistant-Sensor fehlt", "Missing Home Assistant sensor", "Capteur Home Assistant manquant"],
   ["Batteriewechsel ohne Materialzuordnung", "No consumable for battery change", "Remplacement de pile sans consommable"],
   ["Home-Assistant-Gerät fehlt", "Missing Home Assistant device", "Appareil Home Assistant manquant"],
+  ["Bild hier ablegen oder auswählen", "Drop an image here or choose a file", "Déposez une image ici ou sélectionnez un fichier"],
+  ["Batteriesensor", "Battery sensor", "Capteur de pile"],
+  ["Automatisch erkennen", "Detect automatically", "Détection automatique"],
+  ["Kein Batteriesensor", "No battery sensor", "Aucun capteur de pile"],
+  ["Sensor nicht verfügbar", "Sensor unavailable", "Capteur indisponible"],
+  ["Ungültiger Batteriesensor für dieses Gerät.", "Invalid battery sensor for this device.", "Capteur de pile non valide pour cet appareil."],
   ["Batteriesensor fehlt", "Missing battery sensor", "Capteur de pile manquant"],
   ["Batterietyp ergänzen", "Add battery type", "Ajouter un type de pile"],
   ["Batterieanzahl prüfen", "Check battery count", "Vérifier le nombre de piles"],
@@ -1095,10 +1101,7 @@ class WartungPanel extends HTMLElement {
     return `<button data-action="tab" data-id="${E(id)}" data-tour-target="tab-${E(id)}" aria-label="${E(label)}" title="${E(label)}" aria-current="${this.tab===id?'page':'false'}">${this.panelIcon(id)}<span>${id==='batteries'?'Verbrauchs&shy;material':id==='settings'?'Einstel&shy;lungen':E(label)}</span></button>`;
   }
   archived(d){return !!(d.archived||d.archived_at);}
-  draw(){
-    if(!this.data)return;this.categoryFilter=this.resolveCategory(this.categoryFilter);this.syncLogYearFilter();
-    const root=this.shadowRoot;
-    root.innerHTML=`<style>
+  panelStyles(){return `<style>
       :host{display:flex;flex-direction:column;height:100%;min-height:100vh;min-height:100dvh;color:var(--primary-text-color,#203646);background:var(--primary-background-color,#f5f8fa);font-family:var(--primary-font-family,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-size:14px;line-height:1.4}
       *{box-sizing:border-box}header{flex:none;padding:12px 20px 0;background:var(--card-background-color,#fff);border-bottom:1px solid var(--divider-color,#d7e0e5)}h1{font-size:22px;line-height:1.25;margin:0;font-weight:650}h2{font-size:17px;margin:16px 0 8px}h3{font-size:15px;margin:10px 0 6px}p{line-height:1.45;margin:6px 0;max-width:78ch}.sub{color:var(--muted)}nav{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}
       button{font:inherit;font-size:13px;line-height:1.25;cursor:pointer;border:1px solid var(--divider-color,#b9cbd4);border-radius:5px;padding:5px 9px;min-height:28px;background:var(--card-background-color,#fff);color:inherit}button:hover{border-color:var(--primary-color,#24788c);background:var(--secondary-background-color,#edf4f6)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--primary-color,#24788c);outline-offset:2px}button[aria-current="page"],.primary{background:var(--primary-color,#24788c);color:var(--text-primary-color,#fff);border-color:var(--primary-color,#24788c)}nav button{border:0;border-radius:5px 5px 0 0;padding:7px 10px;min-height:32px}
@@ -1550,6 +1553,9 @@ button.gallery-image:is(:hover,:focus-visible){outline:2px solid var(--accent)}
 .photo-preview .record-photo{width:100%;height:min(48dvh,480px);padding:12px;box-sizing:border-box;background:transparent}
 .photo-preview{border-radius:12px;overflow-wrap:anywhere}
 dialog .footer .photo-remove{margin-inline-end:auto;color:var(--danger)}
+.photo-field .photo-drop{display:grid;gap:6px;width:100%;padding:14px;box-sizing:border-box;border:2px dashed var(--divider-color,#888);border-radius:12px;cursor:pointer}
+.photo-drop.drag-over,.photo-drop:focus-within{border-color:var(--primary-color);background:color-mix(in srgb,var(--primary-color) 10%,transparent)}
+.photo-field [data-photo-preview] img{width:96px;height:96px;object-fit:contain;border-radius:10px}
 .photo-field label{min-width:0;max-width:100%}
 .stock-symbol,.event-symbol{display:inline-grid;place-items:center;vertical-align:middle;border-radius:10px;background:color-mix(in srgb,currentColor 12%,var(--tile-surface));color:var(--tone,var(--accent));width:32px;height:32px;flex:none}
 .stock-symbol{margin-right:7px;color:color-mix(in srgb,#9862ef 61%,var(--ink))}
@@ -1676,7 +1682,11 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   .record-layout .history-row{grid-template-columns:59px minmax(0,1fr) auto;padding:10px;gap:3px 6px}
   .record-layout .history-date{font-size:12px}
 }
-</style><header><div class="header-title"><button class="sidebar-toggle" ${this.needsSidebarToggle()?'':'hidden'} data-action="sidebarmenu" type="button" aria-label="Home-Assistant-Navigation öffnen" title="Home-Assistant-Navigation öffnen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="header-brand"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true" focusable="false" viewBox="0 0 256 256">
+</style>`;}
+  draw(){
+    if(!this.data)return;this.categoryFilter=this.resolveCategory(this.categoryFilter);this.syncLogYearFilter();
+    const root=this.shadowRoot;
+    root.innerHTML=`${this.panelStyles()}<header><div class="header-title"><button class="sidebar-toggle" ${this.needsSidebarToggle()?'':'hidden'} data-action="sidebarmenu" type="button" aria-label="Home-Assistant-Navigation öffnen" title="Home-Assistant-Navigation öffnen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="header-brand"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true" focusable="false" viewBox="0 0 256 256">
  <rect x="12" y="12" width="232" height="232" rx="56" fill="#147d8b"/>
  <path d="m166 85-38-33-64 55v86h128v-46" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="m192 94 14 8v16l-14 8-14-8v-16Z" fill="#fff"/>
@@ -2471,8 +2481,10 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       const type=this.data.device_types?.[selector?.value];
       if(master)master.disabled=master.hidden=!!type;
       if(info)info.textContent=type?this.typeInfo(type):'';
-      const hasBattery=!!String(type?type.battery_type||'':battery?.value||'').trim();
-      if(quantity){quantity.closest('label').hidden=!hasBattery;quantity.disabled=!hasBattery;}
+      const hasType=!!String(type?type.battery_type||'':battery?.value||'').trim();
+      if(quantity){quantity.closest('label').hidden=!hasType;quantity.disabled=!hasType;}
+      const picker=dialog.querySelector('[name=battery_sensor_id]');
+      const hasBattery=picker?.value!=='none'&&(hasType||!!picker?.dataset?.entity||!!picker?.value);
       if(checkbox){
         checkbox.closest('label').hidden=!hasBattery;
         checkbox.disabled=!hasBattery;
@@ -2481,7 +2493,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       }
       hadBattery=hasBattery;
     };
-    for(const field of [battery,selector])if(field){
+    for(const field of [battery,selector,dialog.querySelector('[name=battery_sensor_id]')])if(field){
       field.addEventListener('input',update);
       field.addEventListener('change',update);
     }
@@ -3117,18 +3129,58 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   }
   bindPhotoField(dialog){
     const select=dialog.querySelector('[name=photo_id]');
-    if(!select)return;
-    const preview=dialog.querySelector('[data-photo-preview]'),original=preview.innerHTML;
-    const refresh=()=>{preview.innerHTML=select.value?this.devicePhoto({photo_id:select.value}):original;};
-    refresh();
+    const file=dialog.querySelector('[name=photo_file]');
+    if(!file)return;
+    const zone=file.closest('[data-photo-drop]'),preview=dialog.querySelector('[data-photo-preview]');
+    const original=preview.innerHTML,clear=dialog.querySelector('[name=remove_photo]');
     let manual=false;
-    select.onchange=()=>{manual=true;refresh();};
+    const refresh=()=>{preview.innerHTML=select?.value?this.devicePhoto({photo_id:select.value}):original;};
+    refresh();
+    const resetFile=()=>{file.value='';file.setCustomValidity('');refresh();};
+    if(select)select.onchange=()=>{manual=true;resetFile();if(clear)clear.checked=false;};
+    if(clear)clear.onchange=()=>{resetFile();if(clear.checked)preview.replaceChildren();};
     const remove=dialog.querySelector('[data-clear-type-photo]');
     if(remove)remove.onclick=()=>{
-      dialog.querySelector('[name=photo_file]').value='';
-      select.value='';
-      select.onchange();
+      manual=true;
+      if(select)select.value='';
+      if(clear)clear.checked=true;
+      resetFile();
+      preview.replaceChildren();
     };
+    const invalid=()=>{
+      resetFile();
+      file.setCustomValidity(this.tr('Foto konnte nicht geladen werden.'));
+      file.reportValidity();
+    };
+    file.onchange=()=>{
+      const image=file.files[0];
+      if(!image)return resetFile();
+      if(!image.size||!['image/png','image/jpeg','image/webp'].includes(image.type))return invalid();
+      manual=true;
+      file.setCustomValidity('');
+      if(clear)clear.checked=false;
+      const img=document.createElement('img'),url=URL.createObjectURL(image);
+      img.alt=image.name;
+      img.onload=()=>URL.revokeObjectURL(url);
+      img.onerror=()=>{URL.revokeObjectURL(url);if(file.files[0]===image)invalid();};
+      img.src=url;
+      preview.replaceChildren(img);
+    };
+    zone.ondragover=event=>{
+      event.preventDefault();
+      event.dataTransfer.dropEffect='copy';
+      zone.classList.add('drag-over');
+    };
+    zone.ondragleave=event=>{if(!zone.contains(event.relatedTarget))zone.classList.remove('drag-over');};
+    zone.ondrop=event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      zone.classList.remove('drag-over');
+      if(event.dataTransfer.files.length!==1)return invalid();
+      file.files=event.dataTransfer.files;
+      file.dispatchEvent(new Event('change',{bubbles:true}));
+    };
+    if(!select)return;
     if(preview.hasAttribute('data-suggest')){
       const brand=dialog.querySelector('[name=manufacturer]'),model=dialog.querySelector('[name=model]');
       const suggest=()=>{
@@ -3144,7 +3196,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const entries=this.photoEntries();
     return `<div class="photo-field"><span data-photo-preview ${device.id?'':'data-suggest'}>${device.photo_thumbnail?this.devicePhoto(device):''}</span>
       ${entries.length?this.field('photo_id','vorhandene Gerätefotos',device.photo_id||'','text',[['',device.photo_thumbnail?'Aktuelles Foto behalten':'Kein Bild'],...entries.map(([key,item])=>[key,item.name])]):''}
-      <label>Gerätefoto (optional)<input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="photo-drop" data-photo-drop><span>Gerätefoto (optional)</span><span class="small sub">${E(this.tr('Bild hier ablegen oder auswählen'))} · JPG, PNG, WebP</span><input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></label>
       ${device.photo_thumbnail?'<input type="hidden" name="keep_legacy" value="1"><label class="check"><input type="checkbox" name="remove_photo">Foto entfernen</label>':''}</div>`;
   }
   async readPhoto(form){
@@ -3344,7 +3396,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       ${this.manualAreaField(d)}
       ${copy?'':`<label hidden>Bereich<input data-linked-area readonly aria-describedby="area-source"><span class="small sub" id="area-source">Wird von Home Assistant übernommen</span></label>`}
       ${copy?'':`${this.field('device_status','Status',this.archived(d)?'archive':d.in_storage?'storage':'active','text',[['active','Aktiv'],['storage','Lager'],['archive','Archiv'],...(d.id?[['trash','Papierkorb']]:[])])}<p class="small sub device-status-hint" data-device-status-hint aria-live="polite" ${this.archived(d)||d.in_storage?'':'hidden'}>${E(this.deviceStatusHint(this.archived(d)?'archive':d.in_storage?'storage':'active'))}</p><input type="hidden" name="previous_archived_at" value="${E(d.archived_at||'')}">`}</div>
-      <div class="device-options"><label class="check" ${d.battery_type?.trim()?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${d.battery_type?.trim()&&d.battery_alert_enabled!==false?'checked':''} ${d.battery_type?.trim()?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label>
+      <div class="device-options"><label class="check" ${(d.battery_type?.trim()||d.battery_entity_id)?'':'hidden'}><input type="checkbox" name="battery_alert_enabled" ${(d.battery_type?.trim()||d.battery_entity_id||d.battery_sensor_id)&&d.battery_alert_enabled!==false?'checked':''} ${(d.battery_type?.trim()||d.battery_entity_id)?'':'disabled'}>Batterieaufgabe unter dem zentralen Schwellenwert (${E(this.batteryThreshold().value)} %) automatisch anzeigen</label>
       ${copy?'':`<label class="check"><input type="checkbox" name="hide_from_inventory" ${d.hide_from_inventory?'checked':''}>${E(this.tr('Im Inventar ausblenden'))}</label>`}</div>
       ${copy?'':this.haDeviceAssignmentFields(d)}${this.field('notes','Notizen',d.notes??'','textarea').replace('<textarea name="notes"','<textarea class="tall-textarea" name="notes"')}
       ${copy?'':this.field('device_info_url','Info-Seite (optional)',d.device_info_url??'','url').replace('type="url"','type="url" maxlength="2048" autocomplete="url"')}
@@ -3447,7 +3499,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     this.translateTree(d);this.dialogOpen=true;d.showModal();d.scrollTop=0;
     this.prepareNumberInputs(d);this.bindRelatedDeviceEditor(d);this.bindTaskDeviceSearch(d);this.bindHaDeviceSearch(d);this.bindRuleSensorSearch(d);this.bindCompletionDate(d);this.bindDeviceStatusHint(d);this.bindPhotoField(d);this.bindBatteryFields(d);this.bindRuleMaterial(d);this.bindRuleKindHelp(d);this.translateTree(d);d.oncancel=event=>{if(this.closeRuleKindHelp(d)){event.preventDefault();return;}this.dialogOpen=false;this.scheduleBackgroundFlush();};d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('[type=submit]');if(!b||b.disabled)return;b.disabled=true;try{this.normalizeNumberInputs(e.target);const values=new FormData(e.target);for(const input of e.target.querySelectorAll('[data-date-format]'))values.set(input.name,dateInputValue(input.value,input.dataset.dateFormat));await onSave(values);}catch(error){d.querySelector('.errors').textContent=this.tr(errorMessage(error));}finally{b.disabled=false;}};d.onclick=event=>{const button=event.target.closest('[data-stock-step]');if(button){const input=d.querySelector('[name=quantity]');const value=Number(input.value);input.value=String(Math.max(Number(input.min||-100000),Math.min(Number(input.max||100000),(Number.isFinite(value)?value:0)+Number(button.dataset.stockStep))));input.dispatchEvent(new Event('input',{bubbles:true}));}};d.oninput=event=>{const input=event.target;if(input.hasAttribute('data-bulk-filter')){const words=searchText(input.value).split(' ');for(const row of d.querySelectorAll('[data-bulk-search]'))row.hidden=!words.every(word=>searchText(row.dataset.bulkSearch).includes(word));}if(input.dataset.datePicker){const text=d.querySelector('[name="'+CSS.escape(input.dataset.datePicker)+'"]');if(text)text.value=dateText(input.value);}};const kind=d.querySelector('[name=kind]');if(kind){const update=()=>d.querySelectorAll('[data-kind]').forEach(el=>el.hidden=el.dataset.kind!==kind.value);kind.onchange=update;update();}}
   close(){this.dialogOpen=false;const dialog=this.shadowRoot.querySelector('dialog');dialog?.classList.remove('walkthrough-task-preview');dialog?.close();this.scheduleBackgroundFlush();}
-  haDeviceAssignmentFields(d){return `<section class="ha-device-assignment"><label>Gerät in Home Assistant<input type="search" data-ha-device-search placeholder="Gerätename, Hersteller, Typ oder Bereich suchen" autocomplete="off"></label><input type="hidden" name="ha_device_id" value="${E(d.ha_device_id||'')}"><div class="ha-device-selection"><span data-ha-device-selected class="small" role="status" aria-live="polite"></span><button type="button" data-ha-device-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-ha-device-results role="group" aria-label="Gefundene Home Assistant Geräte"></div><p class="small sub" data-ha-device-status role="status" aria-live="polite"></p></section>`;}
+  haDeviceAssignmentFields(d){return `<section class="ha-device-assignment"><label>Gerät in Home Assistant<input type="search" data-ha-device-search placeholder="Gerätename, Hersteller, Typ oder Bereich suchen" autocomplete="off"></label><input type="hidden" name="ha_device_id" value="${E(d.ha_device_id||'')}"><div class="ha-device-selection"><span data-ha-device-selected class="small" role="status" aria-live="polite"></span><button type="button" data-ha-device-remove>Zuordnung entfernen</button></div><div class="task-device-results" data-ha-device-results role="group" aria-label="Gefundene Home Assistant Geräte"></div><p class="small sub" data-ha-device-status role="status" aria-live="polite"></p><div data-battery-picker hidden><label>${E(this.tr('Batteriesensor'))}<select name="battery_sensor_id" data-original-device="${E(d.ha_device_id||'')}" data-original-sensor="${E(d.battery_sensor_id||'')}" data-resolved="${E(d.battery_entity_id||'')}"></select></label><div class="small sub" role="status" data-battery-preview></div></div></section>`;}
   ruleSensorFields(r,deviceId){return `<section class="ha-device-assignment" data-rule-sensor-editor data-device-id="${E(deviceId)}"><label>${E(this.tr('Sensor (zu diesem Gerät)'))}<select name="sensor_registry_id" data-rule-sensor-select data-selected-id="${E(r.sensor_registry_id||'')}"><option value="">${E(this.tr('Sensor auswählen'))}</option></select></label><div class="ha-device-selection"><span data-rule-sensor-selected class="small" role="status" aria-live="polite"><span>${E(this.tr('Zugeordnet:'))}</span> <strong data-rule-sensor-selected-value class="sensor-highlight"></strong></span><button type="button" data-rule-sensor-remove>${E(this.tr('Zuordnung entfernen'))}</button></div><output data-rule-sensor-value class="small" role="status" aria-live="polite" hidden><span>${E(this.tr('Aktueller Wert:'))}</span> <strong data-rule-sensor-value-text class="sensor-highlight"></strong></output><p class="small sub" data-rule-sensor-status role="status" aria-live="polite"></p></section>`;}
   updateRuleSensorValue(dialog=this.shadowRoot?.querySelector?.('dialog')){
     const output=dialog?.querySelector('[data-rule-sensor-value]'),valueElement=dialog?.querySelector('[data-rule-sensor-value-text]');if(!output||!valueElement)return;
@@ -3471,6 +3523,32 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
   completionDateLabel(value){if(value===this.data.today)return 'Heute';const yesterday=new Date(this.data.today+'T12:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);if(value===yesterday.toISOString().slice(0,10))return 'Gestern';if(this.language()!=='de')return new Intl.DateTimeFormat(this.language(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));const day=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(value+'T12:00:00Z').getUTCDay()];return day+', '+dateText(value);}
   completionDateFields(){return `<div class="completion-date-stepper" role="group" aria-label="Erledigungsdatum"><button type="button" data-completion-step="-1" aria-label="Einen Tag früher">−</button><span class="completion-date-picker"><output data-completion-date aria-live="polite">Heute</output><input type="date" data-completion-picker aria-label="Erledigungsdatum im Kalender auswählen" title="Datum im Kalender auswählen" min="1900-01-01" max="${E(this.data.today)}" value="${E(this.data.today)}"></span><button type="button" data-completion-step="1" aria-label="Einen Tag später" disabled>+</button><input type="hidden" name="event_date" value="${E(this.data.today)}"></div>`;}
   bindCompletionDate(dialog){const group=dialog.querySelector('.completion-date-stepper');if(!group)return;const input=group.querySelector('[name=event_date]'),output=group.querySelector('[data-completion-date]'),picker=group.querySelector('[data-completion-picker]'),plus=group.querySelector('[data-completion-step="1"]'),minus=group.querySelector('[data-completion-step="-1"]');const update=value=>{if(!value||value>this.data.today||value<'1900-01-01'){picker.value=input.value;return;}input.value=picker.value=value;output.textContent=this.tr(this.completionDateLabel(value));plus.disabled=value>=this.data.today;minus.disabled=value<='1900-01-01';};picker.oninput=picker.onchange=()=>update(picker.value);for(const button of group.querySelectorAll('[data-completion-step]'))button.onclick=()=>{const date=new Date(input.value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+Number(button.dataset.completionStep));update(date.toISOString().slice(0,10));};}
+  syncBatteryPicker(dialog,deviceId){
+    const picker=dialog.querySelector('[name=battery_sensor_id]');
+    if(!picker||picker.dataset.bound===deviceId)return;
+    const preview=dialog.querySelector('[data-battery-preview]');
+    const choices=this.data?.battery_sensors?.[deviceId]||[];
+    const original=deviceId===picker.dataset.originalDevice;
+    const saved=original?picker.dataset.originalSensor:'';
+    picker.dataset.bound=deviceId;
+    picker.closest('[data-battery-picker]').hidden=!deviceId;
+    const option=(id,label)=>`<option value="${E(id)}">${E(label)}</option>`;
+    picker.innerHTML=option('',this.tr('Automatisch erkennen'))+option('none',this.tr('Kein Batteriesensor'))+
+      choices.map(s=>option(s.id,s.entity_id)).join('')+
+      (saved&&saved!=='none'&&!choices.some(s=>s.id===saved)?option(saved,this.tr('Sensor nicht verfügbar')):'');
+    picker.value=saved||'';
+    picker.onchange=()=>{
+      const automatic=original&&!saved&&picker.dataset.resolved||choices[0]?.entity_id;
+      const id=picker.value?choices.find(s=>s.id===picker.value)?.entity_id:automatic;
+      picker.dataset.entity=id||'';
+      const value=id?this.batteryState({battery_entity_id:id}).value:null;
+      preview.textContent=id?id+' · '+(value===null?this.tr('Unbekannt'):Number(value.toFixed(1))+' %'):
+        this.tr(picker.value&&picker.value!=='none'?'Sensor nicht verfügbar':'Kein Batteriesensor');
+
+    };
+    if(picker.dispatchEvent)picker.dispatchEvent(new Event('change'));
+    else picker.onchange();
+  }
   bindHaDeviceSearch(dialog){
     const input=dialog.querySelector('[data-ha-device-search]');if(!input)return;
     const selected=dialog.querySelector('[name=ha_device_id]'),caption=dialog.querySelector('[data-ha-device-selected]'),remove=dialog.querySelector('[data-ha-device-remove]'),results=dialog.querySelector('[data-ha-device-results]'),status=dialog.querySelector('[data-ha-device-status]');
@@ -3478,6 +3556,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     const area=dialog.querySelector('[name=manual_area_id]');
     const linkedArea=dialog.querySelector('[data-linked-area]');
     const render=()=>{
+      this.syncBatteryPicker(dialog,selected.value);
       const current=(this.reg.devices||[]).find(device=>device.id===selected.value);
       if(area&&linkedArea){
         area.disabled=!!selected.value;
@@ -3525,9 +3604,10 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       result.device_info_url=String(f.get('device_info_url')??'').trim();
       if(result.device_info_url&&!this.safeShopUrl(result.device_info_url))throw Error(this.tr('Bitte eine gültige HTTP- oder HTTPS-Adresse ohne Zugangsdaten eingeben.'));
     }
+    if(f.get('battery_sensor_id')!=null)result.battery_sensor_id=f.get('battery_sensor_id')||null;
     if(key)return {...result,device_type_id:key};
     const fields=this.readType(f);
-    if(!fields.battery_type)result.battery_alert_enabled=false;
+    if(!fields.battery_type&&!result.ha_device_id)result.battery_alert_enabled=false;
     if(f.get('type_name')!=null)result.new_type_name=f.get('type_name').trim()||[fields.manufacturer,fields.model].filter(Boolean).join(' ')||result.name;
     return {...result,...fields};
   }
@@ -3606,7 +3686,7 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
       this.modal('Aufgabe hinzufügen','<label>Gerät suchen<input type="search" data-task-device-search placeholder="Gerätename, Bereich oder Typ" autocomplete="off"></label><input type="hidden" name="device_id"><div class="task-device-results" data-task-device-results role="group" aria-label="Gefundene Geräte"></div><p class="small sub" data-task-device-status role="status" aria-live="polite"></p>',async form=>{const deviceId=form.get('device_id');if(!devices.some(device=>device.id===deviceId))throw Error('Bitte ein Gerät auswählen.');this.close();await this.act('newrule',deviceId);},'Weiter');return;
     }
     if(action==='rule'||action==='newrule'){const r=data.rules[id]||{};const deviceId=r.device_id||id;this.modal('Wartungsaufgabe',this.ruleFields(r,deviceId),f=>this.change('save_rule',{value:{...this.readRule(f),device_id:deviceId,...(r.id?{id:r.id}:{})}}));return;}
-    if(action==='today'||action==='completion'){const r=data.rules[id],v=data.views.find(v=>v.rule_id===id);const operation_id=operationId();this.modal('Erledigung erfassen','<p><strong>'+E(v?.name||r.name)+'</strong></p>'+this.materialConsumptionQuestion(r)+this.completionDateFields()+(r.kind==='season'?this.field('cycle','Zuordnung zum Saisonzyklus',v.cycle,'number'):'')+this.field('note','Notiz','','textarea')+this.field('cost','Kosten in '+this.currency()+' (optional)','','number')+(r.kind==='measurement'?this.field('measurement','Neue Messung bestätigen (optional)','','number'):''),async f=>{await this.change('complete',{rule_id:id,operation_id,consume_material:f.has('consume_material'),event_date:f.get('event_date'),note:r.kind==='rotation'?f.get('note'):[r.name,f.get('note')].filter(Boolean).join(' — '),cost:f.get('cost')===''?null:Number(f.get('cost')),cycle:r.kind==='season'?Number(f.get('cycle')):r.kind==='rotation'?v.cycle:null,...(f.get('measurement')!==null&&f.get('measurement')!==''?{measurement:Number(f.get('measurement'))}:{})});},'Erledigung speichern');return;}
+    if(action==='today'||action==='completion'){const r=data.rules[id],v=data.views.find(v=>v.rule_id===id);const operation_id=operationId();this.modal('Erledigung erfassen','<p><strong>'+E(v?.name||r.name)+'</strong></p>'+(r.review_note?.trim()?'<p class="sub" translate="no" style="white-space:pre-wrap;overflow-wrap:anywhere">'+E(r.review_note)+'</p>':'')+this.materialConsumptionQuestion(r)+this.completionDateFields()+(r.kind==='season'?this.field('cycle','Zuordnung zum Saisonzyklus',v.cycle,'number'):'')+this.field('note','Notiz','','textarea')+this.field('cost','Kosten in '+this.currency()+' (optional)','','number')+(r.kind==='measurement'?this.field('measurement','Neue Messung bestätigen (optional)','','number'):''),async f=>{await this.change('complete',{rule_id:id,operation_id,consume_material:f.has('consume_material'),event_date:f.get('event_date'),note:r.kind==='rotation'?f.get('note'):[r.name,f.get('note')].filter(Boolean).join(' — '),cost:f.get('cost')===''?null:Number(f.get('cost')),cycle:r.kind==='season'?Number(f.get('cycle')):r.kind==='rotation'?v.cycle:null,...(f.get('measurement')!==null&&f.get('measurement')!==''?{measurement:Number(f.get('measurement'))}:{})});},'Erledigung speichern');return;}
     if(action==='deleterule'){
       const r=data.rules[id];if(!r)throw Error('Aufgabe wurde nicht gefunden.');
       const device=data.devices[r.device_id];
@@ -3783,4 +3863,36 @@ button.record-image:focus-visible{outline:2px solid var(--primary-color);outline
     }
   }
 }
+// Mount only the panel's completion form. No panel navigation, polling or settings writes.
+class WartungCompletion extends WartungPanel {
+  connectedCallback() {}
+  async openTask(hass, task, data) {
+    this._hass = hass;
+    this.data = data;
+    this.task = task;
+    this.shadowRoot.innerHTML = `${this.panelStyles()}<style>:host{display:contents}</style><dialog></dialog>`;
+    const dialog = this.shadowRoot.querySelector('dialog');
+    dialog.setAttribute('aria-label', this.tr('Erledigung erfassen'));
+    dialog.addEventListener('close', () => this.dispatchEvent(new Event('finished')), {once:true});
+    await this.act('completion', task.task_id);
+    dialog.querySelector('[data-action=cancel]').onclick = () => this.close();
+    dialog.addEventListener('cancel', event => { if (this.pending) event.preventDefault(); }, true);
+  }
+  async change(action, payload) {
+    if (this.pending || !this.isConnected || !this.dialogOpen || action !== 'complete') return;
+    this.pending = true;
+    const cancel = this.shadowRoot.querySelector('[data-action=cancel]');
+    cancel.disabled = true;
+    try {
+      const occurrence_id = this.task.occurrence_id;
+      await this.api(action, {...payload, revision:this.data.revision,
+        occurrence_id, operation_id:'board:' + occurrence_id});
+      this.close();
+    } finally {
+      this.pending = false;
+      cancel.disabled = false;
+    }
+  }
+}
+if(!customElements.get('ha-wartung-completion'))customElements.define('ha-wartung-completion',WartungCompletion);
 if(!customElements.get('ha-wartung-panel'))customElements.define('ha-wartung-panel',WartungPanel);

@@ -15,7 +15,7 @@ class PersistenceCleanup(unittest.IsolatedAsyncioTestCase):
   events=[];old=engine.blank();old['devices']['d']={'id':'d','name':'Gerät','source_ref':'evernote-note:11111111-2222-3333-4444-555555555555'}
   async def rollback(value):events.append(('rollback',deepcopy(value)))
   async def store(value):events.append(('store',deepcopy(value)))
-  obj=SimpleNamespace(data=old,registry=lambda **kwargs:{'devices':[]},rollback=SimpleNamespace(async_save=rollback),store=SimpleNamespace(async_save=store),hass=SimpleNamespace(bus=SimpleNamespace(async_fire=lambda *args:events.append(('event',args)))))
+  obj=SimpleNamespace(track_tasks=lambda completed:None,data=old,registry=lambda **kwargs:{'devices':[]},rollback=SimpleNamespace(async_save=rollback),store=SimpleNamespace(async_save=store),hass=SimpleNamespace(bus=SimpleNamespace(async_fire=lambda *args:events.append(('event',args)))))
   new=deepcopy(old);new['revision']+=1;new['devices']['d']['notes']='Neue Notiz'
   await namespace['commit'](obj,new)
   self.assertEqual([event[0] for event in events],['rollback','store','event']);self.assertNotIn('source_ref',events[0][1]['devices']['d']);self.assertNotIn('source_ref',events[1][1]['devices']['d']);self.assertEqual(obj.data['devices']['d']['notes'],'Neue Notiz')
@@ -23,7 +23,7 @@ class PersistenceCleanup(unittest.IsolatedAsyncioTestCase):
   events=[];old=engine.blank()
   async def rollback(value):events.append('rollback')
   async def store(value):raise OSError('disk full')
-  obj=SimpleNamespace(data=old,registry=lambda **kwargs:{'devices':[]},rollback=SimpleNamespace(async_save=rollback),store=SimpleNamespace(async_save=store),hass=SimpleNamespace(bus=SimpleNamespace(async_fire=lambda *args:events.append('event'))))
+  obj=SimpleNamespace(track_tasks=lambda completed:None,data=old,registry=lambda **kwargs:{'devices':[]},rollback=SimpleNamespace(async_save=rollback),store=SimpleNamespace(async_save=store),hass=SimpleNamespace(bus=SimpleNamespace(async_fire=lambda *args:events.append('event'))))
   new=deepcopy(old);new['revision']+=1
   with self.assertRaises(OSError):await namespace['commit'](obj,new)
   self.assertIs(obj.data,old);self.assertEqual(events,['rollback'])

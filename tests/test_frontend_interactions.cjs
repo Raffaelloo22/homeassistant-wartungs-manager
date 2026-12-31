@@ -24,7 +24,7 @@ function categoryFiltering(){
   const manual={hidden:false},linked={hidden:true};
   const area={value:'a',closest:()=>manual},display={closest:()=>linked};
   const selected={value:'ha'},input={value:''},remove={};
-  const fields={'[data-ha-device-search]':input,'[name=ha_device_id]':selected,
+  const fields={'[name=battery_sensor_id]':{dataset:{},closest:()=>({})},'[data-ha-device-search]':input,'[name=ha_device_id]':selected,
     '[data-ha-device-remove]':remove,'[name=manual_area_id]':area,'[data-linked-area]':display};
   p.reg.devices=[{id:'ha',name:'Melder',area:'Flur'}];
   p.bindHaDeviceSearch({querySelector:key=>fields[key]||{}});

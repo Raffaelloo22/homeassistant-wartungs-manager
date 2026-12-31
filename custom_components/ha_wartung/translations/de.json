@@ -11,18 +11,89 @@
       "already_configured": "Der Wartungs-Manager ist bereits eingerichtet."
     }
   },
+  "entity": {
+    "todo": {
+      "restock": {
+        "name": "Wartungs-Manager Nachkaufen"
+      }
+    }
+  },
   "exceptions": {
     "missing_backup": {
       "message": "Die Wartungsdaten sind ungültig. Es gibt keine Rückfallkopie."
     },
     "invalid_backup": {
       "message": "Wartungsdaten und Rückfallkopie sind ungültig. Keine Datei wurde überschrieben."
+    },
+    "not_loaded": {
+      "message": "Der Wartungs-Manager ist nicht geladen."
+    },
+    "stale_task": {
+      "message": "Aufgabe nicht mehr fällig oder geändert. Bitte die Liste aktualisieren."
+    },
+    "invalid_date": {
+      "message": "Wähle ein gültiges Datum zwischen der letzten Erledigung und heute."
+    },
+    "missing_material": {
+      "message": "Für diese Aufgabe ist kein Material hinterlegt."
+    },
+    "completion_failed": {
+      "message": "Erledigung fehlgeschlagen. Bitte Bestand prüfen und Liste aktualisieren."
+    },
+    "task_not_found": {
+      "message": "Die Aufgabe wurde nicht gefunden."
     }
   },
   "issues": {
     "invalid_storage": {
       "title": "Wartungsdaten wiederherstellen",
       "description": "Sichere die aktuelle Konfiguration. Stelle eine funktionierende Home-Assistant-Sicherung mit dem Wartungsverzeichnis wieder her und starte Home Assistant neu. Entfernen der Integration repariert die Daten nicht."
+    }
+  },
+  "services": {
+    "list_due_tasks": {
+      "name": "Fällige Aufgaben abrufen",
+      "description": "Gibt fällige und überfällige Wartungen mit Aufgaben-ID und Fälligkeits-ID zurück."
+    },
+    "complete_task": {
+      "name": "Aufgabe erledigen",
+      "description": "Trägt die fällige Wartung in die Historie ein und berechnet den Folgetermin.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Dauerhafte task_id aus list_due_tasks."
+        },
+        "occurrence_id": {
+          "name": "Fälligkeits-ID",
+          "description": "Übernimm die occurrence_id derselben Aufgabe. Bei Wiederholungen dieselbe ID senden."
+        },
+        "event_date": {
+          "name": "Erledigungsdatum",
+          "description": "Standard ist das heutige Datum in Home Assistant."
+        },
+        "cost": {
+          "name": "Kosten",
+          "description": "Betrag in der eingestellten Währung."
+        },
+        "note": {
+          "name": "Notiz",
+          "description": "Text für die Wartungshistorie."
+        },
+        "consume_material": {
+          "name": "Material abbuchen",
+          "description": "Verknüpfte Menge einmal vom Bestand abziehen. Standardmässig aus."
+        }
+      }
+    },
+    "get_task": {
+      "name": "Aufgabe abrufen",
+      "description": "Zeigt den aktuellen Status und Termin einer gespeicherten Wartungsaufgabe.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Dauerhafte task_id aus list_due_tasks."
+        }
+      }
     }
   }
 }

@@ -368,11 +368,27 @@ async def bootstrap(session):
                                         "kind": "date", "due_date": "2020-01-01",
                                         "consumable": {"kind": "material", "id": "fixture-filter", "quantity": 1}})
     revision = (await api.action("get", fields=["revision"]))["revision"]
-    done = await api.action("complete", revision=revision, rule_id="fixture-rule", operation_id="fixture-completion",
-                            event_date="2020-01-01", note="Replace filter", consume_material=True)
-    retry = await api.action("complete", revision=revision, rule_id="fixture-rule", operation_id="fixture-completion",
-                             event_date="2020-01-01", note="Replace filter", consume_material=True)
-    check(done["id"] == retry["id"] and retry["already_saved"], "Idempotent completion retry")
+    if tuple(map(int, version.split('.'))) >= (1, 5, 0):
+        query = {"type": "call_service", "domain": DOMAIN, "service": "list_due_tasks",
+                 "service_data": {}, "return_response": True}
+        await viewer.ws(query, expect_error="unauthorized")
+        tasks = (await api.ws(query))["response"]["tasks"]
+        task, = [row for row in tasks if row["task_id"] == "fixture-rule"]
+        fields = {"task_id": task["task_id"], "occurrence_id": task["occurrence_id"],
+                  "event_date": "2020-01-01", "note": "Replace filter", "consume_material": True}
+        request = {**query, "service": "complete_task", "service_data": fields}
+        await viewer.ws(request, expect_error="unauthorized")
+        done = (await api.ws(request))["response"]
+        retry = (await api.ws(request))["response"]
+        check(done["log_id"] == retry["log_id"] and not done["already_saved"] and retry["already_saved"],
+              "Action retry reuses the log and stock transaction")
+        check(not (await api.ws(query))["response"]["tasks"], "Completed task is no longer due")
+    else:
+        done = await api.action("complete", revision=revision, rule_id="fixture-rule", operation_id="fixture-completion",
+                                event_date="2020-01-01", note="Replace filter", consume_material=True)
+        retry = await api.action("complete", revision=revision, rule_id="fixture-rule", operation_id="fixture-completion",
+                                 event_date="2020-01-01", note="Replace filter", consume_material=True)
+        check(done["id"] == retry["id"] and retry["already_saved"], "Idempotent completion retry")
     await api.ws({"type": DOMAIN + "/request", "action": "save_device", "payload": {
         "revision": revision, "value": {"id": "fixture-device", "name": "Stale update"}}}, expect_error="invalid_request")
     if supports_device_copy(version):

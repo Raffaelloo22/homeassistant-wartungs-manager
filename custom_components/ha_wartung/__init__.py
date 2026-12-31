@@ -16,6 +16,7 @@ from homeassistant.components import frontend, panel_custom, persistent_notifica
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.const import Platform
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
@@ -30,13 +31,14 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from . import engine
+from .actions import due_tasks, publish_changes, register_actions
 from .photo_media import PhotoMedia
 
 DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -142,16 +144,79 @@ def apply_ha_device_areas(data, registry):
     return data
 
 
-def available_today_task_ids(data):
+def battery_sensor_index(entities, get_state):
+    """Index enabled percentage sensors, including diagnostic entities, once per snapshot."""
+    by_device = {}
+    for entity in entities:
+        if entity.domain != 'sensor' or not entity.device_id or entity.disabled_by:
+            continue
+        if (entity.device_class or entity.original_device_class) not in (None, 'battery'):
+            continue
+        state = get_state(entity.entity_id)
+        attrs = state.attributes if state else {}
+        if (attrs.get('device_class') or entity.device_class or entity.original_device_class) != 'battery':
+            continue
+        unit = attrs.get('unit_of_measurement') or getattr(entity, 'unit_of_measurement', None)
+        if unit != '%':
+            continue
+        try:
+            valid = state is not None and 0 <= float(state.state) <= 100
+        except (ValueError, TypeError):
+            valid = False
+        by_device.setdefault(entity.device_id, []).append({
+            'id': entity.id, 'entity_id': entity.entity_id, 'valid': valid,
+        })
+    for choices in by_device.values():
+        choices.sort(key=lambda item: (not item['valid'], item['id']))
+    return by_device
+
+
+def battery_sensor_for(device, index):
+    """Keep explicit choices pinned, even when the sensor is temporarily offline."""
+    selected = device.get('battery_sensor_id')
+    if selected == 'none':
+        return None
+    linked = device.get('ha_device_id')
+    old = device.get('battery_entity_id')
+    if not linked:
+        return old if not selected else None
+    choices = index.get(linked, [])
+    if selected:
+        return next((item['entity_id'] for item in choices if item['id'] == selected), None)
+    if not choices:
+        return None
+    if any(item['entity_id'] == old and item['valid'] == choices[0]['valid'] for item in choices):
+        return old
+    return choices[0]['entity_id']
+
+
+def resolve_batteries(data, hass):
+    """Enrich a read-only view, never persist inferred entity names."""
+    index = battery_sensor_index(er.async_get(hass).entities.values(), hass.states.get)
+    for device in data['devices'].values():
+        entity_id = battery_sensor_for(device, index)
+        if entity_id:
+            device['battery_entity_id'] = entity_id
+        else:
+            device.pop('battery_entity_id', None)
+    return index
+
+
+def available_today_task_ids(data, hass=None):
     """Return task and battery IDs that can still be selected for today."""
     available = {
         identity for identity, rule in data.get('rules', {}).items()
         if not rule.get('deleted_at') and rule.get('device_id') in data.get('devices', {})
     }
+    devices = data.get('devices', {})
+    if hass and any(d.get('ha_device_id') for d in devices.values()):
+        devices = {key: dict(d) for key, d in devices.items()}
+        resolve_batteries({'devices': devices}, hass)
     available.update(
-        'battery:' + identity for identity, device in data.get('devices', {}).items()
+        'battery:' + identity for identity, device in devices.items()
         if not device.get('deleted_at') and not device.get('in_storage')
         and not device.get('archived') and not device.get('archived_at')
+        and device.get('battery_sensor_id') != 'none'
         and (device.get('battery_type') or device.get('battery_entity_id'))
         and device.get('battery_alert_enabled') is not False
     )
@@ -166,13 +231,13 @@ def finish_today_task(data: dict, today: str, task_id: str, log_id: str) -> None
         selection.setdefault('completed', {})[log_id] = task_id
 
 
-def sanitize_today_task_selection(data, today):
+def sanitize_today_task_selection(data, today, hass=None):
     """Drop stale task references after restores or task/device removals."""
     selection = data.get('today_tasks', {})
     if selection.get('date') != today:
         cleaned = {'date':today, 'rule_ids':[]}
     else:
-        available = available_today_task_ids(data)
+        available = available_today_task_ids(data, hass)
         cleaned = {'date':today, 'rule_ids':list(dict.fromkeys(
             identity for identity in selection.get('rule_ids', []) if identity in available
         ))}
@@ -242,6 +307,7 @@ class Directory:
         self.data = engine.blank()
         self.lock = asyncio.Lock()
         self.tick_lock = asyncio.Lock()
+        self.task_snapshot = {}
 
     async def load(self):
         recovered = False
@@ -284,7 +350,7 @@ class Directory:
         engine.ensure_device_types(cleaned)
         remove_disabled_battery_shopping(cleaned)
         today = dt_util.now().date().isoformat()
-        sanitize_today_task_selection(cleaned, today)
+        sanitize_today_task_selection(cleaned, today, getattr(self, 'hass', None))
         if recovered or cleaned != self.data:
             cleaned['revision'] += 1
             if recovered or any('purchase_date' in d or 'purchase_period' in d for d in self.data['devices'].values()):
@@ -334,6 +400,7 @@ class Directory:
                                   if v['device_id'] in result['devices'] and not v.get('deleted_at')}
         for device in result['devices'].values():
             device.update(engine.model_values(result, device))
+        result['battery_sensors'] = resolve_batteries(result, self.hass)
         views = []
         for rule in result['rules'].values():
             device = result['devices'][rule['device_id']]
@@ -349,10 +416,17 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='27.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='31.12.26')
         return result
 
-    async def commit(self, new):
+    def track_tasks(self, completed=(), *, initial=False):
+        try:
+            publish_changes(self, completed, initial=initial)
+        except Exception:
+            # A notification failure must never turn a durable write into a failed action.
+            _LOGGER.exception('Wartungsereignisse konnten nicht gesendet werden.')
+
+    async def commit(self, new, *, completed=()):
         engine.sanitize_directory(new)
         apply_ha_device_areas(new, self.registry(areas_only=True))
         engine.ensure_device_types(new)
@@ -361,6 +435,7 @@ class Directory:
         await self.rollback.async_save(engine.storage_data(engine.sanitize_directory(deepcopy(self.data))))
         await self.store.async_save(engine.storage_data(new))
         self.data = new
+        self.track_tasks(completed)
         self.hass.bus.async_fire(DOMAIN + '_changed', {'revision':new['revision']})
 
     def registry(self, *, areas_only=False):
@@ -419,6 +494,7 @@ class Directory:
         async with self.tick_lock:
             now = dt_util.now()
             await self.process_measurement_targets(now)
+            self.track_tasks()
             today = now.date().isoformat()
             settings = self.data.get('settings', {})
             period = engine.notification_due_period(settings, now)
@@ -453,6 +529,7 @@ class Directory:
         async with self.lock:
             new = deepcopy(self.data)
             base_revision = new['revision']
+            completed = []
             changed = False
             for rule in new['rules'].values():
                 if (rule.get('deleted_at') or rule.get('archived')
@@ -489,13 +566,14 @@ class Directory:
                         new, rule['id'], event_date=now.date().isoformat(), now=now,
                         operation_id=operation_id, expected_revision=new['revision'],
                         note=f"Automatisch erledigt: Zielwert {target:g} erreicht (Messwert {value:g}).")
+                    completed.append(_log_id)
                     finish_today_task(new, now.date().isoformat(), rule['id'], _log_id)
                     changed = True
             if changed:
                 # Multiple automatic completions in the same tick are one durable
                 # directory update and should produce one revision for subscribers.
                 new['revision'] = base_revision + 1
-                await self.commit(new)
+                await self.commit(new, completed=completed)
 
     def check_revision(self, payload):
         if payload.get('revision') != self.data['revision']:
@@ -505,6 +583,13 @@ class Directory:
         devices = dr.async_get(self.hass)
         entities = er.async_get(self.hass)
         for d in data['devices'].values():
+            selected = d.get('battery_sensor_id')
+            before = self.data['devices'].get(d['id'], {})
+            if (not allow_missing and selected and selected != 'none'
+                    and (before.get('battery_sensor_id') != selected or before.get('ha_device_id') != d.get('ha_device_id'))):
+                entity = next((entry for entry in entities.entities.values() if entry.id == selected), None)
+                if not entity or not battery_sensor_index([entity], self.hass.states.get).get(d.get('ha_device_id')):
+                    raise ValueError('Ungültiger Batteriesensor für dieses Gerät.')
             if d.get('deleted_at'):
                 continue
             if (d.get('ha_device_id') and devices.async_get(d['ha_device_id']) is None
@@ -532,6 +617,13 @@ class Directory:
             if d.get('ha_device_id') and e.device_id != d['ha_device_id']:
                 raise ValueError('Der Sensor gehört nicht zum ausgewählten HA-Gerät.')
 
+    def card_occurrence(self, payload, now):
+        """Bind the dialog and its submission to the same due occurrence."""
+        rows = due_tasks(self, now, payload['rule_id'])
+        if len(rows) != 1 or rows[0]['occurrence_id'] != payload['occurrence_id']:
+            raise ValueError('Daten wurden geändert. Bitte Ansicht aktualisieren.')
+        return rows[0]
+
     async def execute(self, action, p):
         if action == 'photo_detail':
             ref = self.data.get('photo_details', {}).get(p.get('id'))
@@ -550,12 +642,27 @@ class Directory:
                         today=dt_util.now().date().isoformat(), timezone=self.hass.config.time_zone)
         if action == 'inventory_pdf':
             return await self.hass.async_add_executor_job(build_inventory_pdf, p, dt_util.now())
+        if action == 'completion_context':
+            now = dt_util.now()
+            row = self.card_occurrence(p, now)
+            key, device_id = row['task_id'], row['device_id']
+            settings = self.data.get('settings', {})
+            fields = ('currency', 'language', 'consumables', 'battery_inventory',
+                      'battery_inventory_hidden_types', 'battery_device_links')
+            return dict(revision=self.data['revision'], today=now.date().isoformat(),
+                        currency=getattr(self.hass.config, 'currency', None) or 'CHF',
+                        settings={k:settings[k] for k in fields if k in settings},
+                        devices={device_id:self.data['devices'][device_id]},
+                        rules={key:self.data['rules'][key]},
+                        views=[dict(row, rule_id=key)])
         if action == 'get':
             return project_directory(self.snapshot(), p)
         if action == 'registry':
             return self.registry()
         if action == 'diagnose':
-            return dict(inspect_directory(self.data, self.registry()), revision=self.data['revision'])
+            directory = deepcopy(self.data)
+            resolve_batteries(directory, self.hass)
+            return dict(inspect_directory(directory, self.registry()), revision=self.data['revision'])
         if action == 'initial_capture_preview':
             return capture_preview(self.data, self.registry(), p.get('types'))
         if action == 'export':
@@ -620,10 +727,10 @@ class Directory:
                     raise ValueError('Ungültige Auswahl für Heute erledigen.')
                 if p.get('date') != now.date().isoformat():
                     raise ValueError('Der Tag hat gewechselt. Bitte die Tagesauswahl aktualisieren.')
-                allowed = available_today_task_ids(new)
+                allowed = available_today_task_ids(new, getattr(self, 'hass', None))
                 if any(identity not in allowed for identity in rule_ids):
                     raise ValueError('Die Auswahl enthält eine nicht mehr verfügbare Aufgabe.')
-                sanitize_today_task_selection(new, now.date().isoformat())
+                sanitize_today_task_selection(new, now.date().isoformat(), getattr(self, 'hass', None))
                 new['today_tasks']['rule_ids'] = list(dict.fromkeys(rule_ids))
             elif action == 'preferences':
                 value = p.get('value', {})
@@ -879,6 +986,12 @@ class Directory:
                         material['notes'] = notes
                         value.pop('notes', None)
                 if collection == 'devices':
+                    if value.get('ha_device_id') != existing.get('ha_device_id'):
+                        value.pop('battery_entity_id', None)
+                        if 'battery_sensor_id' not in requested_value:
+                            value.pop('battery_sensor_id', None)
+                    if not value.get('battery_sensor_id'):
+                        value.pop('battery_sensor_id', None)
                     type_name = value.pop('new_type_name', None)
                     if type_name is not None:
                         fields = {k:value[k] for k in engine.TYPE_FIELDS if k in value}
@@ -973,6 +1086,8 @@ class Directory:
                 new[collection][identity] = value
                 result['id'] = identity
             elif action == 'complete':
+                if 'occurrence_id' in p:
+                    self.card_occurrence(p, now)
                 completed_rule = deepcopy(new['rules'][p['rule_id']])
                 new, identity = engine.complete(new,p['rule_id'],
                     event_date=p.get('event_date') or now.date().isoformat(), now=now,
@@ -1252,7 +1367,7 @@ class Directory:
             elif action == 'restore':
                 new = engine.validate_data(deepcopy(p['value']))
                 remove_disabled_battery_shopping(new)
-                sanitize_today_task_selection(new, now.date().isoformat())
+                sanitize_today_task_selection(new, now.date().isoformat(), getattr(self, 'hass', None))
                 new['revision'] = self.data['revision'] + 1
             elif action == 'bulk':
                 for selected in p['devices']:
@@ -1288,7 +1403,7 @@ class Directory:
                     elif identity in new['shopping']:
                         new['shopping'][identity]['done'] = True
             if action in ('undo_completion', 'delete_log', 'delete_rule', 'purge_trash', 'purge_trash_device', 'delete_device'):
-                sanitize_today_task_selection(new, now.date().isoformat())
+                sanitize_today_task_selection(new, now.date().isoformat(), getattr(self, 'hass', None))
             if action in ('initial_capture_commit', 'bulk'):
                 engine.ensure_device_types(new, match_import=True)
             if action in ('save_device', 'save_device_type'):
@@ -1311,7 +1426,10 @@ class Directory:
             self.validate_registry_links(new, allow_missing=action == 'restore')
             engine.stamp_device_changes(self.data, new, now, action)
             new['revision'] = max(new['revision'],self.data['revision'] + 1)
-            await self.commit(new)
+            if action == 'complete':
+                await self.commit(new, completed=[result['id']])
+            else:
+                await self.commit(new)
             if prepared or old_refs - refs:
                 self.media.previews.update(prepared)
                 try:
@@ -1347,9 +1465,11 @@ async def ws_request(hass, connection, msg):
 
 
 async def async_setup(hass, config):
+    register_actions(hass, DOMAIN)
     websocket_api.async_register_command(hass,ws_request)
     await hass.http.async_register_static_paths([StaticPathConfig(
-        '/ha_wartung/panel.js',str(Path(__file__).parent/'frontend'/'panel.js'),False)])
+        '/ha_wartung/panel.js',str(Path(__file__).parent/'frontend'/'panel.js'),False),
+        StaticPathConfig('/ha_wartung/tasks-card.js', str(Path(__file__).parent/'frontend'/'tasks-card.js'), False)])
     return True
 
 
@@ -1369,11 +1489,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry[Directory]) 
     await panel_custom.async_register_panel(hass,frontend_url_path='wartung',
         webcomponent_name='ha-wartung-panel',sidebar_title='Wartung',
         sidebar_icon='mdi:tools',module_url=f'/ha_wartung/panel.js?v={VERSION}&t={panel_revision}',require_admin=True)
+    directory.track_tasks(initial=True)
     entry.runtime_data = directory
+    await hass.config_entries.async_forward_entry_setups(entry, [Platform.TODO])
     entry.async_on_unload(async_track_time_interval(hass,directory.tick,timedelta(minutes=1)))
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry[Directory]) -> bool:
+    if not await hass.config_entries.async_unload_platforms(entry, [Platform.TODO]):
+        return False
     frontend.async_remove_panel(hass,'wartung')
     return True

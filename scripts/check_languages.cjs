@@ -612,6 +612,160 @@ const data = {
       await checkAlignment();
       await page.setViewportSize({width:1024,height:850});
       await checkAlignment();
+      await page.evaluate(async () => {
+        const panel = document.querySelector("ha-wartung-panel");
+        panel.close();
+        for (const id of ["coffee", "weather"]) {
+          panel.editType(id);
+          const root = panel.shadowRoot;
+          const zone = root.querySelector("[data-photo-drop]");
+          const file = zone.querySelector("input");
+          const canvas = document.createElement("canvas");
+          const blob = await new Promise(resolve => canvas.toBlob(resolve));
+          const transfer = new DataTransfer();
+          transfer.items.add(new File([blob], "test.png", {type: "image/png"}));
+          for (const type of ["dragover", "drop"])
+            zone.dispatchEvent(new DragEvent(type, {dataTransfer: transfer, bubbles: true, cancelable: true}));
+          await root.querySelector("[data-photo-preview] img").decode();
+          const result = await panel.readPhoto(new FormData(file.form));
+          if (result.photo_upload?.name !== "test" || zone.classList.contains("drag-over"))
+            throw Error("Dropped photo missing from form");
+          panel.close();
+          panel.editType(id);
+          if (root.querySelector("[name=photo_file]").files.length) throw Error("Cancelled photo retained");
+          panel.close();
+        }
+      });
+      await page.addScriptTag({path: root + "frontend/tasks-card.js"});
+      await page.evaluate(async (lang) => {
+        const component = customElements.get("ha-wartung-tasks");
+        const editor = component.getConfigElement();
+        const original = {type:"custom:ha-wartung-tasks",task_id:"r1",title:"Example",grid_options:{columns:12}};
+        const changes = [];
+        editor.addEventListener("config-changed",e=>changes.push(e.detail.config));
+        editor.setConfig(Object.freeze(original));
+        editor.hass = {language:lang,user:{id:"test",is_admin:true},callWS:async req=>{
+          if(req.payload.fields.join()!=="views") throw Error("Unexpected query");
+          return {views:[
+            {device_id:"a",device_name:"A",name:"One",rule_id:"r1",status:"due"},
+            {device_id:"b",device_name:"B",name:"Two",rule_id:"r2",status:"scheduled",due:"2027-03-23"},
+            {device_id:"b",device_name:"B",name:"Three",rule_id:"r3",status:"due"},
+          ]};
+        }};
+        document.body.append(editor);
+        await new Promise(resolve=>setTimeout(resolve,10));
+        const sel = name=>editor.shadowRoot.querySelector("[name="+name+"]");
+        const choose = (name,value)=>{sel(name).value=value;sel(name).dispatchEvent(new Event("change"));};
+        if(sel("device_id").value!=="a" || sel("task_id").value!=="r1" || changes.length) throw Error("Initial editor");
+        choose("device_id","b");
+        if(changes[0].task_id || sel("task_id").options.length!==3 || sel("task_id").value) throw Error("Device filter");
+        choose("task_id","r2");
+        if(changes[1].task_id!=="r2" || changes[1].device_id || changes[1].grid_options.columns!==12 ||
+           changes[1].title!=="Example" || sel("device_id").value!=="b") throw Error("Selected task");
+        editor.setConfig(changes[1]);
+        if(sel("task_id").value!=="r2") throw Error("Reopen");
+        choose("device_id","");
+        if(!sel("task_id").disabled || changes[2].task_id || changes[2].device_id) throw Error("Reset");
+        editor.setConfig({...original,task_id:"missing"});
+        if(changes.length!==3 || sel("task_id").value!=="missing") throw Error("Lost missing task");
+        editor.remove();
+        const card = document.createElement("ha-wartung-tasks");
+        let saved, changed, calls = 0, unsubscribed = false;
+        const text = () => card.shadowRoot.querySelector("ul").textContent;
+        const connection = {subscribeEvents: async (callback, event) => {
+          if (event !== "ha_wartung_changed") throw Error("Wrong dashboard event");
+          changed = callback;
+          return () => {unsubscribed = true;};
+        }};
+        const hass = {language: lang, user:{is_admin:true}, connection, callWS:async request => {
+          if (request.action === "completion_context") {
+            const key = request.payload.rule_id;
+            const rule = key === "a" ? {name:"Filter",kind:"interval",review_note:"Use <b>filter</b>",
+              consumable:{kind:"material",id:"filter",quantity:1}} : {name:"Check",kind:"measurement"};
+            return {today:"2026-12-31",currency:"CHF",revision:12,settings:{language:lang,
+              consumables:{filter:{name:"Filter",unit:"pcs",quantity:3}}},
+              devices:{k:{id:"k",name:"Kitchen"}},rules:{[key]:{id:key,device_id:"k",...rule}},
+              views:[{rule_id:key,name:rule.name,status:"due"}]};
+          }
+          if (request.action === "complete") {
+            if (saved) throw Error("Repeated submission");
+            saved = request.payload;
+            return {response:{log_id:"log"}};
+          }
+          if (request.service !== "list_due_tasks" || !request.return_response) throw Error("Invalid card query");
+          calls++; return {response:{tasks:!saved ? [
+            {task_id:"a",review_note:"Use <b>filter</b>",occurrence_id:"first",has_material:true,device_id:"k",area:"Zone",category:"Test",device_name:"Kitchen",name:"<b>Test</b>",due:"2026-01-12",status:"overdue"},
+            {task_id:"b",device_id:"o",device_name:"Office",name:"Check",due:null,status:"due"},
+          ] : []}};
+        }};
+        card.setConfig({});
+        card.hass = hass;
+        document.body.append(card);
+        await Promise.resolve();
+        if (!text().includes("<b>Test</b>Kitchen") || !text().includes("Office")) throw Error("Dashboard tasks");
+        const q = selector => card.shadowRoot.querySelector(selector);
+        card.setConfig({task_ids:["b"]});
+        if (text().includes("Kitchen")) throw Error("Task allowlist");
+        const modal = selector => card.editor?.shadowRoot.querySelector(selector);
+        const open = async () => {
+          const button = q(".task-primary");
+          if (button.textContent !== {de:"Erledigt",en:"Complete",fr:"Terminé"}[lang]) throw Error("Button");
+          button.click();
+          await new Promise(resolve=>setTimeout(resolve,15));
+          if (!modal("dialog[open] .completion-date-stepper")) throw Error("Missing shared dialog: "+q("[role=alert]").textContent);
+        };
+        await open();
+        if (modal("[name=consume_material]") || !modal("[name=measurement]")) throw Error("Measurement form");
+        modal("[data-action=cancel]").click();
+        await new Promise(resolve=>setTimeout(resolve,40));
+        card.setConfig({});
+        for (const key of ["area","category","device_id"]) {
+          const select = q("select[name="+key+"]");
+          select.selectedIndex = 1;
+          select.dispatchEvent(new Event("change"));
+          if (text().includes("Office")) throw Error(key);
+          q("section button").click();
+        }
+        if (q(".hint").textContent !== "Use <b>filter</b>" || q(".hint b")) throw Error("Hint escaping");
+        q(".hint summary").click();
+        await changed();
+        if (!q(".hint[open]") || card.shadowRoot.querySelectorAll(".hint").length !== 1) throw Error("Hint state");
+        await open();
+        if (!modal("[name=consume_material]")?.checked || !modal(".sub[translate=no]")) throw Error("Missing material or hint");
+        modal("[data-completion-step='-1']").click();
+        modal("textarea").value = "Done";
+        modal("[name=cost]").value = "12.30";
+        await changed();
+        if (modal("textarea").value !== "Done") throw Error("Draft lost");
+        modal("form").requestSubmit();
+        modal("form").requestSubmit();
+        await new Promise(resolve=>setTimeout(resolve,60));
+        if (saved?.rule_id !== "a" || saved.occurrence_id !== "first" || saved.note !== "Filter — Done" ||
+            saved.cost !== 12.3 || !saved.consume_material || saved.event_date !== "2026-12-30" ||
+            saved.revision !== 12 || saved.operation_id !== "board:first") throw Error("Completion "+JSON.stringify(saved));
+        const empty = {de:"Keine Wartungen fällig",en:"No maintenance due",fr:"Aucun entretien dû"};
+        if (text() !== empty[lang]) throw Error("Dashboard refresh or translation");
+        const example = document.createElement("ha-wartung-tasks");
+        example.setConfig({task_id:"x"});
+        example.hass = {...hass,connection:{subscribeEvents:async()=>()=>{}},callWS:async req=>{
+          if(req.service==="get_task" && req.service_data.task_id==="x")
+            return {response:{task:{name:"Later",device_name:"Office",due:"2028-02-01",is_due:false}}};
+          if(req.service==="get_items" && req.target.entity_id==="todo.demo")
+            return {response:{"todo.demo":{items:[{uid:"a",summary:"AA"},{uid:"b",summary:"Other"}]}}};
+          throw Error("Wrong example query");
+        }};
+        document.body.append(example);
+        await Promise.resolve();
+        if(!example.shadowRoot.querySelector("ul").textContent.includes("Later") || example.shadowRoot.querySelector(".task-primary"))
+          throw Error("Scheduled example");
+        example.setConfig({entity:"todo.demo",shopping_id:"a"});
+        await Promise.resolve();
+        if(example.shadowRoot.querySelector("ul").textContent!=="AA") throw Error("Shopping ID");
+        example.remove();
+        card.hass = {...hass,user:{is_admin:false}};
+        if (calls !== 5 || !unsubscribed) throw Error("Dashboard permissions");
+        card.remove();
+      }, lang);
       await page.close();
     }
     assert.deepEqual(

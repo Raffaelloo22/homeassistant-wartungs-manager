@@ -104,6 +104,7 @@ Das Log bündelt die Wartungs- und Serviceereignisse mit Gerätelinks, Textsuche
 - In der Geräteakte stehen die individuellen Angaben oben und die gemeinsamen Modellangaben darunter. Ein Strich ( `-` ) kennzeichnet leere Felder in beiden Abschnitten.
 - Unter **Neues Gerät** wählst du ein vorhandenes **Gerätemodell** oder legst ein neues an. Unter **Mein Gerät** erfasst du die Angaben zum einzelnen Gerät. Name, Bereich, Seriennummer, Home-Assistant-Verknüpfung, individuelle Batteriewarnung, Notizen, Aufgaben und Historie gehören zur einzelnen Geräteakte. Käufe erfasst du in der Geräteakte über **Aufgabe nachtragen → Kauf**. Vorhandene Kaufdaten werden beim Laden in die Historie übernommen, falls noch kein Kauf eingetragen ist. Änderungen an Kategorie und Batterie gelten für alle Geräte dieses Modells.
 - Unter **Gerätemodelle → Bearbeiten → Entfernen** löschst du nach Bestätigung das Gerätemodell. Die Geräte verlieren das Modellbild, behalten aber alle weiteren Angaben, Aufgaben und Historieneinträge. Das Foto wird aus der Bibliothek gelöscht, wenn es kein anderes Gerät und kein anderes Gerätemodell mehr verwendet.
+- Ziehe beim Bearbeiten eines Gerätemodells ein JPG-, PNG- oder WebP-Bild ins Fotofeld oder wähle eine Datei aus. Prüfe die Vorschau und speichere das Bild für alle verknüpften Geräte.
 - Unter **Gerätemodelle** öffnet ein Klick auf das Bild die Grossansicht mit der Anzahl verknüpfter Modelle und Geräte. **Bild überall entfernen** entfernt das Motiv nach Bestätigung auch aus anderen Modellen und dem Papierkorb. Für ein einzelnes Gerätemodell wählst du **Bearbeiten → Bild entfernen**. Unter **Bilder ohne Zuordnung** findest du ungenutzte Motive. **Bilder importieren** übernimmt ein Bildpaket im Format `ha_wartung.photos.1` mit passenden Geräte-IDs. Vorhandene Fotos der enthaltenen Geräte werden ersetzt. Die übrigen Fotos bleiben erhalten. Die vollständige Datensicherung enthält auch die Bibliothek.
 - Bestehende Geräte werden anhand des gemeinsamen Bildes oder, ohne Bild, anhand von Hersteller und Typ gruppiert. Unterschiedliche Kategorien, Batterien oder Stückzahlen bleiben als getrennte Varianten erhalten. Beim Import aus Home Assistant hat ein eindeutiger Treffer für Hersteller und Gerätemodell Vorrang vor der vorgeschlagenen Kategorie.
 - HA-Geräte gesammelt übernehmen: nach Gerätegruppe und Text suchen, pro Gruppe bereits erfasste Geräte, neue Kandidaten und Konflikte sehen und die Auswahl vor der Übernahme prüfen. Die Sammelerfassung ist wiederholbar und berücksichtigt auch Lager, Archiv und Papierkorb beim Duplikatschutz.
@@ -215,7 +216,17 @@ Pro Home-Assistant-Instanz gibt es ein Wartungsverzeichnis. Es startet leer; der
 
 **Jetzt** enthält fällige oder zu klärende Aufgaben. **Bald** umfasst morgen bis einschliesslich in 14 Tagen. **Alle** zeigt alle offenen Aufgaben. Erledigte einmalige Aufgaben stehen in der Historie. Wiederkehrende Aufgaben stehen bis zur nächsten Fälligkeit unter **Erledigte Aufgaben** in der Geräteakte.
 
+## Eigene Dashboards und Automationen (optional)
+
+Der Wartungs-Manager bietet bereits alle nötigen Funktionen, ohne dass zusätzliche Karten oder Dashboards eingerichtet werden müssen. Wer Wartungsaufgaben in ein eigenes Dashboard, beispielsweise ein Familienboard, integrieren möchte, kann diese nun automatisch übernehmen und Erledigungen direkt zurückmelden.
+
+Als Administrator wählst du im visuellen Karteneditor zuerst das Gerät und dann die Aufgabe aus. Du kannst auch alle fälligen Wartungen oder eine schreibgeschützte Nachkaufliste anzeigen.
+
+[Dashboard-Karten, Aktionen und YAML-Beispiele](docs/dashboard.md)
+
 ## Batteriewarnung und Messwertaufgaben
+
+Der Wartungs-Manager erkennt Batteriesensoren mit Prozentwert am verknüpften Home-Assistant-Gerät automatisch, auch bei bereits erfassten Geräten. Unter **Gerät bearbeiten → Batteriesensor** kannst du einen bestimmten Sensor auswählen oder mit **Kein Batteriesensor** die Zuordnung ausschalten.
 
 Die Batteriewarnung verwendet standardmässig `input_number.batterien_schwellwert`. Die App legt diesen Helfer nicht automatisch an. Fehlt er, erscheint in den Batterieeinstellungen eine Schaltfläche zum ausdrücklichen Anlegen mit einem Startwert von 20%. Vorhandene Werte bleiben erhalten. In den allgemeinen Einstellungen kann stattdessen ein vorhandener `input_number`-Helfer gewählt werden. Der Schieberegler unter **Einstellungen → Batteriewarnung** schreibt direkt in den ausgewählten Helfer. Die Währung für Kosten lässt sich ebenfalls in den allgemeinen Einstellungen festlegen.
 

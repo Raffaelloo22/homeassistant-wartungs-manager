@@ -20,12 +20,13 @@ class QualityScale(DirectoryTestCase):
         issues = Mock()
         panel = AsyncMock()
         scope = dict(Directory=Mock(return_value=directory), ConfigEntryNotReady=RuntimeError,
-                     ir=issues, DOMAIN="ha_wartung", Path=type(path), __file__=str(path),
+                     Platform=SimpleNamespace(TODO="todo"), ir=issues, DOMAIN="ha_wartung", Path=type(path), __file__=str(path),
                      panel_custom=panel, VERSION="test", async_track_time_interval=Mock(),
                      timedelta=timedelta)
         exec(compile(ast.Module(body=[setup], type_ignores=[]), str(path), "exec",
                      flags=__future__.annotations.compiler_flag), scope)
         hass = Mock(async_add_executor_job=AsyncMock(side_effect=lambda fn: fn()))
+        hass.config_entries.async_forward_entry_setups = AsyncMock()
         entry = Mock()
         with self.assertRaisesRegex(RuntimeError, "storage"):
             await scope["async_setup_entry"](hass, entry)
@@ -35,6 +36,7 @@ class QualityScale(DirectoryTestCase):
         issues.async_delete_issue.assert_not_called()
         panel.async_register_panel.assert_not_awaited()
         self.assertTrue(await scope["async_setup_entry"](hass, entry))
+        hass.config_entries.async_forward_entry_setups.assert_awaited_once_with(entry, ["todo"])
         issues.async_delete_issue.assert_called_once_with(hass, "ha_wartung", "invalid_storage")
         self.assertIs(entry.runtime_data, directory)
 

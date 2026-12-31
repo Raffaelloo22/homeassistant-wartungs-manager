@@ -11,7 +11,7 @@ from backend_test_support import ROOT
 
 def load_integration():
     modules = {name: MagicMock() for name in (
-        'probatio', 'homeassistant.components', 'homeassistant.components.http',
+        'probatio', 'homeassistant.const', 'homeassistant.components', 'homeassistant.components.http',
         'homeassistant.config_entries', 'homeassistant.core', 'homeassistant.helpers',
         'homeassistant.exceptions', 'homeassistant.helpers.event',
         'homeassistant.helpers.storage', 'homeassistant.util')}
@@ -118,6 +118,7 @@ class DailyPlan(unittest.IsolatedAsyncioTestCase):
         request['payload']['fields'] = ['bad']
         await self.wm.ws_request(self.hass, connection, request)
         self.assertEqual(connection.send_error.call_args.args[1], 'invalid_request')
+        self.hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
         self.assertTrue(await self.wm.async_unload_entry(self.hass, loaded.return_value[0]))
         self.wm.frontend.async_remove_panel.assert_called_once_with(self.hass, 'wartung')
 

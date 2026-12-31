@@ -11,18 +11,89 @@
       "already_configured": "Wartungs-Manager is already configured."
     }
   },
+  "entity": {
+    "todo": {
+      "restock": {
+        "name": "Maintenance Manager shopping list"
+      }
+    }
+  },
   "exceptions": {
     "missing_backup": {
       "message": "Maintenance data is invalid and no fallback copy exists."
     },
     "invalid_backup": {
       "message": "Both maintenance data and the fallback copy are invalid. No files were overwritten."
+    },
+    "not_loaded": {
+      "message": "Maintenance Manager is not loaded."
+    },
+    "stale_task": {
+      "message": "Task no longer due or changed. Refresh the list."
+    },
+    "invalid_date": {
+      "message": "Use a valid date from the last completion through today."
+    },
+    "missing_material": {
+      "message": "No supplies linked to this task."
+    },
+    "completion_failed": {
+      "message": "Could not complete the task. Check the stock and refresh the list."
+    },
+    "task_not_found": {
+      "message": "Task not found."
     }
   },
   "issues": {
     "invalid_storage": {
       "title": "Restore maintenance data",
       "description": "Back up the current configuration. Restore a known good Home Assistant backup containing the maintenance directory, then restart Home Assistant. Removing the integration does not repair its data."
+    }
+  },
+  "services": {
+    "list_due_tasks": {
+      "name": "List due tasks",
+      "description": "Return due and overdue maintenance tasks with their task and occurrence IDs."
+    },
+    "complete_task": {
+      "name": "Complete task",
+      "description": "Record a due task in the maintenance history and calculate the next due date.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Stable task_id from list_due_tasks."
+        },
+        "occurrence_id": {
+          "name": "Occurrence ID",
+          "description": "Copy occurrence_id from the same task. Reuse it for retries."
+        },
+        "event_date": {
+          "name": "Completion date",
+          "description": "Defaults to today in Home Assistant."
+        },
+        "cost": {
+          "name": "Cost",
+          "description": "Amount in the configured currency."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Text to add to the maintenance history."
+        },
+        "consume_material": {
+          "name": "Deduct supplies",
+          "description": "Deduct the linked quantity once. Off by default."
+        }
+      }
+    },
+    "get_task": {
+      "name": "Get task",
+      "description": "Return the current status and due date of a saved task.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Stable task_id from list_due_tasks."
+        }
+      }
     }
   }
 }
