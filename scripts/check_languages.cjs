@@ -638,6 +638,13 @@ const data = {
       });
       await page.addScriptTag({path: root + "frontend/tasks-card.js"});
       await page.evaluate(async (lang) => {
+        const waitForCard = async (ready, description) => {
+          const deadline = performance.now() + 5000;
+          while (!ready()) {
+            if (performance.now() > deadline) throw Error("Card timed out: " + description);
+            await new Promise(resolve => setTimeout(resolve, 20));
+          }
+        };
         const component = customElements.get("ha-wartung-tasks");
         const editor = component.getConfigElement();
         const original = {type:"custom:ha-wartung-tasks",task_id:"r1",title:"Example",grid_options:{columns:12}};
@@ -653,7 +660,7 @@ const data = {
           ]};
         }};
         document.body.append(editor);
-        await new Promise(resolve=>setTimeout(resolve,10));
+        await waitForCard(() => editor.shadowRoot.querySelector("[name=device_id]")?.value === "a", "editor selection");
         const sel = name=>editor.shadowRoot.querySelector("[name="+name+"]");
         const choose = (name,value)=>{sel(name).value=value;sel(name).dispatchEvent(new Event("change"));};
         if(sel("device_id").value!=="a" || sel("task_id").value!=="r1" || changes.length) throw Error("Initial editor");
@@ -711,13 +718,13 @@ const data = {
           const button = q(".task-primary");
           if (button.textContent !== {de:"Erledigt",en:"Complete",fr:"Terminé"}[lang]) throw Error("Button");
           button.click();
-          await new Promise(resolve=>setTimeout(resolve,15));
+          await waitForCard(() => modal("dialog[open] .completion-date-stepper"), "open dialog");
           if (!modal("dialog[open] .completion-date-stepper")) throw Error("Missing shared dialog: "+q("[role=alert]").textContent);
         };
         await open();
         if (modal("[name=consume_material]") || !modal("[name=measurement]")) throw Error("Measurement form");
         modal("[data-action=cancel]").click();
-        await new Promise(resolve=>setTimeout(resolve,40));
+        await waitForCard(() => !card.editor, "cancel dialog");
         card.setConfig({});
         for (const key of ["area","category","device_id"]) {
           const select = q("select[name="+key+"]");
@@ -739,7 +746,7 @@ const data = {
         if (modal("textarea").value !== "Done") throw Error("Draft lost");
         modal("form").requestSubmit();
         modal("form").requestSubmit();
-        await new Promise(resolve=>setTimeout(resolve,60));
+        await waitForCard(() => !card.editor && saved && !card.tasks.length, "save and refresh");
         if (saved?.rule_id !== "a" || saved.occurrence_id !== "first" || saved.note !== "Filter — Done" ||
             saved.cost !== 12.3 || !saved.consume_material || saved.event_date !== "2026-12-30" ||
             saved.revision !== 12 || saved.operation_id !== "board:first") throw Error("Completion "+JSON.stringify(saved));

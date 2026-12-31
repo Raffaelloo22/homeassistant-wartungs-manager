@@ -4,7 +4,7 @@
 
 Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
 
-**Neu in Version 1.4** · Mit der konfigurierbaren **Inventaransicht** siehst du auf einen Blick, welche Geräte du besitzt, wie viel du für sie bezahlt hast und welche weiteren Kosten seit dem Kauf angefallen sind. Die neue Ansicht **Analyse** zeigt dir, wie sich deine Kosten und die Zahl der erledigten Aufgaben über Monate und Jahre entwickeln.
+**Neu in Version 1.5** · Zeige Wartungen und offene Nachkäufe auf deinem Dashboard an. Erledige Aufgaben direkt auf der Karte oder verbinde dein Familienboard mit dem Wartungs-Manager. [Zur Anleitung](docs/dashboard.md)
 
 Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:
 

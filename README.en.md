@@ -4,7 +4,7 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
-**New in version 1.4** · The customisable **device inventory** shows you at a glance which devices you own, how much you paid for them and what you’ve spent on them since. The new **Analytics** view shows how your costs and the number of tasks you’ve completed change over months and years.
+**New in version 1.5** · Show maintenance tasks and shopping items on your dashboard. Complete tasks directly on the card or connect your family task board to Maintenance Manager. [Read the guide](docs/dashboard.en.md)
 
 As your smart home grows, practical questions keep coming up:
 

@@ -371,13 +371,15 @@ async def bootstrap(session):
     if tuple(map(int, version.split('.'))) >= (1, 5, 0):
         query = {"type": "call_service", "domain": DOMAIN, "service": "list_due_tasks",
                  "service_data": {}, "return_response": True}
-        await viewer.ws(query, expect_error="unauthorized")
+        denied = await viewer.ws(query, expect_error="home_assistant_error")
+        check(denied["error"].get("message") == "Unauthorized", "Expected service access denial")
         tasks = (await api.ws(query))["response"]["tasks"]
         task, = [row for row in tasks if row["task_id"] == "fixture-rule"]
         fields = {"task_id": task["task_id"], "occurrence_id": task["occurrence_id"],
                   "event_date": "2020-01-01", "note": "Replace filter", "consume_material": True}
         request = {**query, "service": "complete_task", "service_data": fields}
-        await viewer.ws(request, expect_error="unauthorized")
+        denied = await viewer.ws(request, expect_error="home_assistant_error")
+        check(denied["error"].get("message") == "Unauthorized", "Expected service access denial")
         done = (await api.ws(request))["response"]
         retry = (await api.ws(request))["response"]
         check(done["log_id"] == retry["log_id"] and not done["already_saved"] and retry["already_saved"],
