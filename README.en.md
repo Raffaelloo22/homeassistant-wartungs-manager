@@ -4,7 +4,7 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
-**New in version 1.4** · The customisable **device inventory** shows you at a glance which devices you own, how much you paid for them and what you’ve spent on them since. The new **Analytics** view shows how your costs and the number of tasks you’ve completed change over months and years.
+**New in version 1.5** · Show maintenance tasks and shopping items on your dashboard. Complete tasks directly on the card or connect your family task board to Maintenance Manager. [Read the guide](docs/dashboard.en.md)
 
 As your smart home grows, practical questions keep coming up:
 
@@ -92,6 +92,7 @@ All screenshots show a fictional household. A new installation starts without de
 
 ## What it does
 
+- When editing a device model, drop a JPG, PNG or WebP image into the photo field or choose a file. Check the preview and save the image for all linked devices.
 - **Device models** share a photo, manufacturer, type, category and battery details across linked devices. Each device has its own area, tasks and history. Select an existing model or create one when adding a device.
 - The device record shows individual details above the shared model details. A dash (`-`) marks empty fields in both sections.
 - Keep manual device records or link them to Home Assistant devices. Import selected Home Assistant device groups with a preview and duplicate checks.
@@ -171,7 +172,17 @@ Only one Wartungs-Manager directory is configured per Home Assistant instance. I
 
 The task view puts **Do today** at the top. Click a card under **To do** to select it for today; click it again in the top section to remove it. The selection is shared by all users and resets at midnight. The progress bar counts completed tasks from the shared daily selection, independently of search filters. Undoing a completion on the same day puts the task back in the selection. Below it are **To do**, **Due soon**, **Planned**, **When prompted by device** and purchase reminders. The **Now** filter means due or requiring attention; **Soon** covers tomorrow through the next 14 days, inclusive; **Alle** shows all open tasks. A completed one-off task stays in history; a completed recurring task is grouped with its next date in the device record until it becomes due again.
 
+## Optional dashboards and automations
+
+Maintenance Manager includes everything you need without setting up any cards or dashboards. If you use your own dashboard, such as a family task board, you can now import maintenance tasks automatically and report completions directly.
+
+As an administrator, use the visual card editor to select a device and then a task. You can also show all due tasks or a read-only shopping list.
+
+[Dashboard cards, actions and YAML examples](docs/dashboard.en.md)
+
 ## Battery warnings and sensor tasks
+
+Maintenance Manager automatically detects percentage battery sensors on linked Home Assistant devices, including existing devices. Under **Edit device → Battery sensor**, choose a specific sensor or select **No battery sensor** to disable the link.
 
 Battery warnings use `input_number.batterien_schwellwert` by default. The dashboard never creates this helper automatically. If it is missing, a button in the battery settings lets you explicitly create it with an initial value of 20%. Existing helpers and their values are preserved. In the battery warning settings, you can select an existing `input_number` helper instead. The slider writes to the selected helper. Currency and language are configured together in **Regional settings**.
 

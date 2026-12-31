@@ -4,7 +4,11 @@ from backend_test_support import DirectoryTestCase, deepcopy, ns
 
 class DiagnosticsAction(DirectoryTestCase):
     async def test_read_only_action_uses_current_registry_and_keeps_data(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        self.enterContext(patch.dict(ns, er=SimpleNamespace(async_get=lambda _: SimpleNamespace(entities={}))))
         obj = self.obj()
+        obj.hass = SimpleNamespace(states={})
         obj.data['devices']['d']['ha_device_id'] = 'missing'
         obj.registry = lambda: {'devices': [], 'sensors': []}
         before = deepcopy(obj.data)

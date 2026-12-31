@@ -210,7 +210,7 @@ DEVICE_CHANGE_ACTIONS = frozenset({
 })
 DEVICE_MASTER_FIELDS = (
     'name', 'manufacturer', 'model', 'category', 'serial',
-    'device_type_id', 'hide_from_inventory', 'notes', 'device_info_url', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'predecessor_id', 'successor_id', 'controller_device_id',
+    'device_type_id', 'hide_from_inventory', 'notes', 'device_info_url', 'photo_id', 'photo_thumbnail', 'ha_device_id', 'manual_area_id', 'battery_entity_id', 'battery_sensor_id', 'predecessor_id', 'successor_id', 'controller_device_id',
 )
 
 
@@ -1090,6 +1090,10 @@ def validate_data(data):
             raise ValueError('Foto konnte nicht geladen werden.')
         if 'info_url' in device:
             normalize_shop_url(device['info_url'])
+        if 'battery_sensor_id' in device:
+            sensor = device['battery_sensor_id']
+            if not isinstance(sensor, str) or not sensor.strip() or len(sensor) > 255:
+                raise ValueError('Ungültiger Batteriesensor für dieses Gerät.')
         if 'device_info_url' in device:
             try:
                 url = normalize_shop_url(device['device_info_url'])

@@ -19,7 +19,7 @@ class Transactions(unittest.IsolatedAsyncioTestCase):
   def revision(p):
    if p['revision']!=obj.data['revision']:raise ValueError('stale')
   obj.check_revision=revision;obj.validate_registry_links=lambda data, **kwargs:None
-  async def commit(new):engine.validate_data(new);obj.data=new
+  async def commit(new, *, completed=()):engine.validate_data(new);obj.data=new
   obj.commit=commit
   return obj
  async def call(self,obj,action,**p):return await ns['execute'](obj,action,{'revision':obj.data['revision'],**p})

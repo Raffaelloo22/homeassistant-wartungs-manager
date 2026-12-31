@@ -1,5 +1,17 @@
 # Änderungsverlauf
 
+## 1.5.0
+
+- Gerät und Wartungsaufgabe lassen sich im visuellen Karteneditor ohne Eingabe der Aufgaben-ID auswählen.
+
+- Offene Nachkäufe als schreibgeschützte To-do-Liste in Home Assistant.
+- Aufklappbare Aufgabenhinweise und derselbe Erledigungsdialog auf Karte und im Wartungs-Manager.
+- Fällige Wartungen per Home-Assistant-Aktion abrufen und einmal pro Fälligkeit mit optionalem Materialabzug erledigen (#29).
+- Einzelabruf per `ha_wartung.get_task` und Ereignisse für Fälligkeit, Erledigung, Änderung und Löschung.
+- Die Dashboard-Karte filtert nach Gerät, Bereich oder Kategorie und bietet pro Wartung einen Erledigungsdialog.
+- Gerätefotos lassen sich im Modellformular per Drag-and-drop mit Vorschau hinzufügen oder ersetzen.
+- Batteriesensoren mit Prozentwert werden auch bei vorhandenen Geräten und diagnostischen Entitäten erkannt. Die Auswahl lässt sich pro Gerät festlegen oder ausschalten (#28).
+
 ## 1.4.0
 
 - Die Analyse zeigt verschiebbare Kennzahlen und Diagramme für erledigte Aufgaben und Kosten. Einzelne Jahre zeigen Monatsbalken, «Alle» zeigt den Jahresverlauf als Linien. Beträge werden nur für die Anzeige gerundet.

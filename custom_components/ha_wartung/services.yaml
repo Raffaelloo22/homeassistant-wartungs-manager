@@ -1,0 +1,35 @@
+list_due_tasks:
+  fields: {}
+get_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+complete_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    occurrence_id:
+      required: true
+      selector:
+        text:
+    event_date:
+      selector:
+        date:
+    note:
+      selector:
+        text:
+          multiline: true
+    cost:
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    consume_material:
+      default: false
+      selector:
+        boolean:

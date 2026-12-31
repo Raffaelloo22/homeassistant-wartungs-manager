@@ -11,18 +11,89 @@
       "already_configured": "Le gestionnaire de maintenance est déjà configuré."
     }
   },
+  "entity": {
+    "todo": {
+      "restock": {
+        "name": "Gestionnaire de maintenance – Achats"
+      }
+    }
+  },
   "exceptions": {
     "missing_backup": {
       "message": "Les données de maintenance sont invalides et aucune copie de secours n’existe."
     },
     "invalid_backup": {
       "message": "Les données et la copie de secours sont invalides. Aucun fichier n’a été écrasé."
+    },
+    "not_loaded": {
+      "message": "Le gestionnaire de maintenance n’est pas chargé."
+    },
+    "stale_task": {
+      "message": "La tâche a changé ou n’est plus due. Actualisez la liste."
+    },
+    "invalid_date": {
+      "message": "Choisissez une date valide entre la dernière réalisation et aujourd’hui."
+    },
+    "missing_material": {
+      "message": "Aucun consommable associé à cette tâche."
+    },
+    "completion_failed": {
+      "message": "Échec de l’opération. Vérifiez le stock et actualisez la liste."
+    },
+    "task_not_found": {
+      "message": "Tâche introuvable."
     }
   },
   "issues": {
     "invalid_storage": {
       "title": "Restaurer les données de maintenance",
       "description": "Sauvegardez la configuration actuelle. Restaurez une sauvegarde valide de Home Assistant contenant le répertoire de maintenance, puis redémarrez Home Assistant. Supprimer l’intégration ne répare pas les données."
+    }
+  },
+  "services": {
+    "list_due_tasks": {
+      "name": "Lister les tâches dues",
+      "description": "Renvoie les tâches dues ou en retard avec leurs identifiants de tâche et d’échéance."
+    },
+    "complete_task": {
+      "name": "Terminer une tâche",
+      "description": "Enregistre la tâche due dans l’historique et calcule la prochaine échéance.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de tâche",
+          "description": "Valeur task_id stable fournie par list_due_tasks."
+        },
+        "occurrence_id": {
+          "name": "Identifiant d’échéance",
+          "description": "Reprenez occurrence_id de la même tâche. Réutilisez cette valeur en cas de nouvel essai."
+        },
+        "event_date": {
+          "name": "Date de réalisation",
+          "description": "Par défaut, la date du jour dans Home Assistant."
+        },
+        "cost": {
+          "name": "Coût",
+          "description": "Montant dans la devise configurée."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Texte à ajouter à l’historique."
+        },
+        "consume_material": {
+          "name": "Déduire les consommables",
+          "description": "Déduit une fois la quantité associée. Désactivé par défaut."
+        }
+      }
+    },
+    "get_task": {
+      "name": "Consulter une tâche",
+      "description": "Renvoie l’état et la date de la tâche demandée.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de tâche",
+          "description": "Valeur task_id stable fournie par list_due_tasks."
+        }
+      }
     }
   }
 }

@@ -26,6 +26,7 @@ class NotificationSchedule(DirectoryTestCase):
         obj = self.obj()
         obj.data['settings'].update(settings)
         obj.tick_lock = asyncio.Lock()
+        obj.track_tasks = lambda: None
         sent = []
         async def process_measurement_targets(_now):
             return None

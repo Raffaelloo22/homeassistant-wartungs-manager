@@ -181,7 +181,10 @@ class DeviceChanges(DeviceChangeFixture, TaskMaterialFixture, DirectoryTestCase)
             'created': {'id': 'created', 'name': 'Nur Erfassung bekannt', 'deleted_at': NOW.isoformat(), 'created_at': CREATED},
         })
         before = deepcopy(obj.data)
-        result = namespace['snapshot'](obj)
+        from unittest.mock import patch
+        obj.hass.states = {}
+        with patch.dict(ns, er=SimpleNamespace(async_get=lambda _: SimpleNamespace(entities={}))):
+            result = namespace['snapshot'](obj)
         rows = {row['id']: row for row in result['trash']}
         self.assertEqual(set(rows['legacy']), {'id', 'name', 'deleted_at'})
         self.assertEqual(rows['tracked']['created_at'], CREATED)

@@ -72,3 +72,23 @@ for(const raw of ['unknown','unavailable','',undefined,'-1','101']){cards._hass.
 delete cards._hass.states['sensor.battery'];publish();assert.equal(status.innerHTML,'| Batterie: unbekannt','a missing linked sensor has no red placeholder');
 delete cards.data.devices.d.battery_entity_id;publish();assert.equal(status.innerHTML,'| Batterie: kein Sensor','a device without a sensor stays neutral');
 console.log('PASS: Gerätekacheln zeigen nur den gemessenen Batteriewert, rot strikt unter der Helferschwelle, neutral bei unbekanntem Sensor und live aktualisiert.');
+
+// #28 automatic detection, explicit opt-out and relinking
+{
+  const panel=setup(),preview={},wrapper={},picker={dataset:{originalDevice:'ha',originalSensor:'',resolved:'sensor.battery'},closest:()=>wrapper};
+  panel.data.battery_sensors={ha:[{id:'stable',entity_id:'sensor.battery'}]};
+  const dialog={querySelector:key=>key==='[name=battery_sensor_id]'?picker:preview};
+  panel.syncBatteryPicker(dialog,'ha');
+  assert.equal(preview.textContent,'sensor.battery · 19.9 %');
+  picker.value='none';picker.onchange();
+  assert.equal(picker.dataset.entity,'');
+  panel.syncBatteryPicker(dialog,'ha');
+  assert.equal(picker.value,'none');
+  picker.value='stable';picker.onchange();
+  assert.equal(picker.dataset.entity,'sensor.battery');
+  panel.syncBatteryPicker(dialog,'other');
+  assert.equal(picker.value,'');
+  assert.equal(picker.dataset.entity,'');
+  panel.syncBatteryPicker(dialog,'');
+  assert.equal(wrapper.hidden,true);
+}
