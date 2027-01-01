@@ -4,8 +4,6 @@
 
 Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
 
-**Neu in Version 1.6** · Finde direkt auf deinem Dashboard die Seriennummer, den Kaufpreis oder den letzten Filterwechsel eines Geräts. [Gerätekarte einrichten](docs/dashboard.md#geraetekarte)
-
 Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:
 
 - Welche Knopfzelle braucht der Fenstersensor in der Küche?
@@ -39,6 +37,10 @@ Die tatsächliche Erledigung, verbrauchte Mengen und Einkäufe werden von dir be
 Alle Screenshots zeigen einen fiktiven Haushalt. Eine neue Installation startet ohne Geräte oder Aufgaben. Die Einführung zeigt dir, wie du Geräte importierst, Gerätemodelle zuordnest und die erste Wartungsaufgabe erfasst.
 
 ![Galerie der Gerätemodelle mit Anzahl der verknüpften Geräte](docs/images/device-models-gallery.jpg)
+
+**Neu in Version 1.6** · Finde direkt auf deinem Dashboard die Seriennummer, den Kaufpreis oder den letzten Filterwechsel eines Geräts. [Gerätekarte einrichten](docs/dashboard.md#geraetekarte)
+
+<img src="docs/images/dashboard/geraeteakte.png" alt="Gerätekarte einer Kaffeemaschine mit Kaufdaten und Verbrauchsmaterial auf dem Home-Assistant-Dashboard" width="480">
 
 <details>
 <summary>Aufgaben mit Fälligkeiten, Batteriebedarf und Nachkäufen</summary>

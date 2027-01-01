@@ -4,8 +4,6 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
-**New in version 1.6** · Look up a device, its purchase details and maintenance log directly on your dashboard. [Set up the device card](docs/dashboard.en.md#device-card)
-
 As your smart home grows, practical questions keep coming up:
 
 - Which coin cell does the kitchen window sensor need?
@@ -40,6 +38,10 @@ Completions, consumption and purchases need your confirmation. Purchase reminder
 All screenshots show a fictional household. A new installation starts without devices or tasks. The guided tour shows you how to import devices, assign device models and create your first maintenance task.
 
 ![Device model gallery with linked device counts](docs/images/device-models-gallery.jpg)
+
+**New in version 1.6** · Look up a device, its purchase details and maintenance log directly on your dashboard. [Set up the device card](docs/dashboard.en.md#device-card)
+
+<img src="docs/images/dashboard/geraeteakte.png" alt="Coffee machine dashboard card with purchase details and supplies (German sample data)" width="480">
 
 <details>
 <summary>Tasks with due dates, battery requirements and purchase reminders</summary>
