@@ -38,7 +38,7 @@ DEFAULT_DEVICE_CATEGORIES = engine.DEFAULT_DEVICE_CATEGORIES
 
 DOMAIN = 'ha_wartung'
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 _LOGGER = logging.getLogger(__name__)
 STATUS = {'no_due':'Ohne Fälligkeit','planning':'Einplanen','overdue':'Überfällig','due':'Fällig',
           'soon':'Nächste sieben Tage','scheduled':'Geplant',
@@ -416,7 +416,7 @@ class Directory:
         today_tasks = self.data.get('today_tasks', {})
         result.update(views=views, today=today,
                       today_tasks=today_tasks if today_tasks.get('date') == today else {'date':today, 'rule_ids':[]},
-                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='31.12.26')
+                      timezone=self.hass.config.time_zone, currency=getattr(self.hass.config, 'currency', None) or 'CHF', version=VERSION, version_date='01.01.27')
         return result
 
     def track_tasks(self, completed=(), *, initial=False):
@@ -1469,6 +1469,7 @@ async def async_setup(hass, config):
     websocket_api.async_register_command(hass,ws_request)
     await hass.http.async_register_static_paths([StaticPathConfig(
         '/ha_wartung/panel.js',str(Path(__file__).parent/'frontend'/'panel.js'),False),
+        StaticPathConfig('/ha_wartung/device-card.js', str(Path(__file__).parent/'frontend'/'device-card.js'), False),
         StaticPathConfig('/ha_wartung/tasks-card.js', str(Path(__file__).parent/'frontend'/'tasks-card.js'), False)])
     return True
 

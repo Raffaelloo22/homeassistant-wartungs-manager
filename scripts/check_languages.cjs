@@ -113,6 +113,7 @@ const data = {
     executablePath: process.env.CHROMIUM_PATH,
   });
   try {
+    await require("./check_device_card.cjs")(browser);
     settings.consumables = {
       filter: {
         id: "filter",

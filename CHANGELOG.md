@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 1.6.0
+
+- Neue schreibgeschützte Dashboard-Karte für die Geräteakte mit Suche, Foto, Kaufdaten, Verbrauchsmaterial und aufklappbarem Wartungslog. Der Link im Kopf führt zur Geräteübersicht.
+- Dashboard-Anleitung mit Beispielen und Screenshots für Geräte, Wartungen und Nachkäufe.
+- Automatische Tests der Gerätekarte auf Deutsch, Englisch und Französisch.
+
 ## 1.5.0
 
 - Gerät und Wartungsaufgabe lassen sich im visuellen Karteneditor ohne Eingabe der Aufgaben-ID auswählen.
