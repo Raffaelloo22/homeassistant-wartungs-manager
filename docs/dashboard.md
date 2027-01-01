@@ -1,6 +1,6 @@
-# Geräte, Wartungen und Nachkäufe im Dashboard
+# Geräte, Wartungen und Nachkäufe im eigenen Dashboard
 
-Mit dem Wartungs-Manager kannst du die fälligen Wartungen für den ganzen Haushalt anzeigen oder eine einzelne Aufgabe im Blick behalten. Für ein eigenes Familienboard stehen zusätzlich Aktionen und Ereignisse zur Verfügung. Alle Beispiele verwenden fiktive Daten.
+Mit dem Wartungs-Manager kannst du die fälligen Wartungen für den ganzen Haushalt anzeigen oder eine einzelne Aufgabe im Blick behalten. Für ein eigenes Board (z.B. Familienboard) stehen zusätzlich Aktionen und Ereignisse zur Verfügung. Alle Beispiele verwenden fiktive Daten.
 
 | Was möchtest du tun? | Einstieg |
 | --- | --- |
