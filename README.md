@@ -4,7 +4,7 @@
 
 Wartungsplanung, Geräteakten und Verbrauchsmaterialverwaltung für Home Assistant – mit automatisierten zeit- und sensorabhängigen Aufgaben sowie einem Wartungslog.
 
-**Neu in Version 1.5** · Zeige Wartungen und offene Nachkäufe auf deinem Dashboard an. Erledige Aufgaben direkt auf der Karte oder verbinde dein Familienboard mit dem Wartungs-Manager. [Zur Anleitung](docs/dashboard.md)
+**Neu in Version 1.6** · Finde direkt auf deinem Dashboard die Seriennummer, den Kaufpreis oder den letzten Filterwechsel eines Geräts. [Gerätekarte einrichten](docs/dashboard.md#geraetekarte)
 
 Mit einem umfangreicheren Smart Home tauchen immer wieder praktische Fragen auf:
 
@@ -221,6 +221,8 @@ Pro Home-Assistant-Instanz gibt es ein Wartungsverzeichnis. Es startet leer; der
 Der Wartungs-Manager bietet bereits alle nötigen Funktionen, ohne dass zusätzliche Karten oder Dashboards eingerichtet werden müssen. Wer Wartungsaufgaben in ein eigenes Dashboard, beispielsweise ein Familienboard, integrieren möchte, kann diese nun automatisch übernehmen und Erledigungen direkt zurückmelden.
 
 Als Administrator wählst du im visuellen Karteneditor zuerst das Gerät und dann die Aufgabe aus. Du kannst auch alle fälligen Wartungen oder eine schreibgeschützte Nachkaufliste anzeigen.
+
+Mit der optionalen Gerätekarte suchst du als Administrator nach Gerät, Hersteller oder Bereich. Du siehst Foto, Verbrauchsmaterial und Wartungslog. Die Karte ist schreibgeschützt. Über das Logo gelangst du zur Geräteübersicht.
 
 [Dashboard-Karten, Aktionen und YAML-Beispiele](docs/dashboard.md)
 

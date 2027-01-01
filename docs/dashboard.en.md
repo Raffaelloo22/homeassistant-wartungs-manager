@@ -2,6 +2,30 @@
 
 As an administrator, use the visual card editor to select a device and then a task. You can also show all due tasks or a read-only shopping list.
 
+<a id="device-card"></a>
+
+## Look up a device
+
+The read-only device card requires an administrator account and Maintenance Manager **1.6.0** or later. It works independently of the [task card](#dashboard-card).
+
+1. Open **Settings → Dashboards → ⋮ → Resources**. Enable advanced mode in your profile if necessary.
+2. Register `/ha_wartung/device-card.js?v=1.6.0` as a **JavaScript module**. Replace the resource URL if you used the local preview.
+3. Reload the dashboard, choose **Edit → Add card → Manual** and paste the following YAML.
+
+```yaml
+type: custom:wm-geraeteakte
+```
+
+To open a specific device by default, add `device_id: "DEVICE_ID"`. Use the internal ID under `devices` in the Maintenance Manager JSON export. You can still search for another device by name, model, manufacturer, serial number or area.
+
+<img src="images/dashboard/geraeteakte.png" width="440" alt="Coffee machine record with purchase details and supplies, German sample data">
+
+<img src="images/dashboard/geraetesuche.png" width="440" alt="Searching for a coffee maker or grinder">
+
+Choose **Show maintenance log** to see the latest work first. Amounts are rounded for display only. Select **Wartungs-Manager** in the header to open the device list. Use the task card to complete maintenance.
+
+<img src="images/dashboard/wartungslog.png" width="440" alt="Filter replacement, descaling and purchase in the maintenance log">
+
 ## Maintenance on a task board
 
 Home Assistant administrators and automations can list due and overdue maintenance. The board uses the same saved rules as Maintenance Manager. Stored, archived and deleted devices, automatic battery alerts without a maintenance rule and tasks without a due condition are excluded.
@@ -40,3 +64,40 @@ entity: todo.wartungs_manager_nachkaufen
 ```
 
 Use `task_id` on the maintenance card to show one task even before it is due. To show one shopping item, set `entity` to the to-do list and `shopping_id` to the `uid` returned by `todo.get_items` instead.
+
+
+## Dashboard examples
+
+These screenshots use fictional data and German labels. See the [illustrated guide](dashboard.md) for matching YAML.
+
+### Device and task selection
+
+<img src="images/dashboard/editor.png" width="440" alt="Device and task selection">
+
+### All due tasks
+
+<img src="images/dashboard/liste.png" width="440" alt="All due tasks">
+
+### Household filter
+
+<img src="images/dashboard/filter.png" width="440" alt="Household filter">
+
+### One due task
+
+<img src="images/dashboard/faellig.png" width="440" alt="One due task">
+
+### One scheduled task
+
+<img src="images/dashboard/geplant.png" width="440" alt="One scheduled task">
+
+### Completion with stock deduction
+
+<img src="images/dashboard/dialog.png" width="440" alt="Completion with stock deduction">
+
+### Shopping list
+
+<img src="images/dashboard/nachkaufen.png" width="440" alt="Shopping list">
+
+### Single shopping item
+
+<img src="images/dashboard/einkauf.png" width="440" alt="Single shopping item">

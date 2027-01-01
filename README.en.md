@@ -4,7 +4,7 @@
 
 Automated maintenance planning and consumable stock management for Home Assistant, with device records, sensor-based tasks and an editable service history.
 
-**New in version 1.5** · Show maintenance tasks and shopping items on your dashboard. Complete tasks directly on the card or connect your family task board to Maintenance Manager. [Read the guide](docs/dashboard.en.md)
+**New in version 1.6** · Look up a device, its purchase details and maintenance log directly on your dashboard. [Set up the device card](docs/dashboard.en.md#device-card)
 
 As your smart home grows, practical questions keep coming up:
 
@@ -177,6 +177,8 @@ The task view puts **Do today** at the top. Click a card under **To do** to sele
 Maintenance Manager includes everything you need without setting up any cards or dashboards. If you use your own dashboard, such as a family task board, you can now import maintenance tasks automatically and report completions directly.
 
 As an administrator, use the visual card editor to select a device and then a task. You can also show all due tasks or a read-only shopping list.
+
+The optional read-only device card lets administrators search by device, manufacturer or area and check photos, consumables and maintenance history. Use the link in the header to open the device list.
 
 [Dashboard cards, actions and YAML examples](docs/dashboard.en.md)
 
